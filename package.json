@@ -1,0 +1,11 @@
+{
+  "name": "fyzika-9",
+  "private": true,
+  "author": "Vojtěch Konopa",
+  "type": "module",
+  "scripts": {
+    "test": "node tests/transformator.cjs",
+    "sestav": "esbuild transformator/kod/hodina.js --bundle --minify --format=iife --target=safari15 --legal-comments=eof --outfile=transformator/hodina.js"
+  },
+  "devDependencies": { "esbuild": "0.28.2", "three": "0.187.0" }
+}
