@@ -19,7 +19,9 @@ export function dily({ scena, pridej }, barvy) {
   function drat(rodic, body, { r = 0.045, mat = M.med, zaobleni = 0.16 } = {}) {
     const p = body.map((b) => (b.isVector3 ? b : bod(b))), cele = [p[0]];
     for (let i = 1; i < p.length - 1; i++) { const a = p[i - 1].clone().sub(p[i]), c = p[i + 1].clone().sub(p[i]), z = Math.min(zaobleni, a.length() / 2, c.length() / 2); a.setLength(z); c.setLength(z); cele.push(p[i].clone().add(a), p[i].clone().add(a.multiplyScalar(0.3)).add(c.clone().multiplyScalar(0.3)), p[i].clone().add(c)); }
-    cele.push(p[p.length - 1]); const k = new CatmullRomCurve3(cele, false, 'centripetal');
+    cele.push(p[p.length - 1]);
+    // dva body na stejném místě by na drátu udělaly zlom
+    const k = new CatmullRomCurve3(cele.filter((q, i) => !i || q.distanceTo(cele[i - 1]) > 1e-3), false, 'centripetal');
     pridej(rodic, new TubeGeometry(k, cele.length * 14, r, 10), mat); return k;
   }
   const cedule = [];

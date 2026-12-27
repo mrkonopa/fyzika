@@ -36,6 +36,7 @@ const zmer = () => {
       if (!n.data.trim() || !videt(e)) continue;
       const osamele = !e.closest('header, svg') && n.data.match(/(?:^|(?<!\d)[\s(])([aiouksvz]) (?=\p{L})[^.]{0,15}/iu); if (osamele) vady.push(`chybí pevná mezera: „${osamele[0].trim()}“`);
       const odtrzena = !e.closest('svg') && n.data.match(/\d (?:[mk]?[VAWsg]|k?Hz|Ω|%)(?!\p{L})/u); if (odtrzena) vady.push(`chybí pevná mezera před jednotkou: „${odtrzena[0]}“`);
+      const tisice = !e.closest('svg') && n.data.match(/\d \d{3}(?!\d)/); if (tisice) vady.push(`chybí pevná mezera uvnitř čísla: „${tisice[0]}“`);
       const r = document.createRange(); r.selectNodeContents(n);
       const svg = e.closest('svg'), px = parseFloat(getComputedStyle(e).fontSize) * (svg ? Math.hypot(e.closest('text').getScreenCTM().a, e.closest('text').getScreenCTM().b) : 1);
       if (!e.closest('sub') && !/^\d$/.test(n.data)) nejmensi = Math.min(nejmensi, px);
@@ -49,7 +50,7 @@ const zmer = () => {
     if (a.blok === b.blok || a.blok.contains(b.blok) || b.blok.contains(a.blok)) continue;
     if (Math.min(a.r, b.r) - Math.max(a.l, b.l) > 2 && Math.min(a.d, b.d) - Math.max(a.o, b.o) > 2) vady.push(`texty přes sebe: „${a.t}“ × „${b.t}“`);
   }
-  for (const svg of oblast.querySelectorAll('svg')) if (videt(svg)) { const o = svg.getBoundingClientRect(); for (const t of svg.querySelectorAll('text')) if (videt(t)) { const q = t.getBoundingClientRect(); if (q.left < o.left - 1 || q.right > o.right + 1 || q.top < o.top - 3) vady.push(`popisek uříznutý okrajem kresby: „${t.textContent}“`); } }
+  for (const svg of oblast.querySelectorAll('svg')) if (videt(svg)) { const o = svg.getBoundingClientRect(); for (const t of svg.querySelectorAll('text')) if (videt(t)) { const q = t.getBoundingClientRect(); if (q.left < o.left - 1 || q.right > o.right + 1 || q.top < o.top - 3 || q.bottom - q.height * (/[,;()gjpqyQ]/.test(t.textContent) ? 0.06 : 0.2) > o.bottom + 1) vady.push(`popisek uříznutý okrajem kresby: „${t.textContent}“`); } }
   for (const x of radky) { const b = x.blok.closest('button, li a, li b, .karta, .zlute, .otazka'), q = b?.getBoundingClientRect(), m = (x.d - x.o) / 2; if (q && (x.l < q.left + 2 || x.r > q.right - 2 || x.o < q.top + m || x.d > q.bottom - m)) vady.push(`text přetéká z rámečku: „${x.t}“`); }
   const scena = document.getElementById('scena');
   if (oblast.contains(scena)) { const o = scena.getBoundingClientRect(); for (const e of scena.querySelectorAll('[data-kotva]')) if (videt(e)) { const q = e.getBoundingClientRect(); if (q.left < o.left || q.right > o.right || q.top < o.top || q.bottom > o.bottom) vady.push(`popisek modelu mimo rám: „${e.textContent}“`); } }
