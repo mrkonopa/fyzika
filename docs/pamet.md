@@ -19,3 +19,6 @@
 - **27. 12. 2026, komentář uprostřed řádku.** Komentář `//` vložený skriptem na dlouhý řádek vypnul zbytek řádku a ocelové jádro bylo vidět všude. Chytil to test i snímek. → Komentáře vkládat jen na vlastní řádek.
 - **27. 12. 2026, smysl kresby.** Cívka „bez proudu“ zůstávala připojená k baterii, to by proud tekl. Test měřil jen šipky, a tak mlčel. → U každého stavu si říct, jestli by takhle zapojený obvod opravdu fungoval, a zkontrolovat i to.
 - **27. 12. 2026, pravá ruka.** Ruka se skládá výpočtem v `spolecne/kod/ruka.js` a jde použít i jinde. Test čte klouby prstů a palec, takže levou ruku pozná. → U pravidel pravé a levé ruky kontrolovat model, ne popisek.
+- **27. 12. 2026, kresba, která se mění.** Test občas hlásil uříznutou kresbu, která byla v pořádku. Mezi nalezením kresby a měřením ji stránka stihla překreslit. → Co se mění za běhu, hledat a měřit v jednom `p.evaluate`.
+- **27. 12. 2026, jeden zvonek dvakrát.** 3D model i plošné schéma zvonku berou míry ze souboru `elektromagnet/kod/rozmery.js`. Díly modelů (baterie, dráty, cívka) jsou v `spolecne/kod/dily.js` pro další hodiny. → Co se kreslí dvěma způsoby, má mít rozměry na jednom místě.
+- **27. 12. 2026, čekání v testu.** Zvonek v cloudu bije pomaleji než na počítači, protože se kreslí bez grafické karty. → V testu čekat na počet úderů, ne na čas.
