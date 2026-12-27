@@ -14,7 +14,7 @@ export const OTAZKY = [
   { o: 'Co je to transformační poměr?', a: `<p>Poměr výstupního a vstupního napětí. Je stejný jako poměr počtu závitů sekundární a primární cívky.</p><p>${p}&nbsp;&gt;&nbsp;1: transformátor napětí zvyšuje.<br>${p}&nbsp;&lt;&nbsp;1: transformátor napětí snižuje.</p>` },
   { o: 'Napiš vztah (vzorec) pro výpočet transformačního poměru.', a: `<div class="vzorec obri">${p} = ${zl(U2, U1)} = ${zl(N2, N1)}</div>` },
   { o: 'Na co se během práce transformátoru mění část elektrické energie? Jak tento problém řešíme?', a: '<p>Část energie se mění na teplo. Hřejí vodiče cívek, protože mají odpor, a jádro, protože v něm vznikají vířivé proudy.</p><p>Jádro se proto skládá z tenkých izolovaných plechů. Zbylé teplo odvádí vzduch (žebra, ventilátor) nebo olej.</p>' },
-  { o: 'Kde všude můžeme najít transformátory?', a: '<ul><li>v nabíječkách a adaptérech, ve zdrojích elektroniky, v mikrovlnné troubě, ve svářečce, u domovního zvonku</li><li>v elektrárnách, kde zvyšují napětí pro dálkové vedení</li><li>v rozvodnách a trafostanicích ve městech a vesnicích</li><li>ve vlacích a tramvajích</li></ul>' },
+  { o: 'Kde všude můžeme najít transformátory?', a: '<ul><li>v nabíječkách a adaptérech, ve zdrojích elektroniky, v mikrovlnné troubě, ve svářečce, u domovního zvonku</li><li>v elektrárnách, kde zvyšují napětí pro dálkové vedení</li><li>v rozvodnách a trafostanicích ve městech a vesnicích</li><li>v elektrických lokomotivách na střídavý proud</li></ul>' },
 ].map((q) => ({ ...q, o: pevne(q.o), a: q.vzdy?.startsWith('<svg') ? q.a : pevne(q.a) }));
 
 export function pracovniList(koren) {
