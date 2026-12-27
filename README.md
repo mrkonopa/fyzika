@@ -7,6 +7,7 @@ Doprovod k hodinám fyziky v 9. třídě: 3D modely, animace, videa a vysvětlen
 Autor: Vojtěch Konopa · další projekty: [mrkonopa.github.io](https://mrkonopa.github.io/projects/)
 
 ## Hodiny
+- `indukce/`: Elektromagnetická indukce (list 5)
 - `transformator/`: Transformátor (listy 8 a 9)
 
 ## Práce s projektem
@@ -19,6 +20,6 @@ npm run sestav
 ```bash
 npm test
 ```
-`sestav` složí skripty hodiny z `transformator/kod/` do `transformator/hodina.js`, který stránka načítá. Po každé změně v `kod/` nebo `spolecne/ovladani.js` ho spusť a ulož i výsledek.
+`sestav` složí skripty každé hodiny z její složky `kod/` a ze `spolecne/` do souboru `hodina.js`, který stránka načítá. Po každé změně ho spusť a ulož i výsledek, test to hlídá. Novou hodinu připiš do seznamu v `sestav.cjs`.
 
 Knihovna three.js má licenci MIT (`licence/three.txt`), písmo Lexend OFL (`fonts/licence/`).

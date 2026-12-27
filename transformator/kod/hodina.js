@@ -5,7 +5,9 @@ import { nakresliGraf } from './graf.js';
 import { schema, zn } from './schema.js';
 import { otazka, cesta, rez } from './ilustrace.js';
 import { priklady } from './priklady.js';
-import { pracovniList } from './list.js';
+import { OTAZKY } from './list.js';
+import { pracovniList } from '../../spolecne/kod/list.js';
+import { popiskyModelu } from '../../spolecne/kod/popisky.js';
 
 const $ = (id) => document.getElementById(id);
 const css = getComputedStyle(document.documentElement);
@@ -36,31 +38,8 @@ try {
 $('nahrada').innerHTML = schema({ trida: 'velke', popisky: { vlevo: `primární cívka ${zn('N', 1)}`, vpravo: `sekundární cívka ${zn('N', 2)}`, u1: zn('U', 1), u2: zn('U', 2), jadro: 'jádro' } }) + '<p>3D model se tady nespustil, místo něj je schéma.</p>';
 
 // ---------- popisky u modelu ----------
-const scena = $('scena'), vodice = $('vodice');
-const popisky = [...document.querySelectorAll('[data-kotva]')];
-for (const p of popisky) if (p.dataset.dx) {
-  const svg = (n) => document.createElementNS('http://www.w3.org/2000/svg', n);
-  p.cara = svg('path'); p.tecka = svg('circle'); vodice.append(p.cara, p.tecka);
-}
-function umistiPopisky() {
-  const u = parseFloat(css.fontSize);
-  // místa popisků platí pro pohled zepředu, při větším natočení by lezly přes sebe
-  scena.classList.toggle('otoceno', model.natoceni() > 0.5);
-  for (const p of popisky) {
-    const videt = p.dataset.v.split(' ').includes(cast) && (!p.dataset.rozebrany || rozlozeno > 0.5);
-    p.hidden = !videt;
-    if (p.cara) p.cara.style.display = p.tecka.style.display = videt ? '' : 'none';
-    if (!videt) continue;
-    const [x, y] = model.bod(p.dataset.kotva);
-    const px = x + (p.dataset.dx || 0) * u, py = y + (p.dataset.dy || 0) * u;
-    p.style.transform = `translate(${px.toFixed(1)}px, ${py.toFixed(1)}px) translate(-50%, -50%)`;
-    if (!p.cara) continue;
-    const w = p.offsetWidth / 2, h = p.offsetHeight / 2, bokem = Math.abs(px - x) > w;
-    const kx = bokem ? px + Math.sign(x - px) * w : px, ky = bokem ? py : py + Math.sign(y - py) * h;
-    p.cara.setAttribute('d', `M${kx},${ky} L${x},${y}`);
-    p.tecka.setAttribute('cx', x); p.tecka.setAttribute('cy', y); p.tecka.setAttribute('r', 0.38 * u);
-  }
-}
+const scena = $('scena'), umisti = popiskyModelu(scena, $('vodice'), css);
+const umistiPopisky = () => umisti(model, cast, (p) => !p.dataset.rozebrany || rozlozeno > 0.5);
 
 // ---------- kreslení jen když je proč ----------
 const sModelem = () => cast in RAMCE;
@@ -138,7 +117,7 @@ plechy.addEventListener('input', ukazRez);
 // ---------- části hodiny ----------
 $('obr-otazka').innerHTML = otazka; $('obr-cesta').innerHTML = cesta;
 $('obr-zapis').innerHTML = schema({ popisky: { vlevo: `primární cívka ${zn('N', 1)}`, vpravo: `sekundární cívka ${zn('N', 2)}`, u1: zn('U', 1), u2: zn('U', 2), jadro: 'jádro' } });
-const kroky = { list: pracovniList($('list')), priklady: priklady($('priklady')) };
+const kroky = { list: pracovniList($('list'), OTAZKY), priklady: priklady($('priklady')) };
 ukazRez();
 
 function velikost() { if (model && sModelem()) { model.ramec(RAMCE[cast]); model.velikost(scena.clientWidth, scena.clientHeight); } kresli(); }

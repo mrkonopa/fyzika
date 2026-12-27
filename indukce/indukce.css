@@ -1,0 +1,34 @@
+#platno.nadMagnetem { cursor: ew-resize; } #platno.tahne { cursor: grabbing; }
+:root { --sever: #bd1e1e; --jih: #1d55b0; --proud: #8f4a14; --pole: #0b7048; }
+.sever { color: var(--sever); } .jih { color: var(--jih); } .proud { color: var(--proud); } .pole { color: var(--pole); }
+.rada { position: absolute; left: 1rem; top: .8rem; pointer-events: none; }
+.pokus text { font-size: 24px; }
+.bok .dole { margin-top: auto; }
+
+/* 1 otázka */
+#otazka.je { grid-template-rows: minmax(0, 1fr) auto; row-gap: 1.6rem; justify-items: center; } #obr-otazka { min-height: 0; width: 76rem; }
+#otazka .slova { width: 86rem; font-size: 2.3rem; font-weight: 500; line-height: 1.35; } #otazka .slova p + p { margin-top: .6rem; }
+#obr-otazka .otaz { font-size: 110px; font-weight: 700; } #obr-otazka .odkryto + .otaz { visibility: hidden; } #obr-otazka .odkryto ~ .rucka { transform: rotate(24deg); transform-origin: 430px 262px; }
+
+/* 3 princip, 5 větší proud */
+#princip.je, #vetsi.je { grid-template-rows: minmax(0, 1fr) 15.6rem; } #princip .bok, #vetsi .bok { grid-area: 1 / 2 / 3 / 3; } #princip .graf { grid-template-rows: minmax(0, 1fr); }
+#vetsi .bok { justify-content: space-between; } #vetsi .zapis ul { padding-left: 1.8rem; font-size: 1.75rem; line-height: 1.5; }
+#pokusy { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-auto-rows: min-content; align-content: start; align-items: center; gap: .75rem 1.4rem; padding-top: 1.1rem; font-size: 1.55rem; line-height: 1.3; }
+#pokusy i { height: 1.9rem; background: var(--draha); position: relative; } #pokusy i::before { content: ''; position: absolute; inset: 0 auto 0 0; width: calc(100% * var(--dil)); background: var(--proud); } #pokusy b { min-width: 11.6rem; } #pokusy p { grid-column: 1 / -1; font-size: 1.75rem; }
+
+/* 4 směr */
+.smery { border-collapse: collapse; width: 100%; table-layout: fixed; } .smery th { font-weight: 600; font-size: 1.6rem; padding: .4rem; line-height: 1.25; } .smery tr > :first-child { width: 11rem; text-align: left; padding-left: 0; }
+.smery td { border: .14rem solid var(--g-sit); height: 12rem; text-align: center; padding: .5rem; } .smery svg { display: block; width: 8.6rem; height: 6.6rem; margin: 0 auto .2rem; } .smery td div { font-weight: 700; font-size: 1.7rem; }
+.vety { font-size: 1.75rem; line-height: 1.35; margin-top: 1.4rem; } .vety p + p { margin-top: 1rem; }
+
+/* 6 využití */
+#vyuziti.je { grid-template-rows: minmax(0, 1fr) auto auto; row-gap: .8rem; } #vyuziti > p:not(.pozn) { font-size: 1.75rem; }
+.karty { display: grid; grid-template: repeat(2, minmax(0, 1fr)) / repeat(3, minmax(0, 1fr)); gap: 1rem 2rem; min-height: 0; }
+.karta { display: grid; grid-template-rows: minmax(0, 1fr) auto 4.6rem; border: .14rem solid var(--g-sit); padding: .8rem 1.2rem .5rem; min-height: 0; } .karta svg { display: block; width: 100%; height: 100%; min-height: 0; font-family: inherit; } .karta h2 { font-size: 1.75rem; font-weight: 700; line-height: 1.3; margin-top: .4rem; } .karta p { font-size: 1.5rem; line-height: 1.35; margin-right: -.6rem; }
+
+/* 7 zápis, 8 pracovní list */
+#zapis.je { grid-template-columns: 40rem minmax(0, 1fr); column-gap: 3rem; }
+#list.je { grid-template-columns: 40rem minmax(0, 1fr); }
+.anone { display: flex; gap: 3rem; font-weight: 700; font-size: 3.4rem; } .anone span { padding: .5rem 2.4rem; border: .3rem solid var(--g-sit); border-radius: .8rem; } .anone .spravne { border-color: var(--inkoust); background: var(--zluta); } .anone + p { margin-top: 1.6rem; }
+
+#obr-model:not([data-cast=smer]) #otocit, #obr-model[data-cast=smer] #popisky, #obr-model[data-cast=vetsi] #spust { display: none; }

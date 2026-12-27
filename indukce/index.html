@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Vojtěch Konopa">
+<title>Elektromagnetická indukce – Fyzika 9</title>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../spolecne/hodina.css?v=20261227c">
+<link rel="stylesheet" href="indukce.css?v=20261227c">
+</head>
+<body>
+<header>
+  <div class="kap" id="kap">5</div>
+  <div class="nadpisy"><p>Elektromagnetická indukce: <span id="nazev-casti"></span></p><h1 id="nadpis"></h1></div>
+  <nav class="listovani" aria-label="Listování hodinou">
+    <button type="button" id="zpet">Zpět</button>
+    <button type="button" id="kolikata" aria-expanded="false" aria-controls="obsah" aria-label="Obsah hodiny"></button>
+    <button type="button" id="dal" class="hlavni"><span id="dal-text"></span><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 0v10L10 5z"/></svg></button>
+    <div id="obsah" hidden><div></div></div>
+  </nav>
+</header>
+<main>
+
+<section class="cast" id="otazka" data-nazev="otázka na začátek" data-nadpis="Může téct proud bez baterie?">
+  <div id="obr-otazka"></div>
+  <div class="slova">
+    <p>Cívka je připojená k&nbsp;ampérmetru. V&nbsp;obvodu není baterie ani jiný zdroj. Může jím téct proud?</p>
+    <p data-krok="1">Může. Stačí u&nbsp;cívky pohybovat magnetem. Objevil to Michael Faraday v&nbsp;roce 1831.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="model" data-nazev="3D model" data-nadpis="Co udělá magnet s cívkou?">
+  <div class="misto" id="misto-model"></div>
+  <div class="bok">
+    <ul class="dily">
+      <li data-krok="1"><h2>Magnet</h2>Kolem sebe má magnetické pole. <b class="sever">N</b> je severní pól, <b class="jih">S</b>&nbsp;jižní.</li>
+      <li data-krok="2"><h2 class="proud">Cívka</h2>Izolovaný drát navinutý na trubce.</li>
+      <li data-krok="3"><h2>Ampérmetr</h2>Má nulu uprostřed, takže ukáže velikost i&nbsp;směr proudu.</li>
+    </ul>
+    <div class="zapis" data-krok="4"><h2>Všimni si</h2><p>Proud teče, jen když se magnet hýbe.</p></div>
+  </div>
+</section>
+
+<section class="cast dva" id="princip" data-nazev="jak funguje" data-nadpis="Proč se ručička pohne?">
+  <div class="misto" id="misto-princip"></div>
+  <div class="graf"><canvas id="zaznam" role="img" aria-label="Záznam magnetického pole v cívce a proudu v čase"></canvas></div>
+  <div class="bok">
+    <div class="zdroj"><p>Co uděláme s&nbsp;magnetem?</p>
+      <button type="button" data-pokus="hybe" aria-pressed="true">Hýbe se</button><button type="button" data-pokus="stoji" aria-pressed="false">Stojí v&nbsp;cívce</button></div>
+    <ol class="retez" id="kdyz-hybe">
+      <li data-krok="1"><span>Pohybuješ magnetem.</span></li>
+      <li data-krok="2"><span>Mění se magnetické pole v&nbsp;cívce.</span></li>
+      <li data-krok="3"><span>Tato změna vyvolá v&nbsp;cívce napětí. Říká se mu <b>indukované</b>.</span></li>
+      <li data-krok="4"><span>Obvod je uzavřený, a&nbsp;tak jím teče <b>indukovaný proud</b>.</span></li>
+    </ol>
+    <div class="kdyz-ss" id="kdyz-stoji" hidden>
+      <p><strong>Ručička ukazuje nulu.</strong></p>
+      <p data-krok="1">Pole v&nbsp;cívce je teď nejsilnější, ale nemění se.</p>
+      <p data-krok="2">Bez změny pole se žádné napětí neindukuje a&nbsp;proud neteče.</p>
+    </div>
+    <p class="pozn dole">Čáry pole jsou kreslené jen v&nbsp;jedné rovině. Šipky ukazují dohodnutý směr proudu.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="smer" data-nazev="směr proudu" data-nadpis="Kam se ručička vychýlí?">
+  <div class="misto" id="misto-smer"></div>
+  <div class="bok">
+    <table class="smery"><thead><tr><th></th><th scope="col">zasouváš</th><th scope="col">vysouváš</th></tr></thead><tbody id="smery"></tbody></table>
+    <div class="vety">
+      <p data-krok="5">Obrátíš pohyb, nebo otočíš magnet, a&nbsp;proud změní směr.</p>
+      <p data-krok="6">Když magnetem pohybuješ sem a&nbsp;tam, směr proudu se pořád střídá. Vzniká <b>střídavý proud</b>.</p>
+    </div>
+    <p class="pozn dole">Na kterou stranu se ručička vychýlí, záleží i&nbsp;na tom, jak je cívka navinutá a&nbsp;zapojená.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="vetsi" data-nazev="větší proud" data-nadpis="Jak získat větší proud?">
+  <div class="misto" id="misto-vetsi"></div>
+  <div id="pokusy" aria-live="polite"></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--inkoust)"><label for="rychlost">Rychlost magnetu</label><output for="rychlost" class="cis h-rychlost"></output><input type="range" id="rychlost" min="1" max="3" step="1"></div>
+    <div class="posuv" style="--b:var(--proud)"><label for="zavity">Počet závitů cívky</label><output for="zavity" class="cis h-zavity"></output><input type="range" id="zavity" min="100" max="300" step="100"></div>
+    <div class="posuv" style="--b:var(--sever)"><label for="sila">Síla magnetu</label><output for="sila" class="cis h-sila"></output><input type="range" id="sila" min="1" max="3" step="1"></div>
+    <div class="zapis"><h2>Proud zvětšíš</h2><ul>
+      <li data-krok="1">rychlejším pohybem magnetu</li>
+      <li data-krok="2">větším počtem závitů</li>
+      <li data-krok="3">silnějším magnetem</li>
+      <li data-krok="4">železným jádrem v&nbsp;cívce</li></ul></div>
+    <p class="pozn">Silnější magnet je v&nbsp;modelu tlustší. Odpor obvodu bereme jako stálý. Jádro v&nbsp;modelu není.</p>
+  </div>
+</section>
+
+<section class="cast" id="vyuziti" data-nazev="využití" data-nadpis="Kde všude indukce pracuje?">
+  <div class="karty" id="karty"></div>
+  <p data-krok="7"><b>A&nbsp;ještě:</b> alternátor v&nbsp;autě, snímač elektrické kytary, detektor kovů, smyčka u&nbsp;semaforu, platební karta.</p>
+  <p class="pozn">Kresby jsou zjednodušené, velikosti nejsou ve správném poměru.</p>
+</section>
+
+<section class="cast" id="zapis" data-nazev="zápis" data-nadpis="Co si zapíšeme do sešitu">
+  <div id="obr-zapis"></div>
+  <div class="zapis">
+    <p><b>Elektromagnetická indukce:</b> když se v&nbsp;cívce mění magnetické pole, vzniká v&nbsp;ní indukované napětí.</p>
+    <p data-krok="1">V&nbsp;uzavřeném obvodu pak teče indukovaný proud. Když se magnet nehýbe, proud neteče.</p>
+    <p data-krok="2">Proud zvětší rychlejší pohyb, silnější magnet, víc závitů a&nbsp;železné jádro.</p>
+    <p data-krok="3">Směr proudu závisí na směru pohybu a&nbsp;na tom, který pól je u&nbsp;cívky.</p>
+    <p data-krok="4">Indukci objevil Michael Faraday (1831).</p>
+  </div>
+</section>
+
+<section class="cast" id="list" data-nazev="pracovní list 5" data-nadpis="Otázky z pracovního listu">
+  <div class="otazky"></div>
+  <div class="odpoved"><h2></h2><div class="text" aria-live="polite"></div><button type="button" class="hlavni"></button></div>
+</section>
+</main>
+
+<div hidden>
+  <div id="obr-model">
+    <div class="scena" id="scena">
+      <canvas id="platno" tabindex="0" role="img" aria-label="Otáčivý model: magnet, cívka a ampérmetr s nulou uprostřed"></canvas>
+      <svg id="vodice" aria-hidden="true"></svg>
+      <div id="nahrada"></div>
+      <p class="pozn rada">Magnet můžeš táhnout.<br>1 závit v&nbsp;modelu = 25 závitů.</p>
+      <div class="stitek" data-v="model" data-kotva="magnet" data-dx="-3" data-dy="6.5">magnet</div>
+      <div class="stitek proud" data-v="model smer" data-kotva="civka" data-dx="5.5" data-dy="6">cívka, <span class="h-zavity"></span></div>
+      <div class="stitek proud" data-v="princip vetsi" data-kotva="civkaBok" data-dx="10.5" data-dy="3.5">cívka, <span class="h-zavity"></span></div>
+      <div class="stitek" data-v="model" data-kotva="pristroj" data-dx="0" data-dy="-3.6">ampérmetr</div>
+      <div class="stitek pole" data-v="princip" data-kotva="pole" data-dx="-10" data-dy="-5">magnetické pole</div>
+      <div class="stitek proud" id="st-proud" data-v="princip" data-kotva="proud" data-dx="7.5" data-dy="5">směr proudu</div>
+      <div class="stitek proud" id="st-proud2" data-v="smer" data-kotva="proud" data-dx="7" data-dy="5.4">směr proudu</div>
+    </div>
+    <div class="lista">
+      <button type="button" id="zasun" class="hlavni"></button>
+      <button type="button" id="spust" class="hlavni" aria-pressed="false"><svg class="ik-hraj" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 0v10L10 5z"/></svg><svg class="ik-stuj" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0h3v10H1zM6 0h3v10H6z"/></svg><span id="spust-text">Sem a&nbsp;tam</span></button>
+      <button type="button" id="otocit">Otočit magnet</button>
+      <button type="button" id="popisky" aria-pressed="true">Popisky</button>
+      <button type="button" id="narovnat">Narovnat</button>
+    </div>
+  </div>
+</div>
+<script src="hodina.js?v=20261227c"></script>
+</body>
+</html>

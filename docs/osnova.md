@@ -1,6 +1,6 @@
 # Osnova 9. třídy podle Vojtových listů
 
-Zdroj: školní Disk, složka Classroomu „Fyzika 9.A 26/27“, projité 27. 12. 2026. Texty všech listů 1–19 jsou přečtené, obrázky zatím jen v listech 8 a 9 (list 9 žádné nemá). Sloupec „Nápad“ je návrh, ne zadání. Stav: ⬜ nezačato, 🟡 rozdělané, ✅ schválené.
+Zdroj: školní Disk, složka Classroomu „Fyzika 9.A 26/27“, projité 27. 12. 2026. Texty všech listů 1–19 jsou přečtené, obrázky zatím jen v listech 5, 8 a 9 (list 9 žádné nemá). Sloupec „Nápad“ je návrh, ne zadání. Stav: ⬜ nezačato, 🟡 rozdělané, ✅ schválené.
 
 ## Elektromagnetismus
 | č. | Hodina | Co list probírá | Nápad na model nebo animaci | Stav |
@@ -9,7 +9,7 @@ Zdroj: školní Disk, složka Classroomu „Fyzika 9.A 26/27“, projité 27. 12
 | 2 | Elektromagnet | jádro z magneticky měkké oceli, rozdíl proti trvalému magnetu, zvonek, využití | zvonek krok za krokem: sepnutí, přitažení, přerušení, návrat | ⬜ |
 | 3 | Opakování elektřiny | napětí, proud, odpor, měření, obvod, práce a výkon, dva příklady | obvod s ampérmetrem a voltmetrem, který jde zapojit dobře i špatně | ⬜ |
 | 4 | Elektromotor | proč se cívka otáčí, stator, rotor, komutátor, využití, rekuperace | motor v řezu, zpomalený chod, co se stane bez komutátoru | ⬜ |
-| 5 | Elektromagnetická indukce | magnet a cívka, indukovaný proud, jak ho zvětšit, pokus, využití | magnet tažený prstem, ručička měřidla reaguje na rychlost, směr a počet závitů | ⬜ |
+| 5 | Elektromagnetická indukce | magnet a cívka, indukovaný proud, jak ho zvětšit, pokus, využití | magnet tažený prstem, ručička měřidla reaguje na rychlost, směr a počet závitů | 🟡 |
 | 6 | Střídavý proud | vznik, perioda, frekvence, rozdíl proti stejnosměrnému | otáčející se cívka v magnetickém poli a vedle ní graf, který se kreslí současně | ⬜ |
 | 7 | Měření střídavého proudu | efektivní a maximální hodnota, čtení z grafu, 230 V v síti, osm otázek | osciloskop s posuvníkem napětí a frekvence | ⬜ |
 | 8 | Transformátor | popis, značky, transformační poměr, ztráty, kde ho najdeme | jádro se dvěma cívkami, posuvníky závitů, výstupní napětí, zahřívání jádra | 🟡 |
