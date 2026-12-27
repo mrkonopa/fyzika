@@ -1,0 +1,28 @@
+# Měření střídavého proudu: odkud jsou fakta
+
+Stránky otevřené a přečtené 27. 12. 2026.
+
+| Tvrzení v hodině | Zdroj |
+|---|---|
+| Efektivní hodnota je stejnosměrné napětí nebo proud se stejným průměrným výkonem na odporu, *U* = *U*<sub>m</sub> : √2 | Wikipedie, [Efektivní hodnota](https://cs.wikipedia.org/wiki/Efektivn%C3%AD_hodnota); Wikipedia, [Root mean square](https://en.wikipedia.org/wiki/Root_mean_square) |
+| V zásuvce je 230 V efektivně, maximum asi 325 V | tamtéž |
+| Síť má 230 V a 50 Hz | Wikipedie, [Elektrická zásuvka](https://cs.wikipedia.org/wiki/Elektrick%C3%A1_z%C3%A1suvka) |
+| Osciloskop kreslí průběh napětí v čase | Wikipedie, [Osciloskop](https://cs.wikipedia.org/wiki/Osciloskop) |
+| Ampérmetr se zapojuje do série, voltmetr paralelně | Wikipedie, [Ampérmetr](https://cs.wikipedia.org/wiki/Amp%C3%A9rmetr) a [Voltmetr](https://cs.wikipedia.org/wiki/Voltmetr) |
+| Dřív se u nás používalo i 120 V (vedle 220 V a 380 V) | ČEZ, [Výkon elektráren stoupl za sto let 28krát](https://www.cez.cz/cs/pro-media/tiskove-zpravy/vykon-elektraren-stoupl-za-sto-let-28krat-vyroba-elektriny-dokonce-80krat.-energetika-vsak-resi-podobne-vyzvy-43748) |
+| Z 220 V se přešlo na 230 V kvůli společné evropské normě | Wikipedia, [Mains electricity](https://en.wikipedia.org/wiki/Mains_electricity), část Standardization (od roku 1987 po krocích) |
+
+Kdy přesně na 230 V přešlo Česko, se ověřit nepodařilo, hodina proto rok neuvádí.
+
+Otázky a základ odpovědí jsou z listu 7 Vojtěcha Konopy a z jeho řešení.
+
+## Kde se hodina liší od listu
+- List počítá s 0,7 a u zásuvky vychází 230 V : 0,7 ≐ 329 V. S přesnějším √2 je to 325 V. Hodina ukazuje obojí a říká, proč se čísla liší.
+- V řešení příkladu 3 je u výsledku 21 V značka *I*<sub>m</sub>, správně je to *U*.
+
+## Co je v hodině zjednodušené
+- Žárovka má stálý odpor 35 Ω (napsáno na obrazovce). Skutečné vlákno má za studena odpor mnohem menší. Na výsledku pokusu to nic nemění, obě žárovky jsou stejné.
+- Přístroje v modelu ukazují celé volty a desetiny ampéru: maximum 30, 20 a 10 V dá 21, 14 a 7 V a 0,6, 0,4 a 0,2 A.
+- „Stejně“ platí při zaokrouhlení na celé volty.
+- Konvice 2 000 W je jen příklad: 2 000 W : 120 V ≐ 16,7 A, 2 000 W : 230 V ≐ 8,7 A. Ztráty ve stejném kabelu jsou *R* · *I*², tedy (230 : 120)² ≐ 3,7krát menší.
+- Osciloskop na obrazovce běží 250krát pomaleji.

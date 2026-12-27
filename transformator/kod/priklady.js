@@ -1,5 +1,6 @@
 import { dopocitej, cislo } from './vypocet.js';
 import { schema, zn } from './schema.js';
+import { priklady as spolecne } from '../../spolecne/kod/priklady.js';
 
 // 12 zadání z Vojtova listu 9. Hledá se veličina, která v zadání chybí.
 export const LIST = [
@@ -48,39 +49,15 @@ export function reseni(z) {
   return { x, smer, vzorec: `${v(z.co)} = ${obecne}`, dosazeni: `${v(z.co)} = ${dosazeno}`, vysledek: `${v(z.co)} <b>${vysledek}</b>`, ovod, text: vysledek };
 }
 
-export function priklady(koren) {
-  const $ = (s) => koren.querySelector(s);
-  let i = 0, zadani = LIST[0], krok = 0, nahodne = false;
-  const mrizka = $('.cisla');
-  LIST.forEach((_, j) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = j + 1; b.setAttribute('aria-label', `Příklad ${j + 1}`); b.addEventListener('click', () => { otevri(j); api.zmena(); }); mrizka.append(b); });
-
-  function otevri(j) { i = j; nahodne = false; zadani = LIST[j]; krok = 0; kresli(); }
-  function kresli() {
-    const r = reseni(zadani), hotovo = krok >= 3;
-    [...mrizka.children].forEach((b, j) => b.toggleAttribute('aria-current', !nahodne && j === i));
-    $('.novy').toggleAttribute('aria-current', nahodne);
-    $('.ktery').textContent = nahodne ? 'Náhodný příklad' : `Příklad ${i + 1}`;
-    $('.zadani').innerHTML = (zadani.co === 'p' ? ['U1', 'U2', 'p'] : ['N1', 'N2', 'U1', 'U2']).map((k) => `<div>${v(k)} = ${k === zadani.co ? '<b class="otaznik">?</b>' : `<span class="cis">${cs(zadani[k])}${jed(k)}</span>`}</div>`).join('');
-    // do schématu se hledaná hodnota dopíše, až když je vypočítaná
-    const pop = (k) => { if (k in zadani) return zn(k[0], k[1], `${NB}= ${cs(zadani[k])}${jed(k)}`); if (k !== zadani.co) return ''; return zn(k[0], k[1], `${NB}${hotovo ? r.text.split(' ≐ ')[0] : '= ?'}`); };
-    const n = zadani.co === 'p' ? [zadani.U1, zadani.U2] : [zadani.N1 ?? r.x, zadani.N2 ?? r.x], vetsi = Math.max(...n);
-    $('.obrazek').innerHTML = schema({ n1: Math.max(1, Math.round((6 * n[0]) / vetsi)), n2: Math.max(1, Math.round((6 * n[1]) / vetsi)), popisky: { vlevo: pop('N1'), vpravo: pop('N2'), u1: pop('U1'), u2: pop('U2') } });
-    const k = $('.kroky').children;
-    k[0].querySelector('.telo').innerHTML = r.smer;
-    k[1].querySelector('.telo').innerHTML = `<span class="radek">${r.vzorec}</span>`;
-    k[2].querySelector('.telo').innerHTML = `<span class="radek">${r.dosazeni}</span><span class="radek vysl">${r.vysledek}</span>${r.ovod ? `<span>${r.ovod}</span>` : ''}`;
-    [...k].forEach((e, j) => { e.classList.toggle('odkryto', j < krok); const b = e.querySelector('button'); b.hidden = j < krok; b.disabled = j > krok; });
-  }
-  [...$('.kroky').children].forEach((e, j) => e.querySelector('button').addEventListener('click', () => { krok = j + 1; kresli(); api.zmena(); }));
-  $('.novy').addEventListener('click', () => { nahodne = true; zadani = nahodny(zadani); krok = 0; kresli(); api.zmena(); });
-  kresli();
-  const api = {
-    zmena() {},
-    popis: () => (krok < 3 ? 'Ukázat' : 'Další příklad'),
-    zbyva: () => krok < 3 || (!nahodne && i < LIST.length - 1),
-    dal() { if (krok < 3) { krok++; kresli(); } else otevri(i + 1); },
-    jdeZpet: () => krok > 0 || (!nahodne && i > 0),
-    zpet() { if (krok > 0) { krok--; kresli(); } else { otevri(i - 1); krok = 3; kresli(); } },
+function ukaz(zadani, hotovo) {
+  const r = reseni(zadani);
+  // do schématu se hledaná hodnota dopíše, až když je vypočítaná
+  const pop = (k) => { if (k in zadani) return zn(k[0], k[1], `${NB}= ${cs(zadani[k])}${jed(k)}`); if (k !== zadani.co) return ''; return zn(k[0], k[1], `${NB}${hotovo ? r.text.split(' ≐ ')[0] : '= ?'}`); };
+  const n = zadani.co === 'p' ? [zadani.U1, zadani.U2] : [zadani.N1 ?? r.x, zadani.N2 ?? r.x], vetsi = Math.max(...n);
+  return {
+    zadani: (zadani.co === 'p' ? ['U1', 'U2', 'p'] : ['N1', 'N2', 'U1', 'U2']).map((k) => `<div>${v(k)} = ${k === zadani.co ? '<b class="otaznik">?</b>' : `<span class="cis">${cs(zadani[k])}${jed(k)}</span>`}</div>`).join(''),
+    obrazek: schema({ n1: Math.max(1, Math.round((6 * n[0]) / vetsi)), n2: Math.max(1, Math.round((6 * n[1]) / vetsi)), popisky: { vlevo: pop('N1'), vpravo: pop('N2'), u1: pop('U1'), u2: pop('U2') } }),
+    kroky: [r.smer, `<span class="radek">${r.vzorec}</span>`, `<span class="radek">${r.dosazeni}</span><span class="radek vysl">${r.vysledek}</span>${r.ovod ? `<span>${r.ovod}</span>` : ''}`],
   };
-  return api;
 }
+export const priklady = (koren) => spolecne(koren, { LIST, nahodny, ukaz });

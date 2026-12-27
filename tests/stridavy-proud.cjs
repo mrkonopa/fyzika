@@ -1,6 +1,6 @@
 // Kontrola hodiny Střídavý proud. Spuštění všeho: npm test, jen téhle hodiny: node tests/stridavy-proud.cjs
 const path = require('path');
-const { KOREN, over, otevri, zmer, chyby, projdi, sestaveno, spust } = require('./pomocnik.cjs');
+const { KOREN, over, otevri, zmer, naCare, chyby, projdi, sestaveno, spust } = require('./pomocnik.cjs');
 const blizko = (a, b, o = 1e-6) => Math.abs(a - b) <= o;
 
 // ---------- výpočty ----------
@@ -29,8 +29,6 @@ const ted = (p) => p.evaluate(() => window.__hodina.ted());
 const klid = (p) => p.waitForFunction(() => !window.__hodina.ted().jede, null, { timeout: 30000 });
 const cas = async (p, t) => { await p.evaluate((x) => window.__hodina.cas(x), t); await p.waitForTimeout(120); };
 const jdi = async (p, n) => { await p.click('#kolikata'); await p.click(`#obsah button:nth-child(${n})`); await p.waitForTimeout(200); };
-// text v grafu nesmí ležet na čáře (měří se body podél všech čar)
-const naCare = () => [...document.querySelectorAll('.cast.je svg.prubeh')].flatMap((s) => { const m = s.getScreenCTM(), body = [...s.querySelectorAll('path')].flatMap((c) => { const d = c.getTotalLength(); return Array.from({ length: Math.ceil(d / 3) + 1 }, (_, i) => c.getPointAtLength(i * 3).matrixTransform(m)); }); return [...s.querySelectorAll('text')].filter((x) => { const q = x.getBoundingClientRect(), o = q.height * 0.2; return body.some((b) => b.x > q.left && b.x < q.right && b.y > q.top + o && b.y < q.bottom - o); }).map((x) => x.textContent); });
 const [MODEL, PRINCIP, PERIODA, SIT, ELEKTRARNA, DRUHY, ZAPIS] = [2, 3, 4, 5, 6, 7, 8];
 const text = async (p, co) => (await p.locator(co).innerText()).replace(/\s+/g, ' ').trim();
 const krat = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], skalar = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];

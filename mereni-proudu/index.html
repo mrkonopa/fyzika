@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Vojtěch Konopa">
+<title>Měření střídavého proudu – Fyzika 9</title>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../spolecne/hodina.css?v=20261227f">
+<link rel="stylesheet" href="mereni-proudu.css?v=20261227f">
+</head>
+<body>
+<header>
+  <a class="kap" href="../" aria-label="Výběr témat"><b id="kap">7</b><span>Témata</span></a>
+  <div class="nadpisy"><p>Měření střídavého proudu: <span id="nazev-casti"></span></p><h1 id="nadpis"></h1></div>
+  <nav class="listovani" aria-label="Listování hodinou">
+    <button type="button" id="zpet">Zpět</button>
+    <button type="button" id="kolikata" aria-expanded="false" aria-controls="obsah" aria-label="Obsah hodiny"></button>
+    <button type="button" id="dal" class="hlavni"><span id="dal-text"></span><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 0v10L10 5z"/></svg></button>
+    <div id="obsah" hidden><div></div></div>
+  </nav>
+</header>
+<main>
+
+<section class="cast" id="otazka" data-nazev="otázka na začátek" data-nadpis="Proč voltmetr ukazuje jen 230&nbsp;V?">
+  <div id="obr-otazka"></div>
+  <div class="slova">
+    <p>Napětí v&nbsp;zásuvce pořád kmitá mezi +325&nbsp;V a&nbsp;−325&nbsp;V.<br>Voltmetr přesto ukazuje jedno stálé číslo.</p>
+    <p data-krok="1">Ukazuje <b class="prim">efektivní hodnotu</b>. Proč vychází zrovna 230&nbsp;V, zjistíme pokusem.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="model" data-nazev="3D model" data-nadpis="Jak měříme střídavý proud a napětí?">
+  <div class="misto" id="misto-model"></div>
+  <div class="bok">
+    <ul class="dily">
+      <li data-krok="1"><h2 class="proud">Ampérmetr</h2>Měří proud. Je v&nbsp;jedné řadě se žárovkou, takže proud teče skrz něj.</li>
+      <li data-krok="2"><h2 class="sek">Voltmetr</h2>Měří napětí. Je připojený vedle, na obě svorky žárovky.</li>
+      <li data-krok="3"><h2>Vlnka na přepínači</h2>A~ a&nbsp;V~ znamená měření střídavého proudu a&nbsp;napětí.</li>
+    </ul>
+    <div class="volby"><p>Maximum napětí zdroje</p><div class="trojice" data-volba="um"></div></div>
+    <div class="zapis" data-krok="4"><p><b>Do zásuvky přístroj nikdy nestrkej.</b> 230&nbsp;V může zabít. Ve škole měříme na zdroji malého napětí.</p></div>
+  </div>
+</section>
+
+<section class="cast dva" id="osciloskop" data-nazev="osciloskop" data-nadpis="Co přečteme z osciloskopu?">
+  <div class="osc">
+    <div id="obr-osc"></div>
+    <div class="lista">
+      <button type="button" id="spust" class="hlavni" aria-pressed="false"><svg class="ik-hraj" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 0v10L10 5z"/></svg><svg class="ik-stuj" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0h3v10H1zM6 0h3v10H6z"/></svg><span id="spust-text">Spustit</span></button>
+      <div class="posuv" style="--b: var(--sek)"><label for="cas">Čas</label><output id="cas-h" class="cis"></output><input type="range" id="cas" min="0" max="40" step="0.5" value="2"></div>
+    </div>
+    <div class="lista dvoji"><p>Maximum</p><div class="trojice" data-volba="um"></div><p>Frekvence</p><div class="trojice" data-volba="f"></div></div>
+  </div>
+  <div class="bok">
+    <p class="uvod">Osciloskop kreslí, jak se napětí mění v&nbsp;čase.</p>
+    <dl class="veliciny">
+      <div data-krok="1"><dt class="sek">Okamžitá hodnota <span class="v">u</span></dt><dd class="cis sek" id="h-u"></dd><dd>Napětí v&nbsp;jednom okamžiku. Pořád se mění.</dd></div>
+      <div data-krok="2"><dt>Maximální hodnota <span class="v">U<sub>m</sub></span></dt><dd class="cis" id="h-um"></dd><dd>Vrchol křivky, říká se jí i&nbsp;amplituda.</dd></div>
+      <div data-krok="3"><dt>Perioda <span class="v">T</span></dt><dd class="cis" id="h-T"></dd><dd>Čas od vrcholu k&nbsp;vrcholu. <span class="rovnice"><span class="v">f</span> = 1 : <span id="h-Ts"></span> = <b id="h-f"></b></span></dd></div>
+      <div data-krok="4"><dt class="prim">Efektivní hodnota <span class="v">U</span></dt><dd class="cis prim" id="h-U"></dd><dd>Tu ukáže voltmetr.</dd></div>
+    </dl>
+    <p class="pozn dole">Po spuštění je čas 250krát zpomalený.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="porovnani" data-nazev="pokus se žárovkami" data-nadpis="Kdy svítí obě žárovky stejně?">
+  <div class="misto" id="misto-porovnani"></div>
+  <div class="bok">
+    <p class="uvod">Žárovky jsou stejné. Levá svítí na střídavé napětí, pravá na stejnosměrné.</p>
+    <div class="posuv" style="--b: var(--inkoust)"><label for="uss">Stejnosměrné napětí vpravo</label><output id="uss-h" class="cis"></output><input type="range" id="uss" min="0" max="30" step="1" value="10"></div>
+    <p class="verdikt" aria-live="polite">Pravá žárovka svítí <b id="verdikt"></b>.</p>
+    <div class="volby"><p>Maximum střídavého napětí vlevo</p><div class="trojice" data-volba="um"></div></div>
+    <p class="vysledek" data-krok="1">Stejně svítí při <b class="cis prim h-U"></b>. Voltmetr vlevo ukáže také <b class="cis prim h-U"></b>.</p>
+    <div class="zapis" data-krok="2"><h2>Efektivní hodnota</h2><p>Stejnosměrné napětí, které by v&nbsp;žárovce za stejnou dobu vyvinulo stejné teplo.</p></div>
+    <p class="pozn dole">Počítáme se stálým odporem žárovky 35&nbsp;Ω a&nbsp;zaokrouhlujeme na celé volty.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="proc" data-nazev="proč zrovna 0,7" data-nadpis="Proč zrovna 0,7 maxima?">
+  <div id="obr-proc"></div>
+  <div class="bok">
+    <p class="uvod">Žárovka svítí, i&nbsp;když je napětí záporné. Výkon totiž závisí na druhé mocnině napětí: <span class="v">P</span>&nbsp;=&nbsp;<span class="v">U</span>²&nbsp;:&nbsp;<span class="v">R</span>.</p>
+    <ol class="ctvrtiny">
+      <li data-krok="1"><b>1</b><span>Výkon kolísá mezi nulou a&nbsp;maximem, záporný není nikdy.</span></li>
+      <li data-krok="2"><b>2</b><span>Když kopce nad polovinou překlopíme dolů, přesně zaplní údolí. Průměrný výkon je <b class="prim">polovina</b> největšího.</span></li>
+      <li data-krok="3"><b>3</b><span>Pro maximum 30&nbsp;V:<br><span class="cis"><span class="v">U</span>² = 30² : 2 = 450</span><br><span class="cis"><span class="v">U</span> = √450 ≐ 21,2&nbsp;V</span></span></li>
+    </ol>
+    <div class="zapis" data-krok="4"><div class="vzorec"><span class="v prim">U</span> = <span class="zl"><span class="v">U<sub>m</sub></span><span>√2</span></span> ≐ 0,7 · <span class="v">U<sub>m</sub></span></div><p>Přesněji 0,707. Stejně to platí pro proud.</p></div>
+  </div>
+</section>
+
+<section class="cast" id="sit" data-nazev="napětí v zásuvce" data-nadpis="Jaké napětí je v zásuvce?">
+  <div id="obr-sit"></div>
+  <div class="vypocet">
+    <p>Říkáme <b class="prim">230&nbsp;V</b>. To je efektivní hodnota, kterou by ukázal voltmetr.</p>
+    <div data-krok="1"><p>Maximum vypočítáme:</p><div class="vzorec"><span class="v">U<sub>m</sub></span> = 230&nbsp;V : 0,7 ≐ 329&nbsp;V</div></div>
+    <div data-krok="2"><p>S&nbsp;přesnějším číslem √2:</p><div class="vzorec"><span class="v">U<sub>m</sub></span> = √2 · 230&nbsp;V ≐ <b>325&nbsp;V</b></div></div>
+    <div data-krok="3"><p>Perioda je 20&nbsp;ms, tedy 0,02&nbsp;s:</p><div class="vzorec"><span class="v">f</span> = 1 : 0,02&nbsp;s = <b>50&nbsp;Hz</b></div></div>
+  </div>
+</section>
+
+<section class="cast" id="historie" data-nazev="proč vyšší napětí" data-nadpis="Proč už v zásuvkách není 120&nbsp;V?">
+  <div id="obr-historie"></div>
+  <div class="vypocet">
+    <p>Dřív se u&nbsp;nás používalo 120&nbsp;V, později 220&nbsp;V a&nbsp;dnes 230&nbsp;V.</p>
+    <p data-krok="1">Stejná konvice potřebuje při vyšším napětí <b>menší proud</b>:<br><span class="cis"><span class="v">I</span> = <span class="v">P</span> : <span class="v">U</span></span></p>
+    <p data-krok="2">Menší proud vodiče méně zahřívá. Ztráty ve stejném kabelu jsou <b>asi <span id="h-ztraty"></span>krát menší</b> a&nbsp;stačí tenčí vodiče.</p>
+    <p data-krok="3">Z&nbsp;220&nbsp;V na 230&nbsp;V se přešlo, aby bylo napětí v&nbsp;celé Evropě stejné.</p>
+    <p class="pozn">Tloušťka hnědé čáry odpovídá proudu, ne skutečné tloušťce kabelu.</p>
+  </div>
+</section>
+
+<section class="cast" id="zapis" data-nazev="zápis" data-nadpis="Co si zapíšeme do sešitu">
+  <div id="obr-zapis"></div>
+  <div class="zapis">
+    <p>Střídavé napětí má hodnotu <b>okamžitou</b> <span class="v">u</span>, <b>maximální</b> (amplitudu) <span class="v">U<sub>m</sub></span> a&nbsp;<b>efektivní</b> <span class="v">U</span>.</p>
+    <p data-krok="1"><b>Efektivní hodnota</b> je stejnosměrné napětí, které by v&nbsp;rezistoru za stejnou dobu vyvinulo stejné teplo.</p>
+    <p data-krok="2">Voltmetr a&nbsp;ampérmetr ukazují efektivní hodnotu. Ampérmetr je v&nbsp;řadě, voltmetr vedle.</p>
+    <div class="vzorec" data-krok="3"><span><span class="v">U</span> = 0,7 · <span class="v">U<sub>m</sub></span></span><span><span class="v">I</span> = 0,7 · <span class="v">I<sub>m</sub></span></span></div>
+    <p data-krok="4">V&nbsp;zásuvce: <span class="v">U</span>&nbsp;=&nbsp;230&nbsp;V, <span class="v">U<sub>m</sub></span>&nbsp;≐&nbsp;325&nbsp;V, 50&nbsp;Hz.</p>
+  </div>
+</section>
+
+<section class="cast listova" id="list" data-nazev="pracovní list 7, úlohy" data-nadpis="Úlohy z pracovního listu">
+  <div class="otazky"></div>
+  <div class="odpoved"><h2></h2><div class="text" aria-live="polite"></div><button type="button" class="hlavni"></button></div>
+</section>
+
+<section class="cast listova" id="list2" data-nazev="pracovní list 7, otázky" data-nadpis="Otázky z druhé strany listu">
+  <div class="otazky"></div>
+  <div class="odpoved"><h2></h2><div class="text" aria-live="polite"></div><button type="button" class="hlavni"></button></div>
+</section>
+
+<section class="cast" id="priklady" data-nazev="příklady" data-nadpis="Počítáme se střídavým proudem">
+  <div class="vyber"><div class="cisla"></div><button type="button" class="novy">Náhodný příklad</button></div>
+  <div class="uloha"><h2 class="ktery"></h2><div class="zadani"></div><div class="obrazek"></div></div>
+  <ol class="kroky">
+    <li><h2>1. Co čekáme</h2><button type="button">Ukázat nápovědu</button><div class="telo"></div></li>
+    <li><h2>2. Vzorec</h2><button type="button">Ukázat vzorec</button><div class="telo"></div></li>
+    <li><h2>3. Výpočet</h2><button type="button">Ukázat výpočet</button><div class="telo"></div></li>
+  </ol>
+</section>
+</main>
+
+<div hidden>
+  <div id="obr-model">
+    <div class="scena" id="scena">
+      <canvas id="platno" tabindex="0" role="img" aria-label="Otáčivý model: zdroj střídavého napětí, žárovka, ampérmetr a voltmetr"></canvas>
+      <svg id="vodice" aria-hidden="true"></svg>
+      <div id="nahrada"></div>
+      <div class="stitek" data-v="model" data-kotva="zdroj" data-dx="0" data-dy="-5">zdroj střídavého napětí</div>
+      <div class="stitek" data-v="model" data-kotva="zarovka" data-dx="-8.4" data-dy="-3">žárovka</div>
+      <div class="stitek proud" data-v="model" data-kotva="ampermetr" data-dx="6.8" data-dy="-1">ampérmetr</div>
+      <div class="stitek sek" data-v="model" data-kotva="voltmetr" data-dx="-8.2" data-dy="1">voltmetr</div>
+      <div class="stitek" data-v="porovnani" data-kotva="deskaL"><span id="st-l"></span></div>
+      <div class="stitek" data-v="porovnani" data-kotva="deskaP"><span id="st-p"></span></div>
+    </div>
+    <div class="lista">
+      <button type="button" id="popisky" aria-pressed="true">Popisky</button>
+      <button type="button" id="narovnat">Narovnat</button>
+      <p class="pozn">Model natočíš tahem.</p>
+    </div>
+  </div>
+</div>
+<script src="hodina.js?v=20261227f"></script>
+</body>
+</html>
