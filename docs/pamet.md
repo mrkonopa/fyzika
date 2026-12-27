@@ -24,3 +24,9 @@
 - **27. 12. 2026, čekání v testu.** Zvonek v cloudu bije pomaleji než na počítači, protože se kreslí bez grafické karty. → V testu čekat na počet úderů, ne na čas.
 - **27. 12. 2026, mrtvá poloha motoru.** Motor s jednou cívkou se z vodorovné polohy sám nerozběhne a těsně vedle ní taky ne. Našel to až test, který ho zkusil spustit z 36 poloh. → Co se dá spustit z libovolného stavu, zkoušet z celé škály, ne jen ze začátku.
 - **27. 12. 2026, první nalezený prvek.** Test koloběžky měřil kolo na úvodním obrázku, protože tam je stejná třída. → V testu vždy uvést i obrazovku, ke které prvek patří.
+- **27. 12. 2026, zlom na drátu.** Když se dva zaoblené ohyby potkaly v jednom bodě, měl drát zlom až 52°. → `drat()` ve `spolecne/kod/dily.js` shodné body vynechá a test hodiny 3 měří ohyb každého drátu.
+- **27. 12. 2026, obrázek a zadání.** Zadání mluvilo o rezistoru a o 230 V, ve schématu byla žárovka a baterie. Testy výpočtu mlčely, protože čísla seděla. → U příkladů s obrázkem kontrolovat i to, jestli text a kresba mluví o téže věci.
+- **27. 12. 2026, věta, která přestala platit.** „Obě běží 3 minuty“ zůstalo na obrazovce, i když další krok nastavil žárovce 12,5 hodiny. → Odkrytý text musí platit i ve všech dalších krocích.
+- **27. 12. 2026, měřicí přístroje.** Multimetr, žárovka a svorky jsou v `spolecne/kod/pristroje.js` pro hodiny 3 a 7.
+- **27. 12. 2026, číslo rozdělené na dva řádky.** „2 000 W“ se zlomilo na „2“ a „000 W“ a u „1,5 A“ byla uříznutá čárka. → Mezeru uvnitř čísla drží `pevne()`, test hlídá obojí ve všech hodinách.
+- **27. 12. 2026, přetížený počítač.** Dvě sady testů a focení najednou: čtyři průchody hodiny 4 nestihly limit, samostatně prošly. → Nepouštět víc než dvě sady najednou a „spadlo na čas“ vždy zopakovat samostatně.

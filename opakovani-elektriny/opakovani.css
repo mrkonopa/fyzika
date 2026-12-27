@@ -1,0 +1,37 @@
+:root { --med: #b8621f; --proud: #5b2a86; }
+.schema text { font-size: 27px; } .schema .vznak { font-size: 40px; font-weight: 700; } .schema .udaj { font-size: 40px; font-weight: 700; } .schema .tp { font-size: 62px; font-style: italic; font-weight: 600; } .schema .stoj { font-style: normal; } .schema .prazdno { font-size: 44px; } .schema .nahore { font-size: 52px; } .schema .pol { font-size: 64px; font-weight: 700; } .schema .velp { font-size: 48px; font-style: italic; font-weight: 700; } .schema .stitek-p { font-size: 64px; font-weight: 700; }
+.zapis p, .dily li, .trojtext p, .velicina p { text-wrap: pretty; } .bok { gap: 1.1rem; } .bok .dily { gap: 1rem; font-size: 1.65rem; } .bok > button { width: 100%; }
+.verdikt { font-size: 1.75rem; background: var(--tlac); padding: .7rem 1.2rem; }
+
+/* 1 otázka */
+#otazka.je { grid-template-rows: minmax(0, 1fr) auto; row-gap: 1.4rem; } .trojice { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 4rem; min-height: 0; padding: 0 2rem; text-align: center; }
+.trojice > div { min-height: 0; display: grid; grid-template-rows: minmax(0, 1fr) auto auto; } .trojice > div > div { min-height: 0; padding: 1rem 0; } .trojice h2 { font-size: 2.1rem; } .trojice p { font-size: 4.4rem; font-weight: 700; line-height: 1.2; color: var(--sek); }
+#otazka .slova { font-size: 2.1rem; text-align: center; background: var(--zluta); padding: .9rem 1rem; }
+
+/* 3 co když, 8 chyby */
+.ctverice { display: grid; gap: .6rem; } .ctverice button { text-align: left; justify-content: flex-start; font-size: 1.65rem; padding: .5rem 1.2rem; } .ctverice [aria-pressed=true] { background: var(--inkoust); color: #fff; }
+.proc { visibility: hidden; } .proc.odkryto { visibility: visible; } .proc h2 { font-size: 1.9rem; }
+.hodnoty { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; } .hodnoty p { border: .14rem solid var(--g-sit); padding: .6rem 1rem; font-size: 1.6rem; font-weight: 500; } .hodnoty b { display: block; font-size: 2.6rem; line-height: 1.2; }
+
+/* 4 schéma */
+#znacky.je { grid-template-columns: minmax(0, 1fr) 36rem; column-gap: 3rem; } .kresba-pod { display: grid; grid-template-rows: minmax(0, 1fr) auto; min-height: 0; text-align: center; } #obr-znacky { min-height: 0; padding: 1rem 0; } .seznam { list-style: none; padding: 0; display: grid; grid-template-rows: repeat(6, 1fr); min-height: 0; } .seznam li { display: grid; grid-template-columns: 11rem 1fr; align-items: center; column-gap: 1.8rem; min-height: 0; font-size: 1.75rem; border-top: .14rem solid var(--g-sit); } .seznam div { height: 6.4rem; } .seznam b { display: block; font-size: 2rem; }
+
+/* 5 veličiny */
+#veliciny.je { grid-template-rows: minmax(0, 1fr) auto; row-gap: 1rem; } .sloupce { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3rem; min-height: 0; } .velicina { display: grid; grid-template-rows: auto minmax(0, 1fr) auto 13rem; min-height: 0; font-size: 1.8rem; line-height: 1.35; } .velicina h2 { font-size: 2.6rem; } .velicina > div { min-height: 0; } .zj { display: flex; align-items: baseline; gap: 1.6rem; font-size: 2.4rem; padding-bottom: .5rem; } .zj .v { font-size: 4rem; font-weight: 600; line-height: 1.1; }
+
+/* 6 Ohmův zákon, 10 práce */
+#ohm.je { grid-template-rows: minmax(0, 1fr) auto auto auto; row-gap: 1.3rem; } #obr-ohm { min-height: 0; } .ovladani { display: grid; grid-template-columns: 1fr 1fr 1.25fr; column-gap: 3rem; align-items: center; } .vypocet p { font-size: 2.3rem; font-weight: 600; } .mira { height: 1.6rem; background: var(--draha); border-radius: .4rem; overflow: hidden; } .mira div { height: 100%; background: var(--proud); }
+.trojtext { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 2.6rem; font-size: 1.8rem; line-height: 1.35; align-items: center; } .zlute { background: var(--zluta); padding: .7rem 1.4rem; } #ohm .zlute { font-size: 2.1rem; }
+#prace.je { grid-template-rows: minmax(0, 1fr) auto auto; row-gap: 1.2rem; } .dvoje { display: grid; grid-template-columns: 1fr 1fr; column-gap: 5rem; min-height: 0; } .spotr { display: grid; grid-template-columns: minmax(0, 1fr) 7rem; grid-template-rows: minmax(0, 1fr) auto auto auto; column-gap: 2rem; row-gap: .5rem; min-height: 0; } .spotr > :first-child { min-height: 0; } .spotr > :nth-child(n + 3) { grid-column: 1 / -1; }
+.spotr h2 { font-size: 2.1rem; display: flex; justify-content: space-between; margin-top: .6rem; } .sloupec { background: var(--draha); display: flex; align-items: flex-end; border-radius: .4rem; overflow: hidden; } .sloupec div { width: 100%; background: var(--pole); } .prace-v { font-size: 2.1rem; font-weight: 500; } .prace-v b { font-size: 2.9rem; color: var(--pole); }
+
+/* 9 vzorce */
+#vzorce.je { grid-template-rows: auto minmax(0, 1fr); row-gap: 1.2rem; } .uvod { font-size: 2rem; } .troj3 { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 3rem; min-height: 0; } .tro { display: grid; grid-template-rows: auto minmax(0, 1fr) auto auto; row-gap: 1rem; min-height: 0; text-align: center; } .tro h2 { font-size: 2.3rem; } .obr { min-height: 0; } .tri { display: grid; grid-template-columns: repeat(3, 1fr); gap: .6rem; } .tri button { padding: 0; } .tri [aria-pressed=true] { background: var(--inkoust); color: #fff; } .tro .vysl { font-size: 3.4rem; font-weight: 600; background: var(--zluta); line-height: 1.5; }
+
+/* 11 zápis, 12 list, 13 příklady */
+#zapis .zapis { font-size: 1.95rem; gap: 1.1rem; padding: 1.6rem 2.2rem; } #zapis .pozn { text-align: center; } #zapis.je { grid-template-columns: 40rem minmax(0, 1fr); column-gap: 3rem; } #obr-zapis { height: 30rem; }
+#list .otazky { gap: .35rem; } #list .otazky button { font-size: 1.4rem; line-height: 1.2; padding: .2rem 1.1rem; min-height: 44px; } #list .otazky button > :first-child { font-size: 1.7rem; width: 2.2rem; } #list.je { grid-template-columns: 41rem minmax(0, 1fr); }
+.vedle-sebe { display: grid; grid-template-columns: 27rem minmax(0, 1fr); column-gap: 2rem; align-items: center; } .odpoved .vedle-sebe .schema { height: 25rem; } #list .text { font-size: 2.1rem; } .dvojice { display: grid; grid-template-columns: 1fr 1fr; column-gap: 2rem; } .odpoved .dvojice .schema { height: 22rem; } .odpoved .text .male { font-size: 1.7rem; margin-top: 2rem; }
+.obrazek { min-height: 0; padding-top: 1rem; } #priklady .zadani { grid-template-columns: 1fr; font-size: 2rem; } #priklady .kroky { font-size: 2.1rem; line-height: 1.4; } #priklady .kroky .radek { font-size: 2.2rem; } #priklady .hled { font-weight: 500; } #priklady .radek { display: block; } #priklady .vysl { margin-top: .4rem; } #priklady .kroky .vysl { font-size: 2.8rem; }
+#nahrada .nahradni { max-height: 36rem; } #nahrada p { margin-top: .6rem; text-align: center; }
+.bez-modelu :is(#popisky, #narovnat) { display: none; }

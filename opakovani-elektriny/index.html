@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Vojtěch Konopa">
+<title>Opakování elektřiny – Fyzika 9</title>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../spolecne/hodina.css?v=20261227i">
+<link rel="stylesheet" href="opakovani.css?v=20261227k">
+</head>
+<body>
+<header>
+  <a class="kap" href="../" aria-label="Výběr témat"><b id="kap">3</b><span>Témata</span></a>
+  <div class="nadpisy"><p>Opakování elektřiny: <span id="nazev-casti"></span></p><h1 id="nadpis"></h1></div>
+  <nav class="listovani" aria-label="Listování hodinou">
+    <button type="button" id="zpet">Zpět</button>
+    <button type="button" id="kolikata" aria-expanded="false" aria-controls="obsah" aria-label="Obsah hodiny"></button>
+    <button type="button" id="dal" class="hlavni"><span id="dal-text"></span><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 0v10L10 5z"/></svg></button>
+    <div id="obsah" hidden><div></div></div>
+  </nav>
+</header>
+<main>
+
+<section class="cast" id="otazka" data-nazev="otázka na začátek" data-nadpis="Kolik voltů má baterie a&nbsp;zásuvka?">
+  <div class="trojice">
+    <div><div id="o-baterie"></div><h2>tužková baterie</h2><p data-krok="1">1,5&nbsp;V</p></div>
+    <div><div id="o-auto"></div><h2>akumulátor v&nbsp;autě</h2><p data-krok="2">12&nbsp;V</p></div>
+    <div><div id="o-zasuvka"></div><h2>zásuvka</h2><p data-krok="3">230&nbsp;V</p></div>
+  </div>
+  <p class="slova" data-krok="4">Napětí v&nbsp;zásuvce může <b>zabít</b>. Všechny pokusy v&nbsp;téhle hodině jsou s&nbsp;tužkovou baterií.</p>
+</section>
+
+<section class="cast dva" id="obvod" data-nazev="elektrický obvod" data-nadpis="Co potřebuje žárovka, aby svítila?">
+  <div class="misto" id="misto-obvod"></div>
+  <div class="bok">
+    <ul class="dily">
+      <li data-krok="1"><h2>Zdroj napětí</h2>Tady tužková baterie. Bez zdroje proud neteče.</li>
+      <li data-krok="2"><h2>Spotřebič</h2>Tady žárovka. Mění elektrickou energii na světlo a&nbsp;teplo.</li>
+      <li data-krok="3"><h2>Spínač</h2>Obvod uzavírá a&nbsp;přerušuje.</li>
+      <li data-krok="4"><h2>Vodiče</h2>Spojí díly do jednoho okruhu.</li>
+    </ul>
+    <button type="button" id="sepni"></button>
+    <div class="zapis dole" data-krok="5"><p>Obvod je <b>uzavřený</b> a&nbsp;je v&nbsp;něm <b>zdroj napětí</b>, a&nbsp;proto teče proud.</p></div>
+  </div>
+</section>
+
+<section class="cast dva" id="pokus" data-nazev="co když obvod změníme" data-nadpis="Bude žárovka svítit, když…">
+  <div class="misto" id="misto-pokus"></div>
+  <div class="bok">
+    <div class="ctverice" id="pokus-vyber">
+      <button type="button" data-h="spinac">rozepneme spínač?</button>
+      <button type="button" data-h="vodic">odpojíme jeden vodič?</button>
+      <button type="button" data-h="baterie">vyndáme baterii?</button>
+      <button type="button" data-h="obraceni">otočíme baterii?</button>
+    </div>
+    <button type="button" id="pokus-zkus" class="hlavni"></button>
+    <p class="verdikt">Žárovka <b id="pokus-stav"></b>.</p>
+    <div class="zapis proc" id="pokus-proc"><h2></h2><p></p></div>
+  </div>
+</section>
+
+<section class="cast" id="znacky" data-nazev="schéma" data-nadpis="Jak obvod nakreslíme?">
+  <div class="kresba-pod"><div id="obr-znacky"></div><p class="pozn" data-krok="4">Fialové šipky: dohodnutý směr proudu od + k&nbsp;−.</p></div>
+  <ul class="seznam">
+    <li data-krok="1"><div data-znacka="baterie"></div><p><b>baterie</b> delší čára je +</p></li>
+    <li data-krok="2"><div data-znacka="zarovka"></div><p><b>žárovka</b> kolečko s&nbsp;křížkem</p></li>
+    <li data-krok="3"><div data-znacka="spinac"></div><p><b>spínač</b> tady rozepnutý</p></li>
+    <li data-krok="4"><div data-znacka="vodic"></div><p><b>vodič</b> rovná čára</p></li>
+    <li data-krok="5"><div data-znacka="ampermetr"></div><p><b>ampérmetr</b> měří proud</p></li>
+    <li data-krok="6"><div data-znacka="voltmetr"></div><p><b>voltmetr</b> měří napětí</p></li>
+  </ul>
+</section>
+
+<section class="cast" id="veliciny" data-nazev="napětí, proud a odpor" data-nadpis="Co znamená napětí, proud a&nbsp;odpor?">
+  <div class="sloupce">
+    <div class="velicina" data-krok="1"><h2>Napětí</h2><div id="v-napeti"></div><p class="zj"><span class="v">U</span> <b>volt (V)</b></p><p>Je mezi dvěma místy, třeba mezi póly baterie. Bez něj proud v&nbsp;obvodu neteče.</p></div>
+    <div class="velicina" data-krok="2"><h2>Proud</h2><div id="v-proud"></div><p class="zj"><span class="v">I</span> <b>ampér (A)</b></p><p>Říká, kolik elektrického náboje projde průřezem vodiče za jednu sekundu.</p></div>
+    <div class="velicina" data-krok="3"><h2>Odpor</h2><div id="v-odpor"></div><p class="zj"><span class="v">R</span> <b>ohm (Ω)</b></p><p>Říká, jak moc vodič brání proudu. Elektrony v&nbsp;něm narážejí na kmitající ionty.</p></div>
+  </div>
+  <p class="pozn" data-krok="2">Modré kuličky: elektrony. Hnědé: kladné ionty kovu. Velikosti a&nbsp;počty nejsou ve skutečném poměru.</p>
+</section>
+
+<section class="cast" id="ohm" data-nazev="Ohmův zákon" data-nadpis="Kdy teče větší proud?">
+  <div id="obr-ohm"></div>
+  <p class="pozn">Vodič zblízka: elektrony jdou k&nbsp;+, fialová šipka je dohodnutý směr proudu. Rychlost a&nbsp;počet kuliček jsou jen pro představu.</p>
+  <div class="ovladani">
+    <div class="posuv" style="--b:var(--sek)"><label for="ohm-u">Napětí <span class="v">U</span></label><output class="cis" id="ohm-uv" for="ohm-u"></output><input type="range" id="ohm-u" min="0" max="12" step="1.5"></div>
+    <div class="posuv" style="--b:var(--med)"><label for="ohm-r">Odpor <span class="v">R</span></label><output class="cis" id="ohm-rv" for="ohm-r"></output><input type="range" id="ohm-r" min="2" max="24" step="1"></div>
+    <div class="vypocet"><p class="cis" id="ohm-vypocet"></p><div class="mira"><div id="ohm-pruh"></div></div></div>
+  </div>
+  <div class="trojtext">
+    <p data-krok="1">Třikrát <b>větší odpor</b>, třikrát <b>menší proud</b>.</p>
+    <p data-krok="2">Dvakrát <b>větší napětí</b>, dvakrát <b>větší proud</b>.</p>
+    <p class="zlute" data-krok="3"><b>Ohmův zákon:</b> <span class="v">I</span> = <span class="v">U</span> : <span class="v">R</span></p>
+  </div>
+</section>
+
+<section class="cast dva" id="mereni" data-nazev="měření" data-nadpis="Jak změříme proud a&nbsp;napětí?">
+  <div class="misto" id="misto-mereni"></div>
+  <div class="bok">
+    <ul class="dily">
+      <li data-krok="1"><h2 class="proud">Ampérmetr: v&nbsp;řadě</h2>Měří proud. Obvod rozpojíme a&nbsp;vložíme ho do cesty (sériově).</li>
+      <li data-krok="2"><h2 class="sek">Voltmetr: vedle</h2>Měří napětí. Připojíme ho k&nbsp;oběma koncům žárovky (paralelně).</li>
+    </ul>
+    <div class="hodnoty"><p>Proud <b class="cis proud" id="m-a"></b></p><p>Napětí <b class="cis sek" id="m-v"></b></p></div>
+    <div class="zapis dole" data-krok="3"><p>Ampérmetrem musí proud <b>projít</b>. Voltmetr ukazuje napětí <b>mezi</b> dvěma místy.</p></div>
+    <p class="pozn" data-krok="3">Žárovka v&nbsp;modelu má odpor 5&nbsp;Ω. Ohmův zákon sedí: 1,5&nbsp;V : 5&nbsp;Ω = 0,3&nbsp;A.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="spatne" data-nazev="chyby při měření" data-nadpis="Co udělá špatně zapojený přístroj?">
+  <div class="misto" id="misto-spatne"></div>
+  <div class="bok">
+    <div class="ctverice" id="spatne-vyber">
+      <button type="button" data-h="radaV">voltmetr v&nbsp;řadě</button>
+      <button type="button" data-h="vedleA">ampérmetr vedle žárovky</button>
+      <button type="button" data-h="oba">oba prohozené</button>
+    </div>
+    <button type="button" id="spatne-zkus" class="hlavni"></button>
+    <p class="verdikt">Žárovka <b id="spatne-stav"></b>.</p>
+    <div class="hodnoty"><p>Ampérmetr <b class="cis proud" id="sp-a"></b></p><p>Voltmetr <b class="cis sek" id="sp-v"></b></p></div>
+    <div class="zapis proc" id="spatne-proc"><h2></h2><p></p></div>
+    <p class="pozn dole">Zkoušej to jen tady, ne doopravdy.</p>
+  </div>
+</section>
+
+<section class="cast" id="vzorce" data-nazev="vzorce" data-nadpis="Jak si zapamatovat vzorce?">
+  <p class="uvod">Zakryj veličinu, kterou hledáš. Zbytek trojúhelníku je vzorec.</p>
+  <div class="troj3">
+    <div class="tro"><h2>Ohmův zákon</h2><div class="obr"></div><div class="tri"><button type="button" data-j="0">napětí</button><button type="button" data-j="1">odpor</button><button type="button" data-j="2">proud</button></div><p class="vysl" data-krok="1"></p></div>
+    <div class="tro"><h2>Výkon</h2><div class="obr"></div><div class="tri"><button type="button" data-j="0">výkon</button><button type="button" data-j="1">napětí</button><button type="button" data-j="2">proud</button></div><p class="vysl" data-krok="2"></p></div>
+    <div class="tro"><h2>Práce</h2><div class="obr"></div><div class="tri"><button type="button" data-j="0">práce</button><button type="button" data-j="1">výkon</button><button type="button" data-j="2">čas</button></div><p class="vysl" data-krok="3"></p></div>
+  </div>
+</section>
+
+<section class="cast" id="prace" data-nazev="elektrická práce" data-nadpis="Kolik práce udělá proud?">
+  <div class="dvoje">
+    <div class="spotr"><div id="p-konvice"></div><div class="sloupec"><div id="pruh-konvice"></div></div>
+      <h2>Rychlovarná konvice <span class="cis">2&nbsp;000&nbsp;W</span></h2>
+      <div class="posuv" style="--b:var(--med)"><label for="cas-konvice">Zapnutá</label><output class="cis" id="doba-konvice" for="cas-konvice"></output><input type="range" id="cas-konvice" min="0" max="200" step="10"></div>
+      <p class="prace-v">Práce <span class="v">W</span> = <b class="cis" id="prace-konvice"></b></p></div>
+    <div class="spotr"><div id="p-zarovka"></div><div class="sloupec"><div id="pruh-zarovka"></div></div>
+      <h2>LED žárovka <span class="cis">8&nbsp;W</span></h2>
+      <div class="posuv" style="--b:var(--med)"><label for="cas-zarovka">Zapnutá</label><output class="cis" id="doba-zarovka" for="cas-zarovka"></output><input type="range" id="cas-zarovka" min="0" max="50000" step="1800"></div>
+      <p class="prace-v">Práce <span class="v">W</span> = <b class="cis" id="prace-zarovka"></b></p></div>
+  </div>
+  <div class="trojtext">
+    <p data-krok="1">Za <b>3 minuty</b> udělá konvice 250krát víc práce, má 250krát větší příkon.</p>
+    <p data-krok="2">Žárovka ji dožene až za <b>12,5 hodiny</b>.</p>
+    <p class="zlute" data-krok="3"><b>Práce = výkon · čas</b><br><span class="v">W</span> = <span class="v">P</span> · <span class="v">t</span></p>
+  </div>
+  <p class="pozn">Příkon najdeš na štítku spotřebiče, tady jsou to příklady. Spotřebovanou elektřinu měří elektroměr v&nbsp;kilowatthodinách: 1&nbsp;kWh = 3&nbsp;600&nbsp;kJ.</p>
+</section>
+
+<section class="cast" id="zapis" data-nazev="zápis" data-nadpis="Co si zapíšeme do sešitu">
+  <div><div id="obr-zapis"></div><p class="pozn">Fialové šipky: dohodnutý směr proudu od + k&nbsp;−.</p></div>
+  <div class="zapis">
+    <p>Proud teče, když je obvod <b>uzavřený</b> a&nbsp;je v&nbsp;něm <b>zdroj napětí</b>.</p>
+    <p data-krok="1">Napětí <span class="v">U</span> (V) měří <b>voltmetr</b> zapojený <b>vedle</b>, proud <span class="v">I</span> (A) <b>ampérmetr</b> zapojený <b>v&nbsp;řadě</b>.</p>
+    <p data-krok="2">Čím větší odpor <span class="v">R</span> (Ω), tím menší proud: <b class="cis"><span class="v">I</span> = <span class="v">U</span> : <span class="v">R</span></b></p>
+    <p data-krok="3">Výkon ve wattech (W): <b class="cis"><span class="v">P</span> = <span class="v">U</span> · <span class="v">I</span></b></p>
+    <p data-krok="4">Práce v&nbsp;joulech (J): <b class="cis"><span class="v">W</span> = <span class="v">P</span> · <span class="v">t</span> = <span class="v">U</span> · <span class="v">I</span> · <span class="v">t</span></b></p>
+  </div>
+</section>
+
+<section class="cast listova" id="list" data-nazev="pracovní list 3" data-nadpis="Otázky z&nbsp;pracovního listu">
+  <div class="otazky"></div>
+  <div class="odpoved"><h2></h2><div class="text" aria-live="polite"></div><button type="button" class="hlavni"></button></div>
+</section>
+
+<section class="cast" id="priklady" data-nazev="příklady" data-nadpis="Spočítej proud, výkon a&nbsp;práci">
+  <div class="vyber"><div class="cisla"></div><button type="button" class="novy">Náhodný příklad</button></div>
+  <div class="uloha"><h2 class="ktery"></h2><div class="zadani"></div><div class="obrazek"></div></div>
+  <ol class="kroky">
+    <li><h2>1. Co známe a&nbsp;co hledáme</h2><button type="button">Ukázat zápis</button><div class="telo"></div></li>
+    <li><h2>2. Vzorec</h2><button type="button">Ukázat vzorec</button><div class="telo"></div></li>
+    <li><h2>3. Výpočet</h2><button type="button">Ukázat výsledek</button><div class="telo"></div></li>
+  </ol>
+</section>
+</main>
+
+<div hidden>
+  <div id="obr-model">
+    <div class="scena" id="scena">
+      <canvas id="platno" tabindex="0" role="img" aria-label="Otáčivý model: elektrický obvod s tužkovou baterií, spínačem, žárovkou a měřicími přístroji"></canvas>
+      <svg id="vodice" aria-hidden="true"></svg>
+      <div id="nahrada"></div>
+      <div class="stitek" data-v="obvod" data-kotva="zdroj" data-dx="1" data-dy="-8" data-kdy="d1">zdroj napětí</div>
+      <div class="stitek" data-v="obvod" data-kotva="spotrebic" data-dx="0" data-dy="-9" data-kdy="d2">spotřebič</div>
+      <div class="stitek" data-v="obvod" data-kotva="spinac" data-dx="0" data-dy="8" data-kdy="d3">spínač</div>
+      <div class="stitek" data-v="obvod" data-kotva="vodic" data-dx="0" data-dy="-6" data-kdy="d4">vodič</div>
+      <div class="stitek" data-v="pokus" data-kotva="spinac" data-dx="0" data-dy="8" data-kdy="spinac">rozepnutý spínač</div>
+      <div class="stitek" data-v="pokus" data-kotva="mezera" data-dx="0" data-dy="-7" data-kdy="vodic">odpojený vodič</div>
+      <div class="stitek" data-v="pokus" data-kotva="drzak" data-dx="0" data-dy="-9" data-kdy="baterie">prázdný držák</div>
+      <div class="stitek" data-v="pokus" data-kotva="zdroj" data-dx="1" data-dy="-8" data-kdy="obraceni">otočená baterie</div>
+      <div class="stitek proud" data-v="mereni spatne" data-kotva="rada" data-dx="6.5" data-dy="-6" data-kdy="radaA">ampérmetr</div>
+      <div class="stitek sek" data-v="mereni spatne" data-kotva="vedle" data-dx="-10" data-dy="4" data-kdy="vedleV">voltmetr</div>
+      <div class="stitek sek" data-v="spatne" data-kotva="rada" data-dx="6.5" data-dy="-6" data-kdy="radaV">voltmetr</div>
+      <div class="stitek proud" data-v="spatne" data-kotva="vedle" data-dx="-10" data-dy="4" data-kdy="vedleA">ampérmetr</div>
+    </div>
+    <div class="lista">
+      <button type="button" id="popisky" aria-pressed="true">Popisky</button>
+      <button type="button" id="narovnat">Narovnat</button>
+      <p class="pozn" id="legenda">Fialové šipky: dohodnutý směr proudu od + k&nbsp;−.</p>
+    </div>
+  </div>
+</div>
+<script src="hodina.js?v=20261227l"></script>
+</body>
+</html>
