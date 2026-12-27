@@ -16,6 +16,8 @@ Vojtovy odpovědi z 27. 12. 2026:
 - **Odpovědi k listům:** smějí být veřejně na webu, v hodině se odkrývají po jedné. Základem jsou jeho PDF s řešením, fakta se ověří ze zdroje a zkrátí pro projektor. Co nesedí, ukázat jemu. Testy a jejich řešení na web nepatří.
 - **Videa:** vlastní; cizí jen jako odkaz, který se otevře v novém okně.
 - **Co je jeho v listech 8 a 9:** texty otázek, schéma v otázce 2 a všech 12 příkladů. 3D kresba a fotky v listu 8 jeho nejsou, na web nesmějí.
+- **Video v hodině Transformátor:** žádné, pohyb ukazuje animace.
+- **Další hodina:** 5 Elektromagnetická indukce.
 - **Vzhled:** světlá učebnice (návrh A). Společné styly jsou ve `spolecne/hodina.css`.
 
 ## Stavba jedné hodiny (Vojta schválil 27. 12. 2026 na hodině `transformator/`)
@@ -32,8 +34,6 @@ Ovládání jako u prezentace: šipky, dálkový ovladač nebo klepnutí, velké
 
 ## Na co se ještě zeptat
 1. **Co z ostatních listů je jeho vlastní** a co je z učebnic nebo od žáků. U listů 8 a 9 je to vyřešené.
-2. **Video:** ukázková hodina zatím žádné nemá. Má tam být, a co má ukázat, co neukáže model?
-3. **Složka `navrhy/`:** smazat?
 
 ## Postup
 1. ✅ Přečíst listy 8 a 9 i s obrázky, položit otázky.
