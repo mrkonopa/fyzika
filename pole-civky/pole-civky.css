@@ -1,0 +1,25 @@
+:root { --med: #b8621f; --proud: #5b2a86; }
+.schema text { font-size: 27px; } .schema .vznak { font-size: 40px; font-weight: 700; } .schema .polus { font-size: 54px; font-weight: 700; }
+.uvod { font-size: 1.65rem; } .bok { gap: 1.3rem; }
+.volby p { font-weight: 600; margin-bottom: .5rem; } .trojice { display: grid; grid-template-columns: repeat(3, 1fr); gap: .7rem; } .trojice button { padding: 0 .3rem; font-size: 1.5rem; } .trojice [aria-pressed=true] { background: var(--inkoust); color: #fff; } .zdroj { margin: 0; }
+.verdikt { font-size: 1.9rem; background: var(--tlac); padding: .7rem 1.2rem; }
+.stitek.pol { font-size: 2.6rem; font-weight: 700; line-height: 1.1; min-width: 3.6rem; } .bok .dily { gap: 1.1rem; font-size: 1.65rem; }
+
+/* 1 otázka */
+#otazka.je { grid-template-rows: minmax(0, 1fr) auto; row-gap: 1.2rem; } #obr-otazka { min-height: 0; }
+#otazka .slova { font-size: 2.1rem; font-weight: 500; line-height: 1.35; padding: 0 4rem; } #otazka .slova p + p { margin-top: .5rem; }
+.zapnuto .otoc { transform: rotate(-58deg); } .paka { transform: rotate(32deg); } .zapnuto .paka { transform: none; }
+@media (prefers-reduced-motion: no-preference) { .otoc { transition: transform .9s .25s cubic-bezier(.3, 1.5, .5, 1); } .paka { transition: transform .25s; } }
+
+/* 3 cívka, 4 pravá ruka */
+.znak { display: flex; align-items: center; gap: 1rem; } .znak .schema { width: 11rem; height: 3.6rem; }
+#prohodit { width: 100%; } #ruka .retez { font-size: 1.75rem; }
+
+/* 5 indukční čáry */
+.mapa { min-height: 0; min-width: 0; border: .14rem solid var(--g-sit); overflow: hidden; } #mapa { display: block; overflow: visible; width: 100%; height: 100%; touch-action: none; } #mapa text { font: 700 54px Lexend, sans-serif; } #magnetka { cursor: grab; }
+
+/* 7 zápis, 8 list, 9 procvičování */
+#zapis .zapis { font-size: 1.95rem; gap: 1rem; padding: 1.6rem 2.2rem; } #zapis.je { grid-template-columns: 33rem minmax(0, 1fr); column-gap: 3rem; }
+.dvojice { display: grid; grid-template-columns: 1fr 1fr; column-gap: 2rem; } .dvojice figcaption { font-weight: 600; font-size: 1.8rem; } .odpoved .dvojice .schema { height: 20rem; } .odpoved .dvojice .znacka { height: 9rem; margin-top: 4rem; } .dvojice + p { margin-top: 1rem; }
+.obrazek { min-height: 0; padding-top: 1rem; } #priklady .zadani { grid-template-columns: 1fr; font-size: 2.2rem; }
+#priklady .kroky { font-size: 2.1rem; line-height: 1.4; } #priklady .vysl { margin-top: 0; white-space: normal; }
