@@ -22,3 +22,5 @@
 - **27. 12. 2026, kresba, která se mění.** Test občas hlásil uříznutou kresbu, která byla v pořádku. Mezi nalezením kresby a měřením ji stránka stihla překreslit. → Co se mění za běhu, hledat a měřit v jednom `p.evaluate`.
 - **27. 12. 2026, jeden zvonek dvakrát.** 3D model i plošné schéma zvonku berou míry ze souboru `elektromagnet/kod/rozmery.js`. Díly modelů (baterie, dráty, cívka) jsou v `spolecne/kod/dily.js` pro další hodiny. → Co se kreslí dvěma způsoby, má mít rozměry na jednom místě.
 - **27. 12. 2026, čekání v testu.** Zvonek v cloudu bije pomaleji než na počítači, protože se kreslí bez grafické karty. → V testu čekat na počet úderů, ne na čas.
+- **27. 12. 2026, mrtvá poloha motoru.** Motor s jednou cívkou se z vodorovné polohy sám nerozběhne a těsně vedle ní taky ne. Našel to až test, který ho zkusil spustit z 36 poloh. → Co se dá spustit z libovolného stavu, zkoušet z celé škály, ne jen ze začátku.
+- **27. 12. 2026, první nalezený prvek.** Test koloběžky měřil kolo na úvodním obrázku, protože tam je stejná třída. → V testu vždy uvést i obrazovku, ke které prvek patří.

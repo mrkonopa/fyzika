@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Vojtěch Konopa">
+<title>Elektromotor – Fyzika 9</title>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../spolecne/hodina.css?v=20261227i">
+<link rel="stylesheet" href="elektromotor.css?v=20261227i">
+</head>
+<body>
+<header>
+  <a class="kap" href="../" aria-label="Výběr témat"><b id="kap">4</b><span>Témata</span></a>
+  <div class="nadpisy"><p>Elektromotor: <span id="nazev-casti"></span></p><h1 id="nadpis"></h1></div>
+  <nav class="listovani" aria-label="Listování hodinou">
+    <button type="button" id="zpet">Zpět</button>
+    <button type="button" id="kolikata" aria-expanded="false" aria-controls="obsah" aria-label="Obsah hodiny"></button>
+    <button type="button" id="dal" class="hlavni"><span id="dal-text"></span><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 0v10L10 5z"/></svg></button>
+    <div id="obsah" hidden><div></div></div>
+  </nav>
+</header>
+<main>
+
+<section class="cast" id="otazka" data-nazev="otázka na začátek" data-nadpis="Co roztočí mixér i&nbsp;kolo tramvaje?">
+  <div class="trojice"><div id="o-kolobezka"></div><div id="o-mixer"></div><div id="o-tramvaj"></div></div>
+  <div class="slova">
+    <p>V&nbsp;koloběžce, mixéru i&nbsp;tramvaji se něco točí. Co to pohání?</p>
+    <p data-krok="1">Je to <b class="motor-b">elektromotor</b>. V&nbsp;obrázcích je oranžový.</p>
+    <p data-krok="2">Elektrická energie se v&nbsp;něm mění na pohybovou, část na teplo.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="otoci" data-nazev="proč se cívka pootočí" data-nadpis="Proč se cívka u&nbsp;magnetu pootočí?">
+  <div class="misto" id="misto-otoci"></div>
+  <div class="bok">
+    <ul class="dily">
+      <li data-krok="1"><h2>Magnet stojí</h2>Vlevo má severní pól, vpravo jižní.</li>
+      <li data-krok="2"><h2>Cívka s&nbsp;jádrem se může otáčet</h2>Proud do ní vedou dva kroužky a&nbsp;kartáče.</li>
+      <li data-krok="3"><h2 class="proud">Zapneme proud</h2>Cívka je teď elektromagnet a&nbsp;má dva póly. Zatím ji držíme.</li>
+      <li data-krok="4"><h2>Pustíme ji</h2>Stejné póly se odpuzují, opačné přitahují. Cívka se pootočí a&nbsp;u&nbsp;opačných pólů se zastaví.</li>
+    </ul>
+    <button type="button" id="znovu">Vrátit a&nbsp;pustit znovu</button>
+    <div class="zapis dole" data-krok="5"><p>Aby se točila dál, musíme jí včas <b>vyměnit póly</b>.</p></div>
+    <p class="pozn">Magnet trochu přitahuje jádro i&nbsp;bez proudu, to model vynechává.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="komutator" data-nazev="komutátor" data-nadpis="Jak to zařídit, aby se točila pořád?">
+  <div class="misto" id="misto-komutator"></div>
+  <div class="bok">
+    <p class="uvod">Na hřídel dáme <b>komutátor</b>: dva půlkroužky s&nbsp;mezerami.</p>
+    <ol class="retez">
+      <li data-krok="1"><span><b>Přitažení.</b> Proud jde přes kartáče a&nbsp;komutátor do cívky. Opačné póly se přitahují.</span></li>
+      <li data-krok="2"><span><b>Mezera.</b> Proud na chvíli neteče, rotor projede setrvačností.</span></li>
+      <li data-krok="3"><span><b>Přepnutí.</b> Půlkroužky se vystřídaly. Proud v&nbsp;cívce teče opačně a&nbsp;póly se vyměnily.</span></li>
+      <li data-krok="4"><span><b>Odpuzení.</b> Stejné póly se odpuzují, rotor se točí dál. Po půlotáčce znovu.</span></li>
+    </ol>
+    <p class="verdikt dole">Proud v&nbsp;cívce <b id="k-proud"></b>.</p>
+    <button type="button" id="spust"></button>
+    <p class="pozn">Motor je zpomalený. Tmavá šipka: kam se točí.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="casti" data-nazev="části motoru" data-nadpis="Z&nbsp;čeho se motor skládá?">
+  <div class="misto" id="misto-casti"></div>
+  <div class="bok">
+    <ul class="dily">
+      <li data-krok="1"><h2>Stator</h2>Stojí. Je to magnet nebo elektromagnet a&nbsp;vytváří magnetické pole.</li>
+      <li data-krok="2"><h2>Rotor (kotva)</h2>Otáčí se. Je to cívka s&nbsp;jádrem na hřídeli.</li>
+      <li data-krok="3"><h2>Komutátor</h2>Po každé půlotáčce obrátí proud v&nbsp;cívce, aby se rotor točil pořád stejným směrem.</li>
+      <li data-krok="4"><h2>Kartáče (uhlíky)</h2>Dotýkají se komutátoru a&nbsp;vedou do něj proud.</li>
+    </ul>
+    <button type="button" id="rozloz" class="dole"></button>
+    <p class="pozn">Skutečné motory mají víc cívek a&nbsp;víc dílků komutátoru, aby se rozběhly z&nbsp;každé polohy.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="pokus" data-nazev="co když motor změníme" data-nadpis="Bude se motor točit, když…">
+  <div class="misto" id="misto-pokus"></div>
+  <div class="bok">
+    <div class="ctverice" id="varianty">
+      <button type="button" data-h="privody">prohodíme přívody baterie?</button>
+      <button type="button" data-h="magnety">obrátíme póly magnetu?</button>
+      <button type="button" data-h="oboji">uděláme obojí najednou?</button>
+      <button type="button" data-h="krouzky">dáme místo komutátoru celé kroužky?</button>
+    </div>
+    <button type="button" id="zapni" class="hlavni"></button>
+    <div class="verdikt"><p>Teď: <b id="smer"></b></p><p>Počet otáček: <b class="cis" id="otacky"></b></p></div>
+    <p class="pozn">Bez úprav se motor točí po směru hodinových ručiček.</p>
+    <div class="zapis dole" id="proc"><h2></h2><p></p></div>
+  </div>
+</section>
+
+<section class="cast dva" id="faraday" data-nazev="první elektromotor" data-nadpis="Kdo první roztočil drát proudem?">
+  <div class="misto" id="misto-faraday"></div>
+  <div class="bok">
+    <ul class="dily">
+      <li data-krok="1"><h2>Michael Faraday, 1821</h2>V&nbsp;Londýně ponořil konec zavěšeného drátu do rtuti. Uprostřed stál magnet.</li>
+      <li data-krok="2"><h2 class="proud">Zapnul proud</h2>Drát začal kroužit kolem magnetu. Byl to první elektromotor.</li>
+      <li data-krok="3"><h2>Proč rtuť?</h2>Je to kapalný kov. Vede proud a&nbsp;drát se v&nbsp;ní může pohybovat. Je ale jedovatá.</li>
+    </ul>
+    <div class="volby dole"><p>Proud</p><div class="zdroj" id="f-proud"><button type="button" data-h="0">vypnutý</button><button type="button" data-h="1">zapnutý</button></div></div>
+    <button type="button" id="f-smer">Prohodit přívody baterie</button>
+    <p class="pozn">Velikosti nejsou ve skutečném poměru. Magnet stojí severním pólem nahoru.</p>
+  </div>
+</section>
+
+<section class="cast" id="typy" data-nazev="stejnosměrný a střídavý" data-nadpis="Jaké jsou druhy elektromotorů?">
+  <div class="srovnani">
+    <button type="button" id="roztoc"></button><h2>Stejnosměrný</h2><h2>Střídavý</h2>
+    <p class="pozn legenda">Zelená šipka: směr pole. Bílá čárka: natočení rotoru. Motory jsou zpomalené a&nbsp;rotor vpravo zaostává víc než doopravdy.</p><div class="kresba" id="obr-ss"></div><div class="kresba" id="obr-st"></div>
+    <p class="co" data-krok="1">Proud</p><p data-krok="1">teče pořád stejným směrem, třeba z&nbsp;baterie</p><p data-krok="1">mění směr, třeba ze zásuvky</p>
+    <p class="co" data-krok="2">Stator</p><p data-krok="2">magnet nebo elektromagnet</p><p data-krok="2">elektromagnety, jejich pole se točí dokola</p>
+    <p class="co" data-krok="3">Rotor</p><p data-krok="3">cívka, póly jí přepíná komutátor</p><p data-krok="3">táhne ho točivé pole, komutátor nepotřebuje</p>
+  </div>
+  <p class="pozn" data-krok="4">V&nbsp;elektrokolech a&nbsp;dronech bývá místo komutátoru elektronika. Vrtačka nebo mixér do zásuvky mívají komutátorový motor, který jede i&nbsp;na střídavý proud.</p>
+</section>
+
+<section class="cast" id="generator" data-nazev="motor jako generátor" data-nadpis="Co dělá motor, když koloběžka brzdí?">
+  <div id="obr-kolobezka"></div>
+  <div class="rizeni"><div class="zdroj" id="jizda"><button type="button" data-h="jet">Jet</button><button type="button" data-h="brzdit">Brzdit</button></div><p class="verdikt">Koloběžka <b id="g-stav"></b>.</p></div>
+  <div class="trojtext">
+    <p data-krok="1"><b>Jízda.</b> Motor bere z&nbsp;baterie elektrickou energii a&nbsp;mění ji na pohybovou.</p>
+    <p data-krok="2"><b>Brzdění.</b> Kolo otáčí motorem. Motor pracuje jako <b>generátor</b> a&nbsp;vyrábí proud.</p>
+    <p data-krok="3"><b>Rekuperace.</b> Energie se vrací do baterie, u&nbsp;tramvaje, metra a&nbsp;vlaku do sítě.</p>
+  </div>
+  <p class="pozn">Vrátí se jen část energie, zbytek se změní v&nbsp;teplo. Zelený pruh v&nbsp;baterii je jen pro představu.</p>
+</section>
+
+<section class="cast" id="vyuziti" data-nazev="využití" data-nadpis="Kde všude pracují elektromotory?">
+  <div class="karty">
+    <div class="karta" data-krok="1"><div id="v-pracka"></div><h2>Domácnost</h2><p>pračka, vysavač, mixér, fén, lednička</p></div>
+    <div class="karta" data-krok="2"><div id="v-tramvaj"></div><h2>Doprava</h2><p>tramvaj, metro, vlak, elektromobil, elektrokolo</p></div>
+    <div class="karta" data-krok="3"><div id="v-vrtacka"></div><h2>Nářadí</h2><p>vrtačka, bruska, pila, aku šroubovák</p></div>
+    <div class="karta" data-krok="4"><div id="v-dron"></div><h2>Hračky a&nbsp;modely</h2><p>dron, autíčko, vláček</p></div>
+    <div class="karta" data-krok="5"><div id="v-vytah"></div><h2>Průmysl a&nbsp;stavby</h2><p>výtah, jeřáb, čerpadlo, dopravník, robot</p></div>
+    <div class="karta" data-krok="6"><div id="v-auto"></div><h2>V&nbsp;autě</h2><p>stěrače, startér, stahování oken</p></div>
+  </div>
+</section>
+
+<section class="cast" id="zapis" data-nazev="zápis" data-nadpis="Co si zapíšeme do sešitu">
+  <div><div id="obr-zapis"></div><p class="pozn">Fialové šipky: dohodnutý směr proudu od + k&nbsp;−.</p></div>
+  <div class="zapis">
+    <p><b>Elektromotor</b> mění elektrickou energii na pohybovou, část na teplo.</p>
+    <p data-krok="1">Cívka s&nbsp;proudem je magnet. Její póly se přitahují a&nbsp;odpuzují s&nbsp;póly statoru, a&nbsp;proto se otáčí.</p>
+    <p data-krok="2"><b>Stator</b> stojí, <b>rotor</b> se otáčí. <b>Komutátor</b> po každé půlotáčce obrátí proud v&nbsp;cívce rotoru.</p>
+    <p data-krok="3">Motory jsou <b>stejnosměrné</b> a&nbsp;<b>střídavé</b>.</p>
+    <p data-krok="4">Když motorem otáčíme, pracuje jako <b>generátor</b>. <b>Rekuperace</b> je vracení energie při brzdění.</p>
+  </div>
+</section>
+
+<section class="cast listova" id="list" data-nazev="pracovní list 4" data-nadpis="Otázky z&nbsp;pracovního listu">
+  <div class="otazky"></div>
+  <div class="odpoved"><h2></h2><div class="text" aria-live="polite"></div><button type="button" class="hlavni"></button></div>
+</section>
+
+<section class="cast" id="priklady" data-nazev="procvičování" data-nadpis="Kam se rotor otočí?">
+  <div class="vyber"><div class="cisla"></div><button type="button" class="novy">Náhodný příklad</button></div>
+  <div class="uloha"><h2 class="ktery"></h2><div class="zadani"></div><div class="obrazek"></div></div>
+  <ol class="kroky">
+    <li><h2>1. Póly rotoru</h2><button type="button">Ukázat póly</button><div class="telo"></div></li>
+    <li><h2>2. Přitahování a&nbsp;odpuzování</h2><button type="button">Ukázat síly</button><div class="telo"></div></li>
+    <li><h2>3. Výsledek</h2><button type="button">Ukázat výsledek</button><div class="telo"></div></li>
+  </ol>
+</section>
+</main>
+
+<div hidden>
+  <div id="obr-model">
+    <div class="scena" id="scena">
+      <canvas id="platno" tabindex="0" role="img" aria-label="Otáčivý model: elektromotor s baterií nebo Faradayův pokus"></canvas>
+      <svg id="vodice" aria-hidden="true"></svg>
+      <div id="nahrada"></div>
+      <div class="stitek" data-v="otoci" data-kotva="stator" data-dx="-5" data-dy="-5" data-kdy="d1">magnet</div>
+      <div class="stitek proud" data-v="otoci" data-kotva="civka" data-dx="9" data-dy="-9" data-kdy="d2">cívka s&nbsp;jádrem</div>
+      <div class="stitek" data-v="otoci" data-kotva="krouzky" data-dx="-12" data-dy="8" data-kdy="d2">kroužky</div>
+      <div class="stitek" data-v="otoci" data-kotva="kartac" data-dx="13" data-dy="7" data-kdy="d2">kartáč</div>
+      <div class="stitek" data-v="komutator" data-kotva="komutator" data-dx="-15" data-dy="8">komutátor</div>
+      <div class="stitek" data-v="komutator" data-kotva="kartac" data-dx="13" data-dy="7">kartáč</div>
+      <div class="stitek" data-v="casti" data-kotva="stator" data-dx="-3" data-dy="-6" data-kdy="d1">stator</div>
+      <div class="stitek" data-v="casti" data-kotva="rotor" data-dx="0" data-dy="-9" data-kdy="d2">rotor</div>
+      <div class="stitek" data-v="casti" data-kotva="komutator" data-dx="2" data-dy="-8" data-kdy="d3">komutátor</div>
+      <div class="stitek" data-v="casti" data-kotva="kartac" data-dx="3" data-dy="8" data-kdy="d4">kartáče</div>
+      <div class="stitek" data-v="pokus" data-kotva="baterie" data-dx="0" data-dy="4" data-kdy="privody">prohozené přívody</div>
+      <div class="stitek" data-v="pokus" data-kotva="statorB" data-dx="8" data-dy="-9" data-kdy="magnety">obrácené póly</div>
+      <div class="stitek" data-v="pokus" data-kotva="baterie" data-dx="0" data-dy="4" data-kdy="oboji">prohozené přívody</div>
+      <div class="stitek" data-v="pokus" data-kotva="statorB" data-dx="8" data-dy="-9" data-kdy="oboji">obrácené póly</div>
+      <div class="stitek" data-v="pokus" data-kotva="krouzky" data-dx="-14" data-dy="8" data-kdy="krouzky">celé kroužky</div>
+      <div class="stitek proud" data-v="faraday" data-kotva="drat" data-dx="9" data-dy="-3" data-kdy="stojiF">drát</div>
+      <div class="stitek" data-v="faraday" data-kotva="magnet" data-dx="-12" data-dy="-4">magnet</div>
+      <div class="stitek" data-v="faraday" data-kotva="rtut" data-dx="10" data-dy="4">rtuť</div>
+      <div class="stitek" data-v="faraday" data-kotva="baterieF" data-dx="-10" data-dy="2">baterie</div>
+    </div>
+    <div class="lista">
+      <button type="button" id="popisky" aria-pressed="true">Popisky</button>
+      <button type="button" id="narovnat">Narovnat</button>
+      <p class="pozn" id="legenda">Fialové šipky: dohodnutý směr proudu od + k&nbsp;−.</p>
+    </div>
+  </div>
+</div>
+<script src="hodina.js?v=20261227i"></script>
+</body>
+</html>
