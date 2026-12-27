@@ -21,8 +21,9 @@ async function vypocty() {
 
 const chovani = {
   async odkazy() {
-    const { p, konec } = await otevri(1366, 768, { cesta: '' });
-    for (const [c, nazev, odkaz] of hodiny.filter((h) => h[2])) {
+    // každá hodina v jednom ze tří oken, aby kontrola nerostla s počtem hodin
+    const hotove = hodiny.filter((h) => h[2]), okna = await Promise.all([0, 1, 2].map(() => otevri(1366, 768, { cesta: '' })));
+    let proslo = 0; await Promise.all(okna.map(async ({ p }, poradi) => { for (const [c, nazev, odkaz] of hotove.filter((_, i) => i % okna.length === poradi)) {
       await p.click(`main a:has(b:text-is("${c}"))`); await p.waitForSelector('.cast.je'); await p.waitForTimeout(300);
       const kde = await p.evaluate(() => ({ kap: document.getElementById('kap').textContent, cast: document.querySelector('.cast.je'), id: document.querySelector('.cast.je').id, nazev: document.querySelector('.nadpisy p').textContent }));
       const kotva = odkaz.split('#')[1];
@@ -35,8 +36,10 @@ const chovani = {
         over(q.height >= 44 && q.width >= 44 && q.x >= 0 && q.y >= 0, `hodina ${c}, ${id}: návrat na témata je malý nebo mimo obraz`);
         await p.click('a.kap'); await p.waitForSelector('main ol'); over(await p.textContent('h1') === 'Fyzika 9' && await p.locator('main li').count() === 19, `z hodiny ${c}, obrazovky ${id} se nejde vrátit`);
       }
-    }
-    await konec();
+      proslo++;
+    } }));
+    over(proslo === hotove.length && proslo >= 6, `prošlo se ${proslo} hodin z ${hotove.length}`);
+    await Promise.all(okna.map((o) => o.konec()));
   },
   // telefon, iPad na výšku a nízké okno: stránka se posouvá jen dolů a dojde se až na konec
   async posouvani() {

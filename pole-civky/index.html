@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Vojtěch Konopa">
+<title>Magnetické pole cívky s proudem – Fyzika 9</title>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../spolecne/hodina.css?v=20261227h">
+<link rel="stylesheet" href="pole-civky.css?v=20261227h">
+</head>
+<body>
+<header>
+  <a class="kap" href="../" aria-label="Výběr témat"><b id="kap">1</b><span>Témata</span></a>
+  <div class="nadpisy"><p>Magnetické pole cívky s proudem: <span id="nazev-casti"></span></p><h1 id="nadpis"></h1></div>
+  <nav class="listovani" aria-label="Listování hodinou">
+    <button type="button" id="zpet">Zpět</button>
+    <button type="button" id="kolikata" aria-expanded="false" aria-controls="obsah" aria-label="Obsah hodiny"></button>
+    <button type="button" id="dal" class="hlavni"><span id="dal-text"></span><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 0v10L10 5z"/></svg></button>
+    <div id="obsah" hidden><div></div></div>
+  </nav>
+</header>
+<main>
+
+<section class="cast" id="otazka" data-nazev="otázka na začátek" data-nadpis="Může drát pohnout kompasem?">
+  <div id="obr-otazka"></div>
+  <div class="slova">
+    <p>Baterie, drát, vypínač a&nbsp;kompas. Co udělá střelka, když zapneme proud?</p>
+    <p data-krok="1">Vychýlí se. Roku 1820 to zveřejnil Dán Hans Christian Ørsted.</p>
+    <p data-krok="2">Kolem drátu s&nbsp;proudem vzniká <b class="pole">magnetické pole</b>.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="vodic" data-nazev="pole kolem drátu" data-nadpis="Jaké pole je kolem drátu?">
+  <div class="misto" id="misto-vodic"></div>
+  <div class="bok">
+    <ul class="dily">
+      <li data-krok="1"><h2>Bez proudu</h2>Všechny střelky ukazují na sever.</li>
+      <li data-krok="2"><h2 class="pole">S&nbsp;proudem</h2>Střelky se natočí do kruhu kolem drátu. Indukční čáry jsou kružnice.</li>
+      <li data-krok="3"><h2>Pravá ruka</h2>Palec ukazuje směr proudu, prsty směr indukčních čar.</li>
+    </ul>
+    <div class="volby"><p>Proud v&nbsp;drátu</p><div class="trojice" id="proud-dratu"><button type="button" data-h="0">vypnutý</button><button type="button" data-h="1">nahoru</button><button type="button" data-h="-1">dolů</button></div></div>
+    <p class="pozn dole">Proud je tak velký, že vliv zemského pole zanedbáváme.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="civka" data-nazev="cívka a magnet" data-nadpis="Proč drát navíjíme do cívky?">
+  <div class="misto" id="misto-civka"></div>
+  <div class="bok">
+    <ul class="dily">
+      <li data-krok="1"><h2 class="proud">Cívka</h2>Drát s&nbsp;izolací navinutý do mnoha závitů.<div class="znak"><span>Značka:</span><span id="obr-znacka"></span></div></li>
+      <li data-krok="2"><h2 class="pole">Pole se sčítá</h2>Uvnitř míří pole všech závitů stejným směrem, proto je silné.</li>
+      <li data-krok="3"><h2>Dva póly</h2>Vně vypadá pole jako u&nbsp;tyčového magnetu s&nbsp;póly <b class="sever">N</b> a&nbsp;<b class="jih">S</b>.</li>
+      <li data-krok="4"><h2>Bez proudu nic</h2>Magnet se vypnout nedá, cívka ano.</li>
+    </ul>
+    <div class="volby dole"><p>V&nbsp;modelu je</p><div class="trojice" id="co-je"><button type="button" data-h="civka">cívka</button><button type="button" data-h="bez">bez proudu</button><button type="button" data-h="magnet">magnet</button></div></div>
+    <p class="pozn">Čáry, které v&nbsp;modelu končí, se doopravdy uzavírají dál od cívky.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="ruka" data-nazev="pravidlo pravé ruky" data-nadpis="Kde má cívka severní pól?">
+  <div class="misto" id="misto-ruka"></div>
+  <div class="bok">
+    <ol class="retez">
+      <li data-krok="1"><span>Proud teče od + k&nbsp;−. V&nbsp;předních závitech jde <b id="r-kam"></b>.</span></li>
+      <li data-krok="2"><span>Cívku uchop pravou rukou. <b>Prsty</b> ukazují směr proudu v&nbsp;závitech.</span></li>
+      <li data-krok="3"><span><b>Palec</b> ukazuje severní pól <b class="sever">N</b>. Teď je <b id="r-pol"></b>.</span></li>
+    </ol>
+    <div class="volby"><button type="button" id="prohodit">Prohodit přívody</button></div>
+    <div class="zapis dole" data-krok="4"><h2>Ampérovo pravidlo pravé ruky</h2><p>Prsty ukazují proud v&nbsp;závitech, palec severní pól. Po prohození přívodů si póly vymění místo.</p></div>
+  </div>
+</section>
+
+<section class="cast dva" id="cary" data-nazev="indukční čáry" data-nadpis="Co ukazují indukční čáry?">
+  <div class="mapa"><svg id="mapa" viewBox="0 0 940 640" role="img" aria-label="Indukční čáry cívky a magnetka, kterou jde posouvat"><g id="mapa-cary"></g><g id="magnetka"></g></svg></div>
+  <div class="bok">
+    <p class="uvod">Magnetku posouvej prstem.</p>
+    <ul class="dily">
+      <li data-krok="1"><h2 class="pole">Směr</h2>Magnetka se natočí podél čáry. Její severní pól míří po šipkách.</li>
+      <li data-krok="2"><h2>Uzavřené čáry</h2>Vně cívky vedou od <b class="sever">N</b> k&nbsp;<b class="jih">S</b>, uvnitř od <b class="jih">S</b> k&nbsp;<b class="sever">N</b>.</li>
+      <li data-krok="3"><h2>Hustota</h2>Kde jsou čáry hustší, tam je pole silnější.</li>
+    </ul>
+    <div class="volby"><p>Proud v&nbsp;cívce</p><div class="zdroj" id="hustota"><button type="button" data-h="3">1&nbsp;A</button><button type="button" data-h="6">2&nbsp;A</button></div></div>
+    <div class="zapis dole" data-krok="4"><p><b>Indukční čáry</b> jsou myšlené. Kreslíme je, abychom si pole uměli představit.</p></div>
+    <p class="pozn">Čáry, které vedou ven z&nbsp;obrázku, se uzavírají mimo něj.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="sila" data-nazev="silnější a slabší pole" data-nadpis="Jak pole zesílit a zeslabit?">
+  <div class="misto" id="misto-sila"></div>
+  <div class="bok">
+    <p class="uvod">Střelku drží zemské pole směrem na sever. Čím silnější je pole cívky, tím víc se vychýlí.</p>
+    <div class="posuv" style="--b: var(--proud)"><label for="proud">Proud v&nbsp;cívce</label><output id="proud-h" class="cis"></output><input type="range" id="proud" min="0" max="3" step="0.5" value="1"></div>
+    <div class="volby"><p>Počet závitů</p><div class="trojice" id="zavity"></div></div>
+    <div class="volby"><p>Uvnitř cívky</p><div class="zdroj" id="jadro"><button type="button" data-h="0">vzduch</button><button type="button" data-h="1">ocelové jádro</button></div></div>
+    <p class="verdikt" aria-live="polite">Střelka se vychýlí o&nbsp;<b class="cis pole" id="h-uhel"></b>.</p>
+    <div class="zapis dole" data-krok="1"><p><b>Pole zesílí</b> větší proud, víc závitů a&nbsp;jádro z&nbsp;magneticky měkké oceli. Opačně se zeslabí.</p></div>
+    <p class="pozn">S&nbsp;jádrem počítáme pole pětkrát silnější. Skutečné číslo závisí na jádře.</p>
+  </div>
+</section>
+
+<section class="cast" id="zapis" data-nazev="zápis" data-nadpis="Co si zapíšeme do sešitu">
+  <div id="obr-zapis"></div>
+  <div class="zapis">
+    <p>Kolem vodiče s&nbsp;proudem vzniká <b>magnetické pole</b>.</p>
+    <p data-krok="1"><b>Cívka</b> je vodič navinutý do mnoha závitů. S&nbsp;proudem má severní pól <b class="sever">N</b> a&nbsp;jižní pól <b class="jih">S</b> jako tyčový magnet.</p>
+    <p data-krok="2"><b>Ampérovo pravidlo pravé ruky:</b> prsty ukazují směr proudu v&nbsp;závitech, palec ukazuje severní pól.</p>
+    <p data-krok="3">Pole zesílí větší proud, víc závitů a&nbsp;jádro z&nbsp;magneticky měkké oceli.</p>
+    <p data-krok="4"><b>Indukční čáry</b> znázorňují pole. Vně cívky vedou od&nbsp;N&nbsp;k&nbsp;S.</p>
+  </div>
+</section>
+
+<section class="cast listova" id="list" data-nazev="pracovní list 1" data-nadpis="Otázky z pracovního listu">
+  <div class="otazky"></div>
+  <div class="odpoved"><h2></h2><div class="text" aria-live="polite"></div><button type="button" class="hlavni"></button></div>
+</section>
+
+<section class="cast" id="priklady" data-nazev="procvičování" data-nadpis="Urči póly cívky">
+  <div class="vyber"><div class="cisla"></div><button type="button" class="novy">Náhodný příklad</button></div>
+  <div class="uloha"><h2 class="ktery"></h2><div class="zadani"></div><div class="obrazek"></div></div>
+  <ol class="kroky">
+    <li><h2>1. Co víme</h2><button type="button">Ukázat první krok</button><div class="telo"></div></li>
+    <li><h2>2. Pravá ruka</h2><button type="button">Ukázat pravidlo</button><div class="telo"></div></li>
+    <li><h2>3. Výsledek</h2><button type="button">Ukázat výsledek</button><div class="telo"></div></li>
+  </ol>
+</section>
+</main>
+
+<div hidden>
+  <div id="obr-model">
+    <div class="scena" id="scena">
+      <canvas id="platno" tabindex="0" role="img" aria-label="Otáčivý model: drát nebo cívka s proudem a jejich magnetické pole"></canvas>
+      <svg id="vodice" aria-hidden="true"></svg>
+      <div id="nahrada"></div>
+      <div class="stitek proud" data-v="vodic" data-kotva="proudDratu" data-dx="5" data-dy="-1" data-kdy="proud">proud</div>
+      <div class="stitek" data-v="vodic" data-kotva="kompas" data-dx="7" data-dy="4">kompas</div>
+      <div class="stitek pole" data-v="vodic" data-kotva="cara" data-dx="-7" data-dy="6.5" data-kdy="proud">indukční čára</div>
+      <div class="stitek pol sever" data-v="civka ruka" data-kotva="polP" data-kdy="poly"><span id="pol-p"></span></div>
+      <div class="stitek pol jih" data-v="civka ruka" data-kotva="polL" data-kdy="poly"><span id="pol-l"></span></div>
+      <div class="stitek proud" data-v="civka" data-kotva="zavity" data-dx="-10" data-dy="-8.5" data-kdy="civka">závity</div>
+      <div class="stitek pole" data-v="civka" data-kotva="silocara" data-dx="9" data-dy="-1.5" data-kdy="poly">indukční čára</div>
+      <div class="stitek proud" data-v="ruka" data-kotva="proud" data-dx="7" data-dy="2.5" data-kdy="stoji">proud</div>
+      <div class="stitek" data-v="sila" data-kotva="uCivky" data-dx="0" data-dy="6">kompas</div>
+      <div class="stitek" data-v="sila" data-kotva="sever" data-dx="0" data-dy="-6">sever</div>
+      <div class="stitek" data-v="sila" data-kotva="jadro" data-dx="-2" data-dy="-7" data-kdy="jadro">jádro</div>
+    </div>
+    <div class="lista">
+      <button type="button" id="popisky" aria-pressed="true">Popisky</button>
+      <button type="button" id="narovnat">Narovnat</button>
+      <p class="pozn">Fialové šipky: dohodnutý směr proudu od + k&nbsp;−.</p>
+    </div>
+  </div>
+</div>
+<script src="hodina.js?v=20261227h"></script>
+</body>
+</html>

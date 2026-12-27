@@ -1,5 +1,5 @@
 // Příklady: výběr zadání, náhodný příklad a řešení ve třech krocích, které se odkrývají postupně.
-// ukaz(zadani, hotovo) vrátí kusy stránky { zadani, obrazek, kroky: [co čekáme, vzorec, výpočet] }
+// ukaz(zadani, hotovo, krok) vrátí kusy stránky { zadani, obrazek, kroky: [co čekáme, vzorec, výpočet] }
 export function priklady(koren, { LIST, nahodny, ukaz }) {
   const $ = (s) => koren.querySelector(s);
   let i = 0, zadani = LIST[0], krok = 0, nahodne = false;
@@ -8,7 +8,7 @@ export function priklady(koren, { LIST, nahodny, ukaz }) {
 
   function otevri(j) { i = j; nahodne = false; zadani = LIST[j]; krok = 0; kresli(); }
   function kresli() {
-    const r = ukaz(zadani, krok >= 3);
+    const r = ukaz(zadani, krok >= 3, krok);
     [...mrizka.children].forEach((b, j) => b.toggleAttribute('aria-current', !nahodne && j === i));
     $('.novy').toggleAttribute('aria-current', nahodne);
     $('.ktery').textContent = nahodne ? 'Náhodný příklad' : `Příklad ${i + 1}`;

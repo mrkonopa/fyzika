@@ -1,11 +1,11 @@
 # Osnova 9. třídy podle Vojtových listů
 
-Zdroj: školní Disk, složka Classroomu „Fyzika 9.A 26/27“, projité 27. 12. 2026. Texty všech listů 1–19 jsou přečtené, obrázky zatím jen v listech 5 až 9 (list 9 žádné nemá). Sloupec „Nápad“ je návrh, ne zadání. Stav: ⬜ nezačato, 🟡 rozdělané, ✅ schválené.
+Zdroj: školní Disk, složka Classroomu „Fyzika 9.A 26/27“, projité 27. 12. 2026. Texty všech listů 1–19 jsou přečtené, obrázky zatím jen v listech 1 a 5 až 9 (list 9 žádné nemá). Sloupec „Nápad“ je návrh, ne zadání. Stav: ⬜ nezačato, 🟡 rozdělané, ✅ schválené.
 
 ## Elektromagnetismus
 | č. | Hodina | Co list probírá | Nápad na model nebo animaci | Stav |
 |---|---|---|---|---|
-| 1 | Magnetické pole cívky s proudem | cívka a její značka, póly, Ampérovo pravidlo pravé ruky, zesílení a zeslabení pole, indukční čáry | cívka v prostoru, otočení proudu prohodí póly, pravá ruka přes cívku, posuvník proudu a závitů | ⬜ |
+| 1 | Magnetické pole cívky s proudem | cívka a její značka, póly, Ampérovo pravidlo pravé ruky, zesílení a zeslabení pole, indukční čáry | cívka v prostoru, otočení proudu prohodí póly, pravá ruka přes cívku, posuvník proudu a závitů | 🟡 |
 | 2 | Elektromagnet | jádro z magneticky měkké oceli, rozdíl proti trvalému magnetu, zvonek, využití | zvonek krok za krokem: sepnutí, přitažení, přerušení, návrat | ⬜ |
 | 3 | Opakování elektřiny | napětí, proud, odpor, měření, obvod, práce a výkon, dva příklady | obvod s ampérmetrem a voltmetrem, který jde zapojit dobře i špatně | ⬜ |
 | 4 | Elektromotor | proč se cívka otáčí, stator, rotor, komutátor, využití, rekuperace | motor v řezu, zpomalený chod, co se stane bez komutátoru | ⬜ |
@@ -44,6 +44,7 @@ Velká část jsou **práce žáků** (prezentace a pracovní listy ke svým té
 **Řešení** jsou mimo složku Classroomu, jako PDF s příponou `_ŘEŠENÍ` a dvoumístným číslem: `01_magnetické pole cívky_ŘEŠENÍ` až `14_el-mag vlny a záření_ŘEŠENÍ`. K listům 15–19 se ve stejné složce nenašla.
 
 ## Na co se Vojty zeptat u konkrétních listů
+- **1:** list i řešení sedí, obrázky a, b přepočítané. V listu je odkaz na cizí stránku s kódem, do hodiny se nedal.
 - ~~**8 a 9:** definice transformačního poměru.~~ Podle řešení *p* = U₂ : U₁ = N₂ : N₁, *p* > 1 napětí zvyšuje, *p* < 1 snižuje.
 - ~~**9, příklad 11.**~~ V řešení je zaokrouhlený na 333 závitů. Všech 12 výsledků přepočítáno, sedí.
 - **9:** příklady 4, 5, 6, 8 a 9 počítají s 220 V, příklady 2 a 3 s 230 V. Návrh: nechat, jinak by výsledky nevycházely celé.

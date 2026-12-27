@@ -15,3 +15,7 @@
 - **27. 12. 2026, model se zapojením.** Přístroje zakrývaly vlastní svorky, takže nebylo vidět, kam dráty vedou. → U zapojení musí být vidět oba konce každého drátu. Test čte obvod z konců drátů, ne z popisu.
 - **27. 12. 2026, sabotáž testů hodiny 7.** Z 24 vad test napoprvé jednu nechytil: šipka periody ležela jinde než čárky, mezi kterými má být. → U značek v grafu měřit všechny jejich části.
 - **27. 12. 2026, příklady ve společné části.** Příklady z hodiny 9 se přestěhovaly do `spolecne/kod/priklady.js`. → Při vytahování kódu vyfotit hodinu před a po a porovnat pixel po pixelu.
+- **27. 12. 2026, strašící magnet.** V cívce byl vidět tyčový magnet, i když měl být schovaný. V proměnné bylo `undefined` a three.js skrývá jen to, co je přesně `false`. → Do `visible` dávat vždy ano/ne (`!!`) a v testu se ptát `visible !== false`.
+- **27. 12. 2026, komentář uprostřed řádku.** Komentář `//` vložený skriptem na dlouhý řádek vypnul zbytek řádku a ocelové jádro bylo vidět všude. Chytil to test i snímek. → Komentáře vkládat jen na vlastní řádek.
+- **27. 12. 2026, smysl kresby.** Cívka „bez proudu“ zůstávala připojená k baterii, to by proud tekl. Test měřil jen šipky, a tak mlčel. → U každého stavu si říct, jestli by takhle zapojený obvod opravdu fungoval, a zkontrolovat i to.
+- **27. 12. 2026, pravá ruka.** Ruka se skládá výpočtem v `spolecne/kod/ruka.js` a jde použít i jinde. Test čte klouby prstů a palec, takže levou ruku pozná. → U pravidel pravé a levé ruky kontrolovat model, ne popisek.
