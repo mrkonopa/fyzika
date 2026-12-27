@@ -11,6 +11,7 @@ Web: [mrkonopa.github.io/fyzika](https://mrkonopa.github.io/fyzika/)
 ## Hodiny
 `index.html` je rozcestník se všemi hodinami, hotové jsou odkazy.
 - `pole-civky/`: Magnetické pole cívky s proudem (list 1)
+- `elektromagnet/`: Elektromagnet (list 2)
 - `indukce/`: Elektromagnetická indukce (list 5)
 - `stridavy-proud/`: Střídavý proud (list 6)
 - `mereni-proudu/`: Měření střídavého proudu (list 7)

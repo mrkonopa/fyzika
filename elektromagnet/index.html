@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Vojtěch Konopa">
+<title>Elektromagnet – Fyzika 9</title>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../spolecne/hodina.css?v=20261227i">
+<link rel="stylesheet" href="elektromagnet.css?v=20261227i">
+</head>
+<body>
+<header>
+  <a class="kap" href="../" aria-label="Výběr témat"><b id="kap">2</b><span>Témata</span></a>
+  <div class="nadpisy"><p>Elektromagnet: <span id="nazev-casti"></span></p><h1 id="nadpis"></h1></div>
+  <nav class="listovani" aria-label="Listování hodinou">
+    <button type="button" id="zpet">Zpět</button>
+    <button type="button" id="kolikata" aria-expanded="false" aria-controls="obsah" aria-label="Obsah hodiny"></button>
+    <button type="button" id="dal" class="hlavni"><span id="dal-text"></span><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 0v10L10 5z"/></svg></button>
+    <div id="obsah" hidden><div></div></div>
+  </nav>
+</header>
+<main>
+
+<section class="cast" id="otazka" data-nazev="otázka na začátek" data-nadpis="Jak jeřáb auto zvedne a zase pustí?">
+  <div id="obr-otazka"></div>
+  <div class="slova">
+    <p>Na laně visí silný magnet a&nbsp;drží auto. Jak ho jeřábník pustí na zem?</p>
+    <p data-krok="1">Je to <b>elektromagnet</b>. Přitahuje ocel, dokud jím teče proud.</p>
+    <p data-krok="2">Jeřábník vypne proud a&nbsp;auto spadne.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="model" data-nazev="z čeho je" data-nadpis="Z&nbsp;čeho je elektromagnet?">
+  <div class="misto" id="misto-model"></div>
+  <div class="bok">
+    <ul class="dily">
+      <li data-krok="1"><h2 class="proud">Cívka</h2>Drát s&nbsp;izolací navinutý do mnoha závitů.</li>
+      <li data-krok="2"><h2>Jádro z&nbsp;magneticky měkké oceli</h2>Zesílí pole. Bez něj cívka sponky nezvedne.</li>
+      <li data-krok="3"><h2>Proud</h2>Cívka s&nbsp;jádrem je magnetem, jen když jí teče proud.</li>
+      <li data-krok="4"><h2>První elektromagnet</h2>Sestrojil ho roku 1824 Angličan William Sturgeon. Vážil asi 200&nbsp;g a&nbsp;zvedl 4&nbsp;kg.</li>
+    </ul>
+    <div class="volby dole"><p>Proud</p><div class="zdroj" id="m-proud"><button type="button" data-h="0">vypnutý</button><button type="button" data-h="1">zapnutý</button></div></div>
+    <div class="volby"><p>Uvnitř cívky</p><div class="zdroj" id="m-jadro"><button type="button" data-h="0">vzduch</button><button type="button" data-h="1">ocelové jádro</button></div></div>
+    <p class="pozn">Počty sponek jsou jen pro představu.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="ocel" data-nazev="měkká a tvrdá ocel" data-nadpis="Proč musí být jádro z&nbsp;měkké oceli?">
+  <div class="misto" id="misto-ocel"></div>
+  <div class="bok">
+    <p class="uvod">Dvě stejné cívky, stejný proud, jiné jádro.</p>
+    <ol class="retez">
+      <li data-krok="1"><span><b>Zapneme proud.</b> Obě jádra se zmagnetují a&nbsp;přitáhnou sponky.</span></li>
+      <li data-krok="2"><span><b>Vypneme proud.</b> Měkká ocel magnetické vlastnosti hned ztratí. Tvrdá zůstane zmagnetovaná.</span></li>
+    </ol>
+    <div class="volby"><p>Proud</p><div class="zdroj" id="o-proud"><button type="button" data-h="0">vypnutý</button><button type="button" data-h="1">zapnutý</button></div></div>
+    <div class="zapis dole" data-krok="3"><p>Jádro je z&nbsp;<b>magneticky měkké oceli</b>, aby šel elektromagnet vypnout. Z&nbsp;magneticky tvrdé oceli jsou trvalé magnety.</p></div>
+    <p class="pozn">Slova měkká a&nbsp;tvrdá tu popisují magnetické vlastnosti. Počty sponek jsou jen pro představu.</p>
+  </div>
+</section>
+
+<section class="cast" id="rozdil" data-nazev="trvalý magnet a elektromagnet" data-nadpis="Čím se liší od trvalého magnetu?">
+  <div class="srovnani">
+    <h2></h2><h2>Trvalý magnet</h2><h2>Elektromagnet</h2>
+    <p class="pozn legenda">Fialové šipky: dohodnutý směr proudu od + k&nbsp;−.</p><div class="kresba" id="obr-trvaly"></div>
+    <div class="kresba" id="obr-vypinany"></div>
+    <p class="co">Vyzkoušej</p><p class="ne">tady není co přepnout</p>
+    <div class="ovl"><button type="button" id="r-proud"></button><button type="button" id="r-poly">Prohodit přívody</button></div>
+    <p class="co" data-krok="1">Vypnout</p><p data-krok="1">nejde</p><p data-krok="1">vypneme proud</p>
+    <p class="co" data-krok="2">Vyměnit póly</p><p data-krok="2">nejde, póly jsou stálé</p><p data-krok="2">prohodíme přívody ke zdroji</p>
+    <p class="co" data-krok="3">Změnit sílu</p><p data-krok="3">nejde</p><p data-krok="3">změníme proud</p>
+    <p class="co" data-krok="4">Proud</p><p data-krok="4">nepotřebuje</p><p data-krok="4">musí téct celou dobu</p>
+  </div>
+</section>
+
+<section class="cast dva" id="zvonek" data-nazev="části zvonku" data-nadpis="Z&nbsp;čeho se skládá elektrický zvonek?">
+  <div class="misto" id="misto-zvonek"></div>
+  <div class="bok">
+    <ul class="dily">
+      <li data-krok="1"><h2>Zdroj a&nbsp;tlačítko</h2>Tlačítkem zapneme proud.</li>
+      <li data-krok="2"><h2 class="proud">Elektromagnet</h2>Cívka s&nbsp;jádrem z&nbsp;měkké oceli.</li>
+      <li data-krok="3"><h2>Kotva na pružině</h2>Ocelová destička, kterou elektromagnet přitahuje.</li>
+      <li data-krok="4"><h2>Kladívko a&nbsp;zvon</h2>Kladívko je na stejném rameni jako kotva.</li>
+      <li data-krok="5"><h2>Přerušovač</h2>Šroub, kterého se kotva dotýká pérkem. Proud vede jen tudy.</li>
+    </ul>
+    <p class="pozn dole">Velikosti dílů nejsou ve skutečném poměru.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="deje" data-nazev="jak zvonek zvoní" data-nadpis="Proč kladívko buší pořád dokola?">
+  <div class="misto" id="misto-deje"></div>
+  <div class="bok">
+    <ol class="retez">
+      <li data-krok="1"><span><b>Sepnutí.</b> Stiskneme tlačítko a&nbsp;obvodem teče proud.</span></li>
+      <li data-krok="2"><span><b>Přitažení.</b> Elektromagnet přitahuje kotvu s&nbsp;kladívkem.</span></li>
+      <li data-krok="3"><span><b>Přerušení.</b> Kotva se odtrhne od šroubu a&nbsp;proud přestane téct. Kladívko setrvačností udeří do&nbsp;zvonu.</span></li>
+      <li data-krok="4"><span><b>Návrat.</b> Pružina vrátí kotvu ke šroubu, obvod se uzavře a&nbsp;vše se opakuje.</span></li>
+    </ol>
+    <p class="verdikt dole">Obvod je <b id="obvod"></b>.</p>
+    <button type="button" id="zvonit"></button>
+    <p class="pozn">Děj je zpomalený. Skutečný zvonek udeří mnohokrát za sekundu.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="pokus" data-nazev="co když zvonek změníme" data-nadpis="Bude zvonek zvonit, když…">
+  <div class="misto" id="misto-pokus"></div>
+  <div class="bok">
+    <div class="ctverice" id="varianty">
+      <button type="button" data-h="privody">prohodíme přívody baterie?</button>
+      <button type="button" data-h="tvrde">bude jádro z&nbsp;tvrdé oceli?</button>
+      <button type="button" data-h="most">spojíme šroub s&nbsp;pružinou drátem?</button>
+      <button type="button" data-h="mosaz">bude kotva z&nbsp;mosazi?</button>
+    </div>
+    <button type="button" id="stisk" class="hlavni"></button>
+    <p class="verdikt">Počet úderů: <b class="cis" id="udery"></b></p>
+    <div class="zapis dole" id="proc"><h2></h2><p></p></div>
+  </div>
+</section>
+
+<section class="cast" id="vyuziti" data-nazev="využití" data-nadpis="Kde elektromagnety pracují?">
+  <div class="karty">
+    <div class="karta" data-krok="1"><div id="v-jerab"></div><h2>Jeřáb na šrot</h2><p>Zvedá a&nbsp;pouští kusy oceli.</p></div>
+    <div class="karta" data-krok="2"><div id="v-rele"></div><h2>Relé</h2><p>Malý proud v&nbsp;cívce sepne obvod s&nbsp;velkým proudem.</p></div>
+    <div class="karta" data-krok="3"><div id="v-jistic"></div><h2>Jistič</h2><p>Při zkratu elektromagnet hned rozpojí obvod.</p></div>
+    <div class="karta" data-krok="4"><div id="v-zamek"></div><h2>Zámek dveří</h2><p>Drží dveře zavřené, dokud teče proud.</p></div>
+    <div class="karta" data-krok="5"><div id="v-mr"></div><h2>Magnetická rezonance</h2><p>Chlazené cívky dávají velmi silné pole, většinou bez ocelového jádra.</p></div>
+    <div class="karta" data-krok="6"><div id="v-vlak"></div><h2>Vlak maglev</h2><p>Elektromagnety ho nadnášejí nad tratí.</p></div>
+  </div>
+</section>
+
+<section class="cast" id="zapis" data-nazev="zápis" data-nadpis="Co si zapíšeme do sešitu">
+  <div><div id="obr-zapis"></div><p class="pozn">Fialové šipky: dohodnutý směr proudu od + k&nbsp;−.</p></div>
+  <div class="zapis">
+    <p><b>Elektromagnet</b> je cívka s&nbsp;jádrem z&nbsp;magneticky měkké oceli. Magnetem je, jen když cívkou teče proud.</p>
+    <p data-krok="1">Měkká ocel po vypnutí proudu magnetické vlastnosti ztratí, tvrdá zůstane zmagnetovaná.</p>
+    <p data-krok="2">Póly vyměníme prohozením přívodů ke zdroji.</p>
+    <p data-krok="3"><b>Zvonek:</b> elektromagnet přitáhne kotvu a&nbsp;kladívko udeří. Kotva tím přeruší proud, pružina ji vrátí a&nbsp;vše se opakuje.</p>
+    <p data-krok="4"><b>Využití:</b> jeřáb na šrot, relé, jistič, zámek dveří.</p>
+  </div>
+</section>
+
+<section class="cast listova" id="list" data-nazev="pracovní list 2" data-nadpis="Otázky z&nbsp;pracovního listu">
+  <div class="otazky"></div>
+  <div class="odpoved"><h2></h2><div class="text" aria-live="polite"></div><button type="button" class="hlavni"></button></div>
+</section>
+
+<section class="cast" id="priklady" data-nazev="procvičování" data-nadpis="Urči póly zdroje">
+  <div class="vyber"><div class="cisla"></div><button type="button" class="novy">Náhodný příklad</button></div>
+  <div class="uloha"><h2 class="ktery"></h2><div class="zadani"></div><div class="obrazek"></div></div>
+  <ol class="kroky">
+    <li><h2>1. Pravá ruka</h2><button type="button">Ukázat první krok</button><div class="telo"></div></li>
+    <li><h2>2. Směr proudu</h2><button type="button">Ukázat směr</button><div class="telo"></div></li>
+    <li><h2>3. Výsledek</h2><button type="button">Ukázat výsledek</button><div class="telo"></div></li>
+  </ol>
+</section>
+</main>
+
+<div hidden>
+  <div id="obr-model">
+    <div class="scena" id="scena">
+      <canvas id="platno" tabindex="0" role="img" aria-label="Otáčivý model: elektromagnet se sponkami nebo elektrický zvonek"></canvas>
+      <svg id="vodice" aria-hidden="true"></svg>
+      <div id="nahrada"></div>
+      <div class="stitek proud" data-v="model" data-kotva="zavity" data-dx="8" data-dy="-3">cívka</div>
+      <div class="stitek" data-v="model" data-kotva="jadro" data-dx="9" data-dy="-1.5" data-kdy="jadro">jádro</div>
+      <div class="stitek" data-v="model" data-kotva="baterie" data-dx="0" data-dy="4.2">baterie</div>
+      <div class="stitek" data-v="model" data-kotva="vypinac" data-dx="0" data-dy="4.2">vypínač</div>
+      <div class="stitek" data-v="model" data-kotva="sponky" data-dx="-9" data-dy="-1.5" data-kdy="stoji">sponky</div>
+      <div class="stitek pol jih" data-v="model" data-kotva="polS" data-kdy="poly">S</div>
+      <div class="stitek pol sever" data-v="model" data-kotva="polN" data-kdy="poly">N</div>
+      <div class="stitek" data-v="ocel" data-kotva="mekka">měkká ocel</div>
+      <div class="stitek" data-v="ocel" data-kotva="tvrda">tvrdá ocel</div>
+      <div class="stitek" data-v="zvonek" data-kotva="bat" data-dx="0" data-dy="3.6" data-kdy="d1">zdroj</div>
+      <div class="stitek" data-v="zvonek" data-kotva="tlac" data-dx="0" data-dy="-3.6" data-kdy="d1">tlačítko</div>
+      <div class="stitek proud" data-v="zvonek" data-kotva="elmag" data-dx="11" data-dy="-3.6" data-kdy="d2">elektromagnet</div>
+      <div class="stitek" data-v="zvonek" data-kotva="kotva" data-dx="-9" data-dy="-1" data-kdy="d3">kotva</div>
+      <div class="stitek" data-v="zvonek" data-kotva="pruzina" data-dx="-9" data-dy="1.5" data-kdy="d3">pružina</div>
+      <div class="stitek" data-v="zvonek" data-kotva="kladivko" data-dx="-8" data-dy="-2" data-kdy="d4">kladívko</div>
+      <div class="stitek" data-v="zvonek" data-kotva="zvon" data-dx="8" data-dy="-4" data-kdy="d4">zvon</div>
+      <div class="stitek" data-v="zvonek" data-kotva="srouB" data-dx="-6.6" data-dy="-6" data-kdy="d5">přerušovač</div>
+      <div class="stitek" data-v="deje" data-kotva="mezera" data-dx="-9" data-dy="-7" data-kdy="mezera">tady se obvod přerušil</div>
+      <div class="stitek" data-v="pokus" data-kotva="bat" data-dx="0" data-dy="3.6" data-kdy="privody">prohozené přívody</div>
+      <div class="stitek" data-v="pokus" data-kotva="jadroZ" data-dx="4" data-dy="-6.4" data-kdy="tvrde">jádro z&nbsp;tvrdé oceli</div>
+      <div class="stitek" data-v="pokus" data-kotva="most" data-dx="-2" data-dy="7" data-kdy="most">drát navíc</div>
+      <div class="stitek" data-v="pokus" data-kotva="kotva" data-dx="-10" data-dy="0" data-kdy="mosaz">mosazná kotva</div>
+    </div>
+    <div class="lista">
+      <button type="button" id="popisky" aria-pressed="true">Popisky</button>
+      <button type="button" id="narovnat">Narovnat</button>
+      <p class="pozn">Fialové šipky: dohodnutý směr proudu od + k&nbsp;−.</p>
+    </div>
+  </div>
+</div>
+<script src="hodina.js?v=20261227i"></script>
+</body>
+</html>

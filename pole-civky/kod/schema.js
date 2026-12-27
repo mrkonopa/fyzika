@@ -22,7 +22,7 @@ export const OTAZKA = `<svg class="schema" viewBox="0 0 1240 470" role="img" ari
 
 // Cívka s baterií ze strany. vinuti = +1: zleva doprava jde drát v předních závitech dolů, −1: nahoru. plus = −1 kladný pól vlevo, +1 vpravo.
 export const severVpravo = ({ vinuti, plus }) => vinuti * -plus > 0;
-export function civka({ vinuti = 1, plus = -1, zdroj = true, sipky = false, poly = '', znacky = true, magnetka = null, popis = 'Cívka připojená k baterii' } = {}) {
+export function civka({ vinuti = 1, plus = -1, zdroj = true, sipky = false, poly = '', znacky = true, magnetka = null, jadro = false, popis = 'Cívka připojená k baterii' } = {}) {
   const n = 7, x0 = 132, p = 48, H = 84, D = 216, dolu = vinuti > 0, proud = -plus; // proud +1 teče cívkou zleva doprava
   let vzadu = '', vpredu = '', hroty = '';
   for (let i = 0; i < n; i++) {
@@ -33,7 +33,7 @@ export function civka({ vinuti = 1, plus = -1, zdroj = true, sipky = false, poly
   const konec = x0 + n * p, N = severVpravo({ vinuti, plus }), s = 300 + plus * 16, m = 300 - plus * 16;
   const pol = (x, jeN) => (poly === '?' ? text(x, 170, '?', { c: 'polus' }) : poly === 'NS' || (poly === 'N' && jeN) ? text(x, 170, jeN ? 'N' : 'S', { b: `var(--${jeN ? 'sever' : 'jih'})`, c: 'polus' }) : '');
   return `<svg class="schema civka" viewBox="${zdroj ? 30 : 96} 66 ${magnetka !== null ? 690 : zdroj ? 540 : 408} ${zdroj ? 336 : 290}" role="img" aria-label="${popis}">
-    <path d="${vzadu}" stroke="${med}" stroke-width="7" stroke-linecap="round" opacity=".38" fill="none"/><rect x="108" y="96" width="384" height="108" rx="6" fill="#dfe9f3" fill-opacity=".72" stroke="#8fa3b8" stroke-width="3"/>
+    <path d="${vzadu}" stroke="${med}" stroke-width="7" stroke-linecap="round" opacity=".38" fill="none"/>${jadro ? '<rect class="jadro" x="100" y="100" width="400" height="100" rx="4" fill="#8b97a3"/>' : '<rect x="108" y="96" width="384" height="108" rx="6" fill="#dfe9f3" fill-opacity=".72" stroke="#8fa3b8" stroke-width="3"/>'}
     <path d="${vpredu}" stroke="${med}" stroke-width="10" stroke-linecap="round" fill="none"/>
     <path d="M${x0} ${D}V350${zdroj ? 'H284' : ''}M${konec} ${D}V350${zdroj ? 'H316' : ''}" stroke="${med}" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
     ${zdroj === 'neznamy' ? `<rect x="262" y="312" width="76" height="76" rx="8" fill="#fff" stroke="${ink}" stroke-width="5"/>${text(300, 366, '?', { c: 'polus' })}` : zdroj ? `<path d="M${s} 306V394" stroke="${ink}" stroke-width="6"/><path d="M${m} 326V374" stroke="${ink}" stroke-width="15"/>${znacky ? text(s + plus * 26, 322, '+', { c: 'vznak' }) + text(m - plus * 28, 322, '−', { c: 'vznak' }) : ''}` : ''}
