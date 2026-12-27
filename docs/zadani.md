@@ -18,26 +18,26 @@ Vojtovy odpovědi z 27. 12. 2026:
 - **Co je jeho v listech 8 a 9:** texty otázek, schéma v otázce 2 a všech 12 příkladů. 3D kresba a fotky v listu 8 jeho nejsou, na web nesmějí.
 - **Vzhled:** světlá učebnice (návrh A). Společné styly jsou ve `spolecne/hodina.css`.
 
-## Návrh stavby jedné hodiny (není schválený)
+## Stavba jedné hodiny (Vojta schválil 27. 12. 2026 na hodině `transformator/`)
 1. **Otázka na začátek** z běžného života, o které se dá mluvit.
 2. **3D model:** otáčení, přiblížení, popisky zapnout a vypnout, rozebrat na části.
-3. **Animace s posuvníkem:** učitel mění veličinu a třída vidí, co to udělá, vedle běží graf a skutečná čísla.
-4. **Krátké video** tam, kde pohyb v čase vysvětlí víc než model.
-5. **Vysvětlení a zápis do sešitu,** krátký text, který jde opsat.
-6. **Pracovní list:** otázky z listu a odpovědi, které učitel odkrývá po jedné.
-7. **Příklady** s náhodnými čísly a nápovědou ve třech krocích (nasměrování → vzorec → výsledek), kde se v hodině počítá.
+3. **Jak to funguje:** animace s odkrývaným výkladem a pokusem „co když“ (u transformátoru baterie místo střídavého zdroje).
+4. **Posuvníky:** učitel mění veličinu a třída vidí, co to udělá, vedle běží graf a skutečná čísla.
+5. **Souvislosti a využití:** obrazovky podle tématu (u transformátoru ztráty a cesta elektřiny).
+6. **Zápis do sešitu,** krátký text, který jde opsat.
+7. **Pracovní list:** otázky z listu a odpovědi, které učitel odkrývá po jedné.
+8. **Příklady** z listu i náhodné, s nápovědou ve třech krocích (co čekáme → vzorec → výpočet), kde se v hodině počítá.
 
-Ovládání jako u prezentace: šipky nebo klepnutí, velké písmo, nic se nespustí samo.
+Ovládání jako u prezentace: šipky, dálkový ovladač nebo klepnutí, velké písmo, nic se nespustí samo. Video jen tam, kde pohyb v čase vysvětlí víc než model.
 
 ## Na co se ještě zeptat
 1. **Co z ostatních listů je jeho vlastní** a co je z učebnic nebo od žáků. U listů 8 a 9 je to vyřešené.
-2. **Stavba hodiny:** sedí pořadí částí v `transformator/`, nechybí tam nebo nepřebývá něco?
-3. **Video:** ukázková hodina zatím žádné nemá. Má tam být, a co má ukázat, co neukáže model?
-4. **Složka `navrhy/`:** smazat?
+2. **Video:** ukázková hodina zatím žádné nemá. Má tam být, a co má ukázat, co neukáže model?
+3. **Složka `navrhy/`:** smazat?
 
 ## Postup
 1. ✅ Přečíst listy 8 a 9 i s obrázky, položit otázky.
-2. 🟡 (hodina `transformator/` stojí bez videa, čeká na verdikt) Jedna ukázková hodina od začátku do konce, snímky z projektoru i iPadu, Vojtův verdikt.
+2. 🟡 (stavba schválená, zbývá zkouška na skutečném projektoru a iPadu) Jedna ukázková hodina od začátku do konce, snímky z projektoru i iPadu, Vojtův verdikt.
 3. Podle verdiktu ustálit stavbu hodiny a sdílené části (přehrávač modelů, posuvníky, písmo, testy).
 4. Další hodiny po oblastech, vždy se schválením.
 5. Rozcestník hodin a odkaz ze stránky projektů na hlavním webu (jiný repozitář, jen na Vojtův pokyn).
