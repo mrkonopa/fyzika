@@ -3,7 +3,6 @@ export const CIVKA = { delka: 2.6, polomer: 0.95 }, MAGNET = { delka: 2.4 };
 export const VENKU = -4, UVNITR = 0; // poloha středu magnetu, střed cívky je v nule
 export const POMALU = 3; // za kolik sekund se magnet pomalu zasune
 export const VYCHOZI = { zavity: 200, sila: 1, rychlost: 2 };
-export const DORAZ = 10; // konec stupnice
 
 // Jaká část pole magnetu prochází průměrným závitem cívky (0 až 1), když je střed magnetu v místě x.
 // Tenký magnet s póly na koncích: závitem ve vzdálenosti z od středu magnetu prochází

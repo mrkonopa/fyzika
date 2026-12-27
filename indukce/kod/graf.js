@@ -1,5 +1,5 @@
 // Záznam posledních osmi sekund: nahoře magnetické pole v cívce, dole proud, který ukazuje ručička.
-import { DORAZ } from './vypocet.js';
+import { DORAZ } from '../../spolecne/kod/ampermetr.js';
 export const OKNO = 8;
 const css = getComputedStyle(document.documentElement);
 const barva = (n) => css.getPropertyValue(n).trim();

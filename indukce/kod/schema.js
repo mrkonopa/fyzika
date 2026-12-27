@@ -1,5 +1,6 @@
 // Plošná kresba pokusu: magnet, cívka a ampérmetr. Poloha magnetu a výchylka jsou ze stejného výpočtu jako 3D model.
-import { CIVKA, MAGNET, DORAZ } from './vypocet.js';
+import { DORAZ } from '../../spolecne/kod/ampermetr.js';
+import { CIVKA, MAGNET } from './vypocet.js';
 const ink = 'var(--inkoust)', M = 200 / CIVKA.delka, CX = 430, CY = 92;
 
 // popisky: { magnet, civka, pristroj }; pohyb: +1 šipka doprava, −1 doleva; otazka: magnet je zakrytý otazníkem, dokud se neodkryje

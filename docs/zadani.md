@@ -18,7 +18,7 @@ Vojtovy odpovědi z 27. 12. 2026:
 - **Co je jeho v listech 8 a 9:** texty otázek, schéma v otázce 2 a všech 12 příkladů. 3D kresba a fotky v listu 8 jeho nejsou, na web nesmějí.
 - **Video v hodině Transformátor:** žádné, pohyb ukazuje animace.
 - **Další hodina:** 5 Elektromagnetická indukce.
-- **Rozcestník** (`index.html`): obsah učebnice, hodiny 1–19 podle osnovy, hotové jsou odkazy. Z hodiny se do něj vrací přes tlačítko s číslem obrazovky, dole „Všechny hodiny“.
+- **Rozcestník** (`index.html`): obsah učebnice, hodiny 1–19 podle osnovy, hotové jsou odkazy. Z každé obrazovky hodiny se do něj vrací klepnutím na „Témata“ pod číslem hodiny vlevo nahoře.
 - **Vzhled:** světlá učebnice (návrh A). Společné styly jsou ve `spolecne/hodina.css`.
 
 ## Stavba jedné hodiny (Vojta schválil 27. 12. 2026 na hodině `transformator/`)
@@ -34,7 +34,7 @@ Vojtovy odpovědi z 27. 12. 2026:
 Ovládání jako u prezentace: šipky, dálkový ovladač nebo klepnutí, velké písmo, nic se nespustí samo. Video jen tam, kde pohyb v čase vysvětlí víc než model.
 
 ## Na co se ještě zeptat
-1. **Které otázky v dalších listech jsou z NEZkreslené vědy.** Vojta 27. 12. 2026: většina textů je jeho, některé jsou z NEZkreslené vědy a jdou prý použít. Web Akademie věd ale píše jen „část obsahu“ pod licencí Creative Commons a neříká která, proto to ověřovat u každého listu zvlášť. V listu 5 se žádná shoda s jejich metodickými listy k elektřině nenašla.
+1. **Které otázky v dalších listech jsou z NEZkreslené vědy.** Vojta 27. 12. 2026: většina textů je jeho, některé jsou z NEZkreslené vědy a jdou prý použít. Web Akademie věd ale píše jen „část obsahu“ pod licencí Creative Commons a neříká která, proto to ověřovat u každého listu zvlášť. V listech 5 a 6 se žádná shoda s jejich metodickými listy k elektřině nenašla.
 
 ## Postup
 1. ✅ Přečíst listy 8 a 9 i s obrázky, položit otázky.

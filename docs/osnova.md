@@ -1,6 +1,6 @@
 # Osnova 9. třídy podle Vojtových listů
 
-Zdroj: školní Disk, složka Classroomu „Fyzika 9.A 26/27“, projité 27. 12. 2026. Texty všech listů 1–19 jsou přečtené, obrázky zatím jen v listech 5, 8 a 9 (list 9 žádné nemá). Sloupec „Nápad“ je návrh, ne zadání. Stav: ⬜ nezačato, 🟡 rozdělané, ✅ schválené.
+Zdroj: školní Disk, složka Classroomu „Fyzika 9.A 26/27“, projité 27. 12. 2026. Texty všech listů 1–19 jsou přečtené, obrázky zatím jen v listech 5, 6, 8 a 9 (list 9 žádné nemá). Sloupec „Nápad“ je návrh, ne zadání. Stav: ⬜ nezačato, 🟡 rozdělané, ✅ schválené.
 
 ## Elektromagnetismus
 | č. | Hodina | Co list probírá | Nápad na model nebo animaci | Stav |
@@ -10,7 +10,7 @@ Zdroj: školní Disk, složka Classroomu „Fyzika 9.A 26/27“, projité 27. 12
 | 3 | Opakování elektřiny | napětí, proud, odpor, měření, obvod, práce a výkon, dva příklady | obvod s ampérmetrem a voltmetrem, který jde zapojit dobře i špatně | ⬜ |
 | 4 | Elektromotor | proč se cívka otáčí, stator, rotor, komutátor, využití, rekuperace | motor v řezu, zpomalený chod, co se stane bez komutátoru | ⬜ |
 | 5 | Elektromagnetická indukce | magnet a cívka, indukovaný proud, jak ho zvětšit, pokus, využití | magnet tažený prstem, ručička měřidla reaguje na rychlost, směr a počet závitů | 🟡 |
-| 6 | Střídavý proud | vznik, perioda, frekvence, rozdíl proti stejnosměrnému | otáčející se cívka v magnetickém poli a vedle ní graf, který se kreslí současně | ⬜ |
+| 6 | Střídavý proud | vznik, perioda, frekvence, rozdíl proti stejnosměrnému | otáčející se cívka v magnetickém poli a vedle ní graf, který se kreslí současně | 🟡 |
 | 7 | Měření střídavého proudu | efektivní a maximální hodnota, čtení z grafu, 230 V v síti, osm otázek | osciloskop s posuvníkem napětí a frekvence | ⬜ |
 | 8 | Transformátor | popis, značky, transformační poměr, ztráty, kde ho najdeme | jádro se dvěma cívkami, posuvníky závitů, výstupní napětí, zahřívání jádra | 🟡 |
 | 9 | Transformátor, příklady | dvanáct příkladů na závity, napětí a poměr | příklady s nápovědou ve třech krocích, kontrola na modelu z hodiny 8 | 🟡 |
@@ -47,6 +47,7 @@ Velká část jsou **práce žáků** (prezentace a pracovní listy ke svým té
 - ~~**8 a 9:** definice transformačního poměru.~~ Podle řešení *p* = U₂ : U₁ = N₂ : N₁, *p* > 1 napětí zvyšuje, *p* < 1 snižuje.
 - ~~**9, příklad 11.**~~ V řešení je zaokrouhlený na 333 závitů. Všech 12 výsledků přepočítáno, sedí.
 - **9:** příklady 4, 5, 6, 8 a 9 počítají s 220 V, příklady 2 a 3 s 230 V. Návrh: nechat, jinak by výsledky nevycházely celé.
+- **6:** u obrázku je maximum 320 V, přesně vychází 230 · √2 ≐ 325 V. Hodina 6 ho neuvádí, rozhodnout u hodiny 7.
 - **12:** list o plynech má v nadpisu číslo 11.
 - **7:** v listu zůstal dvakrát předvyplněný text z Wordu („Přitáhněte pozornost čtenářů…“).
 - **15:** otázka spojuje Rutherforda s rokem 1899. Jádro atomu ale popsal až v květnu 1911 (ověřeno u American Physical Society). Rok 1899 patří nejspíš k rozlišení záření alfa a beta, to je potřeba ještě ověřit. Na co se list ptá?

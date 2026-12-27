@@ -4,7 +4,7 @@
   "author": "Vojtěch Konopa",
   "type": "module",
   "scripts": {
-    "test": "node tests/rozcestnik.cjs && node tests/transformator.cjs && node tests/indukce.cjs",
+    "test": "node tests/rozcestnik.cjs && node tests/transformator.cjs && node tests/indukce.cjs && node tests/stridavy-proud.cjs",
     "sestav": "node sestav.cjs"
   },
   "devDependencies": {
