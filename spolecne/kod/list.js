@@ -26,6 +26,7 @@ export function pracovniList(koren, OTAZKY) {
 
 // pevná mezera za jednopísmennými slovy, aby nezůstala na konci řádku (dvakrát kvůli „a v cívce“)
 const mezery = (t) => t.replace(/(^|[\s>(])([aiouksvz]) (?=[^\s=])/gi, '$1$2\u00a0');
-export const pevne = (t) => mezery(mezery(t));
+const jednotky = (t) => t.replace(/(\d) (?=(?:[mk]?[VAWsg]|k?Hz|Ω|%)(?![A-Za-zÀ-ž]))/g, '$1\u00a0'); // a mezi číslem a jednotkou
+export const pevne = (t) => jednotky(mezery(mezery(t)));
 // otázky { o, a, vzdy }: znění, odpověď a co je vidět ještě před odkrytím
 export const otazky = (seznam) => seznam.map((q) => ({ ...q, o: pevne(q.o), a: q.a.startsWith('<svg') ? q.a : pevne(q.a) }));

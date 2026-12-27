@@ -34,7 +34,8 @@ const zmer = () => {
     while (w.nextNode()) {
       const n = w.currentNode, e = n.parentElement;
       if (!n.data.trim() || !videt(e)) continue;
-      const osamele = !e.closest('header, svg') && n.data.match(/(?:^|[\s(])([aiouksvz]) (?=\p{L})[^.]{0,15}/iu); if (osamele) vady.push(`chybí pevná mezera: „${osamele[0].trim()}“`);
+      const osamele = !e.closest('header, svg') && n.data.match(/(?:^|(?<!\d)[\s(])([aiouksvz]) (?=\p{L})[^.]{0,15}/iu); if (osamele) vady.push(`chybí pevná mezera: „${osamele[0].trim()}“`);
+      const odtrzena = !e.closest('svg') && n.data.match(/\d (?:[mk]?[VAWsg]|k?Hz|Ω|%)(?!\p{L})/u); if (odtrzena) vady.push(`chybí pevná mezera před jednotkou: „${odtrzena[0]}“`);
       const r = document.createRange(); r.selectNodeContents(n);
       const svg = e.closest('svg'), px = parseFloat(getComputedStyle(e).fontSize) * (svg ? Math.hypot(e.closest('text').getScreenCTM().a, e.closest('text').getScreenCTM().b) : 1);
       if (!e.closest('sub') && !/^\d$/.test(n.data)) nejmensi = Math.min(nejmensi, px);
@@ -57,6 +58,9 @@ const zmer = () => {
   for (const e of oblast.querySelectorAll('*')) if (!e.closest('svg') && videt(e)) { const q = e.getBoundingClientRect(); if (q.bottom > m.bottom + 1.5 || q.right > m.right + 1.5 && !e.closest('#scena')) { vady.push(`přetéká z obrazovky: ${e.tagName} ${e.className || e.id}`); break; } }
   return { vady, nejmensi: nejmensi / H, id: oblast.id, tl: document.getElementById('dal-text')?.textContent, konec: document.getElementById('dal')?.disabled };
 };
+
+// text v grafu nesmí ležet na čáře (měří se body podél všech čar)
+const naCare = () => [...document.querySelectorAll('.cast.je svg.prubeh')].flatMap((s) => { const m = s.getScreenCTM(), body = [...s.querySelectorAll('path')].filter((c) => !c.closest('.kopce, clipPath')).flatMap((c) => { const d = c.getTotalLength(); return Array.from({ length: Math.ceil(d / 3) + 1 }, (_, i) => c.getPointAtLength(i * 3).matrixTransform(m)); }); return [...s.querySelectorAll('text')].filter((x) => { const q = x.getBoundingClientRect(), o = q.height * 0.2; return body.some((b) => b.x > q.left && b.x < q.right && b.y > q.top + o && b.y < q.bottom - o); }).map((x) => x.textContent); });
 
 // Průchod celou hodinou šipkou tam a zpátky. `stavy` pro jednotlivé obrazovky vyvolají zvláštní stavy.
 async function projdi(p, w, h, { casti, stavy = {}, cekat = [] }) {
@@ -98,4 +102,4 @@ function spust({ vypocty, chovani, pruchod }) {
   process.exit(vady.length || !pocet.ok ? 1 : 0);
 })().catch((e) => { console.log(cast, arg || '', 'SPADLO', e.message.slice(0, 400)); process.exit(1); });
 }
-module.exports = { KOREN, over, otevri, zmer, chyby, projdi, sestaveno, spust };
+module.exports = { KOREN, over, otevri, zmer, naCare, chyby, projdi, sestaveno, spust };

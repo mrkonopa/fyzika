@@ -11,3 +11,7 @@
 - **27. 12. 2026, návrat na témata.** Další tlačítko v horní liště vytlačilo celou stránku do strany, protože nejdelší nadpis hodiny 8 už neměl místo. → Po každé změně hlavičky změřit nadpisy všech hodin, ne jen té rozdělané. Návrat je teď ve čtverci s číslem hodiny.
 - **27. 12. 2026, ztracené `id`.** Při té změně zmizelo `id="kap"`, které hodina 8 za běhu přepisuje. Hledání ho neukázalo, protože jsem z něj vynechal soubory `hodina.js`, a tak se jmenuje i zdroj. → Při hledání vynechávat jen sestavené soubory celou cestou.
 - **27. 12. 2026, popisek na křivce.** Popisek osy ležel přes sinusovku a test mlčel, protože porovnával jen texty mezi sebou. → U grafů měřit texty i proti čarám (`getPointAtLength`).
+- **27. 12. 2026, číslo bez jednotky.** „20 Hz“ se na konci řádku rozpadlo na „20“ a „Hz“. Nová kontrola našla totéž i v nadpisech hodin 6 a 8. → Pevnou mezeru hlídá test ve všech hodinách, v odpovědích ji doplní `pevne()`.
+- **27. 12. 2026, model se zapojením.** Přístroje zakrývaly vlastní svorky, takže nebylo vidět, kam dráty vedou. → U zapojení musí být vidět oba konce každého drátu. Test čte obvod z konců drátů, ne z popisu.
+- **27. 12. 2026, sabotáž testů hodiny 7.** Z 24 vad test napoprvé jednu nechytil: šipka periody ležela jinde než čárky, mezi kterými má být. → U značek v grafu měřit všechny jejich části.
+- **27. 12. 2026, příklady ve společné části.** Příklady z hodiny 9 se přestěhovaly do `spolecne/kod/priklady.js`. → Při vytahování kódu vyfotit hodinu před a po a porovnat pixel po pixelu.

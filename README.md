@@ -12,6 +12,7 @@ Web: [mrkonopa.github.io/fyzika](https://mrkonopa.github.io/fyzika/)
 `index.html` je rozcestník se všemi hodinami, hotové jsou odkazy.
 - `indukce/`: Elektromagnetická indukce (list 5)
 - `stridavy-proud/`: Střídavý proud (list 6)
+- `mereni-proudu/`: Měření střídavého proudu (list 7)
 - `transformator/`: Transformátor (listy 8 a 9)
 
 ## Práce s projektem
