@@ -7,3 +7,6 @@ podklady/
 *.odp
 *.xlsx
 *.pdf
+
+# Sestavený balíček návrhů, vznikne znovu příkazem v navrhy/README.md
+navrhy/**/*.balik.js

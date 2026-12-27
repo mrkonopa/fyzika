@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Návrh B: tmavá laboratoř – Transformátor</title>
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="spolecne.css">
+<style>
+:root {
+  --text: #f1f6f7; --tlum: #b4c7ce; --prim: #ffc53a; --sek: #5cd3ff; --fokus: #fff;
+  --draha: #35505c; --knoflik: #13242c; --zlomek: #f1f6f7;
+  --g-sit: #26414c; --g-osa: #8fa9b3; --g-text: #d5e2e6; --g-pozadi: #08151b;
+  --m-jadro: #8d9aa3; --m-izolace: #2b363c; --m-kostra: #3a4a52; --m-zem: #0c1a20; --m-prim: #f2a900; --m-sek: #12a5e0;
+  --m-pole: #ffffff; --m-pole-zar: .55; --m-stin: .45; --m-expozice: 1.05; --m-okoli: .42; --m-okraj-x: 4.2; --m-okraj-y: 1.02; --m-stred: .34;
+}
+body { background: #0c1a20; color: var(--text); display: grid; grid-template: minmax(0, 1fr) max(20.8rem, 240px) / minmax(0, 1fr); }
+.scena { background: radial-gradient(60% 75% at 50% 50%, #2a4a57 0, #16303a 55%, #0c1a20 100%); }
+header { position: absolute; left: 3rem; top: 1.7rem; pointer-events: none; }
+header p { font-size: 1.6rem; font-weight: 500; color: var(--tlum); line-height: 1.2; }
+h1 { font-size: 2.7rem; font-weight: 600; line-height: 1.2; }
+.lista { position: absolute; right: 3rem; top: 1.7rem; display: flex; gap: .8rem; }
+.lista button { background: #28434f; color: var(--text); } .lista button:hover { background: #345564; }
+.lista #spust { background: var(--text); color: #0c1a20; }
+.stitek { font-weight: 500; font-size: 1.5rem; background: #0c1a20; padding: .15rem .7rem; border-radius: .4rem; }
+#vodice path { stroke: #d5e2e6; stroke-width: .12rem; fill: none; } #vodice circle { fill: #fff; stroke: #0c1a20; stroke-width: .1rem; }
+.mer { position: absolute; top: 37%; transform: translateY(-50%); width: 25rem; } .r-U2 { font-size: .6em; } .mer.l { left: 3rem; } .mer.r { right: 3rem; text-align: right; }
+.mer p { font-size: 1.6rem; color: var(--text); } .mer .hod { font-size: 5.3rem; font-weight: 600; line-height: 1.1; letter-spacing: -.02em; }
+.pozn { position: absolute; left: 3rem; bottom: 1rem; font-size: 1.3rem; color: var(--tlum); }
+.pult { display: grid; grid-template-columns: 29rem minmax(0, 1fr) 35rem; background: #13242c; border-top: .14rem solid #35505c; min-height: 0; }
+.pult > * { padding: 1rem 2rem 1rem; min-width: 0; min-height: 0; } .pult > * + * { border-left: .14rem solid #35505c; }
+.pult > :first-child { padding-left: 3rem; display: flex; flex-direction: column; justify-content: space-between; }
+.posuv input { height: max(2.7rem, 44px); } .posuv output { font-weight: 600; font-size: 1.9rem; }
+.stred { display: flex; flex-direction: column; justify-content: space-evenly; }
+.vzorec { flex: none; padding-bottom: .25rem; font-size: 1.8rem; font-weight: 400; } .vzorec .vysl { font-size: 2.8rem; font-weight: 600; }
+#veta { font-size: 1.65rem; line-height: 1.32; min-height: 4.4rem; } .pravidlo { font-size: 1.45rem; color: var(--tlum); }
+.osc { display: grid; grid-template-rows: minmax(0, 1fr) auto; background: #08151b; } .pult .osc { padding: .6rem 1.4rem .8rem .6rem; } .osc p { font-size: 1.3rem; line-height: 1.25; color: var(--tlum); padding-left: 1.2rem; }
+</style>
+</head>
+<body>
+<main class="scena" id="scena">
+  <canvas id="model" tabindex="0" role="img" aria-label="Otáčivý model transformátoru: jádro, vlevo primární cívka, vpravo sekundární cívka"></canvas>
+  <svg id="vodice" aria-hidden="true"></svg>
+  <p class="nahrada">3D model se na tomhle zařízení nespustil. Posuvníky a graf fungují dál.</p>
+  <header><p>8 Transformátor</p><h1>Co udělá počet závitů s napětím?</h1></header>
+  <div class="lista">
+    <button id="spust" aria-pressed="false"><svg class="ik-hraj" viewBox="0 0 10 10"><path d="M1.5 0v10L10 5z"/></svg><svg class="ik-stuj" viewBox="0 0 10 10"><path d="M1 0h3v10H1zM6 0h3v10H6z"/></svg><span id="spust-text">Spustit</span></button>
+    <button id="popisky" aria-pressed="true">Popisky</button>
+    <button id="zpet">Narovnat</button>
+  </div>
+  <div class="stitek prim" data-kotva="primarni" data-dx="-18.4" data-dy="0">primární cívka <span class="v">N<sub>1</sub></span></div>
+  <div class="stitek sek" data-kotva="sekundarni" data-dx="17.4" data-dy="0">sekundární cívka <span class="v">N<sub>2</sub></span></div>
+  <div class="stitek" data-kotva="jadro" data-dx="8.2" data-dy="0">jádro z plechů</div>
+  <div class="stitek" data-kotva="pole" data-dx="0" data-dy="3.3">směr magnetického pole</div>
+  <div class="mer l prim"><p>vstup <span class="v prim">U<sub>1</sub></span></p><div class="hod cis"><span class="h-U1"></span>&nbsp;V</div></div>
+  <div class="mer r sek"><p>výstup <span class="v sek">U<sub>2</sub></span></p><div class="hod cis"><span class="r-U2"></span><span class="h-U2"></span>&nbsp;V</div></div>
+  <p class="pozn">1 závit v modelu je 100 skutečných.<br>Barvy cívek jsou jen pro rozlišení.</p>
+</main>
+<div class="pult">
+  <div>
+    <div class="posuv" style="--b:var(--prim)"><label for="N1">Primární závity <span class="v prim">N<sub>1</sub></span></label><output for="N1" class="cis prim h-N1"></output><input type="range" id="N1" min="100" max="1200" step="100"></div>
+    <div class="posuv" style="--b:var(--sek)"><label for="N2">Sekundární závity <span class="v sek">N<sub>2</sub></span></label><output for="N2" class="cis sek h-N2"></output><input type="range" id="N2" min="100" max="1200" step="100"></div>
+    <div class="posuv" style="--b:var(--prim)"><label for="U1">Vstupní napětí <span class="v prim">U<sub>1</sub></span></label><output for="U1" class="cis prim"><span class="h-U1"></span>&nbsp;V</output><input type="range" id="U1" min="10" max="230" step="10"></div>
+  </div>
+  <div class="stred">
+    <div class="vzorec"><span class="v">p</span>=<span class="zl"><span class="v sek">U<sub>2</sub></span><span class="v prim">U<sub>1</sub></span></span>=<span class="zl"><span class="v sek">N<sub>2</sub></span><span class="v prim">N<sub>1</sub></span></span>=<span class="zl cis"><span class="sek h-N2"></span><span class="prim h-N1"></span></span><span class="r-p"></span><span class="vysl cis h-p"></span></div>
+    <p id="veta" aria-live="polite"></p>
+    <div class="pravidlo"><p>Kolikrát víc závitů, tolikrát větší napětí.</p><p>Při <span class="v">p</span>&nbsp;&gt;&nbsp;1 se zvyšuje, při <span class="v">p</span>&nbsp;&lt;&nbsp;1 snižuje.</p></div>
+  </div>
+  <section class="osc"><canvas id="graf" role="img" aria-label="Graf střídavého napětí na obou cívkách"></canvas>
+    <p>Zpomaleno. Vrchol je 1,41&nbsp;×&nbsp;údaj voltmetru.</p></section>
+</div>
+<script src="stranka.balik.js"></script>
+</body>
+</html>
