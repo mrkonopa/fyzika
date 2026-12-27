@@ -40,5 +40,6 @@ Ovládání jako u prezentace: šipky, dálkový ovladač nebo klepnutí, velké
 1. ✅ Přečíst listy 8 a 9 i s obrázky, položit otázky.
 2. 🟡 (stavba schválená, zbývá zkouška na skutečném projektoru a iPadu) Jedna ukázková hodina od začátku do konce, snímky z projektoru i iPadu, Vojtův verdikt.
 3. Podle verdiktu ustálit stavbu hodiny a sdílené části (přehrávač modelů, posuvníky, písmo, testy).
-4. Další hodiny po oblastech, vždy se schválením.
-5. Rozcestník hodin a odkaz ze stránky projektů na hlavním webu (jiný repozitář, jen na Vojtův pokyn).
+4. Další hodiny, vždy se schválením. Vojta 27. 12. 2026: nejdřív postupně dodělat všechny, teprve potom řekne, co kam přidat.
+5. Doplňky po dodělání všech hodin, kam a co určí Vojta. Zatím zmínil animované 3D modely, které se rozloží na díly: jaderný reaktor (hodina 18) a transformátor (hodina 8). Modely proto skládat z pojmenovaných dílů, ať jdou rozložit i zpětně.
+6. ✅ Rozcestník hodin. Zbývá odkaz ze stránky projektů na hlavním webu (jiný repozitář, jen na Vojtův pokyn).
