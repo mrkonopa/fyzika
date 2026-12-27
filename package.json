@@ -4,8 +4,11 @@
   "author": "Vojtěch Konopa",
   "type": "module",
   "scripts": {
-    "test": "node tests/transformator.cjs",
-    "sestav": "esbuild transformator/kod/hodina.js --bundle --minify --format=iife --target=safari15 --legal-comments=eof --outfile=transformator/hodina.js"
+    "test": "node tests/transformator.cjs && node tests/indukce.cjs",
+    "sestav": "node sestav.cjs"
   },
-  "devDependencies": { "esbuild": "0.28.2", "three": "0.187.0" }
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "three": "0.187.0"
+  }
 }

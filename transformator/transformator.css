@@ -3,21 +3,14 @@
 #obr-otazka { width: 86rem; min-height: 0; } .trafo.odkryto + .otaz { visibility: hidden; }
 #otazka .slova { width: 86rem; font-size: 2.3rem; font-weight: 500; line-height: 1.35; } #otazka .slova p + p { margin-top: .6rem; } #otazka .slova .pozn { font-size: 1.5rem; font-weight: 400; }
 
-/* 2 model */
-.dily { list-style: none; padding: 0; display: grid; gap: 1.6rem; font-size: 1.75rem; } .dily h2 { font-size: 1.9rem; font-weight: 700; line-height: 1.25; }
-#model .bok { justify-content: space-between; }
-
 /* 3 princip */
 #princip.je, #napeti.je { grid-template-rows: minmax(0, 1fr) 15.6rem; } #princip .bok, #napeti .bok { grid-area: 1 / 2 / 3 / 3; }
-.zdroj { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; margin-bottom: 1.6rem; } .zdroj p { grid-column: 1 / -1; font-weight: 600; } .zdroj button { padding: 0 .6rem; }
-.zdroj button[aria-pressed=true] { background: var(--inkoust); color: #fff; }
-.retez { padding: 0; list-style: none; counter-reset: k; display: grid; gap: 1.25rem; font-size: 1.75rem; line-height: 1.35; } .retez li { counter-increment: k; display: grid; grid-template-columns: 3rem 1fr; } .retez li::before { content: counter(k); font-weight: 700; }
 .kdyz-ss { font-size: 1.75rem; } .kdyz-ss p + p { margin-top: 1rem; } .kdyz-ss strong { font-size: 2.1rem; }
 
 /* 4 napětí */
 #napeti .bok { justify-content: space-between; }
 #napeti .vzorec { font-size: 2rem; font-weight: 500; justify-content: space-between; border-block: .14rem solid var(--g-sit); padding: 1rem .2rem; } #napeti .vysl { font-size: 2.7rem; font-weight: 700; }
-#veta { font-size: 1.75rem; font-weight: 500; line-height: 1.3; min-height: 6.85rem; } .zapis p + p { margin-top: .35rem; }
+#veta { font-size: 1.75rem; font-weight: 500; line-height: 1.3; min-height: 6.85rem; }
 
 /* 5 jádro */
 #jadro.je { grid-template-columns: 34rem 10rem minmax(0, 1fr); column-gap: 3rem; grid-template-rows: minmax(0, 1fr) auto; row-gap: 1rem; }
@@ -29,20 +22,6 @@
 /* 6 cesta */
 #cesta.je { grid-template-rows: minmax(0, 1fr) auto; row-gap: 1rem; } #obr-cesta { min-height: 0; }
 #cesta .slova { font-size: 2rem; } #cesta .slova b { font-weight: 700; } #cesta .slova p + p { margin-top: .5rem; }
-
-/* 7 zápis */
-#zapis.je { grid-template-columns: 36rem minmax(0, 1fr); column-gap: 4rem; align-items: center; }
-#zapis .zapis { font-size: 2.15rem; line-height: 1.4; padding: 2rem 2.6rem; display: grid; gap: 1.25rem; } #zapis .zapis p { margin: 0; } #zapis .vzorec { font-size: 2.6rem; font-weight: 600; }
-#obr-zapis { height: 24rem; }
-
-/* 8 pracovní list */
-#list.je { grid-template-columns: 35rem minmax(0, 1fr); column-gap: 3rem; }
-.otazky { display: flex; flex-direction: column; gap: .6rem; } .otazky button { flex: 1; white-space: normal; text-align: left; justify-content: flex-start; font-size: 1.5rem; font-weight: 500; line-height: 1.25; gap: 1.2rem; padding: .3rem 1.2rem; }
-.otazky button > :first-child { font-weight: 700; font-size: 2rem; width: 1.6rem; flex: none; } .otazky [aria-current], .otazky [aria-current]:hover { background: var(--inkoust); color: #fff; } .otazky .hotova:not([aria-current]) { background: var(--zluta); }
-.odpoved { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; justify-items: start; row-gap: 1.8rem; min-height: 0; } .odpoved h2 { font-size: 2.5rem; font-weight: 700; line-height: 1.25; }
-.odpoved .text { font-size: 2.3rem; line-height: 1.4; width: 100%; min-height: 0; } .odpoved .text p + p { margin-top: 1.3rem; } .odpoved ul { padding-left: 2.4rem; display: grid; gap: 1rem; } .odpoved .schema { height: 27rem; }
-.znacky { display: grid; grid-template-columns: 6rem 1fr; gap: 1.4rem 1rem; } .znacky dt { grid-column: 1; font-weight: 700; font-size: 1.15em; } .znacky dd { grid-column: 2; }
-.obri { font-size: 4.6rem; font-weight: 600; gap: 2rem; padding-top: 2rem; }
 
 /* 9 příklady */
 #priklady.je { grid-template: auto minmax(0, 1fr) / 40rem minmax(0, 1fr); column-gap: 3rem; row-gap: 1.4rem; }

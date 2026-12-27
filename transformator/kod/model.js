@@ -1,10 +1,7 @@
 import {
-  WebGLRenderer, Scene, PerspectiveCamera, Group, Mesh, MeshStandardMaterial, ShadowMaterial, PlaneGeometry,
-  Shape, Path, ExtrudeGeometry, ShapeGeometry, TubeGeometry, CylinderGeometry, Curve, CatmullRomCurve3, Vector3,
-  DirectionalLight, HemisphereLight, PMREMGenerator, PCFShadowMap, SRGBColorSpace, ACESFilmicToneMapping,
+  Group, Mesh, MeshStandardMaterial, Shape, Path, ExtrudeGeometry, ShapeGeometry, TubeGeometry, CylinderGeometry, Curve, CatmullRomCurve3, Vector3,
 } from 'three';
-import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
-import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
+import { zalozScenu } from '../../spolecne/kod/scena.js';
 
 export const ZAVITU_NA_DRAT = 100; // jeden závit v modelu = 100 skutečných
 
@@ -59,36 +56,7 @@ class Vinuti extends Curve {
 }
 
 export function vytvorModel(platno, barvy) {
-  const renderer = new WebGLRenderer({ canvas: platno, antialias: true, alpha: true });
-  renderer.outputColorSpace = SRGBColorSpace;
-  renderer.toneMapping = ACESFilmicToneMapping;
-  renderer.toneMappingExposure = barvy.expozice;
-  renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = PCFShadowMap;
-
-  const scena = new Scene();
-  const pmrem = new PMREMGenerator(renderer);
-  scena.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-  scena.environmentIntensity = barvy.okoli;
-  scena.add(new HemisphereLight(0xffffff, barvy.zem, 0.6));
-  const slunce = new DirectionalLight(0xffffff, 2.2);
-  slunce.position.set(-3.5, 7, 6);
-  slunce.castShadow = true;
-  slunce.shadow.mapSize.set(2048, 2048);
-  Object.assign(slunce.shadow.camera, { left: -6, right: 6, top: 5, bottom: -5, near: 1, far: 20 });
-  slunce.shadow.radius = 6; slunce.shadow.bias = -0.0005; slunce.shadow.normalBias = 0.02;
-  scena.add(slunce);
-
-  const kamera = new PerspectiveCamera(28, 1, 0.1, 100);
-  const ovladani = new OrbitControls(kamera, platno);
-  ovladani.enablePan = false;
-  ovladani.minPolarAngle = 0.5; ovladani.maxPolarAngle = 1.62;
-
-  const stin = new Mesh(new PlaneGeometry(40, 40), new ShadowMaterial({ opacity: barvy.stin }));
-  stin.rotation.x = -Math.PI / 2; stin.position.y = -VYSKA / 2 - 0.01; stin.receiveShadow = true;
-  scena.add(stin);
-
-  const pridej = (rodic, geo, mat) => { const m = new Mesh(geo, mat); m.castShadow = m.receiveShadow = true; rodic.add(m); return m; };
+  const zaklad = zalozScenu(platno, barvy, { zem: -VYSKA / 2 - 0.01 }), { scena, kamera, ovladani, pridej } = zaklad;
 
   // Jádro z jednotlivých plechů
   const pulS = NOHA_X + SIRKA / 2, pulV = VYSKA / 2, oknoX = NOHA_X - SIRKA / 2, oknoY = OKNO_V / 2;
@@ -173,7 +141,7 @@ export function vytvorModel(platno, barvy) {
     vstup: new Vector3(-4.4, 0, 0), vystup: new Vector3(4.4, 0, 0),
   };
   const v = new Vector3();
-  let sirka = 1, vyska = 1, rozklad = 0;
+  let rozklad = 0;
   let ram = { x: 1.6, y: 0.5, stred: -0.1 };
   const ZDVIH_CIVEK = 1.5, ZDVIH_PRICKY = 2.5;
   const zdvihKotvy = { primarni: ZDVIH_CIVEK, sekundarni: ZDVIH_CIVEK, primarniUvnitr: ZDVIH_CIVEK, sekundarniUvnitr: ZDVIH_CIVEK, vstup: ZDVIH_CIVEK, vystup: ZDVIH_CIVEK, proudDole: ZDVIH_CIVEK, jadro: ZDVIH_PRICKY, poleNahore: ZDVIH_PRICKY };
@@ -182,11 +150,7 @@ export function vytvorModel(platno, barvy) {
   const vychozi = () => {
     const tan = Math.tan((kamera.fov * Math.PI) / 360), navic = rozklad * ZDVIH_PRICKY / 2;
     const vzd = Math.max((VYSKA / 2 + navic + ram.y) / tan, (4.3 + ram.x) / (tan * kamera.aspect)) + 0.9;
-    const stred = ram.stred + navic;
-    kamera.position.copy(SMER).multiplyScalar(vzd); kamera.position.y += stred;
-    ovladani.target.set(0, stred, 0);
-    ovladani.minDistance = vzd * 0.45; ovladani.maxDistance = vzd * 1.3;
-    ovladani.update();
+    zaklad.pohled(SMER, v.set(0, ram.stred + navic, 0), vzd);
   };
 
   return {
@@ -199,12 +163,7 @@ export function vytvorModel(platno, barvy) {
       for (const c of civky) c.celek.position.y = k * ZDVIH_CIVEK;
       vychozi();
     },
-    velikost(w, h) {
-      sirka = w; vyska = h;
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-      renderer.setSize(w, h, false);
-      kamera.aspect = w / h; kamera.updateProjectionMatrix(); vychozi();
-    },
+    velikost(w, h) { zaklad.velikost(w, h); vychozi(); },
     // Střídavé napětí u1 = sin: magnetizační proud i pole jdou čtvrt periody za ním, proto cos.
     // Proud do dolní svorky (f > 0) vytváří v levé noze pole nahoru, viz pravidlo pravé ruky v testu.
     // Stejnosměrný zdroj: proud i pole stojí na jedné hodnotě.
@@ -218,9 +177,8 @@ export function vytvorModel(platno, barvy) {
       const drat = (strana) => { const g = new Vinuti(3, strana); return Array.from({ length: 400 }, (_, i) => g.getPoint(i / 399).toArray()); };
       return { primarni: drat(-1), sekundarni: drat(1), poleNahore: Math.sign(sipky[0].scale.x), proudDole: Math.sign(proudy[1].scale.x), proudNahore: Math.sign(proudy[0].scale.x) };
     },
-    bod(jmeno) { v.copy(kotvy[jmeno]); v.y += rozklad * (zdvihKotvy[jmeno] || 0); v.project(kamera); return [(v.x * 0.5 + 0.5) * sirka, (-v.y * 0.5 + 0.5) * vyska]; },
-    // o kolik je model natočený proti výchozímu pohledu (v radiánech)
-    natoceni() { return v.copy(kamera.position).sub(ovladani.target).angleTo(SMER); },
-    kresli() { renderer.render(scena, kamera); },
+    bod(jmeno) { v.copy(kotvy[jmeno]); v.y += rozklad * (zdvihKotvy[jmeno] || 0); return zaklad.naPlatne(v); },
+    natoceni: () => zaklad.natoceni(SMER),
+    kresli: zaklad.kresli,
   };
 }

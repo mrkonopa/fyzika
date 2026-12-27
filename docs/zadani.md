@@ -33,7 +33,7 @@ Vojtovy odpovědi z 27. 12. 2026:
 Ovládání jako u prezentace: šipky, dálkový ovladač nebo klepnutí, velké písmo, nic se nespustí samo. Video jen tam, kde pohyb v čase vysvětlí víc než model.
 
 ## Na co se ještě zeptat
-1. **Co z ostatních listů je jeho vlastní** a co je z učebnic nebo od žáků. U listů 8 a 9 je to vyřešené.
+1. **Které otázky v dalších listech jsou z NEZkreslené vědy.** Vojta 27. 12. 2026: většina textů je jeho, některé jsou z NEZkreslené vědy a jdou prý použít. Web Akademie věd ale píše jen „část obsahu“ pod licencí Creative Commons a neříká která, proto to ověřovat u každého listu zvlášť. V listu 5 se žádná shoda s jejich metodickými listy k elektřině nenašla.
 
 ## Postup
 1. ✅ Přečíst listy 8 a 9 i s obrázky, položit otázky.
