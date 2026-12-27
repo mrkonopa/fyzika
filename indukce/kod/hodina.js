@@ -1,8 +1,9 @@
 import { spustHodinu } from '../../spolecne/ovladani.js';
 import { pracovniList, pevne } from '../../spolecne/kod/list.js';
 import { popiskyModelu } from '../../spolecne/kod/popisky.js';
-import { pole, draha, proud, VENKU, UVNITR, POMALU, VYCHOZI, DORAZ } from './vypocet.js';
-import { vytvorModel, UHEL_DILKU } from './model.js';
+import { DORAZ } from '../../spolecne/kod/ampermetr.js';
+import { pole, draha, proud, VENKU, UVNITR, POMALU, VYCHOZI } from './vypocet.js';
+import { vytvorModel } from './model.js';
 import { nakresliZaznam, OKNO } from './graf.js';
 import { pokus } from './schema.js';
 import { VYUZITI } from './ilustrace.js';
@@ -178,4 +179,4 @@ kroky.list.zmena = rizeni.obnov;
 new ResizeObserver(velikost).observe(scena);
 document.fonts.load('700 20px Lexend', 'NSA0ě').then(() => { model?.prekresli(); kresli(); });
 // skoc: pro kontrolu posune běžící pohyb do dané části dráhy
-window.__hodina = { stav, model, skoc: (k) => { if (ukol) { ukol.t = k * ukol.trva; if (ukol.typ === 'posun') x = draha(ukol.od, ukol.do, k); } }, UHEL_DILKU, ted: () => ({ x, uhel, dilky, nejvyssi, cas, jede: !!neco() || dozvuk > 0 }), zaznam: () => zaznam };
+window.__hodina = { stav, model, skoc: (k) => { if (ukol) { ukol.t = k * ukol.trva; if (ukol.typ === 'posun') x = draha(ukol.od, ukol.do, k); } }, ted: () => ({ x, uhel, dilky, nejvyssi, cas, jede: !!neco() || dozvuk > 0 }), zaznam: () => zaznam };

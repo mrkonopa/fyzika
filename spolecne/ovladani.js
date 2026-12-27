@@ -58,7 +58,6 @@ export function spustHodinu({ pri, kroky = {}, zmena = () => {} }) {
     b.addEventListener('click', () => { otevri(false); jdi(i); });
     obsah.querySelector('div').append(b);
   });
-  obsah.querySelector('div').insertAdjacentHTML('beforeend', '<a href="../">Všechny hodiny</a>');
   const otevri = (ano) => { obsah.hidden = !ano; $('kolikata').setAttribute('aria-expanded', ano); if (ano) obsah.querySelector('[aria-current]')?.focus(); };
   $('kolikata').addEventListener('click', () => otevri(obsah.hidden));
   document.addEventListener('pointerdown', (e) => { if (!obsah.hidden && !e.target.closest('#obsah, #kolikata')) otevri(false); });

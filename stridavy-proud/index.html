@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Vojtěch Konopa">
+<title>Střídavý proud – Fyzika 9</title>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../spolecne/hodina.css?v=20261227e">
+<link rel="stylesheet" href="stridavy-proud.css?v=20261227e">
+</head>
+<body>
+<header>
+  <a class="kap" href="../" aria-label="Výběr témat"><b id="kap">6</b><span>Témata</span></a>
+  <div class="nadpisy"><p>Střídavý proud: <span id="nazev-casti"></span></p><h1 id="nadpis"></h1></div>
+  <nav class="listovani" aria-label="Listování hodinou">
+    <button type="button" id="zpet">Zpět</button>
+    <button type="button" id="kolikata" aria-expanded="false" aria-controls="obsah" aria-label="Obsah hodiny"></button>
+    <button type="button" id="dal" class="hlavni"><span id="dal-text"></span><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 0v10L10 5z"/></svg></button>
+    <div id="obsah" hidden><div></div></div>
+  </nav>
+</header>
+<main>
+
+<section class="cast" id="otazka" data-nazev="otázka na začátek" data-nadpis="Co znamená vlnka na štítku?">
+  <div id="obr-otazka"></div>
+  <div class="slova">
+    <p>Na spotřebičích do zásuvky najdeš údaj 230&nbsp;V&nbsp;~&nbsp;50&nbsp;Hz. Kterým směrem teče proud ze zásuvky?</p>
+    <p data-krok="1">Chvíli jedním a&nbsp;chvíli druhým. Vlnka je značka <b>střídavého proudu</b>.</p>
+    <p data-krok="2">Co znamená 50&nbsp;Hz, zjistíš během hodiny.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="model" data-nazev="3D model" data-nadpis="Jak vzniká střídavý proud?">
+  <div class="misto" id="misto-model"></div>
+  <div class="bok">
+    <ul class="dily">
+      <li data-krok="1"><h2>Magnet</h2>Stojí. Mezi póly <b class="sever">N</b> a&nbsp;<b class="jih">S</b>&nbsp;je magnetické pole.</li>
+      <li data-krok="2"><h2 class="proud">Cívka</h2>Otáčí se mezi póly.</li>
+      <li data-krok="3"><h2>Kroužky a&nbsp;kartáčky</h2>Kroužky se točí s&nbsp;cívkou, kartáčky se jich dotýkají a&nbsp;odvádějí proud.</li>
+      <li data-krok="4"><h2>Ampérmetr</h2>Má nulu uprostřed.</li>
+    </ul>
+    <div class="zapis" data-krok="5"><h2>Všimni si</h2><p>Ručička jde chvíli doprava a&nbsp;chvíli doleva. Proud střídá směr.</p></div>
+  </div>
+</section>
+
+<section class="cast dva" id="princip" data-nazev="krok za krokem" data-nadpis="Proč proud mění směr?">
+  <div class="misto" id="misto-princip"></div>
+  <div class="misto" id="graf-princip"></div>
+  <div class="bok">
+    <p class="uvod">Na začátku prochází cívkou nejvíc pole, ale v&nbsp;tu chvíli se nemění. Proud je nula.</p>
+    <ol class="ctvrtiny">
+      <li data-krok="1"><b>¼</b><span>Pole v&nbsp;cívce se mění nejrychleji, proud je <b>největší</b>.</span></li>
+      <li data-krok="2"><b>½</b><span>Pole v&nbsp;cívce se na okamžik nemění, proud je <b>nula</b>.</span></li>
+      <li data-krok="3"><b>¾</b><span>Cívka je obráceně, proud teče <b>opačným směrem</b> a&nbsp;je zase největší.</span></li>
+      <li data-krok="4"><b>1</b><span>Jsme zpátky na začátku a&nbsp;všechno se opakuje.</span></li>
+    </ol>
+    <div class="zapis" data-krok="5"><p>Proud, který pravidelně mění směr i&nbsp;velikost, je <b>střídavý</b>.</p></div>
+    <p class="pozn dole">Čísla ¼ až 1 jsou díly otáčky. Šipky ukazují dohodnutý směr proudu.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="perioda" data-nazev="perioda a frekvence" data-nadpis="Jak rychle se proud střídá?">
+  <div class="misto" id="misto-perioda"></div>
+  <div class="misto" id="graf-perioda"></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--inkoust)"><label for="frekvence">Otáčky za sekundu</label><output for="frekvence" class="cis h-otacky"></output><input type="range" id="frekvence" min="0" max="4" step="1"></div>
+    <dl class="veliciny">
+      <div data-krok="1"><dt>Perioda</dt><dd class="cis"><span class="v">T</span>&nbsp;= <span class="h-perioda"></span></dd><dd>Doba jednoho kmitu. Měří se v&nbsp;sekundách.</dd></div>
+      <div data-krok="2"><dt>Frekvence</dt><dd class="cis"><span class="v">f</span>&nbsp;= <span class="h-frekvence"></span></dd><dd>Počet kmitů za 1&nbsp;sekundu. Měří se v&nbsp;hertzech (Hz).</dd></div>
+    </dl>
+    <div class="vzorce" data-krok="3"><div class="vzorec"><span class="v">T</span>= <span class="zl"><span>1</span><span class="v">f</span></span></div><div class="vzorec"><span class="v">f</span>= <span class="zl"><span>1</span><span class="v">T</span></span></div></div>
+    <p class="veta" data-krok="4">Rychlejší otáčení zkrátí periodu, zvýší frekvenci a&nbsp;zvětší proud.</p>
+    <p class="pozn dole">Tady je jeden kmit jedna otáčka. Ampérmetr má na této obrazovce větší rozsah.</p>
+  </div>
+</section>
+
+<section class="cast" id="sit" data-nazev="proud v zásuvce" data-nadpis="Co znamená 50 Hz?">
+  <div id="obr-sit"></div>
+  <div class="vypocet">
+    <div class="vzorec"><span class="v">f</span>= 50&nbsp;Hz</div>
+    <div class="vzorec" data-krok="1"><span class="v">T</span>= <span class="zl"><span>1</span><span class="v">f</span></span> = <span class="zl"><span>1</span><span>50</span></span>&nbsp;s = <b>0,02&nbsp;s</b></div>
+    <p data-krok="2">Za jednu sekundu proběhne 50&nbsp;kmitů. Proud při tom stokrát změní směr.</p>
+    <p data-krok="3">Alternátor s&nbsp;jedním severním a&nbsp;jedním jižním pólem se musí otočit 50krát za sekundu. To je 3&nbsp;000&nbsp;otáček za minutu.</p>
+    <div data-krok="4"><p>V&nbsp;USA má síť frekvenci 60&nbsp;Hz:</p><div class="vzorec"><span class="v">T</span>= <span class="zl"><span>1</span><span>60</span></span>&nbsp;s ≐ 0,017&nbsp;s</div></div>
+  </div>
+</section>
+
+<section class="cast dva" id="elektrarna" data-nazev="alternátor" data-nadpis="Co se točí v elektrárně?">
+  <div class="misto" id="misto-elektrarna"></div>
+  <div class="misto" id="graf-elektrarna"></div>
+  <div class="bok">
+    <div class="zdroj"><p>Co se otáčí?</p>
+      <button type="button" data-rezim="magnet" aria-pressed="true">Magnet</button><button type="button" data-rezim="krouzky" aria-pressed="false">Cívka</button></div>
+    <ol class="retez">
+      <li data-krok="1"><span>Magnet se otáčí mezi cívkami, které stojí.</span></li>
+      <li data-krok="2"><span>Pole v&nbsp;cívkách se mění, a&nbsp;tak v&nbsp;nich vzniká střídavý proud. Graf je stejný.</span></li>
+      <li data-krok="3"><span>Proud se odebírá z&nbsp;cívek, které stojí. Kroužky ani kartáčky na to nejsou potřeba.</span></li>
+      <li data-krok="4"><span>Stroj, který vyrábí střídavý proud, je <b>alternátor</b>. V&nbsp;elektrárně ho točí turbína.</span></li>
+    </ol>
+    <p class="pozn dole">Zjednodušeno: ve velkém alternátoru se točí elektromagnet a&nbsp;kolem něj jsou tři sady cívek.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="druhy" data-nazev="střídavý a stejnosměrný" data-nadpis="Čím se od sebe liší?">
+  <div class="misto" id="misto-druhy"></div>
+  <div class="misto" id="graf-druhy"></div>
+  <div class="bok">
+    <div class="zdroj"><p>Co je na hřídeli?</p>
+      <button type="button" data-rezim="krouzky" aria-pressed="true">Dva kroužky</button><button type="button" data-rezim="komutator" aria-pressed="false">Komutátor</button></div>
+    <p class="co" data-pro="krouzky">Každý konec cívky má svůj kroužek. Ven teče <b>střídavý proud</b>.</p>
+    <p class="co" data-pro="komutator" hidden>Dvě půlky kroužku po každé půlotáčce prohodí konce cívky. Ven teče <b>stejnosměrný proud</b>. Je to <b>dynamo</b>.</p>
+    <table class="srovnani"><thead><tr><th scope="col">Střídavý</th><th scope="col">Stejnosměrný</th></tr></thead><tbody>
+      <tr class="grafy"><td id="maly-st"></td><td id="maly-ss"></td></tr>
+      <tr><td><div data-krok="1">směr se pravidelně mění</div></td><td><div data-krok="1">směr je pořád stejný</div></td></tr>
+      <tr><td><div data-krok="2">velikost se pravidelně mění</div></td><td><div data-krok="2">z&nbsp;baterie je stálý, z&nbsp;dynama tepavý</div></td></tr>
+      <tr><td><div data-krok="3">alternátor, zásuvka</div></td><td><div data-krok="3">baterie, akumulátor, solární článek, dynamo</div></td></tr>
+    </tbody></table>
+  </div>
+</section>
+
+<section class="cast" id="zapis" data-nazev="zápis" data-nadpis="Co si zapíšeme do sešitu">
+  <div id="obr-zapis"></div>
+  <div class="zapis">
+    <p><b>Střídavý proud</b> pravidelně mění směr i&nbsp;velikost. Jeho grafem je sinusoida.</p>
+    <p data-krok="1">Vzniká, když se cívka otáčí v&nbsp;magnetickém poli, nebo když se magnet otáčí u&nbsp;cívky (alternátor).</p>
+    <p data-krok="2"><b>Perioda <span class="v">T</span></b> je doba jednoho kmitu, jednotka sekunda (s).</p>
+    <p data-krok="3"><b>Frekvence <span class="v">f</span></b> je počet kmitů za sekundu, jednotka hertz (Hz).</p>
+    <div class="vzorec" data-krok="4"><span class="v">T</span>= <span class="zl"><span>1</span><span class="v">f</span></span><span class="vedle">V&nbsp;zásuvce: 230&nbsp;V, 50&nbsp;Hz, <span class="v">T</span>&nbsp;=&nbsp;0,02&nbsp;s.</span></div>
+    <p data-krok="5"><b>Stejnosměrný proud</b> teče pořád stejným směrem (baterie, dynamo).</p>
+  </div>
+</section>
+
+<section class="cast" id="list" data-nazev="pracovní list 6" data-nadpis="Otázky z pracovního listu">
+  <div class="otazky"></div>
+  <div class="odpoved"><h2></h2><div class="text" aria-live="polite"></div><button type="button" class="hlavni"></button></div>
+</section>
+</main>
+
+<div hidden>
+  <div id="obr-model">
+    <div class="scena" id="scena">
+      <canvas id="platno" tabindex="0" role="img" aria-label="Otáčivý model: cívka mezi póly magnetu, kroužky s kartáčky a ampérmetr"></canvas>
+      <svg id="vodice" aria-hidden="true"></svg>
+      <div id="nahrada"></div>
+      <p class="stojicas" id="stoji" hidden>Čas je zastavený</p>
+      <div class="stitek" data-v="model" data-kotva="magnet" data-dx="-6" data-dy="1">magnet</div>
+      <div class="stitek proud" data-v="model" data-kotva="civka" data-dx="-13" data-dy="5">cívka</div>
+      <div class="stitek" data-v="model" data-kotva="krouzky" data-dx="1.5" data-dy="7">kroužky</div>
+      <div class="stitek" data-v="model" data-kotva="kartacky" data-dx="3.4" data-dy="-6">kartáček</div>
+      <div class="stitek" data-v="model" data-kotva="pristroj" data-dx="-2" data-dy="-4">ampérmetr</div>
+      <div class="stitek" data-v="princip" data-kotva="znacka" data-dx="-15" data-dy="0">označená strana</div>
+      <div class="stitek pole" data-v="princip" data-kotva="pole" data-dx="-10" data-dy="2">magnetické pole</div>
+      <div class="stitek" data-v="elektrarna" data-r="magnet" data-kotva="magnetRotor" data-dx="-13" data-dy="0">magnet</div>
+      <div class="stitek proud" data-v="elektrarna" data-r="magnet" data-kotva="stator" data-dx="-9" data-dy="1">cívka</div>
+      <div class="stitek" data-v="druhy" data-r="krouzky" data-kotva="krouzky" data-dx="5.4" data-dy="-8.6">dva kroužky</div>
+      <div class="stitek" data-v="druhy" data-r="komutator" data-kotva="krouzky" data-dx="5.4" data-dy="-8.6">komutátor</div>
+      <div class="stitek proud" id="st-proud" data-v="princip elektrarna druhy" data-kotva="proud" data-dx="6" data-dy="-3.6">směr proudu</div>
+    </div>
+    <div class="lista">
+      <button type="button" id="spust" class="hlavni" aria-pressed="false"><svg class="ik-hraj" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 0v10L10 5z"/></svg><svg class="ik-stuj" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0h3v10H1zM6 0h3v10H6z"/></svg><span id="spust-text">Roztočit</span></button>
+      <button type="button" id="popisky" aria-pressed="true">Popisky</button>
+      <button type="button" id="narovnat">Narovnat</button>
+      <p class="pozn" id="tempo">Zpomaleno: 1&nbsp;otáčka za 4&nbsp;s</p>
+    </div>
+  </div>
+  <div id="obr-graf"><div id="rez"></div><canvas id="graf" role="img" aria-label="Graf proudu v čase"></canvas></div>
+</div>
+<script src="hodina.js?v=20261227e"></script>
+</body>
+</html>

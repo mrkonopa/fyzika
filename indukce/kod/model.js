@@ -3,14 +3,13 @@ import {
   BoxGeometry, PlaneGeometry, Curve, CatmullRomCurve3, Vector3, Vector2, Raycaster, CanvasTexture, SRGBColorSpace, DoubleSide,
 } from 'three';
 import { zalozScenu } from '../../spolecne/kod/scena.js';
-import { CIVKA, MAGNET, DORAZ } from './vypocet.js';
+import { ampermetr, PRISTROJ, SVORKA } from '../../spolecne/kod/ampermetr.js';
+import { CIVKA, MAGNET } from './vypocet.js';
 
 export const ZAVITU_NA_DRAT = 25; // jeden závit v modelu = 25 skutečných
-export const UHEL_DILKU = 6; // stupňů na dílek stupnice
 
 const STUL = -1.4, DRAT = 0.052, R = CIVKA.polomer, L = CIVKA.delka, STRANA = 0.62;
-const PRISTROJ = { sirka: 5.4, vyska: 5.1, celo: -2.1 }, OKNO_V = 2.35;
-const RUCKA = { y: 1.42, delka: 1.62, oblouk: 1.5 }, SVORKA = { x: 2.32, y: 0.75 };
+const { sirka: S, vyska: V, celo: Z } = PRISTROJ;
 
 // Vinutí je pravotočivé: zleva doprava se otáčí od osy y k ose z. Oba konce jsou vzadu.
 class Vinuti extends Curve {
@@ -38,7 +37,7 @@ function cara(uhel, mez = 2.5) {
 export function vytvorModel(platno, barvy) {
   const zaklad = zalozScenu(platno, barvy, { zem: STUL - 0.01, dosah: 7 }), { scena, kamera, ovladani, pridej } = zaklad;
   const latka = (color, dalsi = {}) => new MeshStandardMaterial({ color, roughness: 0.6, ...dalsi });
-  const kov = latka(0xc9ced3, { roughness: 0.3, metalness: 0.8 }), med = latka(barvy.civka, { roughness: 0.32, metalness: 0.25 });
+  const med = latka(barvy.civka, { roughness: 0.32, metalness: 0.25 });
 
   // ---------- cívka na průhledné trubce ----------
   const trubka = pridej(scena, new CylinderGeometry(R - DRAT - 0.02, R - DRAT - 0.02, L + 0.2, 64, 1, true), new MeshStandardMaterial({ color: 0xdfe9f3, transparent: true, opacity: 0.22, roughness: 0.2, side: DoubleSide, depthWrite: false }));
@@ -63,35 +62,7 @@ export function vytvorModel(platno, barvy) {
     }
   }
 
-  // ---------- ampérmetr s nulou uprostřed ----------
-  const { sirka: S, vyska: V, celo: Z } = PRISTROJ;
-  const skrin = pridej(scena, new BoxGeometry(S, V, 0.9), latka(barvy.pristroj, { roughness: 0.55 }));
-  skrin.position.set(0, STUL + V / 2, Z - 0.45);
-  const PX = 220, SW = S - 0.4, SH = OKNO_V, obraz = document.createElement('canvas');
-  obraz.width = SW * PX; obraz.height = SH * PX;
-  const stupnice = new CanvasTexture(obraz); stupnice.colorSpace = SRGBColorSpace; stupnice.anisotropy = 8;
-  const okno = new Mesh(new PlaneGeometry(SW, SH), new MeshBasicMaterial({ map: stupnice, toneMapped: false }));
-  const OKNO_Y = STUL + V - 0.18 - SH / 2; okno.position.set(0, OKNO_Y, Z + 0.006); scena.add(okno);
-  function kresliStupnici() {
-    const c = obraz.getContext('2d'), kx = obraz.width / 2, ky = (OKNO_Y + SH / 2 - RUCKA.y) * PX, r = RUCKA.oblouk * PX;
-    c.fillStyle = '#fff'; c.fillRect(0, 0, obraz.width, obraz.height);
-    c.strokeStyle = c.fillStyle = barvy.inkoust; c.lineCap = 'butt'; c.textAlign = 'center'; c.textBaseline = 'middle';
-    c.lineWidth = 0.03 * PX; c.beginPath(); c.arc(kx, ky, r, (-90 - DORAZ * UHEL_DILKU) * Math.PI / 180, (-90 + DORAZ * UHEL_DILKU) * Math.PI / 180); c.stroke();
-    for (let i = -DORAZ; i <= DORAZ; i++) {
-      const f = (i * UHEL_DILKU * Math.PI) / 180, velky = i % 5 === 0, a = r - (velky ? 0.2 : 0.11) * PX;
-      c.lineWidth = (velky ? 0.035 : 0.02) * PX;
-      c.beginPath(); c.moveTo(kx + a * Math.sin(f), ky - a * Math.cos(f)); c.lineTo(kx + r * Math.sin(f), ky - r * Math.cos(f)); c.stroke();
-      if (velky) { c.font = `600 ${0.36 * PX}px Lexend, sans-serif`; c.fillText(Math.abs(i), kx + (r + 0.27 * PX) * Math.sin(f), ky - (r + 0.27 * PX) * Math.cos(f)); }
-    }
-    c.font = `700 ${0.42 * PX}px Lexend, sans-serif`; c.fillText('A', obraz.width - 0.45 * PX, obraz.height - 0.42 * PX);
-    c.lineWidth = 0.03 * PX; c.beginPath(); c.arc(obraz.width - 0.45 * PX, obraz.height - 0.44 * PX, 0.32 * PX, 0, 7); c.stroke();
-    stupnice.needsUpdate = true;
-  }
-  kresliStupnici();
-  const rucka = new Group(); rucka.position.set(0, RUCKA.y, Z + 0.07); scena.add(rucka);
-  const jehla = new Mesh(new BoxGeometry(0.06, RUCKA.delka, 0.02), new MeshBasicMaterial({ color: barvy.rucka, toneMapped: false })); jehla.position.y = RUCKA.delka / 2; rucka.add(jehla);
-  const cep = pridej(rucka, new CylinderGeometry(0.13, 0.13, 0.08, 32), latka(barvy.pristroj)); cep.rotation.x = Math.PI / 2;
-  for (const s of [-1, 1]) { const m = pridej(scena, new CylinderGeometry(0.14, 0.14, 0.3, 24), kov); m.rotation.x = Math.PI / 2; m.position.set(s * SVORKA.x, SVORKA.y, Z + 0.1); }
+  const mericak = ampermetr(scena, pridej, barvy);
 
   // ---------- magnet ----------
   const magnet = new Group(); scena.add(magnet);
@@ -152,13 +123,12 @@ export function vytvorModel(platno, barvy) {
     // x = střed magnetu, otoceni v radiánech (0 = severní pól k cívce), sila = kolikrát je silnější (tlustší)
     magnet({ x, otoceni, sila }) { magnet.position.x = x; magnet.rotation.y = otoceni; telo.scale.set(1, Math.sqrt(sila), Math.sqrt(sila)); },
     ukaz({ dilky, cary, sipky }) {
-      const d = Math.max(-DORAZ - 0.6, Math.min(DORAZ + 0.6, dilky));
-      rucka.rotation.z = (-d * UHEL_DILKU * Math.PI) / 180;
+      mericak.ukaz(dilky);
       pole.visible = cary;
-      const a = Math.min(1, Math.abs(d) / 3);
-      for (const m of proudy) { m.visible = sipky && a > 0.05; m.scale.set(-Math.sign(d) * a, a, 1); }
+      const a = Math.min(1, Math.abs(dilky) / 3);
+      for (const m of proudy) { m.visible = sipky && a > 0.05; m.scale.set(-Math.sign(dilky) * a, a, 1); }
     },
-    prekresli() { kresliStupnici(); telo.children.forEach((m) => m.userData.pis?.()); },
+    prekresli() { mericak.prekresli(); telo.children.forEach((m) => m.userData.pis?.()); },
     // zasáhl ukazatel magnet? a kam na ose ukazuje?
     naMagnetu(px, py) { zamer(px, py); return paprsek.intersectObject(chyt).length > 0; },
     naOse(px, py) { // bod osy x nejblíž paprsku
@@ -168,7 +138,7 @@ export function vytvorModel(platno, barvy) {
     // pro nezávislou kontrolu v testu: body vinutí zleva doprava, šipky proudu, ručička, póly a kde končí přívody
     kontrola() {
       const g = new Vinuti(zavitu);
-      return { vinuti: Array.from({ length: 600 }, (_, i) => g.getPoint(i / 599).toArray()), sipky: proudy.map((m) => ({ x: m.position.x, smer: Math.sign(m.scale.x), videt: m.visible })), rucka: -rucka.rotation.z, polX: Math.sign(Math.cos(magnet.rotation.y)), dratu: zavitu };
+      return { vinuti: Array.from({ length: 600 }, (_, i) => g.getPoint(i / 599).toArray()), sipky: proudy.map((m) => ({ x: m.position.x, smer: Math.sign(m.scale.x), videt: m.visible })), rucka: mericak.uhel(), polX: Math.sign(Math.cos(magnet.rotation.y)), dratu: zavitu };
     },
     bod: (jmeno) => zaklad.naPlatne(kotvy[jmeno]()),
     natoceni: () => zaklad.natoceni(SMER),

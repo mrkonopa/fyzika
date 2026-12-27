@@ -1,9 +1,5 @@
 #platno.nadMagnetem { cursor: ew-resize; } #platno.tahne { cursor: grabbing; }
-:root { --sever: #bd1e1e; --jih: #1d55b0; --proud: #8f4a14; --pole: #0b7048; }
-.sever { color: var(--sever); } .jih { color: var(--jih); } .proud { color: var(--proud); } .pole { color: var(--pole); }
-.rada { position: absolute; left: 1rem; top: .8rem; pointer-events: none; }
 .pokus text { font-size: 24px; }
-.bok .dole { margin-top: auto; }
 
 /* 1 otázka */
 #otazka.je { grid-template-rows: minmax(0, 1fr) auto; row-gap: 1.6rem; justify-items: center; } #obr-otazka { min-height: 0; width: 76rem; }

@@ -27,10 +27,14 @@ const chovani = {
       const kde = await p.evaluate(() => ({ kap: document.getElementById('kap').textContent, cast: document.querySelector('.cast.je'), id: document.querySelector('.cast.je').id, nazev: document.querySelector('.nadpisy p').textContent }));
       const kotva = odkaz.split('#')[1];
       over(kotva ? kde.id === kotva : kde.kap === String(c), `hodina ${c} otevřela ${kde.kap}, část ${kde.id}`); over(kde.nazev.startsWith(nazev.split(',')[0]), `hodina ${c} „${nazev}“ otevřela „${kde.nazev}“`);
-      // zpátky přes obsah hodiny
-      over(!(await p.locator('#obsah a').isVisible()), 'odkaz na všechny hodiny má být schovaný v obsahu'); await p.click('#kolikata');
-      const q = await p.locator('#obsah a').boundingBox(), o = await p.locator('#obsah').boundingBox(); over(q.height >= 44 && o.y + o.height <= 768, `obsah hodiny ${c} se nevejde: konec ${o.y + o.height}`);
-      await p.click('#obsah a'); await p.waitForSelector('main ol'); over(await p.textContent('h1') === 'Fyzika 9' && await p.locator('main li').count() === 19, `z hodiny ${c} se nejde vrátit`);
+      // zpátky na výběr témat z každé obrazovky hodiny, na každé je odkaz vidět a jde trefit prstem
+      const n = await p.locator('#obsah button').count(), zacatek = p.url().split('#')[0]; over(n >= 8 && n === await p.locator('.cast').count(), `hodina ${c}: v obsahu je ${n} obrazovek`);
+      for (let i = 1; i <= n; i++) {
+        if (i > 1) { await p.goto(zacatek); await p.waitForSelector('.cast.je'); await p.click('#kolikata'); await p.click(`#obsah button:nth-child(${i})`); await p.waitForTimeout(100); }
+        const id = await p.evaluate(() => document.querySelector('.cast.je').id), q = await p.locator('a.kap').boundingBox();
+        over(q.height >= 44 && q.width >= 44 && q.x >= 0 && q.y >= 0, `hodina ${c}, ${id}: návrat na témata je malý nebo mimo obraz`);
+        await p.click('a.kap'); await p.waitForSelector('main ol'); over(await p.textContent('h1') === 'Fyzika 9' && await p.locator('main li').count() === 19, `z hodiny ${c}, obrazovky ${id} se nejde vrátit`);
+      }
     }
     await konec();
   },
