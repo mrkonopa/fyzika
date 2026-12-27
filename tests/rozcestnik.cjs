@@ -1,0 +1,56 @@
+// Kontrola rozcestníku (index.html v kořeni). Spuštění všeho: npm test, jen rozcestníku: node tests/rozcestnik.cjs
+const fs = require('fs'), path = require('path');
+const { KOREN, over, otevri, zmer, spust } = require('./pomocnik.cjs');
+const { HODINY } = require('../sestav.cjs');
+const cti = (f) => fs.readFileSync(path.join(KOREN, f), 'utf8'), text = (h) => h.replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').trim();
+
+// [číslo, název, odkaz nebo null] ze stránky
+const hodiny = [...cti('index.html').matchAll(/<li>(?:<a href="([^"]+)">)?<b>(\d+)<\/b>(.*?)<\/li>/g)].map(([, odkaz, c, n]) => [+c, text(n), odkaz || null]);
+
+async function vypocty() {
+  const osnova = [...cti('docs/osnova.md').matchAll(/^\| (\d+) \| ([^|]+?) \|/gm)].map(([, c, n]) => [+c, n]);
+  over(osnova.length === 19, `v osnově je ${osnova.length} hodin, čekám 19`);
+  over(JSON.stringify(hodiny.map(([c, n]) => [c, n])) === JSON.stringify(osnova), `čísla nebo názvy se liší od osnovy: ${JSON.stringify(osnova.filter(([c, n], i) => hodiny[i]?.[0] !== c || hodiny[i]?.[1] !== n))}`);
+  const oblasti = [...cti('docs/osnova.md').matchAll(/^## (.+)\n\| č\. \| Hodina/gm)].map((m) => m[1]), nadpisy = [...cti('index.html').matchAll(/<h2>(.*?)<\/h2>/g)].map((m) => text(m[1]));
+  over(JSON.stringify(oblasti) === JSON.stringify(nadpisy), `oblasti se liší od osnovy: ${nadpisy}`);
+  // každá sestavená hodina má odkaz a každý odkaz vede na hodinu, která existuje
+  const slozky = new Set(hodiny.filter((h) => h[2]).map((h) => h[2].split('/')[0]));
+  over(JSON.stringify([...slozky].sort()) === JSON.stringify([...HODINY].sort()), `odkazy vedou na ${[...slozky]}, hotové hodiny jsou ${HODINY}`);
+  for (const h of HODINY) over(fs.existsSync(path.join(KOREN, h, 'index.html')), `chybí ${h}/index.html`);
+}
+
+const chovani = {
+  async odkazy() {
+    const { p, konec } = await otevri(1366, 768, { cesta: '' });
+    for (const [c, nazev, odkaz] of hodiny.filter((h) => h[2])) {
+      await p.click(`main a:has(b:text-is("${c}"))`); await p.waitForSelector('.cast.je'); await p.waitForTimeout(300);
+      const kde = await p.evaluate(() => ({ kap: document.getElementById('kap').textContent, cast: document.querySelector('.cast.je'), id: document.querySelector('.cast.je').id, nazev: document.querySelector('.nadpisy p').textContent }));
+      const kotva = odkaz.split('#')[1];
+      over(kotva ? kde.id === kotva : kde.kap === String(c), `hodina ${c} otevřela ${kde.kap}, část ${kde.id}`); over(kde.nazev.startsWith(nazev.split(',')[0]), `hodina ${c} „${nazev}“ otevřela „${kde.nazev}“`);
+      // zpátky přes obsah hodiny
+      over(!(await p.locator('#obsah a').isVisible()), 'odkaz na všechny hodiny má být schovaný v obsahu'); await p.click('#kolikata');
+      const q = await p.locator('#obsah a').boundingBox(), o = await p.locator('#obsah').boundingBox(); over(q.height >= 44 && o.y + o.height <= 768, `obsah hodiny ${c} se nevejde: konec ${o.y + o.height}`);
+      await p.click('#obsah a'); await p.waitForSelector('main ol'); over(await p.textContent('h1') === 'Fyzika 9' && await p.locator('main li').count() === 19, `z hodiny ${c} se nejde vrátit`);
+    }
+    await konec();
+  },
+  // telefon, iPad na výšku a nízké okno: stránka se posouvá jen dolů a dojde se až na konec
+  async posouvani() {
+    for (const [w, h] of [[360, 740], [390, 844], [820, 1180], [844, 390], [1024, 576]]) {
+      const { p, konec } = await otevri(w, h, { cesta: '' });
+      const m = await p.evaluate(() => { const vady = []; for (const e of document.querySelectorAll('header *, main *')) { const q = e.getBoundingClientRect(); if (q.right > innerWidth + 0.5 || q.left < -0.5) vady.push(`${e.tagName} „${e.textContent.trim().slice(0, 25)}“`); } for (const a of document.querySelectorAll('main a')) { const q = a.getBoundingClientRect(), r = document.createRange(); r.selectNodeContents(a.lastChild); const t = r.getBoundingClientRect(); if (q.height < 43.9) vady.push('malý odkaz'); if (t.top < q.top + 3 || t.bottom > q.bottom - 3) vady.push(`natěsnaný text: ${a.textContent}`); } return { vady, sirka: document.documentElement.scrollWidth, pismo: parseFloat(getComputedStyle(document.querySelector('li')).fontSize) }; });
+      over(m.vady.length === 0 && m.sirka <= w, `${w}×${h}: přečnívá do strany: ${m.vady.slice(0, 3)}`); over(m.pismo >= 16, `${w}×${h}: písmo ${m.pismo}`);
+      await p.mouse.move(w / 2, h / 2); await p.mouse.wheel(0, 5000); await p.waitForTimeout(300); const d = await p.evaluate(() => document.querySelector('main .pozn').getBoundingClientRect().bottom); over(d <= h && d > 0, `${w}×${h}: na konec stránky se nejde posunout (${d})`);
+      await konec();
+    }
+  },
+};
+
+async function pruchod(w, h) {
+  const { p, konec } = await otevri(w, h, { cesta: '' }), m = await p.evaluate(zmer);
+  over(m.vady.length === 0, `${w}×${h} rozcestník: ${m.vady.slice(0, 3).join(' | ')}`); if (w * 9 >= h * 16 - 9) over(m.nejmensi >= 0.022, `${w}×${h}: nejmenší písmo ${(m.nejmensi * 100).toFixed(2)} % výšky`);
+  over(await p.locator('main a').count() === hodiny.filter((x) => x[2]).length && await p.locator('main li').count() === 19, 'nesedí počet hodin na stránce');
+  await konec();
+}
+
+spust({ vypocty, chovani, pruchod });

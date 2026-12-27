@@ -9,7 +9,7 @@ const over = (podm, popis) => { if (podm) pocet.ok++; else vady.push(popis); };
 // ---------- prohlížeč ----------
 const TYP = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.woff2': 'font/woff2' };
 const chyby = [], cizi = [];
-async function otevri(w, h, { pred, klid, dotyk } = {}) {
+async function otevri(w, h, { pred, klid, dotyk, cesta = `${hodina}/` } = {}) {
   const srv = http.createServer((q, r) => { let p = path.join(KOREN, decodeURI(q.url.split('?')[0])); if (p.endsWith('/')) p += 'index.html'; fs.readFile(p, (e, d) => { r.writeHead(e ? 404 : 200, { 'Content-Type': TYP[path.extname(p)] || 'application/octet-stream' }); r.end(d); }); });
   await new Promise((r) => srv.listen(0, r));
   const zaklad = `http://localhost:${srv.address().port}`;
@@ -20,14 +20,14 @@ async function otevri(w, h, { pred, klid, dotyk } = {}) {
   p.on('console', (m) => { if (['error', 'warning'].includes(m.type()) && !/GL Driver|GPU stall/.test(m.text())) chyby.push(m.text()); });
   p.on('response', (r) => { if (r.status() >= 400 && !r.url().includes('favicon')) chyby.push(`${r.status()} ${r.url()}`); });
   p.on('request', (r) => { if (!r.url().startsWith(zaklad) && !/^(data|blob):/.test(r.url())) cizi.push(r.url()); });
-  await p.goto(`${zaklad}/${hodina}/`); await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(300);
+  await p.goto(`${zaklad}/${cesta}`); await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(300);
   return { p, konec: async () => { await b.close(); srv.close(); } };
 }
 
 // co je na obrazovce špatně: text mimo obraz, texty přes sebe, malé písmo, malá tlačítka
 const zmer = () => {
   const W = innerWidth, H = innerHeight, vady = [], radky = [], videt = (e) => e.checkVisibility({ visibilityProperty: true });
-  const oblast = document.querySelector('.cast.je');
+  const oblast = document.querySelector('.cast.je') || document.querySelector('main');
   let nejmensi = Infinity;
   for (const koren of [document.querySelector('header'), oblast]) {
     const w = document.createTreeWalker(koren, NodeFilter.SHOW_TEXT);
@@ -49,13 +49,13 @@ const zmer = () => {
     if (Math.min(a.r, b.r) - Math.max(a.l, b.l) > 2 && Math.min(a.d, b.d) - Math.max(a.o, b.o) > 2) vady.push(`texty přes sebe: „${a.t}“ × „${b.t}“`);
   }
   for (const svg of oblast.querySelectorAll('svg')) if (videt(svg)) { const o = svg.getBoundingClientRect(); for (const t of svg.querySelectorAll('text')) if (videt(t)) { const q = t.getBoundingClientRect(); if (q.left < o.left - 1 || q.right > o.right + 1 || q.top < o.top - 3) vady.push(`popisek uříznutý okrajem kresby: „${t.textContent}“`); } }
-  for (const x of radky) { const b = x.blok.closest('button, .karta, .zlute, .otazka'), q = b?.getBoundingClientRect(), m = (x.d - x.o) / 2; if (q && (x.l < q.left + 2 || x.r > q.right - 2 || x.o < q.top + m || x.d > q.bottom - m)) vady.push(`text přetéká z rámečku: „${x.t}“`); }
+  for (const x of radky) { const b = x.blok.closest('button, li a, li b, .karta, .zlute, .otazka'), q = b?.getBoundingClientRect(), m = (x.d - x.o) / 2; if (q && (x.l < q.left + 2 || x.r > q.right - 2 || x.o < q.top + m || x.d > q.bottom - m)) vady.push(`text přetéká z rámečku: „${x.t}“`); }
   const scena = document.getElementById('scena');
   if (oblast.contains(scena)) { const o = scena.getBoundingClientRect(); for (const e of scena.querySelectorAll('[data-kotva]')) if (videt(e)) { const q = e.getBoundingClientRect(); if (q.left < o.left || q.right > o.right || q.top < o.top || q.bottom > o.bottom) vady.push(`popisek modelu mimo rám: „${e.textContent}“`); } }
-  for (const e of document.querySelectorAll('header button, .cast.je button, .cast.je input')) if (videt(e)) { const q = e.getBoundingClientRect(); if (q.height < 43.9 || q.width < 43.9) vady.push(`malá dotyková plocha ${q.width.toFixed(0)}×${q.height.toFixed(0)}: ${e.textContent || e.id}`); if (e.scrollWidth > e.clientWidth + 1) vady.push(`text přetéká z tlačítka: ${e.textContent}`); }
+  for (const e of document.querySelectorAll('header button, .cast.je button, .cast.je input, main li a')) if (videt(e)) { const q = e.getBoundingClientRect(); if (q.height < 43.9 || q.width < 43.9) vady.push(`malá dotyková plocha ${q.width.toFixed(0)}×${q.height.toFixed(0)}: ${e.textContent || e.id}`); if (e.scrollWidth > e.clientWidth + 1) vady.push(`text přetéká z tlačítka: ${e.textContent}`); }
   const m = document.querySelector('main').getBoundingClientRect();
   for (const e of oblast.querySelectorAll('*')) if (!e.closest('svg') && videt(e)) { const q = e.getBoundingClientRect(); if (q.bottom > m.bottom + 1.5 || q.right > m.right + 1.5 && !e.closest('#scena')) { vady.push(`přetéká z obrazovky: ${e.tagName} ${e.className || e.id}`); break; } }
-  return { vady, nejmensi: nejmensi / H, id: oblast.id, tl: document.getElementById('dal-text').textContent, konec: document.getElementById('dal').disabled };
+  return { vady, nejmensi: nejmensi / H, id: oblast.id, tl: document.getElementById('dal-text')?.textContent, konec: document.getElementById('dal')?.disabled };
 };
 
 // Průchod celou hodinou šipkou tam a zpátky. `stavy` pro jednotlivé obrazovky vyvolají zvláštní stavy.
