@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Vojtěch Konopa">
+<title>Transformátor – Fyzika 9</title>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../spolecne/hodina.css?v=20261227">
+<link rel="stylesheet" href="transformator.css?v=20261227">
+</head>
+<body>
+<header>
+  <div class="kap" id="kap">8</div>
+  <div class="nadpisy"><p>Transformátor: <span id="nazev-casti"></span></p><h1 id="nadpis"></h1></div>
+  <nav class="listovani" aria-label="Listování hodinou">
+    <button type="button" id="zpet">Zpět</button>
+    <button type="button" id="kolikata" aria-expanded="false" aria-controls="obsah" aria-label="Obsah hodiny"></button>
+    <button type="button" id="dal" class="hlavni"><span id="dal-text"></span><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 0v10L10 5z"/></svg></button>
+    <div id="obsah" hidden><div></div></div>
+  </nav>
+</header>
+<main>
+
+<section class="cast" id="otazka" data-nazev="otázka na začátek" data-nadpis="Jak se z 230 V stane 5 V?">
+  <div id="obr-otazka" class="obrazek-siroky"></div>
+  <div class="slova">
+    <p>V&nbsp;zásuvce je 230&nbsp;V. Telefon se z&nbsp;USB nabíjí napětím 5&nbsp;V. Co je v&nbsp;nabíječce?</p>
+    <p data-krok="1">Transformátor. Umí napětí snížit i&nbsp;zvýšit.</p>
+    <p data-krok="1" class="pozn">Zjednodušeno: v&nbsp;nabíječce je i&nbsp;další elektronika a&nbsp;rychlé nabíjení používá i&nbsp;vyšší napětí než 5&nbsp;V.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="model" data-nazev="3D model" data-nadpis="Z čeho se transformátor skládá?">
+  <div class="misto" id="misto-model"></div>
+  <div class="bok">
+    <ul class="dily">
+      <li data-krok="1"><h2 class="prim">Primární cívka</h2>Do ní přivádíme střídavé napětí, které chceme změnit.</li>
+      <li data-krok="2"><h2 class="sek">Sekundární cívka</h2>Z&nbsp;ní odebíráme změněné napětí.</li>
+      <li data-krok="3"><h2>Jádro</h2>Vede magnetické pole z&nbsp;jedné cívky do druhé. Je složené z&nbsp;tenkých ocelových plechů.</li>
+    </ul>
+    <div class="zapis" data-krok="4"><h2>Všimni si</h2><p>Cívky nejsou spojené žádným vodičem.</p></div>
+  </div>
+</section>
+
+<section class="cast dva" id="princip" data-nazev="jak funguje" data-nadpis="Jak se napětí dostane do druhé cívky?">
+  <div class="misto" id="misto-princip"></div>
+  <div class="graf"><canvas id="graf-princip" role="img" aria-label="Graf napětí na primární a sekundární cívce v čase"></canvas>
+    <p class="pozn">Zpomaleno asi 200krát. Šipky u&nbsp;přívodů ukazují dohodnutý směr proudu.</p></div>
+  <div class="bok">
+    <div class="zdroj"><p>Co připojíme k&nbsp;primární cívce?</p>
+      <button type="button" data-zdroj="st" aria-pressed="true">Střídavý zdroj</button><button type="button" data-zdroj="ss" aria-pressed="false">Baterii</button></div>
+    <ol class="retez" id="kdyz-st">
+      <li data-krok="1"><span>Primární cívkou teče střídavý proud. Pořád mění velikost i&nbsp;směr.</span></li>
+      <li data-krok="2"><span>Proto se mění i&nbsp;magnetické pole, které cívka vytváří.</span></li>
+      <li data-krok="3"><span>Jádro vede pole do sekundární cívky.</span></li>
+      <li data-krok="4"><span>Měnící se pole v&nbsp;ní vyvolá napětí. Je to <b>elektromagnetická indukce</b>.</span></li>
+    </ol>
+    <div class="kdyz-ss" id="kdyz-ss" hidden>
+      <p><strong>Na sekundární cívce je 0&nbsp;V.</strong></p>
+      <p data-krok="1">Proud z&nbsp;baterie je stálý, takže se nemění ani magnetické pole. Bez změny pole se žádné napětí neindukuje.</p>
+      <p data-krok="2">Napětí se ukáže jen na okamžik při zapnutí a&nbsp;vypnutí.</p>
+      <p data-krok="3">Transformátor proto potřebuje střídavé napětí.</p>
+    </div>
+  </div>
+</section>
+
+<section class="cast dva" id="napeti" data-nazev="počet závitů" data-nadpis="Co udělá počet závitů s napětím?">
+  <div class="misto" id="misto-napeti"></div>
+  <div class="graf"><canvas id="graf-napeti" role="img" aria-label="Graf střídavého napětí na obou cívkách"></canvas>
+    <p class="pozn">Zpomaleno asi 200krát. Vrchol křivky je 1,41krát výš než údaj voltmetru.</p></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--prim)"><label for="N1">Závity primární cívky <span class="v prim">N<sub>1</sub></span></label><output for="N1" class="cis prim h-N1"></output><input type="range" id="N1" min="100" max="1200" step="100"></div>
+    <div class="posuv" style="--b:var(--sek)"><label for="N2">Závity sekundární cívky <span class="v sek">N<sub>2</sub></span></label><output for="N2" class="cis sek h-N2"></output><input type="range" id="N2" min="100" max="1200" step="100"></div>
+    <div class="posuv" style="--b:var(--prim)"><label for="U1">Vstupní napětí <span class="v prim">U<sub>1</sub></span></label><output for="U1" class="cis prim"><span class="h-U1"></span>&nbsp;V</output><input type="range" id="U1" min="10" max="230" step="10"></div>
+    <div class="vzorec"><span class="v">p</span>=<span class="zl"><span class="v sek">U<sub>2</sub></span><span class="v prim">U<sub>1</sub></span></span>=<span class="zl"><span class="v sek">N<sub>2</sub></span><span class="v prim">N<sub>1</sub></span></span>=<span class="zl cis"><span class="sek h-N2"></span><span class="prim h-N1"></span></span><span class="r-p"></span><span class="vysl cis h-p"></span></div>
+    <p id="veta" aria-live="polite"></p>
+    <div class="zapis"><h2>Zapamatuj si</h2><p>Kolikrát víc závitů, tolikrát větší napětí.</p><p><span class="v">p</span>&nbsp;&gt;&nbsp;1: napětí se zvyšuje.<br><span class="v">p</span>&nbsp;&lt;&nbsp;1: napětí se snižuje.</p></div>
+  </div>
+</section>
+
+<section class="cast" id="jadro" data-nazev="ztráty a teplo" data-nadpis="Proč transformátor hřeje?">
+  <div id="rez"></div>
+  <div id="teploty"><span>teplo</span><i></i></div>
+  <div class="bok">
+    <p data-krok="1">Měnící se pole vyvolá proud i&nbsp;v&nbsp;samotném jádru. Točí se dokola, proto se mu říká <b>vířivý proud</b>. Jádro se jím zahřívá.</p>
+    <p data-krok="2">Jádro se proto skládá z&nbsp;tenkých plechů, které jsou od sebe izolované. Proud mezi nimi neprojde a&nbsp;víry zeslábnou.</p>
+    <p data-krok="3">Hřejí i&nbsp;vodiče cívek, protože mají elektrický odpor.</p>
+    <p data-krok="4">Teplo odvádí vzduch, u&nbsp;velkých transformátorů olej.</p>
+  </div>
+  <div class="posuv" style="--b:var(--inkoust)"><label for="plechy">Z&nbsp;kolika plechů je jádro</label><output for="plechy" class="cis" id="kolik-plechu"></output><input type="range" id="plechy" min="1" max="12" step="1" value="1"></div>
+  <p class="pozn pod">Řez jádrem uvnitř cívky při pohledu shora. Šipky ukazují vířivé proudy v&nbsp;jednom okamžiku. Barva a&nbsp;teploměr jen naznačují, kde je tepla víc, nejsou to naměřené hodnoty.</p>
+</section>
+
+<section class="cast" id="cesta" data-nazev="kde ho najdeme" data-nadpis="Kudy jde elektřina k telefonu?">
+  <div id="obr-cesta" class="obrazek-siroky"></div>
+  <div class="slova">
+    <p data-krok="6"><b>Proč se napětí nejdřív zvýší?</b></p>
+    <p data-krok="7">Při větším napětí stačí na stejný výkon menší proud. Vedení se pak méně zahřívá a&nbsp;cestou se ztratí méně energie.</p>
+    <p class="pozn">Velikosti nejsou ve správném poměru. Příklad cesty v&nbsp;Česku, jinde může vést i&nbsp;přes jiná napětí.</p>
+  </div>
+</section>
+
+<section class="cast" id="zapis" data-nazev="zápis" data-nadpis="Co si zapíšeme do sešitu">
+  <div id="obr-zapis"></div>
+  <div class="zapis">
+    <p><b>Transformátor</b> zvyšuje nebo snižuje střídavé napětí.</p>
+    <p data-krok="1">Střídavý proud v&nbsp;primární cívce vytváří proměnné magnetické pole. Jádro ho vede do sekundární cívky a&nbsp;tam se indukuje napětí.</p>
+    <div data-krok="2"><p>Transformační poměr:</p><div class="vzorec"><span class="v">p</span>=<span class="zl"><span class="v sek">U<sub>2</sub></span><span class="v prim">U<sub>1</sub></span></span>=<span class="zl"><span class="v sek">N<sub>2</sub></span><span class="v prim">N<sub>1</sub></span></span></div></div>
+    <p data-krok="3"><span class="v">p</span>&nbsp;&gt;&nbsp;1: napětí se zvyšuje.<br><span class="v">p</span>&nbsp;&lt;&nbsp;1: napětí se snižuje.</p>
+    <p data-krok="4">Jádro je z&nbsp;izolovaných plechů, aby se méně zahřívalo.</p>
+  </div>
+</section>
+
+<section class="cast" id="list" data-nazev="pracovní list 8" data-nadpis="Otázky z pracovního listu">
+  <div class="otazky"></div>
+  <div class="odpoved"><h2></h2><div class="text" aria-live="polite"></div><button type="button" class="hlavni"></button></div>
+</section>
+
+<section class="cast" id="priklady" data-nazev="příklady, list 9" data-nadpis="Počítáme s transformátorem">
+  <div class="vyber"><div class="cisla"></div><button type="button" class="novy">Náhodný příklad</button></div>
+  <div class="uloha"><h2 class="ktery"></h2><div class="zadani"></div><div class="obrazek"></div></div>
+  <ol class="kroky">
+    <li><h2>1. Co čekáme</h2><button type="button">Ukázat nápovědu</button><div class="telo"></div></li>
+    <li><h2>2. Vzorec</h2><button type="button">Ukázat vzorec</button><div class="telo"></div></li>
+    <li><h2>3. Výpočet</h2><button type="button">Ukázat výpočet</button><div class="telo"></div></li>
+  </ol>
+</section>
+</main>
+
+<div hidden>
+  <div id="obr-model">
+    <div class="scena" id="scena">
+      <canvas id="platno" tabindex="0" role="img" aria-label="Otáčivý model transformátoru: jádro, vlevo primární cívka, vpravo sekundární cívka"></canvas>
+      <svg id="vodice" aria-hidden="true"></svg>
+      <div id="nahrada"></div>
+      <div class="stitek prim" data-v="princip napeti" data-kotva="primarniUvnitr" data-dx="-5.6" data-dy="9.9">primární cívka <span class="v">N<sub>1</sub></span></div>
+      <div class="stitek prim" data-v="model" data-kotva="primarniUvnitr" data-dx="-13" data-dy="9.6">primární cívka <span class="v">N<sub>1</sub></span></div>
+      <div class="stitek sek" data-v="princip napeti" data-kotva="sekundarniUvnitr" data-dx="6" data-dy="9.2">sekundární cívka <span class="v">N<sub>2</sub></span></div>
+      <div class="stitek sek" data-v="model" data-kotva="sekundarniUvnitr" data-dx="13" data-dy="9.6">sekundární cívka <span class="v">N<sub>2</sub></span></div>
+      <div class="stitek" data-v="model" data-rozebrany="1" data-kotva="jadroDole" data-dx="8" data-dy="3">druhá část jádra</div>
+      <div class="stitek" data-v="model napeti" data-kotva="jadro" data-dx="9.5" data-dy="-1.2">jádro z&nbsp;plechů</div>
+      <div class="stitek prim" data-v="princip" data-kotva="proudDole" data-dx="-7" data-dy="3.7">směr proudu</div>
+      <div class="stitek" data-v="princip napeti" data-kotva="poleNahore" data-dx="-12" data-dy="0">směr<br>magnetického pole</div>
+      <div class="napeti slovy prim" data-v="model" data-kotva="vstup"><span class="v">U<sub>1</sub></span>vstup</div>
+      <div class="napeti slovy sek" data-v="model" data-kotva="vystup"><span class="v">U<sub>2</sub></span>výstup</div>
+      <div class="napeti prim" data-v="princip napeti" data-kotva="vstup"><span class="v">U<sub>1</sub></span><span class="cis"><span class="h-U1"></span>&nbsp;V</span></div>
+      <div class="napeti sek" data-v="princip napeti" data-kotva="vystup"><span class="v">U<sub>2</sub></span><span class="cis"><span class="r-U2"></span><span class="h-U2"></span>&nbsp;V</span></div>
+    </div>
+    <div class="lista">
+      <button type="button" id="spust" class="hlavni" aria-pressed="false"><svg class="ik-hraj" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 0v10L10 5z"/></svg><svg class="ik-stuj" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0h3v10H1zM6 0h3v10H6z"/></svg><span id="spust-text">Spustit</span></button>
+      <button type="button" id="rozebrat" class="hlavni" aria-pressed="false">Rozebrat</button>
+      <button type="button" id="popisky" aria-pressed="true">Popisky</button>
+      <button type="button" id="narovnat">Narovnat</button>
+      <p class="pozn">1 závit v&nbsp;modelu = 100 závitů.<br>Barvy cívek jsou jen pro rozlišení.</p>
+    </div>
+  </div>
+</div>
+<script src="hodina.js?v=20261227"></script>
+</body>
+</html>

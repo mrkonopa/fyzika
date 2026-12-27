@@ -16,7 +16,7 @@ Vojtovy odpovědi z 27. 12. 2026:
 - **Odpovědi k listům:** smějí být veřejně na webu, v hodině se odkrývají po jedné. Základem jsou jeho PDF s řešením, fakta se ověří ze zdroje a zkrátí pro projektor. Co nesedí, ukázat jemu. Testy a jejich řešení na web nepatří.
 - **Videa:** vlastní; cizí jen jako odkaz, který se otevře v novém okně.
 - **Co je jeho v listech 8 a 9:** texty otázek, schéma v otázce 2 a všech 12 příkladů. 3D kresba a fotky v listu 8 jeho nejsou, na web nesmějí.
-- **Vzhled:** čeká na výběr ze dvou návrhů ve složce `navrhy/`.
+- **Vzhled:** světlá učebnice (návrh A). Společné styly jsou ve `spolecne/hodina.css`.
 
 ## Návrh stavby jedné hodiny (není schválený)
 1. **Otázka na začátek** z běžného života, o které se dá mluvit.
@@ -30,12 +30,14 @@ Vojtovy odpovědi z 27. 12. 2026:
 Ovládání jako u prezentace: šipky nebo klepnutí, velké písmo, nic se nespustí samo.
 
 ## Na co se ještě zeptat
-1. **Vzhled:** světlá učebnice (A), nebo tmavá laboratoř (B)?
-2. **Co z ostatních listů je jeho vlastní** a co je z učebnic nebo od žáků. U listů 8 a 9 je to vyřešené.
+1. **Co z ostatních listů je jeho vlastní** a co je z učebnic nebo od žáků. U listů 8 a 9 je to vyřešené.
+2. **Stavba hodiny:** sedí pořadí částí v `transformator/`, nechybí tam nebo nepřebývá něco?
+3. **Video:** ukázková hodina zatím žádné nemá. Má tam být, a co má ukázat, co neukáže model?
+4. **Složka `navrhy/`:** smazat?
 
 ## Postup
 1. ✅ Přečíst listy 8 a 9 i s obrázky, položit otázky.
-2. Jedna ukázková hodina od začátku do konce, snímky z projektoru i iPadu, Vojtův verdikt.
+2. 🟡 (hodina `transformator/` stojí bez videa, čeká na verdikt) Jedna ukázková hodina od začátku do konce, snímky z projektoru i iPadu, Vojtův verdikt.
 3. Podle verdiktu ustálit stavbu hodiny a sdílené části (přehrávač modelů, posuvníky, písmo, testy).
 4. Další hodiny po oblastech, vždy se schválením.
 5. Rozcestník hodin a odkaz ze stránky projektů na hlavním webu (jiný repozitář, jen na Vojtův pokyn).
