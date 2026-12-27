@@ -1,0 +1,9 @@
+node_modules/
+# Podklady stažené z Disku se do veřejného repozitáře nikdy nedávají
+# (práce žáků se jmény, listy z učebnic a jiných cizích zdrojů).
+podklady/
+*.docx
+*.pptx
+*.odp
+*.xlsx
+*.pdf

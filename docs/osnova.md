@@ -1,0 +1,50 @@
+# Osnova 9. třídy podle Vojtových listů
+
+Zdroj: školní Disk, složka Classroomu „Fyzika 9.A 26/27“, projité 27. 12. 2026. Texty všech listů 1–19 jsou přečtené, **obrázky v nich ještě ne**. Sloupec „Nápad“ je návrh, ne zadání. Stav: ⬜ nezačato, 🟡 rozdělané, ✅ schválené.
+
+## Elektromagnetismus
+| č. | Hodina | Co list probírá | Nápad na model nebo animaci | Stav |
+|---|---|---|---|---|
+| 1 | Magnetické pole cívky s proudem | cívka a její značka, póly, Ampérovo pravidlo pravé ruky, zesílení a zeslabení pole, indukční čáry | cívka v prostoru, otočení proudu prohodí póly, pravá ruka přes cívku, posuvník proudu a závitů | ⬜ |
+| 2 | Elektromagnet | jádro z magneticky měkké oceli, rozdíl proti trvalému magnetu, zvonek, využití | zvonek krok za krokem: sepnutí, přitažení, přerušení, návrat | ⬜ |
+| 3 | Opakování elektřiny | napětí, proud, odpor, měření, obvod, práce a výkon, dva příklady | obvod s ampérmetrem a voltmetrem, který jde zapojit dobře i špatně | ⬜ |
+| 4 | Elektromotor | proč se cívka otáčí, stator, rotor, komutátor, využití, rekuperace | motor v řezu, zpomalený chod, co se stane bez komutátoru | ⬜ |
+| 5 | Elektromagnetická indukce | magnet a cívka, indukovaný proud, jak ho zvětšit, pokus, využití | magnet tažený prstem, ručička měřidla reaguje na rychlost, směr a počet závitů | ⬜ |
+| 6 | Střídavý proud | vznik, perioda, frekvence, rozdíl proti stejnosměrnému | otáčející se cívka v magnetickém poli a vedle ní graf, který se kreslí současně | ⬜ |
+| 7 | Měření střídavého proudu | efektivní a maximální hodnota, čtení z grafu, 230 V v síti, osm otázek | osciloskop s posuvníkem napětí a frekvence | ⬜ |
+| 8 | Transformátor | popis, značky, transformační poměr, ztráty, kde ho najdeme | jádro se dvěma cívkami, posuvníky závitů, výstupní napětí, zahřívání jádra | ⬜ |
+| 9 | Transformátor, příklady | dvanáct příkladů na závity, napětí a poměr | příklady s nápovědou ve třech krocích, kontrola na modelu z hodiny 8 | ⬜ |
+| 10 | Elektrárny a skladování energie | druhy elektráren, baterie, přečerpávací elektrárna, stlačený vzduch, setrvačník, křížovka | přečerpávací elektrárna v řezu, den a noc | ⬜ |
+
+## Vedení elektrického proudu
+| č. | Hodina | Co list probírá | Nápad na model nebo animaci | Stav |
+|---|---|---|---|---|
+| 11 | V kapalinách | volné ionty, elektrolyt, elektrody, rozdíl proti kovům, využití, nebezpečí | nádoba s elektrodami, pohyb kladných a záporných iontů, přidání soli | ⬜ |
+| 12 | V plynech | ionizace, blesk, elektrický oblouk, výboj ve zředěném plynu, bezpečnost | srážky částic a vznik blesku zpomaleně | ⬜ |
+| 13 | Polovodiče | křemík, valenční elektrony, díry, příměsi, typ N a P | krystal křemíku, výměna jednoho atomu za příměs, pohyb elektronu a díry | ⬜ |
+
+## Záření a jádro
+| č. | Hodina | Co list probírá | Nápad na model nebo animaci | Stav |
+|---|---|---|---|---|
+| 14 | Elektromagnetické vlny a záření | druhy záření, světlo jako vlna i částice, žárovka, luminiscence, fotoefekt, UV a infračervené | posuvník přes celé spektrum s příklady z běžného života | ⬜ |
+| 15 | Atom | Rutherfordův pokus, rozměry, Bohrův model, nukleony, izotop, nuklid, prvek | ostřelování zlaté fólie, stavění atomu z částic, přirovnání velikostí | ⬜ |
+| 16 | Radioaktivita | radionuklidy, čtyři typy záření, pronikavost, výhody a nevýhody | zářič a překážky (papír, hliník, olovo, voda) | ⬜ |
+| 17 | Jaderná reakce | tři typy reakcí, zákony zachování, výskyt v přírodě, jaderné zbraně | štěpení a řetězová reakce, s moderátorem a bez něj | ⬜ |
+| 18 | Jaderná elektrárna | části, palivo, moderátor, regulační a havarijní tyče, kontejnment, elektrárny v ČR | elektrárna v řezu, tři oddělené okruhy, zasouvání tyčí | ⬜ |
+| 19 | Dopady jaderné energetiky | odpad, havárie, Černobyl a my, bezpečnost | podklad k diskusi: časová osa a ověřená čísla se zdroji | ⬜ |
+
+## Vesmír
+Témata podle číslování souborů: 1 vznik vesmíru, 2 Slunce, 3 rozdělení planet, 4 Merkur, 5 Venuše, 6 Země, 7 Měsíc, 8 Mars, 9 Jupiter, 10 Saturn, 11 Uran, 12 Neptun, 13 komety, 14 trpasličí planety, 15 souhvězdí, 16 Hubbleův dalekohled, 17 UFO, 18 meteory.
+
+Velká část jsou **práce žáků** (prezentace a pracovní listy ke svým tématům), některé se jménem v názvu. Použít jen jako seznam témat. Nápad: jedna otáčivá sluneční soustava, ze které se do témat vstupuje.
+
+## Názvy souborů na Disku
+`1_magnetické pole cívky s proudem`, `2_elektromagnet`, `3_opakování elektřina`, `4_elektromotor`, `5_elmag_indukce`, `6_střídavý_proud`, `7_měření_střídavého_proudu`, `8_transformátor`, `9_priklady_transformátor` (PDF, text z něj nejde vytáhnout, čti ho jako obrázek), `10_hodina_PL_test` (PDF), `11_vedeni_proudu_kapaliny`, `12_vedeni_proudu_plyny`, `13_vedeni_proudu_polovodice`, `14_el_mag_vlny_a_zareni`, `15_atom`, `16_radioaktivita`, `17_jaderná_reakce`, `18_jaderná_elektrárna`, `19_dopady jaderné energetiky`; k tomu `ELEKTROMAGNETICKÉ SPEKTRUM` a `21_radioaktivita` (PDF).
+
+## Na co se Vojty zeptat u konkrétních listů
+- **8 a 9:** kterou definici transformačního poměru *p* používá (U₂ : U₁, nebo U₁ : U₂)?
+- **9, příklad 11:** 1 000 závitů, 300 V a 900 V dá 333,3 závitu. Je to schválně?
+- **12:** list o plynech má v nadpisu číslo 11.
+- **7:** v listu zůstal dvakrát předvyplněný text z Wordu („Přitáhněte pozornost čtenářů…“).
+- **15:** otázka spojuje Rutherforda s rokem 1899. Jádro atomu ale popsal až v květnu 1911 (ověřeno u American Physical Society). Rok 1899 patří nejspíš k rozlišení záření alfa a beta, to je potřeba ještě ověřit. Na co se list ptá?
+- **16:** poločas přeměny v listu není. Učí ho jinde, nebo se má vynechat?
