@@ -29,3 +29,11 @@ Otázky a základ odpovědí jsou z listu 5 Vojtěcha Konopy a z jeho řešení.
 - Dílky přístroje nejsou ampéry: 1 dílek je největší výchylka při nejpomalejším zasunutí nejslabšího magnetu do cívky se 100 závity.
 - Na kterou stranu se ručička vychýlí, záleží na vinutí a zapojení. V modelu jde při zasouvání severního pólu doprava, stejně jako v řešení otázky 7. Směr proudu v závitech odpovídá Lenzovu zákonu, test ho kontroluje z tvaru vinutí.
 - V modelu je 1 závit za 25, silnější magnet je nakreslený tlustší. Čáry pole jsou jen v jedné rovině.
+
+## Ověřeno dvěma zdroji
+
+Roky, prvenství a čísla z obrazovek, druhá kontrola 28. 12. 2026. U hvězdičky jde stránka odsud číst jen ve výpisu vyhledávače, ne celá.
+
+| Údaj | Zdroj | Druhý zdroj |
+|---|---|---|
+| Indukci objevil Michael Faraday roku 1831 | [Wikipedie](https://en.wikipedia.org/wiki/Electromagnetic_induction) | [APS](https://www.aps.org/apsnews/2001/08/faraday-electromagnetism)*, [článek v PMC](https://pmc.ncbi.nlm.nih.gov/articles/PMC4360079)*, pracovní list s řešením od Vojtěcha Konopy |

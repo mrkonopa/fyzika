@@ -19,3 +19,11 @@ Ověřeno 27. 12. 2026. Základem otázek a odpovědí je pracovní list 1 a jeh
 - U drátu zanedbáváme zemské pole, jako by proud byl velmi velký. Na obrazovce je to napsané.
 - V mapě čar je počet čar úměrný proudu (při 2 A dvakrát víc než při 1 A). Čáry, které vedou z obrázku, se uzavírají mimo něj.
 - Uvnitř tyčového magnetu čáry nekreslíme, vně mají stejný tvar jako u cívky.
+
+## Ověřeno dvěma zdroji
+
+Roky, prvenství a čísla z obrazovek, druhá kontrola 28. 12. 2026. U hvězdičky jde stránka odsud číst jen ve výpisu vyhledávače, ne celá.
+
+| Údaj | Zdroj | Druhý zdroj |
+|---|---|---|
+| Ørsted, Dán, objev zveřejnil roku 1820 | [Wikipedie](https://cs.wikipedia.org/wiki/Hans_Christian_%C3%98rsted) | [APS](https://aps.org/apsnews/2008/07/1820-oersted-electromagnetism)*, [Linda Hall Library](https://www.lindahall.org/about/news/scientist-of-the-day/hans-christian-oersted/)* |

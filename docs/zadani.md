@@ -34,7 +34,7 @@ Vojtovy odpovědi z 27. 12. 2026:
 Ovládání jako u prezentace: šipky, dálkový ovladač nebo klepnutí, velké písmo, nic se nespustí samo. Video jen tam, kde pohyb v čase vysvětlí víc než model.
 
 ## Na co se ještě zeptat
-1. **Které otázky v dalších listech jsou z NEZkreslené vědy.** Vojta 27. 12. 2026: většina textů je jeho, některé jsou z NEZkreslené vědy a jdou prý použít. Web Akademie věd ale píše jen „část obsahu“ pod licencí Creative Commons a neříká která, proto to ověřovat u každého listu zvlášť. V listech 5 a 6 se žádná shoda s jejich metodickými listy k elektřině nenašla.
+1. **Které otázky v dalších listech jsou z NEZkreslené vědy.** Vojta 27. 12. 2026: většina textů je jeho, některé jsou z NEZkreslené vědy a jdou prý použít. Web Akademie věd ale píše jen „část obsahu“ pod licencí Creative Commons a neříká která, proto to ověřovat u každého listu zvlášť. V listech 5 a 6 se žádná shoda s jejich metodickými listy k elektřině nenašla. **List 10** je doslova jejich metodický list „Skladování energie“ (S04E08, Mgr. Jan Podpěra). Licence u něj na webu Akademie věd ani v PDF uvedená není; Vojta 27. 12. 2026 rozhodl použít ho doslova jako volně šiřitelný. Autor a odkaz na zdroj jsou u otázek uvedené.
 
 ## Postup
 1. ✅ Přečíst listy 8 a 9 i s obrázky, položit otázky.
@@ -42,4 +42,5 @@ Ovládání jako u prezentace: šipky, dálkový ovladač nebo klepnutí, velké
 3. Podle verdiktu ustálit stavbu hodiny a sdílené části (přehrávač modelů, posuvníky, písmo, testy).
 4. Další hodiny, vždy se schválením. Vojta 27. 12. 2026: nejdřív postupně dodělat všechny, teprve potom řekne, co kam přidat.
 5. Doplňky po dodělání všech hodin, kam a co určí Vojta. Zatím zmínil animované 3D modely, které se rozloží na díly: jaderný reaktor (hodina 18) a transformátor (hodina 8). Modely proto skládat z pojmenovaných dílů, ať jdou rozložit i zpětně.
-6. ✅ Rozcestník hodin. Zbývá odkaz ze stránky projektů na hlavním webu (jiný repozitář, jen na Vojtův pokyn).
+6. Až budou hotové všechny pracovní listy, schovat odpovědi za PIN nebo něco podobného (Vojta 27. 12. 2026). Web i repozitář jsou veřejné, obyčejný PIN proto nezastaví toho, kdo se podívá do kódu. Způsob probrat s Vojtou, až na to dojde.
+7. ✅ Rozcestník hodin. Zbývá odkaz ze stránky projektů na hlavním webu (jiný repozitář, jen na Vojtův pokyn).

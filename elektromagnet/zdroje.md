@@ -7,7 +7,7 @@ Ověřeno 27. 12. 2026. Základem otázek a odpovědí je pracovní list 2 a jeh
 | Elektromagnet je cívka s jádrem z magneticky měkké oceli, pole má jen s proudem. Trvalý magnet proud nepotřebuje, elektromagnet ano | [Elektromagnet](https://cs.wikipedia.org/wiki/Elektromagnet) |
 | Měkká ocel se po odstranění pole odmagnetuje a dělají se z ní jádra elektromagnetů, tvrdá zůstane zmagnetovaná a jsou z ní trvalé magnety | [ČEZ, Elektřina a magnetismus](https://www.cez.cz/edee/content/microsites/elektrina/fyz7.htm) |
 | Póly cívky podle pravé ruky, prohozením přívodů se vymění | [Ampérovo pravidlo pravé ruky](https://cs.wikipedia.org/wiki/Amp%C3%A9rovo_pravidlo_prav%C3%A9_ruky) |
-| První elektromagnet, William Sturgeon 1824, asi 200 g, zvedl asi 4 kg | [Electromagnet](https://en.wikipedia.org/wiki/Electromagnet), [William Sturgeon](https://en.wikipedia.org/wiki/William_Sturgeon) |
+| První elektromagnet předvedl William Sturgeon 1825, asi 200 g, zvedl asi 4 kg | [Electromagnet](https://en.wikipedia.org/wiki/Electromagnet), [William Sturgeon](https://en.wikipedia.org/wiki/William_Sturgeon) |
 | Zvonek: kotva při přitažení přeruší proud, setrvačností dorazí až na zvon, pružina ji vrátí | [Elektrický zvonek](https://cs.wikipedia.org/wiki/Elektrick%C3%BD_zvonek), [Electric bell](https://en.wikipedia.org/wiki/Electric_bell) |
 | Relé: cívka s jádrem přitáhne kotvu a slabý signál tak spíná jiný obvod | [Relay](https://en.wikipedia.org/wiki/Relay) |
 | Jistič: při zkratu elektromagnetická spoušť velmi rychle rozpojí obvod | [Jistič](https://cs.wikipedia.org/wiki/Jisti%C4%8D) |
@@ -23,3 +23,14 @@ Ověřeno 27. 12. 2026. Základem otázek a odpovědí je pracovní list 2 a jeh
 - Tvrdé oceli v modelu zůstanou tři čtvrtiny magnetismu. Je to volba pro názornost.
 - Velikosti dílů zvonku nejsou ve skutečném poměru, výkmit kladívka je zvětšený.
 - Maglev je nakreslený jen schematicky, skutečné vlaky dráhu často objímají zespodu.
+
+## Ověřeno dvěma zdroji
+
+Roky, prvenství a čísla z obrazovek, druhá kontrola 28. 12. 2026. U hvězdičky jde stránka odsud číst jen ve výpisu vyhledávače, ne celá.
+
+| Údaj | Zdroj | Druhý zdroj |
+|---|---|---|
+| Sturgeon předvedl první elektromagnet roku 1825 | [Wikipedie](https://en.wikipedia.org/wiki/William_Sturgeon) | [Grace’s Guide](https://gracesguide.co.uk/William_Sturgeon)*, [Science Museum](https://collection.sciencemuseumgroup.org.uk/objects/co6684/one-of-the-first-electromagnets-1825-reconstruction)* |
+| Vážil asi 200 g a zvedl asi 4 kg | [Wikipedie](https://en.wikipedia.org/wiki/Electromagnet) | [Grace’s Guide](https://gracesguide.co.uk/William_Sturgeon)* |
+
+Zdroje se liší: část uvádí rok vynálezu 1824 (Wikipedie, Electromagnet). Na obrazovce je proto rok, kdy ho předvedl, na tom se shodnou.

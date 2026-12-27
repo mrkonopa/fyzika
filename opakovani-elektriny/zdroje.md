@@ -30,3 +30,13 @@ Ověřeno 27. 12. 2026. Základem otázek a odpovědí je pracovní list 3 a jeh
 - Skutečný zkrat baterii rychle vybije a zahřeje, proud pak klesá. Model ukazuje jen první okamžik.
 - Vodič zblízka: počet kuliček i rychlost jsou jen pro představu. Elektrony se ve skutečnosti posouvají velmi pomalu, řádově milimetry za sekundu ([Drift velocity](https://en.wikipedia.org/wiki/Drift_velocity)). Na obrazovce je napsané, že jde o představu.
 - Příkony konvice a žárovky jsou příklady, na obrazovce je to napsané.
+
+## Ověřeno dvěma zdroji
+
+Roky, prvenství a čísla z obrazovek, druhá kontrola 28. 12. 2026. U hvězdičky jde stránka odsud číst jen ve výpisu vyhledávače, ne celá.
+
+| Údaj | Zdroj | Druhý zdroj |
+|---|---|---|
+| Tužková baterie 1,5 V | [Wikipedie](https://cs.wikipedia.org/wiki/Tu%C5%BEkov%C3%A1_baterie) | [Energizer E91](https://data.energizer.com/pdfs/E91_Max_NA.pdf), pracovní list s řešením od Vojtěcha Konopy |
+| Akumulátor v autě 12 V | [Wikipedie](https://en.wikipedia.org/wiki/Automotive_battery) | pracovní list s řešením od Vojtěcha Konopy |
+| V zásuvce 230 V | [Wikipedie](https://cs.wikipedia.org/wiki/Elektrick%C3%A1_z%C3%A1suvka) | [VUT v Brně](https://dspace.vut.cz/server/api/core/bitstreams/231d04a6-e202-4b4c-b186-0bc24f761dcc/content)*, pracovní list s řešením od Vojtěcha Konopy |
