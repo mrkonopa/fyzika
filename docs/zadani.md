@@ -18,6 +18,7 @@ Vojtovy odpovědi z 27. 12. 2026:
 - **Co je jeho v listech 8 a 9:** texty otázek, schéma v otázce 2 a všech 12 příkladů. 3D kresba a fotky v listu 8 jeho nejsou, na web nesmějí.
 - **Video v hodině Transformátor:** žádné, pohyb ukazuje animace.
 - **Další hodina:** 5 Elektromagnetická indukce.
+- **Rozcestník** (`index.html`): obsah učebnice, hodiny 1–19 podle osnovy, hotové jsou odkazy. Z hodiny se do něj vrací přes tlačítko s číslem obrazovky, dole „Všechny hodiny“.
 - **Vzhled:** světlá učebnice (návrh A). Společné styly jsou ve `spolecne/hodina.css`.
 
 ## Stavba jedné hodiny (Vojta schválil 27. 12. 2026 na hodině `transformator/`)
