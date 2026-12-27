@@ -8,7 +8,7 @@ Zdroj: školní Disk, složka Classroomu „Fyzika 9.A 26/27“, projité 27. 12
 | 1 | Magnetické pole cívky s proudem | cívka a její značka, póly, Ampérovo pravidlo pravé ruky, zesílení a zeslabení pole, indukční čáry | cívka v prostoru, otočení proudu prohodí póly, pravá ruka přes cívku, posuvník proudu a závitů | 🟡 |
 | 2 | Elektromagnet | jádro z magneticky měkké oceli, rozdíl proti trvalému magnetu, zvonek, využití | zvonek krok za krokem: sepnutí, přitažení, přerušení, návrat | 🟡 |
 | 3 | Opakování elektřiny | napětí, proud, odpor, měření, obvod, práce a výkon, dva příklady | obvod s ampérmetrem a voltmetrem, který jde zapojit dobře i špatně | ⬜ |
-| 4 | Elektromotor | proč se cívka otáčí, stator, rotor, komutátor, využití, rekuperace | motor v řezu, zpomalený chod, co se stane bez komutátoru | ⬜ |
+| 4 | Elektromotor | proč se cívka otáčí, stator, rotor, komutátor, využití, rekuperace | motor v řezu, zpomalený chod, co se stane bez komutátoru | 🟡 |
 | 5 | Elektromagnetická indukce | magnet a cívka, indukovaný proud, jak ho zvětšit, pokus, využití | magnet tažený prstem, ručička měřidla reaguje na rychlost, směr a počet závitů | 🟡 |
 | 6 | Střídavý proud | vznik, perioda, frekvence, rozdíl proti stejnosměrnému | otáčející se cívka v magnetickém poli a vedle ní graf, který se kreslí současně | 🟡 |
 | 7 | Měření střídavého proudu | efektivní a maximální hodnota, čtení z grafu, 230 V v síti, osm otázek | osciloskop s posuvníkem napětí a frekvence | 🟡 |
@@ -46,6 +46,7 @@ Velká část jsou **práce žáků** (prezentace a pracovní listy ke svým té
 ## Na co se Vojty zeptat u konkrétních listů
 - **1:** list i řešení sedí, obrázky a, b přepočítané. V listu je odkaz na cizí stránku s kódem, do hodiny se nedal.
 - **2:** list i řešení sedí, póly zdroje v úloze 6 přepočítané podle vinutí. V listu je QR kód, který se nepodařilo přečíst, a cizí anglické obrázky, do hodiny se nedaly.
+- **4:** řešení sedí, ale obrázek u otázky 4 je střídavý (indukční) motor. Ten komutátor ani kartáče nemá, odpověď platí pro komutátorový motor. Hodina to u otázky říká. QR kód v listu se nepodařilo přečíst.
 - ~~**8 a 9:** definice transformačního poměru.~~ Podle řešení *p* = U₂ : U₁ = N₂ : N₁, *p* > 1 napětí zvyšuje, *p* < 1 snižuje.
 - ~~**9, příklad 11.**~~ V řešení je zaokrouhlený na 333 závitů. Všech 12 výsledků přepočítáno, sedí.
 - **9:** příklady 4, 5, 6, 8 a 9 počítají s 220 V, příklady 2 a 3 s 230 V. Návrh: nechat, jinak by výsledky nevycházely celé.
