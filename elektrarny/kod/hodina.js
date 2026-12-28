@@ -16,10 +16,10 @@ const krokuVidet = (id) => new Set([...document.querySelectorAll(`#${id} [data-k
 
 // Druhy elektráren: jak se energie mění a co roztáčí generátor
 const DRUHY = {
-  tepelna: { retez: ['chemická energie paliva', 'teplo', 'pohybová energie páry a turbíny', 'elektrická energie'], proc: 'Generátor roztáčí <b>pára</b>. Vzniká teplem ze spalování uhlí, plynu nebo biomasy.', pozn: 'Zjednodušeno: pára se za turbínou ochladí na vodu a vrací se do kotle.' },
-  jaderna: { retez: ['jaderná energie uranu', 'teplo', 'pohybová energie páry a turbíny', 'elektrická energie'], proc: 'Generátor roztáčí zase <b>pára</b>. Jiný je jen zdroj tepla: štěpení uranu.', pozn: 'Zjednodušeno: ve skutečnosti má elektrárna několik oddělených okruhů s vodou.' },
-  vodni: { retez: ['polohová energie vody', 'pohybová energie vody a turbíny', 'elektrická energie'], proc: 'Generátor roztáčí padající <b>voda</b>. Nic se nespaluje a nic se neohřívá.', pozn: 'Bílé šipky: voda. Oranžové šipky: elektrická energie.' },
-  vetrna: { retez: ['pohybová energie větru', 'pohybová energie rotoru', 'elektrická energie'], proc: 'Generátor roztáčí <b>vítr</b>. Lopatky rotoru jsou vlastně jeho turbína.', pozn: 'Modré šipky: vítr. Ve skutečnosti je generátor schovaný v gondole nahoře na stožáru.' },
+  tepelna: { retez: ['chemická energie paliva', 'teplo', 'pohybová energie páry a turbíny', 'elektrická energie'], proc: 'Generátor roztáčí <b>pára</b>. Vzniká teplem ze spalování uhlí, plynu nebo biomasy.', pozn: 'Zjednodušeno: pára se za turbínou ochladí na vodu a vrací se do kotle. Kolo turbíny a generátor kreslíme zepředu, hřídel z boku.' },
+  jaderna: { retez: ['jaderná energie uranu', 'teplo', 'pohybová energie páry a turbíny', 'elektrická energie'], proc: 'Generátor roztáčí zase <b>pára</b>. Jiný je jen zdroj tepla: štěpení uranu.', pozn: 'Zjednodušeno: ve skutečnosti má elektrárna několik oddělených okruhů s vodou. Kolo turbíny a generátor kreslíme zepředu, hřídel z boku.' },
+  vodni: { retez: ['polohová energie vody', 'pohybová energie vody a turbíny', 'elektrická energie'], proc: 'Generátor roztáčí padající <b>voda</b>. Nic se nespaluje a nic se neohřívá.', pozn: 'Bílé šipky: voda. Oranžové šipky: elektrická energie. Kolo turbíny a generátor kreslíme zepředu, hřídel z boku.' },
+  vetrna: { retez: ['pohybová energie větru', 'pohybová energie rotoru', 'elektrická energie'], proc: 'Generátor roztáčí <b>vítr</b>. Lopatky rotoru jsou vlastně jeho turbína.', pozn: 'Modré šipky: vítr. Ve skutečnosti je generátor schovaný v gondole nahoře na stožáru. Rotor kreslíme zepředu, hřídel z boku.' },
   slunecni: { retez: ['energie světla', 'elektrická energie'], proc: '<b>Nic, generátor tu není.</b> Proud vzniká přímo v panelech, když na ně dopadá světlo.', pozn: 'Panely dávají stejnosměrný proud, střídač z něj udělá střídavý pro síť.' },
 };
 // Situace přečerpávací elektrárny: kam teče voda (1 dolů, −1 nahoru), jak se mění horní nádrž a proč

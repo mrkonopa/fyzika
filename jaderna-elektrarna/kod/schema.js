@@ -1,11 +1,9 @@
-import { f1, rada, INK, NEUT, JAD, SED, svg, cara, tvar, kruh, text, kulka, sipka, trojlist } from '../../spolecne/kod/kresby.js';
+import { f1, rada, INK, NEUT, JAD, SED, svg, cara, tvar, kruh, text, kulka, sipka, trojlist, vez2d, mrak } from '../../spolecne/kod/kresby.js';
 import { IKONY } from '../../elektrarny/kod/schema.js';
-import { cislo, NB, PO_VYPNUTI, megawattu, EMISE, PODIL, ROK } from './vypocet.js';
+import { cislo, NB, HORKA, PO_VYPNUTI, megawattu, EMISE, PODIL, ROK } from './vypocet.js';
 
 export const PRIM = '#c0391b', SEK = '#2b6d94', CHL = '#0b7048', VODA = '#cfe3f2', BETON = '#dfe4ea', KOV = '#8b97a3';
 const rect = (x, y, w, h, b, r = 0, o = INK, s = 6) => `<rect x="${f1(x)}" y="${f1(y)}" width="${f1(w)}" height="${f1(h)}" rx="${r}" fill="${b}" stroke="${o}" stroke-width="${s}"/>`;
-const mrak = (x, y, v = 1, b = '#fff', o = '#b9c4d0') => `<g transform="translate(${x} ${y}) scale(${v})">${tvar('M-70 30a34 34 0 0 1 4 -66a48 48 0 0 1 88 -10a40 40 0 0 1 48 44a30 30 0 0 1 -8 32z', b, o, 5)}</g>`;
-export const vez2d = (x, y, v, b = '#e9edf2') => `<g transform="translate(${x} ${y}) scale(${v})">${tvar('M-86 0C-60 -110 -56 -190 -62 -250H62C56 -190 60 -110 86 0Z', b, INK, 7)}<ellipse cx="0" cy="-250" rx="62" ry="13" fill="#b9c4d0" stroke="${INK}" stroke-width="6"/>${cara('M-78 -8L-62 22M-46 -4L-40 24M-14 -2L-12 25M18 -2L16 25M50 -4L44 24M80 -8L64 22', INK, 6)}</g>`;
 const kopule = (x, y, v) => `<g transform="translate(${x} ${y}) scale(${v})">${tvar('M-70 0V-120Q-70 -190 0 -190Q70 -190 70 -120V0Z', BETON, INK, 7)}${cara('M-70 -112H70', INK, 5)}</g>`;
 
 // ---------- 1 otázka: elektrárna s věžemi ----------
@@ -21,7 +19,7 @@ export const DRUHY = {
 export const TRUBKY = {
   primarni: [[[160, 300], [226, 300]], [[226, 396], [194, 396], [194, 500], [115, 500], [115, 476]]],
   sekundarni: [[[262, 236], [262, 156], [412, 156], [412, 214]], [[486, 292], [486, 352]], [[486, 452], [486, 512], [262, 512], [262, 432]]],
-  chladici: [[[560, 384], [742, 384], [742, 420]], [[690, 512], [600, 512], [600, 428], [560, 428]]],
+  chladici: [[[560, 384], [742, 384], [742, 420]], [[668, 530], [600, 530], [600, 428], [560, 428]]],
 };
 const BARVA = { primarni: PRIM, sekundarni: SEK, chladici: CHL };
 const polo = (b) => `M${b.map((q) => q.join(' ')).join('L')}`;
@@ -30,7 +28,7 @@ export function elektrarna2d({ okruh = 'vse', popisy = true, cisla = false, faze
   const trubky = Object.entries(TRUBKY).map(([k, T]) => `<g class="okruh" data-okruh="${k}" opacity="${sviti(k) ? 1 : 0.22}">${T.map((b) => `${cara(polo(b), INK, 20)}${cara(polo(b), BARVA[k], 13)}`).join('')}${T.map((b) => { let zbyva = 0; return b.slice(1).map((q, i) => { const p = b[i], d = Math.hypot(q[0] - p[0], q[1] - p[1]), u = Math.atan2(q[1] - p[1], q[0] - p[0]); let s = ''; for (let x = (zbyva + faze * 46) % 46; x < d; x += 46) s += `<path class="tok" d="M-6 -5L5 0L-6 5" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" transform="translate(${f1(p[0] + x * Math.cos(u))} ${f1(p[1] + x * Math.sin(u))}) rotate(${f1((u * 180) / Math.PI)})"/>`; zbyva += 46 - (d % 46); return s; }).join(''); }).join('')}</g>`).join('');
   return svg(900, 620, 'Jaderná elektrárna v řezu: reaktor, parogenerátor, turbína, generátor, kondenzátor a chladicí věž', `<path d="M0 548H900" stroke="${INK}" stroke-width="6"/>
     ${tvar('M30 546V206Q30 76 180 76Q330 76 330 206V546Z', '#f1f4f8', INK, 14)}${cara('M30 546V206Q30 76 180 76Q330 76 330 206V546', '#b9c4d0', 6)}
-    ${mrak(772, 118, 0.95)}${mrak(828, 74, 0.6)}${tvar('M676 546C704 420 712 300 704 196H852C844 300 852 420 880 546Z', '#e9edf2', INK, 7)}<path d="M684 512H872L880 546H676Z" fill="${VODA}" stroke="${INK}" stroke-width="5"/>${rada(6, (i) => cara(`M${722 + i * 22} ${440 + (i % 2) * 12}v44`, CHL, 5, 'stroke-dasharray="8 12"'))}
+    ${mrak(806, 142, 0.9)}${mrak(828, 84, 0.6)}<path d="M662 518H894V546H662Z" fill="${VODA}" stroke="${INK}" stroke-width="5"/><path class="stojky" d="${[698, 738, 778, 818, 858].map((x) => { const k = (x - 778) / 8; return `M${x} 484L${x - 13 + k} 518M${x} 484L${x + 13 + k} 518`; }).join('')}" fill="none" stroke="${INK}" stroke-width="6" stroke-linecap="round"/>${tvar('M688 484C708 400 712 300 704 196H852C844 300 848 400 868 484Z', '#e9edf2', INK, 7)}${rada(6, (i) => cara(`M${722 + i * 22} ${440 + (i % 2) * 12}V512`, CHL, 5, 'stroke-dasharray="8 12"'))}
     ${trubky}
     ${rect(70, 232, 90, 244, VODA, 42, INK, 9)}${rada(4, (i) => `<rect x="${85 + i * 17}" y="350" width="9" height="86" rx="3" fill="${JAD}"/>`)}${rada(3, (i) => cara(`M${98 + i * 17} 196V${376}`, INK, 6))}
     ${rect(226, 236, 72, 196, '#fff', 30, INK, 7)}${cara('M230 300H274V396H230', PRIM, 9)}
@@ -54,11 +52,11 @@ export function reaktor2d({ z = 0.5, vykon = 50 } = {}) {
   const h = 290, y0 = 330, zar = Math.min(1, vykon / 100);
   return svg(880, 730, `Reaktor v řezu, regulační tyče zasunuté ze ${cislo(z * 100, 0)} %`, `
     ${tvar('M250 200V560Q250 690 440 690Q630 690 630 560V200Z', VODA, INK, 16)}${tvar('M236 200Q236 110 440 110Q644 110 644 200Z', '#dfe6ee', INK, 12)}
-    ${rect(630, 236, 110, 56, VODA, 0, INK, 10)}${rect(140, 236, 110, 56, VODA, 0, INK, 10)}<path d="M236 241H262V287H236ZM618 241H644V287H618Z" fill="${VODA}"/>${sipka(120, 264, 232, 264, SEK, 12, 1.5)}${sipka(650, 264, 770, 264, PRIM, 12, 1.5)}
+    ${rect(630, 236, 110, 56, VODA, 0, INK, 10)}${rect(140, 236, 110, 56, VODA, 0, INK, 10)}<path d="M236 241H262V287H236ZM618 241H644V287H618Z" fill="${VODA}"/>${sipka(120, 264, 232, 264, SEK, 12, 1.5)}${sipka(650, 264, 770, 264, vykon >= HORKA ? PRIM : SEK, 12, 1.5)}
     <rect x="296" y="${y0 - 12}" width="288" height="${h + 24}" rx="10" fill="#ffb300" opacity="${f1(0.65 * zar)}"/>
     ${rada(7, (i) => `<rect class="palivo" x="${302 + i * 41}" y="${y0}" width="24" height="${h}" rx="5" fill="${JAD}" stroke="${INK}" stroke-width="4"/>`)}
     ${rada(3, (i) => { const x = 334.5 + 82 * i; return `<rect class="tyc" x="${x - 6}" y="${f1(y0 - h + z * h)}" width="12" height="${h}" rx="4" fill="#2b3a4b"/><path d="M${x} ${f1(y0 - h + z * h + 4)}V60" stroke="${KOV}" stroke-width="6"/>${rect(x - 16, 30, 32, 60, KOV, 6, INK, 5)}`; })}
-    ${text(108, 200, 'chladnější voda', SEK)}${text(752, 200, 'horká voda', PRIM)}${text(810, 500, 'palivo', INK)}${cara('M752 492H590', INK, 4)}${text(110, 420, 'regulační tyče', INK)}${cara('M212 412L324 380', INK, 4)}`, 'reaktor');
+    ${text(108, 200, 'chladnější voda', SEK)}${text(752, 200, vykon >= HORKA ? 'horká voda' : 'voda', vykon >= HORKA ? PRIM : SEK)}${text(810, 500, 'palivo', INK)}${cara('M752 492H590', INK, 4)}${text(110, 420, 'regulační tyče', INK)}${cara('M212 412L324 380', INK, 4)}`, 'reaktor');
 }
 
 // ---------- 6 čtyři pojmy ----------

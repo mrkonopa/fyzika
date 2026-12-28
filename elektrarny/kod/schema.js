@@ -1,4 +1,5 @@
 import { NB, cislo, DLOUHE_STRANE } from './vypocet.js';
+import { trojlist } from '../../spolecne/kod/kresby.js';
 import { POVRCH, OBRYS, REZ_HORNI, REZ_SPODNI, VODA_TUNEL, CESTA, STROJ, DRAT, SPODEK, DNO_H, DNO_D, hladiny } from './rozmery.js';
 const ink = 'var(--inkoust)', tl = 'var(--tlum)', voda = 'var(--voda)', en = 'var(--energie)', med = '#c9722c', sever = 'var(--sever)', jih = 'var(--jih)', kov = '#c3ccd6';
 const t = (x, y, s, { b = ink, a = 'middle', c = '' } = {}) => `<text x="${x}" y="${y}" text-anchor="${a}" fill="${b}"${c ? ` class="${c}"` : ''}>${s}</text>`;
@@ -47,7 +48,7 @@ export function elektrarna2d(typ, { faze = 0, uhel = 0 } = {}) {
 
 // ---------- ikony elektráren k přehledu výroby ----------
 export const IKONY = {
-  jaderne: `<path d="M18 92Q34 52 26 14H74Q66 52 82 92Z" fill="#dfe6ee" stroke="${ink}" stroke-width="5" stroke-linejoin="round"/><circle cx="50" cy="64" r="8" fill="${ink}"/>${[0, 120, 240].map((u) => `<path d="M43 52A14 14 0 0 1 57 52L64 41A27 27 0 0 0 36 41Z" fill="${ink}" transform="rotate(${u} 50 64)"/>`).join('')}`,
+  jaderne: `<path d="M26 80L19 93M26 80L33 93M42 80L38 93M42 80L48 93M58 80L52 93M58 80L62 93M74 80L67 93M74 80L81 93" fill="none" stroke="${ink}" stroke-width="4" stroke-linecap="round"/><path d="M21 80Q34 46 27 10H73Q66 46 79 80Z" fill="#dfe6ee" stroke="${ink}" stroke-width="5" stroke-linejoin="round"/>${trojlist(50, 54, 3.5, ink)}`,
   tepelne: `<path d="M12 92V58L36 44V58L60 44V92Z" fill="#dfe6ee" stroke="${ink}" stroke-width="5" stroke-linejoin="round"/><path d="M66 92L70 26H86L90 92Z" fill="#b5533a" stroke="${ink}" stroke-width="5" stroke-linejoin="round"/><path d="M78 16q-8 -10 -22 -6" fill="none" stroke="${tl}" stroke-width="7" stroke-linecap="round"/>`,
   slunecni: `<circle cx="28" cy="26" r="14" fill="#ffc21a"/><path d="M16 88L34 46H92L74 88Z" fill="#1d3f77" stroke="${ink}" stroke-width="5" stroke-linejoin="round"/><path d="M25 67H83M44 88L62 46" stroke="#9db9e0" stroke-width="4"/>`,
   vodni: `<path d="M50 8C62 32 80 46 80 66A30 28 0 0 1 20 66C20 46 38 32 50 8Z" fill="${voda}"/><path d="M34 64A17 17 0 0 0 48 82" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>`,

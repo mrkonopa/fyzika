@@ -6,6 +6,7 @@ Ověřeno 28. 12. 2026. Otázky jsou doslova z listu 18 od Vojtěcha Konopy. Ře
 |---|---|
 | Tři oddělené okruhy, reaktor, parogenerátor, turbína, generátor, kondenzátor, chladicí věž | [ČEZ, technologie Temelína](https://www.cez.cz/cs/o-cez/vyrobni-zdroje/jaderna-energetika/jaderna-energetika-v-ceske-republice/ete/technologie-a-zabezpeceni-1), [VVER](https://en.wikipedia.org/wiki/VVER) |
 | Z chladicích věží stoupá voda, ne kouř | [Cooling tower](https://en.wikipedia.org/wiki/Cooling_tower) |
+| Plášť chladicí věže nesou dvojice šikmých stojek, nahoře se sbíhají, dole se rozcházejí (jen kresba a model, počet stojek je zjednodušený) | [ČEZ, fotografie paty věže v tiskové zprávě o údržbě plášťů v Temelíně](https://www.cez.cz/cs/pro-media/tiskove-zpravy/temelin-chysta-chladici-veze-na-80lety-provoz.-technici-je-zkontrolovali-drony-a-provedli-udrzbu-plaste-242067) |
 | Úlomky štěpení předají energii okolním atomům a palivo se zahřeje | [Nuclear fission](https://en.wikipedia.org/wiki/Nuclear_fission) |
 | Regulační tyče pohlcují neutrony, výkon se řídí i kyselinou boritou ve vodě | [ČEZ, technologie Dukovan](https://www.cez.cz/cs/o-cez/vyrobni-zdroje/jaderna-energetika/jaderna-energetika-v-ceske-republice/edu/technologie-a-zabezpeceni), [Control rod](https://en.wikipedia.org/wiki/Control_rod) |
 | Voda je moderátor a zároveň odvádí teplo | [ČEZ, technologie Dukovan](https://www.cez.cz/cs/o-cez/vyrobni-zdroje/jaderna-energetika/jaderna-energetika-v-ceske-republice/edu/technologie-a-zabezpeceni) |

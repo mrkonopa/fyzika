@@ -1,5 +1,5 @@
-import { f1, rada, INK, JAD, SED, svg, cara, tvar, kruh, text, sipka, trojlist } from '../../spolecne/kod/kresby.js';
-import { vez2d, VODA, BETON, KOV, PRIM, SEK } from '../../jaderna-elektrarna/kod/schema.js';
+import { f1, rada, INK, JAD, SED, svg, cara, tvar, kruh, text, sipka, trojlist, vez2d, mrak as oblak } from '../../spolecne/kod/kresby.js';
+import { VODA, BETON, KOV, PRIM, SEK } from '../../jaderna-elektrarna/kod/schema.js';
 import { cislo, NB, LATKY, zbyde, HAVARIE, vykonPo, KONEC, DAVKA, OBETI } from './vypocet.js';
 
 const JIL = '#c9a77c', SKALA = '#9aa3ad', TRAVA = '#a9c98f', ZEME = '#b98f63';
@@ -7,7 +7,7 @@ const rect = (x, y, w, h, b, r = 0, o = INK, s = 6) => `<rect x="${f1(x)}" y="${
 const ohen = (x, y, v = 1) => `<g transform="translate(${x} ${y}) scale(${v})">${tvar('M0 0C-44 -8 -46 -60 -14 -92C-12 -70 0 -66 4 -78C8 -104 -4 -122 -2 -140C40 -112 60 -40 34 -12Q22 0 0 0Z', '#e8662a', INK, 5)}${tvar('M2 -4C-20 -10 -20 -36 -4 -52C2 -38 14 -44 14 -58C32 -36 28 -8 2 -4Z', '#f6c945')}</g>`;
 const clanek = (x, y, h, w = 26, b = JAD) => rect(x - w / 2, y, w, h, b, 5, INK, 4);
 const dum = (x, y, v = 1, b = '#e9d2b8') => `<g transform="translate(${x} ${y}) scale(${v})">${rect(-34, -50, 68, 50, b, 0, INK, 5)}${tvar('M-44 -48L0 -88L44 -48Z', '#b5533c', INK, 5)}${rect(-9, -26, 18, 26, '#7a5a3c', 0, INK, 4)}</g>`;
-const mrak = (x, y, v = 1, b = '#fff', o = '#8b97a3') => `<g transform="translate(${x} ${y}) scale(${v})">${tvar('M-70 30a34 34 0 0 1 4 -66a48 48 0 0 1 88 -10a40 40 0 0 1 48 44a30 30 0 0 1 -8 32z', b, o, 5)}</g>`;
+const mrak = (x, y, v = 1, b = '#fff', o = '#8b97a3') => oblak(x, y, v, b, o);
 const strom = (x, y, v = 1) => `<g transform="translate(${x} ${y}) scale(${v})">${rect(-6, -26, 12, 26, '#7a5a3c', 0, INK, 4)}${tvar('M-40 -22L0 -78L40 -22Z', '#4f8a57', INK, 5)}${tvar('M-32 -60L0 -112L32 -60Z', '#5a9a6e', INK, 5)}</g>`;
 // kontejner na použité palivo: řez, uvnitř palivové články
 const sud = (x, y, v, rez = true, viko = 0) => `<g transform="translate(${x} ${y}) scale(${v})">${rect(-66, -210, 132, 210, KOV, 12)}${rada(8, (i) => cara(`M-66 ${-180 + i * 20}h-12M66 ${-180 + i * 20}h12`, INK, 6))}${rez ? `${rect(-44, -176, 88, 156, '#fff', 4, INK, 4)}${rada(4, (i) => clanek(-30 + i * 20, -168, 140, 13))}` : ''}${rect(-74, -232 - viko, 148, 24, '#6f7c89', 8)}</g>`;
@@ -19,7 +19,7 @@ export const elektrarny = () => svg(1400, 380, 'Jaderné elektrárny v krajině,
 export const NEVYHODY = {
   odpad: svg(340, 280, 'Sud s radioaktivním odpadem', `${sud(170, 262, 0.98, false)}<g>${kruh(170, 156, 48, '#ffd84d', INK, 5)}${trojlist(170, 156, 7.6)}</g>`),
   tezba: svg(340, 280, 'Těžní věž a zásoba uranové rudy pod zemí', `<path d="M0 150H340V280H0Z" fill="${ZEME}"/><path d="M0 140H340V160H0Z" fill="${TRAVA}"/>${tvar('M40 232Q110 196 180 226T318 214V252Q210 274 120 256T40 260Z', '#5b5f66', INK, 5)}${rect(158, 142, 26, 92, '#3a4450', 0, INK, 5)}${cara('M126 142L160 30H182L216 142M140 98H202M150 64H192', INK, 7)}${kruh(171, 30, 17, '#fff', INK, 6)}${cara('M171 47V206', INK, 4)}`),
-  voda: svg(340, 280, 'Řeka, ze které elektrárna bere vodu na chlazení', `<path d="M0 176H340V280H0Z" fill="${TRAVA}"/><path d="M0 228Q90 204 176 226T340 218V280H0Z" fill="#8fc0e0"/>${mrak(214, 62, 0.7)}${vez2d(190, 206, 0.46)}${cara('M70 246V170H142', SEK, 14)}${sipka(70, 238, 70, 188, '#fff', 5, 0.9)}`),
+  voda: svg(340, 280, 'Řeka, ze které elektrárna bere vodu na chlazení', `<path d="M0 176H340V280H0Z" fill="${TRAVA}"/><path d="M0 228Q90 204 176 226T340 218V280H0Z" fill="#8fc0e0"/>${mrak(196, 56, 0.7)}${cara('M70 246V170H170', SEK, 14)}${vez2d(190, 206, 0.46)}${sipka(70, 238, 70, 188, '#fff', 5, 0.9)}`),
   havarie: svg(340, 280, 'Zničená budova reaktoru a zákaz vstupu', `${rect(40, 130, 150, 130, BETON)}${tvar('M36 132L66 96L88 122L112 84L138 118L160 100L194 132Z', '#c4ccd5', INK, 6)}${mrak(120, 64, 0.72, '#c4ccd5')}${cara('M262 262V170', INK, 9)}${tvar('M262 66L324 172H200Z', '#ffd84d', INK, 7)}${trojlist(262, 136, 5.6)}`),
 };
 
@@ -51,7 +51,7 @@ export const stupnice = () => svg(300, 470, 'Stupnice závažnosti od 1 do 7', r
 const hala = (dal, rozb = false) => `${cara('M10 270H330', INK, 7)}${rozb ? tvar('M50 270V120L78 92L98 128L128 80L150 118L196 118V270Z', BETON, INK, 7) : rect(50, 84, 146, 186, BETON, 0, INK, 7)}${rect(196, 170, 110, 100, '#eef1f5', 0, INK, 7)}${dal}`;
 export const CERNOBYL = {
   zkouska: svg(340, 290, 'Noční zkouška v elektrárně', `<rect width="340" height="270" fill="#33425a"/>${tvar('M286 30a26 26 0 1 0 22 44a30 30 0 0 1 -22 -44Z', '#f6e7a8')}${[[22, 40], [60, 18], [104, 52], [150, 26], [196, 60], [232, 22], [256, 96], [28, 130], [320, 130]].map(([x, y]) => kruh(x, y, 3, '#fff')).join('')}${hala(`${rada(3, (i) => rect(214 + i * 30, 190, 16, 20, '#ffe28a', 0, INK, 4))}${rect(80, 118, 86, 60, '#fff', 6, INK, 5)}${cara('M92 164Q104 128 122 150T156 134', PRIM, 6)}`)}`),
-  vykon: svg(340, 290, 'Výkon reaktoru během několika sekund vyletěl nahoru', `${cara('M44 20V250H320', INK, 7)}${cara('M44 214H200Q244 212 258 40', PRIM, 10)}${sipka(258, 70, 262, 22, PRIM, 10, 1.4)}${text(182, 282, 'čas', INK)}${text(62, 44, 'výkon', INK, 'start')}`),
+  vykon: svg(340, 290, 'Výkon reaktoru během několika sekund vyletěl nahoru', `${cara('M44 20V250H320', INK, 7)}${cara('M44 214H200Q246 212 257 66', PRIM, 10)}${sipka(257, 66, 260.4, 20, PRIM, 10, 1.4)}${text(182, 282, 'čas', INK)}${text(62, 44, 'výkon', INK, 'start')}`),
   vybuch: svg(340, 290, 'Výbuch páry roztrhl reaktor a střechu', hala(`${mrak(132, 54, 0.62, '#c4ccd5')}${ohen(122, 208, 0.84)}${tvar('M20 70l28 10l-14 22ZM206 60l30 -6l-6 26ZM232 118l22 6l-18 16Z', '#8b97a3', INK, 4)}`, true)),
   nasledky: svg(340, 290, 'Opuštěné domy v zakázané zóně', `<path d="M0 226H340V290H0Z" fill="${TRAVA}"/>${rect(26, 84, 96, 150, '#c4ccd5', 0, INK, 6)}${rada(6, (i) => rect(42 + (i % 2) * 38, 102 + Math.floor(i / 2) * 40, 22, 24, '#5d6873', 0, INK, 4))}${strom(156, 244, 0.72)}${cara('M264 262V180', INK, 9)}${tvar('M264 72L326 182H202Z', '#ffd84d', INK, 7)}${trojlist(264, 146, 5.6)}`),
 };

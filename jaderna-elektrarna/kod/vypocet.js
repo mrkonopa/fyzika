@@ -4,6 +4,7 @@ export { ROK };
 
 // ---------- reaktor VVER 1000 v Temelíně (tabulka ČEZ) ----------
 // pohled shora na aktivní zónu: šestiúhelník s osmi místy na hraně, šest rohů chybí; třetí údaj říká, jestli tam v modelu zajíždí tyč
+export const HORKA = 10; // od kolika procent výkonu popisujeme vodu z reaktoru jako horkou
 export const MISTA = []; for (let q = -7; q <= 7; q++) for (let r = -7; r <= 7; r++) { const s = -q - r, k = [q, r, s].map(Math.abs); if (Math.max(...k) <= 7 && k.filter((x) => x === 7).length < 2) MISTA.push([q + r / 2, (r * Math.sqrt(3)) / 2, (((q - r) % 3) + 3) % 3 === 0]); }
 
 // ---------- řízení reaktoru: zjednodušený model, výkon v procentech, zasunutí tyčí 0 až 1 ----------

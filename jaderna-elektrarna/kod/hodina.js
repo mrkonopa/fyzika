@@ -1,7 +1,7 @@
 import { spustHodinu } from '../../spolecne/ovladani.js';
 import { pracovniList, pevne } from '../../spolecne/kod/list.js';
 import { popiskyModelu } from '../../spolecne/kod/popisky.js';
-import { NB, cislo, ROVNOVAHA, MEZ, PAD, dalsiVykon, smerVykonu, PODIL } from './vypocet.js';
+import { NB, cislo, ROVNOVAHA, MEZ, PAD, dalsiVykon, smerVykonu, PODIL, HORKA } from './vypocet.js';
 import { vytvorModel } from './model.js';
 import { krajina, DRUHY, elektrarna2d, ENERGIE, reaktor2d, POJMY, poVypnuti, bariery2d, cesko, podil, emise, BLIZKO } from './schema.js';
 import { OTAZKY } from './list.js';
@@ -73,6 +73,7 @@ const POPIS = {
 };
 function textyReaktoru() {
   const { z, vykon, pada, zasah } = stav.rea; dil('rea-z', Math.round(z * 100)); napis('rea-zv', `${Math.round(z * 100)}${NB}%`); napis('rea-vykon', vykon < 1 ? `méně než 1${NB}%` : `${cislo(vykon, 0)}${NB}%`);
+  { const s = document.querySelector('[data-kotva="vytok"]'), h = vykon >= HORKA; s.textContent = h ? 'horká voda' : 'voda'; s.classList.toggle('teplo', h); s.classList.toggle('voda', !h); }
   napis('rea-text', pada ? (zasah ? 'Ochrana sama shodila tyče!' : 'Tyče padají mezi palivo.') : z >= 0.99 && vykon < 1 ? 'Řetězová reakce je zastavená.' : { stejne: 'Výkon se nemění.', klesa: vykon <= NEJMENE ? 'Řetězová reakce vyhasla.' : 'Výkon klesá.', roste: 'Výkon roste.' }[smerVykonu(z)]);
 }
 function prekresli() {

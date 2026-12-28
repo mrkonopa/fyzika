@@ -11,11 +11,11 @@ const generator = obr('Řez generátorem: uvnitř se otáčí magnet, okolo stoj
   <g transform="rotate(-28 160 85)"><rect x="116" y="70" width="44" height="30" fill="${S}"/><rect x="160" y="70" width="44" height="30" fill="${N}"/>${pismeno(138, 92, 'S')}${pismeno(182, 92, 'N')}</g>
   <path d="M122 53 A50 50 0 0 1 160 37" fill="none" stroke="${ink}" stroke-width="4"/>${hrot(164, 37, 2, ink)}`);
 const dynamo = obr('Dynamo přitisknuté ke kolu a rozsvícené světlo', `
-  <path d="M-10 60 A150 150 0 0 1 134.6 170" fill="none" stroke="${ink}" stroke-width="16"/><path d="M-10 78 A132 132 0 0 1 115.8 170" fill="none" stroke="${st}" stroke-width="5"/>
-  <circle cx="117" cy="88" r="17" fill="${st}" stroke="${ink}" stroke-width="4"/><path d="M134 88H152" stroke="${ink}" stroke-width="7"/>
-  <rect x="150" y="50" width="88" height="76" rx="12" fill="${sv}" stroke="${ink}" stroke-width="4"/><rect x="164" y="75" width="30" height="26" fill="${N}"/><rect x="194" y="75" width="30" height="26" fill="${S}"/>${pismeno(179, 95, 'N', 20)}${pismeno(209, 95, 'S', 20)}
-  ${[61, 107].map((y) => `<path d="M162 ${y}H226" stroke="${med}" stroke-width="9" stroke-dasharray="9 4"/>`).join('')}
-  <path d="M238 88H262" stroke="${med}" stroke-width="5"/><circle cx="282" cy="88" r="20" fill="#ffe27a" stroke="${ink}" stroke-width="4"/>${[-50, 0, 50].map((u) => `<path transform="rotate(${u} 282 88)" d="M308 88H318" stroke="${ink}" stroke-width="4" stroke-linecap="round"/>`).join('')}`);
+  <path d="M69 -7A150 150 0 0 1 69 183" fill="none" stroke="${ink}" stroke-width="17"/><path d="M50 -7A134 134 0 0 1 50 183" fill="none" stroke="${st}" stroke-width="6"/><path d="M0 88H86M0 71L76 43M0 105L76 133M0 46L50 0M0 130L50 176" stroke="${st}" stroke-width="2.5"/>
+  <rect x="86" y="75" width="34" height="26" rx="3" fill="${st}" stroke="${ink}" stroke-width="4"/><path d="M92 82H114M92 88H114M92 94H114" stroke="${ink}" stroke-width="2"/><path d="M120 88H166" stroke="${ink}" stroke-width="7"/>
+  <rect x="146" y="38" width="96" height="100" rx="12" fill="${sv}" stroke="${ink}" stroke-width="4"/><path d="M146 88H168" stroke="${ink}" stroke-width="7"/><rect x="166" y="64" width="56" height="24" fill="${N}"/><rect x="166" y="88" width="56" height="24" fill="${S}"/>${pismeno(194, 83, 'N', 20)}${pismeno(194, 107, 'S', 20)}
+  ${[51, 125].map((y) => `<path d="M160 ${y}H228" stroke="${med}" stroke-width="9" stroke-dasharray="9 4"/>`).join('')}
+  <path d="M242 88H262" stroke="${med}" stroke-width="5"/><circle cx="282" cy="88" r="20" fill="#ffe27a" stroke="${ink}" stroke-width="4"/>${[-50, 0, 50].map((u) => `<path transform="rotate(${u} 282 88)" d="M308 88H318" stroke="${ink}" stroke-width="4" stroke-linecap="round"/>`).join('')}`);
 const trafo = obr('Transformátor: dvě cívky na společném jádru', `
   <path fill-rule="evenodd" fill="${st}" stroke="${tm}" stroke-width="3" d="M85 12H235V158H85Z M125 48V122H195V48Z"/>
   ${[52, 72, 92, 112].map((y) => `<path d="M76 ${y + 7}L134 ${y - 3}" stroke="${med}" stroke-width="10" stroke-linecap="round"/>`).join('')}${[62, 92].map((y) => `<path d="M244 ${y + 10}L186 ${y}" stroke="${med}" stroke-width="10" stroke-linecap="round"/>`).join('')}
