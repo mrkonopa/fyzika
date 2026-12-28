@@ -38,7 +38,7 @@ const chovani = {
       }
       proslo++;
     } }));
-    over(proslo === hotove.length && proslo >= 14, `prošlo se ${proslo} hodin z ${hotove.length}`);
+    over(proslo === hotove.length && proslo >= 15, `prošlo se ${proslo} hodin z ${hotove.length}`);
     await Promise.all(okna.map((o) => o.konec()));
   },
   // telefon, iPad na výšku a nízké okno: stránka se posouvá jen dolů a dojde se až na konec

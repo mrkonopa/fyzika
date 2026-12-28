@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Vojtěch Konopa">
+<title>Atom – Fyzika 9</title>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../spolecne/hodina.css?v=20261227i">
+<link rel="stylesheet" href="atom.css?v=20261228a">
+</head>
+<body>
+<header>
+  <a class="kap" href="../" aria-label="Výběr témat"><b id="kap">15</b><span>Témata</span></a>
+  <div class="nadpisy"><p>Atom: <span id="nazev-casti"></span></p><h1 id="nadpis"></h1></div>
+  <nav class="listovani" aria-label="Listování hodinou">
+    <button type="button" id="zpet">Zpět</button>
+    <button type="button" id="kolikata" aria-expanded="false" aria-controls="obsah" aria-label="Obsah hodiny"></button>
+    <button type="button" id="dal" class="hlavni"><span id="dal-text"></span><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 0v10L10 5z"/></svg></button>
+    <div id="obsah" hidden><div></div></div>
+  </nav>
+</header>
+<main>
+
+<section class="cast" id="otazka" data-nazev="otázka na začátek" data-nadpis="Jde věci dělit pořád dál?">
+  <p class="tez">Zlatý drátek dlouhý 1&nbsp;cm rozpůlíme. Jednu půlku rozpůlíme znovu. A&nbsp;znovu…</p>
+  <div class="kresba" id="obr-drat"></div>
+  <div class="puleni">
+    <div class="posuv" style="--b:var(--inkoust)"><label for="pul-n">Kolikrát jsme půlili</label><output id="pul-nv" for="pul-n"></output><input type="range" id="pul-n" min="0" max="25" step="1"></div>
+    <p>Kousek je velký asi jako <b id="pul-jako"></b></p>
+  </div>
+  <p class="zlute" data-krok="1">Ne. Po 25&nbsp;půleních zbyde jediný <b>atom zlata</b>. Kdybychom rozdělili i&nbsp;ten, už to nebude zlato.</p>
+</section>
+
+<section class="cast" id="objevy" data-nazev="první objevy" data-nadpis="Kdo na atomy přišel?">
+  <div class="ctverice">
+    <div data-krok="1"><div class="kresba" id="o-recko"></div><h2>Leukippos a&nbsp;Démokritos</h2><p class="rok">5. století př.&nbsp;n.&nbsp;l.</p><p>Hmotu nejde dělit donekonečna. Nejmenší kousek je atom, česky „nedělitelný“.</p></div>
+    <div data-krok="2"><div class="kresba" id="o-dalton"></div><h2>John Dalton</h2><p class="rok">1808</p><p>Každý prvek má svůj druh atomů. Ty se spojují do sloučenin.</p></div>
+    <div data-krok="3"><div class="kresba" id="o-thomson"></div><h2>Joseph John Thomson</h2><p class="rok">1897</p><p>Objevil elektron. Atom tedy má ještě menší části.</p></div>
+    <div data-krok="4"><div class="kresba" id="o-zareni"></div><h2>Ernest Rutherford</h2><p class="rok">1899</p><p>Rozlišil dva druhy radioaktivního záření: alfa a&nbsp;beta.</p></div>
+  </div>
+  <p class="zlute" data-krok="5">Částicemi alfa pak Rutherfordovi spolupracovníci <b>ostřelovali atomy</b>, aby zjistili, co je uvnitř.</p>
+</section>
+
+<section class="cast dva" id="pokus" data-nazev="pokus se zlatou fólií" data-nadpis="Co se stane, když střílíme do zlata?">
+  <div class="misto" id="misto-pokus"></div>
+  <div class="bok">
+    <button type="button" id="strilet" class="hlavni" aria-pressed="false"></button>
+    <ul class="dily">
+      <li data-krok="1"><h2 class="kladny">Částice alfa</h2>Letí ze zářiče a&nbsp;mají kladný náboj. Každá je jádro helia.</li>
+      <li data-krok="2"><h2>Skoro všechny</h2>Proletí zlatem rovně, jako by tam nic nebylo.</li>
+      <li data-krok="3"><h2>Některé</h2>Odchýlí se do strany.</li>
+      <li data-krok="4"><h2>Jen jedna z&nbsp;mnoha tisíc</h2>Odrazí se zpátky!</li>
+    </ul>
+    <div class="zapis dole" data-krok="5"><p>Rutherforda to překvapilo, jako kdyby se <b>střela z&nbsp;děla</b> odrazila <b>od hedvábného papíru</b>.</p></div>
+    <p class="pozn">Pokus dělali Hans Geiger a&nbsp;Ernest Marsden v&nbsp;Manchesteru, první výsledky měli v&nbsp;roce 1909.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="rozptyl" data-nazev="vysvětlení pokusu" data-nadpis="Proč se některé částice odrazily?">
+  <div class="kresba" id="obr-rozptyl"></div>
+  <div class="bok">
+    <div class="dvojtlac" id="roz-vyber">
+      <button type="button" data-h="pudink">náboj všude</button>
+      <button type="button" data-h="jadro">náboj v&nbsp;jádře</button>
+    </div>
+    <div class="posuv" style="--b:var(--kladny)"><label for="roz-b">Kam částice míří</label><output id="roz-bv" for="roz-b"></output><input type="range" id="roz-b" min="0" max="8" step="0.5"></div>
+    <div class="hodnoty jedna"><p>Odchýlí se <b class="cis" id="roz-u"></b></p></div>
+    <ul class="dily">
+      <li data-krok="1"><h2>Náboj všude (Thomson)</h2>Je rozmazaný po celém atomu. Částice by proletěly rovně.</li>
+      <li data-krok="2"><h2>Náboj v&nbsp;jádře (Rutherford)</h2>Malé kladné jádro kladnou částici prudce odpudí.</li>
+      <li data-krok="3"><h2>Přímý zásah</h2>Částice se vrátí. Trefa je ale vzácná.</li>
+    </ul>
+    <div class="zapis dole" data-krok="4"><p>Atom má malé <b>kladné jádro</b>. Jinak je <b>skoro prázdný</b> (Rutherford, 1911).</p></div>
+    <p class="pozn" id="roz-pozn"></p>
+  </div>
+</section>
+
+<section class="cast dva" id="velikost" data-nazev="rozměry atomu" data-nadpis="Jak velké je jádro proti atomu?">
+  <div class="kresba" id="obr-velikost"></div>
+  <div class="bok">
+    <div class="trojtlac" id="vel-vyber">
+      <button type="button" data-h="mak">mák</button>
+      <button type="button" data-h="hrasek">hrášek</button>
+      <button type="button" data-h="mic">tenisák</button>
+    </div>
+    <div class="hodnoty"><p>Kdyby jádro mělo <b class="cis" id="vel-j"></b></p><p>atom by měl asi <b class="cis" id="vel-a"></b></p></div>
+    <ul class="dily">
+      <li data-krok="1"><h2>Atom</h2>Měří asi <b class="cis">10<sup>−10</sup>&nbsp;m</b>, to je desetimiliontina milimetru.</li>
+      <li data-krok="2"><h2 class="kladny">Jádro</h2>Měří asi <b class="cis">10<sup>−15</sup>&nbsp;m</b>. Je asi <b class="cis">100&nbsp;000krát</b> menší.</li>
+      <li data-krok="3"><h2>A&nbsp;co je mezi tím?</h2>Jen elektrony, jinak nic.</li>
+    </ul>
+    <div class="zapis dole" data-krok="4"><p>Atom je <b>skoro prázdný</b>, ale v&nbsp;jádře je víc než <b>99,9&nbsp;%</b> jeho hmotnosti.</p></div>
+    <p class="pozn">Číslo 100&nbsp;000 je zaokrouhlené na celý řád. Přesnější poměr jsou desítky tisíc, záleží na prvku.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="bohr" data-nazev="Bohrův model" data-nadpis="Z&nbsp;čeho se atom skládá?">
+  <div class="misto" id="misto-bohr"></div>
+  <div class="bok">
+    <ul class="dily">
+      <li data-krok="1"><h2 class="kladny">Proton p<sup>+</sup></h2>Je v&nbsp;jádře a&nbsp;má kladný náboj.</li>
+      <li data-krok="2"><h2 class="neutron">Neutron n<sup>0</sup></h2>Je taky v&nbsp;jádře, ale náboj nemá.</li>
+      <li data-krok="3"><h2>Nukleony</h2>Tak říkáme protonům a&nbsp;neutronům dohromady. <span class="v">Nucleus</span> je latinsky jádro.</li>
+      <li data-krok="4"><h2 class="zaporny">Elektron e<sup>−</sup></h2>Má záporný náboj a&nbsp;je v&nbsp;obalu. Obíhá v&nbsp;první, druhé nebo další vrstvě.</li>
+    </ul>
+    <div class="zapis dole" data-krok="5"><p>Tohle je <b>lithium</b>: 3&nbsp;protony, 4&nbsp;neutrony, 3&nbsp;elektrony. Kladných a&nbsp;záporných částic je stejně, proto je atom navenek <b>neutrální</b>.</p></div>
+    <p class="pozn">Do první vrstvy se vejdou nejvýš 2&nbsp;elektrony, do druhé&nbsp;8.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="stavba" data-nazev="stavba atomu" data-nadpis="Postavíš si vlastní atom?">
+  <div class="misto" id="misto-stavba"></div>
+  <div class="bok">
+    <div class="pocty" id="sta-pocty">
+      <p class="kladny">protony</p><button type="button" data-c="p" data-o="-1" aria-label="ubrat proton">−</button><b class="cis" id="sta-p"></b><button type="button" data-c="p" data-o="1" aria-label="přidat proton">+</button>
+      <p class="neutron">neutrony</p><button type="button" data-c="n" data-o="-1" aria-label="ubrat neutron">−</button><b class="cis" id="sta-n"></b><button type="button" data-c="n" data-o="1" aria-label="přidat neutron">+</button>
+      <p class="zaporny">elektrony</p><button type="button" data-c="e" data-o="-1" aria-label="ubrat elektron">−</button><b class="cis" id="sta-e"></b><button type="button" data-c="e" data-o="1" aria-label="přidat elektron">+</button>
+    </div>
+    <div class="vyrobek"><div id="sta-znak"></div><div><h2 id="sta-jmeno"></h2><p id="sta-druh"></p><p id="sta-jadro"></p></div></div>
+    <div class="zapis dole ukol"><h2>Úkol <span id="sta-kolik"></span></h2><p id="sta-ukol"></p><p class="splneno" id="sta-ok"></p></div>
+    <p class="pozn">Iont má jiný počet elektronů než protonů. Nestabilní jádro se dřív nebo později rozpadne.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="sily" data-nazev="síly v atomu" data-nadpis="Co drží atom pohromadě?">
+  <div class="kresba" id="obr-sily"></div>
+  <div class="bok">
+    <div class="dvojtlac" id="sil-vyber">
+      <button type="button" data-h="obal">v&nbsp;obalu</button>
+      <button type="button" data-h="jadro">v&nbsp;jádře</button>
+    </div>
+    <div class="posuv" id="sil-posuv" style="--b:var(--kladny)"><label for="sil-x">Vzdálenost částic</label><output id="sil-xv" for="sil-x"></output><input type="range" id="sil-x" min="1" max="3" step="0.25"></div>
+    <ul class="dily">
+      <li data-krok="1"><h2>Obal drží elektrická síla</h2>Kladné jádro přitahuje záporné elektrony.</li>
+      <li data-krok="2"><h2>Protony se odpuzují</h2>Mají stejný náboj. Proč se tedy jádro nerozletí?</li>
+      <li data-krok="3"><h2>Silná jaderná síla</h2>Těsně u&nbsp;sebe je silnější než elektrická. Drží k&nbsp;sobě protony i&nbsp;neutrony.</li>
+    </ul>
+    <div class="zapis dole" data-krok="4"><p>Obal drží <b>elektromagnetická síla</b>, jádro drží <b>silná jaderná síla</b>.</p></div>
+    <p class="pozn">Nakreslené je helium. Šipky ukazují, která síla je větší, ne přesný poměr.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="znacka" data-nazev="protonové a nukleonové číslo" data-nadpis="Čím se atomy liší?">
+  <div class="kresba" id="obr-znacka"></div>
+  <div class="bok">
+    <div class="trojtlac" id="zna-vyber">
+      <button type="button" data-h="he">helium</button><button type="button" data-h="li">lithium</button><button type="button" data-h="c">uhlík</button>
+      <button type="button" data-h="fe">železo</button><button type="button" data-h="au">zlato</button><button type="button" data-h="u">uran</button>
+    </div>
+    <div class="hodnoty tri"><p>protony <b class="cis kladny" id="zna-p"></b></p><p>neutrony <b class="cis" id="zna-n"></b></p><p>elektrony <b class="cis zaporny" id="zna-e"></b></p></div>
+    <ul class="dily">
+      <li data-krok="1"><h2 class="kladny">Protonové číslo <span class="v">Z</span></h2>Počet protonů. Určuje, který je to prvek.</li>
+      <li data-krok="2"><h2>Nukleonové číslo <span class="v">A</span></h2>Protony a&nbsp;neutrony dohromady.</li>
+      <li data-krok="3"><h2>Kolik je neutronů?</h2><span class="v">A</span>&nbsp;−&nbsp;<span class="v">Z</span>&nbsp;=&nbsp;<span class="cis" id="zna-vyp"></span></li>
+    </ul>
+    <div class="zapis dole" data-krok="4"><p>Atomy se liší <b>počtem protonů</b>. Elektronů má neutrální atom stejně.</p></div>
+  </div>
+</section>
+
+<section class="cast" id="izotopy" data-nazev="nuklid, izotop, prvek" data-nadpis="Nuklid, izotop, nebo prvek?">
+  <div class="trojtlac" id="izo-vyber">
+    <button type="button" data-h="vodik">vodík</button>
+    <button type="button" data-h="uhlik">uhlík</button>
+    <button type="button" data-h="uran">uran</button>
+  </div>
+  <div class="trojice" id="izo-karty"></div>
+  <div class="pojmy">
+    <p data-krok="1"><b>Nuklid</b> je jeden druh atomů. Má přesně daný počet protonů i&nbsp;neutronů.</p>
+    <p data-krok="2"><b>Izotopy</b> jsou nuklidy téhož prvku. Protonů mají stejně, neutronů různě.</p>
+    <p data-krok="3"><b>Prvek</b> tvoří všechny atomy se stejným počtem protonů.</p>
+  </div>
+</section>
+
+<section class="cast" id="modely" data-nazev="vývoj představ o atomu" data-nadpis="Jak se obrázek atomu měnil?">
+  <div class="patice">
+    <div data-krok="1"><div class="kresba" id="m-dalton"></div><h2>kulička</h2><p class="rok">Dalton, 1808</p><p>Nejde rozdělit.</p></div>
+    <div data-krok="2"><div class="kresba" id="m-thomson"></div><h2>pudink</h2><p class="rok">Thomson, 1904</p><p>V&nbsp;kladné kouli sedí elektrony jako rozinky.</p></div>
+    <div data-krok="3"><div class="kresba" id="m-rutherford"></div><h2>jádro</h2><p class="rok">Rutherford, 1911</p><p>Kolem malého kladného jádra jsou elektrony.</p></div>
+    <div data-krok="4"><div class="kresba" id="m-bohr"></div><h2>vrstvy</h2><p class="rok">Bohr, 1913</p><p>Elektrony obíhají jen po určitých drahách.</p></div>
+    <div data-krok="5"><div class="kresba" id="m-dnes"></div><h2>oblak</h2><p class="rok">dnes</p><p>Elektron nemá dráhu. Víme jen, kde nejspíš je.</p></div>
+  </div>
+  <p class="zlute" data-krok="6">Bohrův model je <b>zjednodušení</b>. Na kreslení atomu a&nbsp;počítání částic nám ale stačí.</p>
+  <p class="pozn">Velikosti nejsou ve správném poměru. Neutron objevil James Chadwick až v&nbsp;roce 1932.</p>
+</section>
+
+<section class="cast" id="zapis" data-nazev="zápis" data-nadpis="Co si zapíšeme do sešitu">
+  <div id="obr-zapis"></div>
+  <div class="zapis">
+    <p data-krok="1"><b>Atom</b> má kladné <b>jádro</b> (protony a&nbsp;neutrony, dohromady nukleony) a&nbsp;záporný <b>obal</b> (elektrony).</p>
+    <p data-krok="2"><b>Rutherford</b> ostřeloval zlatou fólii částicemi alfa: jádro je malé a&nbsp;atom je skoro prázdný.</p>
+    <p data-krok="3"><b>Rozměry</b>: atom asi 10<sup>−10</sup>&nbsp;m, jádro asi 10<sup>−15</sup>&nbsp;m.</p>
+    <p data-krok="4"><b>Protonové číslo</b> <span class="v">Z</span> určuje prvek. <b>Nukleonové číslo</b> <span class="v">A</span> je počet protonů a&nbsp;neutronů.</p>
+    <p data-krok="5"><b>Izotopy</b> mají stejně protonů, ale různě neutronů. <b>Nuklid</b> má dané obojí.</p>
+  </div>
+</section>
+
+<section class="cast listova" id="list" data-nazev="pracovní list 15, otázky 1 až 6" data-nadpis="Otázky z&nbsp;pracovního listu">
+  <div class="otazky"></div>
+  <div class="odpoved"><h2></h2><div class="text"></div><button type="button"></button></div>
+</section>
+
+<section class="cast listova" id="list2" data-nazev="pracovní list 15, otázky 7 až 11" data-nadpis="Otázky z&nbsp;pracovního listu">
+  <div class="otazky"></div>
+  <div class="odpoved"><h2></h2><div class="text"></div><button type="button"></button></div>
+</section>
+
+</main>
+
+<div hidden>
+  <div id="obr-model">
+    <div class="scena" id="scena">
+      <canvas id="platno" tabindex="0" role="img" aria-label="Otáčivý model: ostřelování zlaté fólie nebo atom složený z&nbsp;protonů, neutronů a&nbsp;elektronů"></canvas>
+      <svg id="vodice" aria-hidden="true"></svg>
+      <div id="nahrada"></div>
+      <div class="stitek" data-v="pokus" data-kotva="zaric" data-dx="2" data-dy="-6">zářič v&nbsp;olovu</div>
+      <div class="stitek" data-v="pokus" data-kotva="folie" data-dx="-3" data-dy="-9">zlatá fólie</div>
+      <div class="stitek" data-v="pokus" data-kotva="stinitko" data-dx="2" data-dy="-6">stínítko</div>
+      <div class="stitek" data-v="pokus" data-kotva="rovne" data-dx="-1" data-dy="9" data-kdy="2">většina</div>
+      <div class="stitek" data-v="pokus" data-kotva="odchylka" data-dx="5" data-dy="-5" data-kdy="3">odchýlené</div>
+      <div class="stitek kladny" data-v="pokus" data-kotva="zpet" data-dx="-2" data-dy="-7" data-kdy="4">odražené</div>
+      <div class="stitek kladny" data-v="bohr" data-kotva="proton" data-dx="-12" data-dy="8" data-kdy="1">proton</div>
+      <div class="stitek neutron" data-v="bohr" data-kotva="neutron" data-dx="11" data-dy="8.5" data-kdy="2">neutron</div>
+      <div class="stitek" data-v="bohr" data-kotva="jadro" data-dx="0" data-dy="-13" data-kdy="3">jádro: 7&nbsp;nukleonů</div>
+      <div class="stitek zaporny" data-v="bohr" data-kotva="elektron" data-dx="4" data-dy="6" data-kdy="4">elektron</div>
+      <div class="stitek" data-v="bohr" data-kotva="vrstva1" data-dx="-9" data-dy="-7" data-kdy="4">1.&nbsp;vrstva</div>
+      <div class="stitek" data-v="bohr" data-kotva="vrstva2" data-dx="6" data-dy="-6" data-kdy="4">2.&nbsp;vrstva</div>
+    </div>
+    <div class="lista">
+      <button type="button" id="popisky" aria-pressed="true">Popisky</button>
+      <button type="button" id="narovnat">Narovnat</button>
+      <p class="pozn" id="legenda"></p>
+    </div>
+  </div>
+</div>
+<script src="hodina.js?v=20261228a"></script>
+</body>
+</html>
