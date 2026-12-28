@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Vojtěch Konopa">
+<title>Jaderná fúze – Fyzika 9</title>
+<link rel="icon" href="../spolecne/ikona-32.png?v=20261228b" sizes="32x32">
+<link rel="icon" href="../spolecne/ikona.svg?v=20261228b" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="../spolecne/ikona-180.png?v=20261228b">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../spolecne/hodina.css?v=20261227i">
+<link rel="stylesheet" href="../spolecne/jadro.css?v=20261228a">
+<link rel="stylesheet" href="jaderna-fuze.css?v=20261228a">
+</head>
+<body>
+<header>
+  <a class="kap" href="../" aria-label="Výběr témat"><b id="kap">20</b><span>Témata</span></a>
+  <div class="nadpisy"><p>Jaderná fúze: <span id="nazev-casti"></span></p><h1 id="nadpis"></h1></div>
+  <nav class="listovani" aria-label="Listování hodinou">
+    <button type="button" id="zpet">Zpět</button>
+    <button type="button" id="kolikata" aria-expanded="false" aria-controls="obsah" aria-label="Obsah hodiny"></button>
+    <button type="button" id="dal" class="hlavni"><span id="dal-text"></span><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 0v10L10 5z"/></svg></button>
+    <div id="obsah" hidden><div></div></div>
+  </nav>
+</header>
+<main>
+
+<section class="cast karty" id="otazka" data-nazev="otázka na začátek" data-nadpis="Kde je největší horko?">
+<p class="veta">Seřaď tahle tři místa podle teploty.</p>
+  <div class="kresba" id="obr-teploty"></div>
+  <i class="nic" data-krok="1"></i><i class="nic" data-krok="2"></i><i class="nic" data-krok="3"></i>
+  <p class="zlute" data-krok="4">Desetkrát víc než ve středu Slunce, a&nbsp;to <b>na Zemi</b>. K&nbsp;čemu to je?</p>
+  <p class="pozn">Povrch Slunce je proti ostatním tak chladný, že by jeho pruh nebyl vidět.</p>
+</section>
+
+<section class="cast karty" id="hvezdy" data-nazev="fúze ve hvězdách" data-nadpis="Proč Slunce svítí?">
+<div class="trojice">
+    <div data-krok="1"><div class="kresba" id="h-stred"></div><h2>Žár a&nbsp;tlak</h2><p>Ve středu Slunce je asi 15&nbsp;milionů&nbsp;°C. Jádra tam do sebe narážejí obrovskou rychlostí.</p></div>
+    <div data-krok="2"><div class="kresba" id="h-slouceni"></div><h2>Slučování</h2><p>Ze čtyř jader vodíku postupně vznikne jedno jádro helia. Tomu se říká jaderná fúze.</p></div>
+    <div data-krok="3"><div class="kresba" id="h-hmota"></div><h2>Energie</h2><p>Helium je o&nbsp;trochu lehčí než čtyři jádra vodíku. Rozdíl se změnil v&nbsp;energii.</p></div>
+  </div>
+  <p class="zlute" data-krok="4">Slunce každou sekundu sloučí asi <b>600&nbsp;milionů tun</b> vodíku.</p>
+</section>
+
+<section class="cast karty" id="reakce" data-nazev="deuterium a tritium" data-nadpis="Co se slučuje na Zemi?">
+<div class="kresba" id="obr-reakce"></div>
+  <p class="rovnice"><span class="znak"><span class="cis">2</span><span>H</span><span class="cis">1</span></span> + <span class="znak"><span class="cis">3</span><span>H</span><span class="cis">1</span></span> <span data-krok="2">→</span> <span data-krok="2" class="vysl"><span class="znak"><span class="cis">4</span><span>He</span><span class="cis">2</span></span> + <span class="znak"><span class="cis">1</span><span>n</span><span class="cis">0</span></span></span></p>
+  <div class="trojice">
+    <div data-krok="1"><h2>Dva druhy vodíku</h2><p>Deuterium se získává z&nbsp;vody, tritium se musí vyrobit z&nbsp;lithia.</p></div>
+    <div data-krok="2"><h2>Helium a&nbsp;neutron</h2><p>Protony i&nbsp;neutrony na obou stranách sedí. Jeden neutron zůstane volný.</p></div>
+    <div data-krok="3"><h2>Energie</h2><p>Čtyři pětiny odnese neutron, zbytek jádro helia.</p></div>
+  </div>
+</section>
+
+<section class="cast dva" id="odpor" data-nazev="proč to nejde samo" data-nadpis="Proč se jádra nespojí sama?">
+<div class="kresba" id="obr-srazka"></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--jadro)"><label for="odp-v">Rychlost jader</label><output id="odp-vv" for="odp-v"></output><input type="range" id="odp-v" min="0" max="100" step="1"></div>
+    <button type="button" class="hlavni" id="odp-start">Pustit proti sobě</button>
+    <p id="odp-text"></p>
+    <ul class="dily">
+      <li data-krok="1"><h2>Pomalá se odrazí</h2>Obě jádra jsou kladná, takže se odpuzují. Čím blíž, tím víc.</li>
+      <li data-krok="2"><h2>Rychlá se sloučí</h2>Čím je látka teplejší, tím rychleji jádra létají. Je potřeba asi 150&nbsp;milionů&nbsp;°C.</li>
+    </ul>
+    <div class="zapis dole" data-krok="3"><p>Jádra se <b>odpuzují</b>. Spojí se, jen když do sebe narazí <b>obrovskou rychlostí</b>.</p></div>
+    <p class="pozn">Zjednodušený model, vzdálenosti nejsou ve správném poměru.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="tokamak" data-nazev="tokamak v řezu" data-nadpis="Jak vypadá tokamak?">
+<div class="misto" id="misto-tokamak"></div>
+  <div class="bok">
+    <div class="dvojtlac" id="tok-vyber"><button type="button" data-h="vse">celý</button><button type="button" data-h="plazma">plazma</button><button type="button" data-h="komora">komora</button><button type="button" data-h="civky">cívky</button></div>
+    <div class="posuv" style="--b:var(--jadro)"><label for="tok-p">Rozložit</label><output id="tok-pv" for="tok-p"></output><input type="range" id="tok-p" min="0" max="100" step="1"></div>
+    <div id="tok-popis"><h2 id="tok-nadpis"></h2><p id="tok-text"></p></div>
+    <i class="nic" data-krok="1"></i><i class="nic" data-krok="2"></i><i class="nic" data-krok="3"></i>
+    <div class="zapis dole" data-krok="4"><p><b>Tokamak</b> je zařízení na jadernou fúzi. Plazma v&nbsp;něm drží magnetické pole.</p></div>
+  </div>
+</section>
+
+<section class="cast dva" id="pole" data-nazev="magnetické pole v tokamaku" data-nadpis="Co drží plazma od stěn?">
+<div class="misto" id="misto-pole"></div>
+  <div class="bok">
+    <div class="trojtlac" id="pol-vyber"><button type="button" data-h="civky">cívky</button><button type="button" data-h="proud">proud</button><button type="button" data-h="spolu">spolu</button></div>
+    <div id="pol-popis"><h2 id="pol-nadpis"></h2><p id="pol-text"></p></div>
+    <button type="button" id="pol-bezi"></button>
+    <i class="nic" data-krok="1"></i><i class="nic" data-krok="2"></i><i class="nic" data-krok="3"></i>
+    <div class="zapis dole" data-krok="4"><p>Magnetické pole cívek a&nbsp;proudu v&nbsp;plazmatu drží plazma tak, že se <b>nedotkne stěn</b>.</p></div>
+  </div>
+</section>
+
+<section class="cast karty" id="ohrev" data-nazev="čím se plazma ohřívá" data-nadpis="Jak zahřát plazma?">
+<div class="trojice">
+    <div data-krok="1"><div class="kresba" id="o-proud"></div><h2>Proudem</h2><p>Prostřední cívka funguje jako primární cívka transformátoru. V&nbsp;plazmatu vybudí proud a&nbsp;ten ho hřeje.</p></div>
+    <div data-krok="2"><div class="kresba" id="o-vlny"></div><h2>Mikrovlnami</h2><p>Antény posílají dovnitř silné vlny. Ohřívají plazma podobně jako trouba jídlo.</p></div>
+    <div data-krok="3"><div class="kresba" id="o-atomy"></div><h2>Rychlými atomy</h2><p>Do plazmatu se vstřelí atomy, které letí velmi rychle. Svou energii mu předají při srážkách.</p></div>
+  </div>
+  <p class="zlute" data-krok="4">Až bude fúze silná, pomůže s&nbsp;ohřevem <b>samotné horké helium</b>.</p>
+</section>
+
+<section class="cast karty" id="elektrina" data-nazev="jak z fúze elektřina" data-nadpis="Jak z&nbsp;toho bude elektřina?">
+<div class="ctverice">
+    <div data-krok="1"><div class="kresba" id="e-neutron"></div><h2>Neutron uletí</h2><p>Nemá náboj, takže ho magnetické pole nezadrží. Vyletí z&nbsp;plazmatu ven.</p></div>
+    <div data-krok="2"><div class="kresba" id="e-teplo"></div><h2>Obal se zahřeje</h2><p>Neutron se zabrzdí v&nbsp;silné stěně kolem plazmatu a&nbsp;odevzdá jí teplo.</p></div>
+    <div data-krok="3"><div class="kresba" id="e-lithium"></div><h2>Nové palivo</h2><p>V&nbsp;obalu bude i&nbsp;lithium. Když do něj neutron narazí, vznikne další tritium.</p></div>
+    <div data-krok="4"><div class="kresba" id="e-turbina"></div><h2>Pára a&nbsp;turbína</h2><p>Teplo vyrobí páru, ta roztočí turbínu s&nbsp;generátorem. Jako v&nbsp;každé tepelné elektrárně.</p></div>
+  </div>
+  <p class="zlute" data-krok="5">Tohle je zatím <b>plán</b>. Žádná fúzní elektrárna na světě ještě nestojí.</p>
+</section>
+
+<section class="cast karty" id="historie" data-nazev="co se už povedlo" data-nadpis="Jak dlouho na tom pracujeme?">
+<div class="ctverice osa">
+    <div data-krok="1"><div class="kresba" id="t-t1"></div><h2>První tokamak</h2><p class="rok">1958, Moskva</p><p>Pokusy začaly už o&nbsp;pár let dřív. Slovo tokamak je zkratka z&nbsp;ruštiny.</p></div>
+    <div data-krok="2"><div class="kresba" id="t-laser"></div><h2>Lasery</h2><p class="rok">2022, USA</p><p>Kulička paliva vydala víc energie, než do ní vložilo světlo laserů. Samotné lasery jí ale spotřebovaly mnohem víc.</p></div>
+    <div data-krok="3"><div class="kresba" id="t-jet"></div><h2>JET</h2><p class="rok">2023, Anglie</p><p>Fúze tu při jednom pokusu dala 69 MJ energie. Trval jen pár sekund a&nbsp;stačilo na něj 0,2 miligramu paliva.</p></div>
+    <div data-krok="4"><div class="kresba" id="t-west"></div><h2>WEST</h2><p class="rok">2025, Francie</p><p>Horké plazma tu vydrželo přes 22&nbsp;minut. Šlo jen o&nbsp;udržení plazmatu, ne o&nbsp;fúzi.</p></div>
+  </div>
+  <p class="zlute" data-krok="5">Umíme fúzi spustit. Neumíme ještě získat <b>víc energie, než celé zařízení spotřebuje</b>.</p>
+</section>
+
+<section class="cast dva" id="iter" data-nazev="ITER ve Francii" data-nadpis="Kdy bude první elektrárna?">
+<div class="kresba" id="obr-iter"></div>
+  <div class="bok">
+    <i class="nic" data-krok="1"></i><i class="nic" data-krok="2"></i>
+    <ul class="dily">
+      <li data-krok="1"><h2>ITER</h2>Největší tokamak na světě se staví na jihu Francie. Do plazmatu má dostat 50&nbsp;MW tepla.</li>
+      <li data-krok="2"><h2>Cíl</h2>Fúze má dát desetkrát tolik. Elektřinu ale ITER vyrábět nebude, je to pokus.</li>
+      <li data-krok="3"><h2>Kdy</h2>První pokusy mají začít v&nbsp;roce 2034, s&nbsp;deuteriem a&nbsp;tritiem v&nbsp;roce 2039.</li>
+    </ul>
+    <div class="zapis dole" data-krok="4"><p>První fúzní elektrárny se čekají <b>nejdřív kolem poloviny století</b>.</p></div>
+    <p class="pozn">Plán podle ITER z&nbsp;roku 2024. Původně měl běžet už v&nbsp;roce 2020.</p>
+  </div>
+</section>
+
+<section class="cast karty" id="cesko" data-nazev="tokamaky v Praze" data-nadpis="Máme tokamak i&nbsp;v&nbsp;Česku?">
+<div class="dvojice">
+    <div data-krok="1"><div class="kresba" id="c-golem"></div><h2>GOLEM</h2><p>Malý tokamak na ČVUT v&nbsp;Praze. Vznikl kolem roku 1960 v&nbsp;Moskvě, dnes se na něm učí studenti a&nbsp;jde ovládat i&nbsp;přes internet.</p></div>
+    <div data-krok="2"><div class="kresba" id="c-compass"></div><h2>COMPASS Upgrade</h2><p>Nový, větší tokamak staví v&nbsp;Praze Akademie věd. Jeho předchůdce COMPASS tam běžel do roku 2021.</p></div>
+  </div>
+  <p class="zlute" data-krok="3">První tokamak se v&nbsp;Praze rozběhl <b>v&nbsp;roce 1977</b>. Je to ten, kterému se dnes říká GOLEM.</p>
+</section>
+
+<section class="cast karty" id="srovnani" data-nazev="fúze a štěpení" data-nadpis="Čím se liší fúze a&nbsp;štěpení?">
+<div class="porovnani">
+    <div class="hlava"><span></span><h2>Fúze</h2><h2>Štěpení</h2></div>
+    <div data-krok="1"><b>Co se děje</b><p>lehká jádra se spojí</p><p>těžké jádro se rozpadne</p></div>
+    <div data-krok="2"><b>Palivo</b><p>deuterium a&nbsp;tritium</p><p>uran 235, plutonium</p></div>
+    <div data-krok="3"><b>Energie z&nbsp;kilogramu paliva</b><p>asi čtyřikrát víc než štěpení</p><p>mnohonásobně víc než uhlí</p></div>
+    <div data-krok="4"><b>Kde běží</b><p>ve hvězdách a&nbsp;v&nbsp;pokusech</p><p>v&nbsp;dnešních jaderných elektrárnách</p></div>
+    <div data-krok="5"><b>Při poruše</b><p>plazma vychladne a&nbsp;reakce zhasne</p><p>palivo hřeje dál, musí se chladit</p></div>
+  </div>
+  <p class="zlute" data-krok="6">V&nbsp;obou případech se při tom <b>část hmoty změní v&nbsp;energii</b>.</p>
+</section>
+
+<section class="cast karty" id="klady" data-nazev="výhody a nevýhody" data-nadpis="Vyplatí se to?">
+<div class="proti">
+    <div data-krok="1"><h2>Výhody</h2><ul><li><b>Paliva je dost</b>deuterium je ve vodě a&nbsp;lithium v&nbsp;horninách i&nbsp;v&nbsp;moři</li><li><b>Čistý vzduch</b>nevzniká oxid uhličitý ani kouř</li><li><b>Nemůže se vymknout</b>v&nbsp;komoře je paliva jen pár gramů</li><li><b>Odpad na kratší dobu</b>má zeslábnout asi za sto let</li></ul></div>
+    <div data-krok="2"><h2>Nevýhody</h2><ul><li><b>Zatím nefunguje</b>zařízení spotřebuje víc, než vyrobí</li><li><b>Složitá a&nbsp;drahá</b>ITER stojí desítky miliard eur a&nbsp;zpozdil se o&nbsp;mnoho let</li><li><b>Neutrony ničí stěny</b>oslabují je a&nbsp;dělají z&nbsp;nich radioaktivní materiál</li><li><b>Tritium</b>je radioaktivní a&nbsp;musí se vyrábět</li></ul></div>
+  </div>
+  <p class="zlute" data-krok="3">Lákavá, ale <b>hodně vzdálená</b>. Než přijde, musíme elektřinu vyrábět jinak.</p>
+</section>
+
+<section class="cast" id="pravda" data-nazev="pravda, nebo ne" data-nadpis="Pravda, nebo ne?">
+<ol class="tvrzeni">
+    <li><p>Slunce hoří jako oheň v&nbsp;kamnech.</p><p data-krok="1"><b class="ne">NE</b> Slučují se v&nbsp;něm jádra. Kyslík k&nbsp;tomu není potřeba.</p></li>
+    <li><p>Stěny tokamaku musí vydržet 150&nbsp;milionů&nbsp;°C.</p><p data-krok="2"><b class="ne">NE</b> To nevydrží nic. Plazma se stěn nesmí dotknout.</p></li>
+    <li><p>Fúzní reaktor může vybuchnout jako vodíková bomba.</p><p data-krok="3"><b class="ne">NE</b> Paliva je v&nbsp;něm málo a&nbsp;při poruše plazma vychladne.</p></li>
+    <li><p>V&nbsp;Praze je tokamak.</p><p data-krok="4"><b class="ano">ANO</b> Na ČVUT funguje GOLEM a&nbsp;další tokamak se staví.</p></li>
+    <li><p>Fúze je úplně bez radioaktivity.</p><p data-krok="5"><b class="ne">NE</b> Radioaktivní je tritium i&nbsp;ozářené stěny.</p></li>
+  </ol>
+</section>
+
+<section class="cast" id="zapis" data-nazev="zápis" data-nadpis="Co si zapíšeme do sešitu">
+<div id="obr-zapis"></div>
+  <div class="zapis">
+    <p data-krok="1"><b>Jaderná fúze</b> je slučování lehkých jader. Probíhá ve hvězdách, na Zemi v&nbsp;pokusných zařízeních.</p>
+    <p data-krok="2"><b>Deuterium + tritium</b> → helium + neutron + energie.</p>
+    <p data-krok="3"><b>Problém</b>: jádra se odpuzují. Musí mít obrovskou rychlost, proto je potřeba asi 150&nbsp;milionů&nbsp;°C.</p>
+    <p data-krok="4"><b>Tokamak</b> drží horké plazma magnetickým polem, aby se nedotklo stěn.</p>
+    <p data-krok="5"><b>Výhody</b>: dost paliva, bez CO<sub>2</sub>, nemůže se vymknout. <b>Nevýhody</b>: zatím nefunguje, je složitá a&nbsp;drahá.</p>
+  </div>
+</section>
+
+<section class="cast listova" id="list" data-nazev="pracovní list 20" data-nadpis="Otázky z&nbsp;pracovního listu">
+<div class="otazky"></div>
+  <div class="odpoved"><h2></h2><div class="text"></div><button type="button"></button></div>
+</section>
+
+</main>
+
+<div hidden>
+  <div id="obr-model">
+    <div class="scena" id="scena">
+      <canvas id="platno" tabindex="0" role="img" aria-label="Otáčivý model tokamaku v řezu: prstenec plazmatu, komora a cívky"></canvas>
+      <svg id="vodice" aria-hidden="true"></svg>
+      <div id="nahrada"></div>
+      <div class="stitek" data-v="tokamak" data-kotva="plazma" data-dx="0" data-dy="9" data-typ="plazma">plazma</div>
+      <div class="stitek" data-v="tokamak" data-kotva="komora" data-dx="-8" data-dy="7" data-typ="komora">komora</div>
+      <div class="stitek" data-v="tokamak" data-kotva="civka" data-dx="7" data-dy="-4" data-typ="civky">cívka</div>
+      <div class="stitek" data-v="tokamak" data-kotva="stredP" data-dx="13" data-dy="-4" data-typ="civky">prostřední cívka</div>
+      <div class="stitek" data-v="tokamak" data-kotva="prstenec" data-dx="-4" data-dy="-8" data-typ="civky">vodorovná cívka</div>
+      <div class="stitek" data-v="pole" data-kotva="pole_civka" data-dx="6" data-dy="-5" data-typ="civky">cívka</div>
+      <div class="stitek" data-v="pole" data-kotva="pole_silo" data-dx="8" data-dy="9" data-typ="civky">siločára</div>
+      <div class="stitek" data-v="pole" data-kotva="pole_proud" data-dx="-8" data-dy="9" data-typ="proud">proud v&nbsp;plazmatu</div>
+      <div class="stitek" data-v="pole" data-kotva="pole_pole" data-dx="9" data-dy="4" data-typ="proud">siločára</div>
+      <div class="stitek" data-v="pole" data-kotva="pole_srou" data-dx="-9" data-dy="6" data-typ="spolu">siločára</div>
+      <div class="stitek" data-v="pole" data-kotva="pole_jadro" data-dx="5" data-dy="9" data-typ="spolu">jádro</div>
+    </div>
+    <div class="lista">
+      <button type="button" id="popisky" aria-pressed="true">Popisky</button>
+      <button type="button" id="narovnat">Narovnat</button>
+      <p class="pozn" id="legenda"></p>
+    </div>
+  </div>
+</div>
+<script src="hodina.js?v=20261228a"></script>
+</body>
+</html>
