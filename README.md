@@ -23,6 +23,7 @@ Web: [mrkonopa.github.io/fyzika](https://mrkonopa.github.io/fyzika/)
 - `proud-v-plynech/`: Proud v plynech (list 12)
 - `polovodice/`: Polovodiče (list 13)
 - `elektromagneticke-vlny/`: Elektromagnetické vlny a záření (list 14)
+- `atom/`: Atom (list 15)
 
 ## Práce s projektem
 ```bash

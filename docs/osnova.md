@@ -27,7 +27,7 @@ Zdroj: školní Disk, složka Classroomu „Fyzika 9.A 26/27“, projité 27. 12
 | č. | Hodina | Co list probírá | Nápad na model nebo animaci | Stav |
 |---|---|---|---|---|
 | 14 | Elektromagnetické vlny a záření | druhy záření, světlo jako vlna i částice, žárovka, luminiscence, fotoefekt, UV a infračervené | posuvník přes celé spektrum s příklady z běžného života | 🟡 |
-| 15 | Atom | Rutherfordův pokus, rozměry, Bohrův model, nukleony, izotop, nuklid, prvek | ostřelování zlaté fólie, stavění atomu z částic, přirovnání velikostí | ⬜ |
+| 15 | Atom | Rutherfordův pokus, rozměry, Bohrův model, nukleony, izotop, nuklid, prvek | ostřelování zlaté fólie, stavění atomu z částic, přirovnání velikostí | 🟡 |
 | 16 | Radioaktivita | radionuklidy, čtyři typy záření, pronikavost, výhody a nevýhody | zářič a překážky (papír, hliník, olovo, voda) | ⬜ |
 | 17 | Jaderná reakce | tři typy reakcí, zákony zachování, výskyt v přírodě, jaderné zbraně | štěpení a řetězová reakce, s moderátorem a bez něj | ⬜ |
 | 18 | Jaderná elektrárna | části, palivo, moderátor, regulační a havarijní tyče, kontejnment, elektrárny v ČR | elektrárna v řezu, tři oddělené okruhy, zasouvání tyčí | ⬜ |
@@ -41,7 +41,7 @@ Velká část jsou **práce žáků** (prezentace a pracovní listy ke svým té
 ## Názvy souborů na Disku
 `1_magnetické pole cívky s proudem`, `2_elektromagnet`, `3_opakování elektřina`, `4_elektromotor`, `5_elmag_indukce`, `6_střídavý_proud`, `7_měření_střídavého_proudu`, `8_transformátor`, `9_priklady_transformátor` (PDF, text z něj nejde vytáhnout, čti ho jako obrázek), `10_hodina_PL_test` (PDF), `11_vedeni_proudu_kapaliny`, `12_vedeni_proudu_plyny`, `13_vedeni_proudu_polovodice`, `14_el_mag_vlny_a_zareni`, `15_atom`, `16_radioaktivita`, `17_jaderná_reakce`, `18_jaderná_elektrárna`, `19_dopady jaderné energetiky`; k tomu `ELEKTROMAGNETICKÉ SPEKTRUM` a `21_radioaktivita` (PDF).
 
-**Řešení** jsou mimo složku Classroomu, jako PDF s příponou `_ŘEŠENÍ` a dvoumístným číslem: `01_magnetické pole cívky_ŘEŠENÍ` až `14_el-mag vlny a záření_ŘEŠENÍ`. K listům 15–19 se ve stejné složce nenašla.
+**Řešení** jsou mimo složku Classroomu, jako PDF s příponou `_ŘEŠENÍ` a dvoumístným číslem: `01_magnetické pole cívky_ŘEŠENÍ` až `14_el-mag vlny a záření_ŘEŠENÍ`. Řešení k dalším listům jsou jinde a jmenují se jinak: hledej `RESENI` a `FY`. Našla se k listům 15 (atom), 16 (radioaktivita) a 17 (jaderná reakce).
 
 ## Na co se Vojty zeptat u konkrétních listů
 - **1:** list i řešení sedí, obrázky a, b přepočítané. V listu je odkaz na cizí stránku s kódem, do hodiny se nedal.
@@ -54,5 +54,6 @@ Velká část jsou **práce žáků** (prezentace a pracovní listy ke svým té
 - **12:** list o plynech má v nadpisu číslo 11.
 - **13:** v levém obrázku přechodu P–N (P vlevo, N vpravo, + na P) míří značka diody doleva, má mířit doprava od P k N. Hodina má vlastní kresbu.
 - **7:** v listu zůstal dvakrát předvyplněný text z Wordu („Přitáhněte pozornost čtenářů…“) a překlepy „produ“, „Načtni“, „frekvece“. V řešení příkladu 3 je *I*ₘ = 21 V, má být *U* = 21 V. Maximum v zásuvce vychází z 0,7 na 329 V, z √2 na 325 V, hodina ukazuje obojí.
-- **15:** otázka spojuje Rutherforda s rokem 1899. Jádro atomu ale popsal až v květnu 1911 (ověřeno u American Physical Society). Rok 1899 patří nejspíš k rozlišení záření alfa a beta, to je potřeba ještě ověřit. Na co se list ptá?
+- ~~**15:** rok 1899 u Rutherforda.~~ Podle řešení se ptá na rozlišení záření alfa a beta, to je správně. Jádro atomu popsal až 1911.
+- **15:** „jádro je 100 000krát menší“ je zaokrouhlené na celý řád. Přesnější poměr je 27 000 (uran) až 60 000 (vodík), hodina to má v poznámce.
 - **16:** poločas přeměny v listu není. Učí ho jinde, nebo se má vynechat?
