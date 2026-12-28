@@ -19,7 +19,7 @@ Zdroj: školní Disk, složka Classroomu „Fyzika 9.A 26/27“, projité 27. 12
 ## Vedení elektrického proudu
 | č. | Hodina | Co list probírá | Nápad na model nebo animaci | Stav |
 |---|---|---|---|---|
-| 11 | V kapalinách | volné ionty, elektrolyt, elektrody, rozdíl proti kovům, využití, nebezpečí | nádoba s elektrodami, pohyb kladných a záporných iontů, přidání soli | ⬜ |
+| 11 | Proud v kapalinách | volné ionty, elektrolyt, elektrody, rozdíl proti kovům, využití, nebezpečí | nádoba s elektrodami, pohyb kladných a záporných iontů, přidání soli | 🟡 |
 | 12 | V plynech | ionizace, blesk, elektrický oblouk, výboj ve zředěném plynu, bezpečnost | srážky částic a vznik blesku zpomaleně | ⬜ |
 | 13 | Polovodiče | křemík, valenční elektrony, díry, příměsi, typ N a P | krystal křemíku, výměna jednoho atomu za příměs, pohyb elektronu a díry | ⬜ |
 

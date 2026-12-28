@@ -4,7 +4,7 @@
   "author": "Vojtěch Konopa",
   "type": "module",
   "scripts": {
-    "test": "node tests/rozcestnik.cjs && node tests/pole-civky.cjs && node tests/elektromagnet.cjs && node tests/opakovani-elektriny.cjs && node tests/elektromotor.cjs && node tests/transformator.cjs && node tests/indukce.cjs && node tests/stridavy-proud.cjs && node tests/mereni-proudu.cjs && node tests/elektrarny.cjs && node tests/zdroje.cjs",
+    "test": "node tests/rozcestnik.cjs && node tests/pole-civky.cjs && node tests/elektromagnet.cjs && node tests/opakovani-elektriny.cjs && node tests/elektromotor.cjs && node tests/transformator.cjs && node tests/indukce.cjs && node tests/stridavy-proud.cjs && node tests/mereni-proudu.cjs && node tests/elektrarny.cjs && node tests/proud-v-kapalinach.cjs && node tests/zdroje.cjs",
     "sestav": "node sestav.cjs"
   },
   "devDependencies": {
