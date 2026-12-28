@@ -31,7 +31,7 @@ Zdroj: školní Disk, složka Classroomu „Fyzika 9.A 26/27“, projité 27. 12
 | 16 | Radioaktivita | radionuklidy, čtyři typy záření, pronikavost, výhody a nevýhody | přeměna jádra, zářič a překážky (papír, hliník, olovo, voda), poločas na 512 jádrech, stáří podle uhlíku 14 | 🟡 |
 | 17 | Jaderná reakce | tři typy reakcí, zákony zachování, výskyt v přírodě, jaderné zbraně | štěpení a řetězová reakce, s moderátorem a bez něj | 🟡 |
 | 18 | Jaderná elektrárna | části, palivo, moderátor, regulační a havarijní tyče, kontejnment, elektrárny v ČR | elektrárna v řezu, tři oddělené okruhy, zasouvání tyčí | 🟡 |
-| 19 | Dopady jaderné energetiky | odpad, havárie, Černobyl a my, bezpečnost | podklad k diskusi: časová osa a ověřená čísla se zdroji | ⬜ |
+| 19 | Dopady jaderné energetiky | odpad, havárie, Černobyl a my, bezpečnost | podklad k diskusi: časová osa a ověřená čísla se zdroji | 🟡 |
 | 20 | Jaderná fúze | slučování ve hvězdách, proč nejde samo, tokamak, udržení horkého plazmatu, rozdíl proti štěpení, výhody a nevýhody | tokamak v řezu, plazma držené magnetickým polem | ⬜ |
 | 21 | Urychlovač částic | cyklotron a synchrotron, vakuum a stínění, LHC a objev z roku 2012, energie a hmotnost, příklad s obvodem LHC, spojování pojmů | cyklotron se spirálou, prstenec LHC a srážka částic | ⬜ |
 

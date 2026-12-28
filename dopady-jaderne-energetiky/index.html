@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Vojtěch Konopa">
+<title>Dopady jaderné energetiky – Fyzika 9</title>
+<link rel="icon" href="../spolecne/ikona-32.png?v=20261228b" sizes="32x32">
+<link rel="icon" href="../spolecne/ikona.svg?v=20261228b" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="../spolecne/ikona-180.png?v=20261228b">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../spolecne/hodina.css?v=20261227i">
+<link rel="stylesheet" href="../spolecne/jadro.css?v=20261228a">
+<link rel="stylesheet" href="dopady-jaderne-energetiky.css?v=20261228a">
+</head>
+<body>
+<header>
+  <a class="kap" href="../" aria-label="Výběr témat"><b id="kap">19</b><span>Témata</span></a>
+  <div class="nadpisy"><p>Dopady jaderné energetiky: <span id="nazev-casti"></span></p><h1 id="nadpis"></h1></div>
+  <nav class="listovani" aria-label="Listování hodinou">
+    <button type="button" id="zpet">Zpět</button>
+    <button type="button" id="kolikata" aria-expanded="false" aria-controls="obsah" aria-label="Obsah hodiny"></button>
+    <button type="button" id="dal" class="hlavni"><span id="dal-text"></span><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 0v10L10 5z"/></svg></button>
+    <div id="obsah" hidden><div></div></div>
+  </nav>
+</header>
+<main>
+
+<section class="cast karty" id="otazka" data-nazev="otázka na začátek" data-nadpis="Kolikrát to dopadlo nejhůř?">
+<div class="kresba" id="obr-elektrarny"></div>
+  <p class="veta">Závažnost jaderných havárií se měří stupnicí od 1 do 7. Kolik havárií zatím dostalo sedmičku?</p>
+  <div class="volby"><p class="spravna">2</p><p>20</p><p>200</p></div>
+  <p class="zlute" data-krok="1">Dvě: <b>Černobyl</b> v&nbsp;roce 1986 a <b>Fukušima</b> v&nbsp;roce 2011.</p>
+</section>
+
+<section class="cast karty" id="nevyhody" data-nazev="ekologické nevýhody" data-nadpis="Co škodí přírodě?">
+<div class="ctverice">
+    <div data-krok="1"><div class="kresba" id="n-odpad"></div><h2>Radioaktivní odpad</h2><p>Zůstává nebezpečný desítky tisíc let. Musí se po celou dobu držet mimo přírodu.</p></div>
+    <div data-krok="2"><div class="kresba" id="n-tezba"></div><h2>Těžba uranu</h2><p>U&nbsp;Stráže pod Ralskem se uran těžil kyselinou. Podzemní voda se tam má čistit do roku 2037.</p></div>
+    <div data-krok="3"><div class="kresba" id="n-voda"></div><h2>Spotřeba vody</h2><p>Chlazení potřebuje hodně vody z&nbsp;řeky. Část se jí odpaří ve věžích.</p></div>
+    <div data-krok="4"><div class="kresba" id="n-havarie"></div><h2>Riziko havárie</h2><p>Je malé, ale zamořené okolí se nedá používat desítky let.</p></div>
+  </div>
+  <p class="zlute" data-krok="5">Oxidu uhličitého naopak vypouští <b>velmi málo</b>.</p>
+</section>
+
+<section class="cast karty" id="cesta" data-nazev="cesta použitého paliva" data-nadpis="Kam s&nbsp;použitým palivem?">
+<div class="ctverice">
+    <div data-krok="1"><div class="kresba" id="c-reaktor"></div><h2>1. Reaktor</h2><p>Po několika letech palivo zeslábne a&nbsp;vymění se za nové. Hodně ale září.</p></div>
+    <div data-krok="2"><div class="kresba" id="c-bazen"></div><h2>2. Bazén</h2><p>Několik let se chladí pod vodou hned u&nbsp;reaktoru. Voda zadrží i&nbsp;záření.</p></div>
+    <div data-krok="3"><div class="kresba" id="c-sklad"></div><h2>3. Suchý sklad</h2><p>Na desítky let se přesune do silných kontejnerů v&nbsp;areálu elektrárny.</p></div>
+    <div data-krok="4"><div class="kresba" id="c-uloziste"></div><h2>4. Úložiště</h2><p>Nakonec má skončit hluboko ve skále. V&nbsp;Česku nejdřív v&nbsp;roce 2065.</p></div>
+  </div>
+  <p class="zlute" data-krok="5">České úložiště ještě nestojí. První na světě dostalo povolení k&nbsp;provozu finské <b>Onkalo</b> v&nbsp;říjnu 2026.</p>
+</section>
+
+<section class="cast dva" id="uloziste" data-nazev="sklad a úložiště v řezu" data-nadpis="Co drží záření uvnitř?">
+<div class="misto" id="misto-uloziste"></div>
+  <div class="bok">
+    <div class="trojtlac" id="ulo-vyber"><button type="button" data-h="kontejner">sklad</button><button type="button" data-h="uloziste">úložiště</button><button type="button" data-h="zblizka">zblízka</button></div>
+    <div class="posuv" style="--b:var(--jadro)"><label for="ulo-p">Otevřít víka</label><output id="ulo-pv" for="ulo-p"></output><input type="range" id="ulo-p" min="0" max="100" step="1"></div>
+    <div id="ulo-popis"><h2 id="ulo-nadpis"></h2><p id="ulo-text"></p></div>
+    <i class="nic" data-krok="1"></i><i class="nic" data-krok="2"></i><i class="nic" data-krok="3"></i>
+    <div class="zapis dole" data-krok="4"><p>Použité palivo se chladí v&nbsp;bazénu, pak je v&nbsp;kontejnerech a&nbsp;nakonec má být v <b>hlubinném úložišti</b>.</p></div>
+  </div>
+</section>
+
+<section class="cast dva" id="stari" data-nazev="jak dlouho bude aktivní" data-nadpis="Kdy přestane být nebezpečné?">
+<div class="kresba" id="obr-stari"></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--jadro)"><label for="sta-r">Čas po vyjmutí</label><output id="sta-rv" for="sta-r"></output><input type="range" id="sta-r" min="0" max="10" step="1"></div>
+    <ul class="dily">
+      <li data-krok="1"><h2>Za 300&nbsp;let</h2>Stroncium a&nbsp;cesium jsou skoro pryč. Právě ta zpočátku září nejvíc.</li>
+      <li data-krok="2"><h2>Za 10&nbsp;000&nbsp;let</h2>Plutonia zbývají ještě tři čtvrtiny.</li>
+    </ul>
+    <div class="zapis dole" data-krok="3"><p>Použité palivo je nebezpečné <b>desítky tisíc let i&nbsp;déle</b>.</p></div>
+    <p class="pozn">Počítáno z&nbsp;poločasů přeměny. V&nbsp;palivu je i&nbsp;mnoho dalších látek a&nbsp;při přeměnách vznikají nové.</p>
+  </div>
+</section>
+
+<section class="cast karty" id="osa" data-nazev="časová osa havárií" data-nadpis="Které havárie známe?">
+<div class="kresba" id="obr-osa"></div>
+  <div class="ctverice osa">
+    <div data-krok="1"><h2>Jaslovské Bohunice</h2><p class="rok">1977, Československo</p><p>Poškodilo se palivo v&nbsp;elektrárně A1. Reaktor už se nikdy nerozběhl.</p></div>
+    <div data-krok="2"><h2>Three Mile Island</h2><p class="rok">1979, USA</p><p>Část paliva se roztavila. Kontejnment skoro všechno zadržel.</p></div>
+    <div data-krok="3"><h2>Černobyl</h2><p class="rok">1986, Sovětský svaz</p><p>Výbuch roztrhl reaktor, který žádný kontejnment neměl.</p></div>
+    <div data-krok="4"><h2>Fukušima</h2><p class="rok">2011, Japonsko</p><p>Vlna tsunami vyřadila chlazení. Palivo se roztavilo ve třech reaktorech.</p></div>
+  </div>
+  <p class="pozn">Výška sloupce je stupeň na mezinárodní stupnici INES. Každý další stupeň je asi desetkrát závažnější.</p>
+</section>
+
+<section class="cast karty" id="cernobyl" data-nazev="Černobyl 1986" data-nadpis="Co se stalo v&nbsp;Černobylu?">
+<div class="ctverice">
+    <div data-krok="1"><div class="kresba" id="k-zkouska"></div><h2>Noční zkouška</h2><p>26. dubna 1986 obsluha zkoušela záložní napájení. Reaktor měl moc malý výkon a&nbsp;část ochran byla vypnutá.</p></div>
+    <div data-krok="2"><div class="kresba" id="k-vykon"></div><h2>Výkon vyletěl</h2><p>Voda se měnila v&nbsp;páru a&nbsp;výkon kvůli tomu rostl. Během několika sekund se vymkl.</p></div>
+    <div data-krok="3"><div class="kresba" id="k-vybuch"></div><h2>Výbuch</h2><p>Pára roztrhla reaktor i&nbsp;střechu a&nbsp;začalo hořet. Nebyl to jaderný výbuch jako u&nbsp;bomby.</p></div>
+    <div data-krok="4"><div class="kresba" id="k-nasledky"></div><h2>Následky</h2><p>Asi 30&nbsp;lidí zemřelo do několika měsíců, asi 116 tisíc se jich ten rok muselo vystěhovat.</p></div>
+  </div>
+  <p class="zlute" data-krok="5">Kolik lidí zemře později na rakovinu, se jen odhaduje: <b>od 4 do 60 tisíc</b>. Odhady se hodně liší.</p>
+</section>
+
+<section class="cast dva" id="voda" data-nazev="dva různé reaktory" data-nadpis="Může se to stát i&nbsp;u&nbsp;nás?">
+<div class="dvojka">
+    <div><h2>Temelín a&nbsp;Dukovany</h2><div class="kresba" id="vod-vver"></div><p>výkon <b id="vod-vverv" class="voda"></b></p></div>
+    <div><h2>Černobyl 1986</h2><div class="kresba" id="vod-rbmk"></div><p>výkon <b id="vod-rbmkv" class="teplo"></b></p></div>
+    <div class="kresba" id="vod-graf"></div>
+  </div>
+  <div class="bok">
+    <button type="button" class="hlavni" id="vod-start">Zvýšit výkon na 110&nbsp;%</button>
+    <ul class="dily">
+      <li data-krok="1"><h2>U&nbsp;nás brzdí neutrony voda</h2>Víc tepla, méně vody, méně pomalých neutronů. Štěpení samo zeslábne.</li>
+      <li data-krok="2"><h2>V&nbsp;Černobylu je brzdil grafit</h2>Ten nikam nezmizel. Voda neutrony hlavně pohlcovala, takže bez ní štěpení zesílilo.</li>
+      <i class="nic" data-krok="3"></i>
+    </ul>
+    <div class="zapis dole" data-krok="4"><p>V&nbsp;našich reaktorech úbytek vody štěpení <b>zeslabí</b>, v&nbsp;Černobylu ho zesílil.</p></div>
+    <p class="pozn">Zjednodušený model bez zásahu obsluhy. Pro Černobyl platí při malém výkonu, jaký měl tu noc.</p>
+  </div>
+</section>
+
+<section class="cast karty" id="fukusima" data-nazev="Fukušima 2011" data-nadpis="Co se stalo ve Fukušimě?">
+<div class="ctverice">
+    <div data-krok="1"><div class="kresba" id="f-zemetreseni"></div><h2>Zemětřesení</h2><p>11. března 2011 se země zatřásla a&nbsp;reaktory se samy vypnuly. Tyče zafungovaly.</p></div>
+    <div data-krok="2"><div class="kresba" id="f-vlna"></div><h2>Tsunami</h2><p>Asi za 50&nbsp;minut přišla vlna vysoká kolem 14&nbsp;metrů. Přelila zeď a&nbsp;zatopila záložní generátory.</p></div>
+    <div data-krok="3"><div class="kresba" id="f-chlazeni"></div><h2>Bez chlazení</h2><p>Vypnutý reaktor pořád hřeje. Bez proudu nešla čerpadla a&nbsp;palivo ve třech reaktorech se roztavilo.</p></div>
+    <div data-krok="4"><div class="kresba" id="f-vodik"></div><h2>Výbuch vodíku</h2><p>Rozžhavené palivo uvolnilo z&nbsp;páry vodík. Ten vybuchl a&nbsp;utrhl střechy budov.</p></div>
+  </div>
+  <p class="zlute" data-krok="5">Domovy opustilo <b>přes 100 tisíc lidí</b>. Samotná evakuace stála život asi 2 tisíce z&nbsp;nich, záření zatím podle úřadů jednoho.</p>
+</section>
+
+<section class="cast karty" id="zmeny" data-nazev="co se po haváriích změnilo" data-nadpis="Poučili jsme se?">
+<div class="proti">
+    <div data-krok="1"><h2>Po Černobylu</h2><ul><li><b>Úpravy reaktorů</b>reaktory stejného typu dostaly nové palivo a&nbsp;rychlejší tyče</li><li><b>Povinné varování</b>státy musí havárii hned oznámit sousedům, smlouva je z&nbsp;roku 1986</li><li><b>Vzájemná kontrola</b>provozovatelé z&nbsp;celého světa se od roku 1989 navzájem prověřují</li></ul></div>
+    <div data-krok="2"><h2>Po Fukušimě</h2><ul><li><b>Zátěžové testy</b>v&nbsp;roce 2011 se začaly prověřovat všechny elektrárny v&nbsp;Evropské unii</li><li><b>Víc záložních zdrojů</b>Dukovany a&nbsp;Temelín dostaly další dieselové generátory, i&nbsp;pojízdné</li><li><b>Odolnější chlazení</b>v&nbsp;Dukovanech stojí nové věže, které vydrží zemětřesení</li></ul></div>
+  </div>
+  <p class="zlute" data-krok="3">Změny přišly <b>po každé velké havárii</b>.</p>
+</section>
+
+<section class="cast karty" id="cesko" data-nazev="elektrárny v Česku" data-nadpis="Jsou naše elektrárny v&nbsp;ohrožení?">
+<div class="proti">
+    <div data-krok="1"><h2>Proč se totéž nestane</h2><ul><li><b>Jiný reaktor</b>když ubude vody, štěpení samo slábne</li><li><b>Ochranná obálka</b>černobylský reaktor žádnou neměl</li><li><b>Klidné místo</b>nehrozí tsunami a&nbsp;silná zemětřesení tu nebývají</li></ul></div>
+    <div data-krok="2"><h2>Na co se musí dávat pozor</h2><ul><li><b>Stáří</b>Dukovany běží už od roku 1985</li><li><b>Sucho a&nbsp;horko</b>chlazení potřebuje dost vody</li><li><b>Lidské chyby</b>hrály roli na Three Mile Islandu i&nbsp;v&nbsp;Černobylu</li></ul></div>
+  </div>
+  <p class="zlute" data-krok="3">Stejná havárie se tu stát nemůže. Riziko ale <b>nikdy není nulové</b>.</p>
+</section>
+
+<section class="cast karty" id="my" data-nazev="Černobyl a Československo" data-nadpis="Jak zasáhl Černobyl nás?">
+<div class="trojice">
+    <div data-krok="1"><div class="kresba" id="m-mrak"></div><h2>Mrak a&nbsp;déšť</h2><p>K&nbsp;nám přišel v&nbsp;noci z&nbsp;29. na 30. dubna 1986. Nejvíc látek spadlo tam, kde zrovna pršelo.</p></div>
+    <div data-krok="2"><div class="kresba" id="m-davka"></div><h2>Dávka záření</h2><p>Za první rok navíc průměrně 0,26 až 0,4 mSv. Příroda dá každému asi 3 mSv každý rok.</p></div>
+    <div data-krok="3"><div class="kresba" id="m-les"></div><h2>Lesy</h2><p>Cesium 137 je dodnes v&nbsp;houbách a&nbsp;hlavně v&nbsp;divočácích. Maso nad limit se nesmí prodávat.</p></div>
+  </div>
+  <p class="zlute" data-krok="4">Úřady tehdy o&nbsp;havárii mluvily <b>málo a&nbsp;pozdě</b>. Na prvního máje se normálně chodilo do průvodů.</p>
+</section>
+
+<section class="cast" id="umrti" data-nazev="srovnání s jinými zdroji" data-nadpis="Který zdroj stojí víc životů?">
+<p class="veta">Kolik lidí zemře na jednu terawatthodinu elektřiny? Tolik vyrobí Temelín asi za 19&nbsp;dní.</p>
+  <div class="kresba" id="obr-umrti"></div>
+  <i class="nic" data-krok="1"></i><i class="nic" data-krok="2"></i><i class="nic" data-krok="3"></i>
+  <p class="zlute" data-krok="4">U&nbsp;jádra jsou započítané i&nbsp;oběti Černobylu a&nbsp;Fukušimy. Uhlí zabíjí hlavně <b>znečištěným vzduchem</b>.</p>
+  <p class="pozn">Jsou to odhady, různé studie se liší. Větrné a&nbsp;sluneční elektrárny vycházejí podobně jako jádro.</p>
+</section>
+
+<section class="cast" id="pravda" data-nazev="pravda, nebo ne" data-nadpis="Pravda, nebo ne?">
+<ol class="tvrzeni">
+    <li><p>Jaderná elektrárna může vybuchnout jako atomová bomba.</p><p data-krok="1"><b class="ne">NE</b> V&nbsp;palivu je na to moc málo uranu 235.</p></li>
+    <li><p>Vypnutý reaktor už se chladit nemusí.</p><p data-krok="2"><b class="ne">NE</b> Hřeje dál. Právě to rozhodlo ve Fukušimě.</p></li>
+    <li><p>Použité palivo je neškodné, jakmile vychladne.</p><p data-krok="3"><b class="ne">NE</b> Nebezpečně září desítky tisíc let.</p></li>
+    <li><p>V&nbsp;českých lesích je dodnes cesium z&nbsp;Černobylu.</p><p data-krok="4"><b class="ano">ANO</b> Za 30&nbsp;let ho ubude jen polovina.</p></li>
+    <li><p>Uhlí má na svědomí víc životů než jádro.</p><p data-krok="5"><b class="ano">ANO</b> Na stejné množství elektřiny mnohonásobně víc.</p></li>
+  </ol>
+</section>
+
+<section class="cast" id="zapis" data-nazev="zápis" data-nadpis="Co si zapíšeme do sešitu">
+<div id="obr-zapis"></div>
+  <div class="zapis">
+    <p data-krok="1"><b>Nevýhody pro přírodu</b>: radioaktivní odpad, těžba uranu, spotřeba vody, riziko havárie.</p>
+    <p data-krok="2"><b>Použité palivo</b>: bazén, suchý sklad, nakonec hlubinné úložiště. Nebezpečné je desítky tisíc let.</p>
+    <p data-krok="3"><b>Největší havárie</b>: Three Mile Island 1979, Černobyl 1986, Fukušima 2011.</p>
+    <p data-krok="4"><b>Naše reaktory</b> jsou jiného typu než černobylský. Když ubude vody, štěpení slábne.</p>
+    <p data-krok="5"><b>Černobyl u&nbsp;nás</b>: malá dávka navíc, cesium 137 je v&nbsp;lesích dodnes.</p>
+  </div>
+</section>
+
+<section class="cast listova" id="list" data-nazev="pracovní list 19" data-nadpis="Otázky z&nbsp;pracovního listu">
+<div class="otazky"></div>
+  <div class="odpoved"><h2></h2><div class="text"></div><button type="button"></button></div>
+</section>
+
+</main>
+
+<div hidden>
+  <div id="obr-model">
+    <div class="scena" id="scena">
+      <canvas id="platno" tabindex="0" role="img" aria-label="Otáčivý model: kontejner na použité palivo, hlubinné úložiště nebo vrstvy kolem paliva"></canvas>
+      <svg id="vodice" aria-hidden="true"></svg>
+      <div id="nahrada"></div>
+      <div class="stitek" data-v="uloziste" data-kotva="viko" data-dx="11" data-dy="-3" data-typ="kontejner">víka</div>
+      <div class="stitek" data-v="uloziste" data-kotva="stena" data-dx="-9" data-dy="3" data-typ="kontejner">tlustá stěna</div>
+      <div class="stitek" data-v="uloziste" data-kotva="clanky" data-dx="-15" data-dy="9" data-typ="kontejner">palivové články</div>
+      <div class="stitek" data-v="uloziste" data-kotva="clovek" data-dx="0" data-dy="-4" data-typ="kontejner">člověk</div>
+      <div class="stitek" data-v="uloziste" data-kotva="sachta" data-dx="8" data-dy="0" data-typ="uloziste">šachta</div>
+      <div class="stitek" data-v="uloziste" data-kotva="chodba" data-dx="3" data-dy="-5" data-typ="uloziste">chodba</div>
+      <div class="stitek" data-v="uloziste" data-kotva="vrt" data-dx="0" data-dy="5" data-typ="uloziste">palivo ve vrtu</div>
+      <div class="stitek" data-v="uloziste" data-kotva="hloubka" data-dx="-6" data-dy="0" data-typ="uloziste">skála</div>
+      <div class="stitek" data-v="uloziste" data-kotva="skala" data-dx="-6" data-dy="5" data-typ="zblizka">skála</div>
+      <div class="stitek" data-v="uloziste" data-kotva="jil" data-dx="12" data-dy="0" data-typ="zblizka">jíl</div>
+      <div class="stitek" data-v="uloziste" data-kotva="obal" data-dx="-14" data-dy="-3" data-typ="zblizka">ocelový obal</div>
+      <div class="stitek" data-v="uloziste" data-kotva="palivo" data-dx="14" data-dy="-4" data-typ="zblizka">palivo</div>
+    </div>
+    <div class="lista">
+      <button type="button" id="popisky" aria-pressed="true">Popisky</button>
+      <button type="button" id="narovnat">Narovnat</button>
+      <p class="pozn" id="legenda"></p>
+    </div>
+  </div>
+</div>
+<script src="hodina.js?v=20261228a"></script>
+</body>
+</html>
