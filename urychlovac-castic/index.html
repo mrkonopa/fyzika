@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Vojtěch Konopa">
+<title>Urychlovač částic – Fyzika 9</title>
+<link rel="icon" href="../spolecne/ikona-32.png?v=20261228b" sizes="32x32">
+<link rel="icon" href="../spolecne/ikona.svg?v=20261228b" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="../spolecne/ikona-180.png?v=20261228b">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../spolecne/hodina.css?v=20261227i">
+<link rel="stylesheet" href="../spolecne/jadro.css?v=20261228a">
+<link rel="stylesheet" href="urychlovac-castic.css?v=20261228a">
+</head>
+<body>
+<header>
+  <a class="kap" href="../" aria-label="Výběr témat"><b id="kap">21</b><span>Témata</span></a>
+  <div class="nadpisy"><p>Urychlovač částic: <span id="nazev-casti"></span></p><h1 id="nadpis"></h1></div>
+  <nav class="listovani" aria-label="Listování hodinou">
+    <button type="button" id="zpet">Zpět</button>
+    <button type="button" id="kolikata" aria-expanded="false" aria-controls="obsah" aria-label="Obsah hodiny"></button>
+    <button type="button" id="dal" class="hlavni"><span id="dal-text"></span><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 0v10L10 5z"/></svg></button>
+    <div id="obsah" hidden><div></div></div>
+  </nav>
+</header>
+<main>
+
+<section class="cast karty" id="otazka" data-nazev="otázka na začátek" data-nadpis="Kolik koleček za sekundu?">
+<p class="veta">Hluboko pod zemí je kruh dlouhý 27&nbsp;km. Letí v&nbsp;něm protony. Kolikrát ho jeden proton oběhne <b>za jedinou sekundu</b>?</p>
+  <div class="kresba" id="obr-prstenec"></div>
+  <div class="tipy"><p>jednou</p><p>stokrát</p><p class="spravne">11 tisíckrát</p></div>
+  <p class="zlute" data-krok="1">Letí skoro <b>rychlostí světla</b>. Kdo ho tak rozjel?</p>
+</section>
+
+<section class="cast karty" id="kcemu" data-nazev="co je urychlovač" data-nadpis="K&nbsp;čemu je urychlovač částic?">
+<div class="trojice">
+    <div data-krok="1"><div class="kresba" id="k-urychli"></div><h2>Urychlí</h2><p>Dodá částicím obrovskou rychlost, a&nbsp;tím i&nbsp;energii.</p></div>
+    <div data-krok="2"><div class="kresba" id="k-srazi"></div><h2>Srazí</h2><p>Částice pak narazí do terče nebo jedna do druhé.</p></div>
+    <div data-krok="3"><div class="kresba" id="k-ukaze"></div><h2>Ukáže</h2><p>Detektor zachytí, co ze srážky vyletělo. Podle toho poznáváme, z&nbsp;čeho se skládá hmota.</p></div>
+  </div>
+  <p class="zlute" data-krok="4">Malým urychlovačem byla i <b>stará televize</b>. Elektrony v&nbsp;ní narážely zevnitř do obrazovky.</p>
+</section>
+
+<section class="cast dva" id="castice" data-nazev="částice v poli" data-nadpis="Co jde urychlit?">
+<div class="kresba" id="obr-pole"></div>
+  <div class="bok">
+    <div class="dvojtlac" id="cas-pole"><button type="button" data-h="elektricke">elektrické pole</button><button type="button" data-h="magneticke">magnetické pole</button></div>
+    <div class="trojtlac" id="cas-druh"><button type="button" data-h="proton">proton</button><button type="button" data-h="elektron">elektron</button><button type="button" data-h="neutron">neutron</button></div>
+    <button type="button" class="hlavni" id="cas-start">Pustit částici</button>
+    <p id="cas-text"></p>
+    <i class="nic" data-krok="1"></i><i class="nic" data-krok="2"></i><i class="nic" data-krok="3"></i>
+    <div class="zapis dole" data-krok="4"><p>Urychlit jde jen <b>nabité částice</b>. Elektrické pole je <b>zrychluje</b>, magnetické jim <b>zatáčí dráhu</b>.</p></div>
+    <p class="pozn" id="cas-pozn"></p>
+  </div>
+</section>
+
+<section class="cast dva" id="typy" data-nazev="lineární a kruhový" data-nadpis="Jaké jsou dva typy?">
+<div class="misto" id="misto-typy"></div>
+  <div class="bok">
+    <div class="dvojtlac" id="typ-vyber"><button type="button" data-h="linearni">lineární</button><button type="button" data-h="kruhovy">kruhový</button></div>
+    <div id="typ-popis"><h2 id="typ-nadpis"></h2><p id="typ-text"></p></div>
+    <button type="button" id="typ-bezi"></button>
+    <i class="nic" data-krok="1"></i>
+    <div class="zapis dole" data-krok="2"><p><b>Lineární</b> urychlovač je rovný, <b>kruhový</b> ohýbá dráhu magnety.</p></div>
+  </div>
+</section>
+
+<section class="cast dva" id="cyklotron" data-nazev="cyklotron" data-nadpis="Jak funguje cyklotron?">
+<div class="misto" id="misto-cyklotron"></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--jadro)"><label for="cyk-p">Zvednout magnet</label><output id="cyk-pv" for="cyk-p"></output><input type="range" id="cyk-p" min="0" max="100" step="1"></div>
+    <button type="button" id="cyk-bezi"></button>
+    <i class="nic" data-krok="1"></i>
+    <ul class="dily">
+      <li data-krok="2"><h2>V&nbsp;mezeře zrychlí</h2>Mezi dvěma dutými duanty je elektrické pole. Při každém průletu částici postrčí.</li>
+      <li data-krok="3"><h2>V&nbsp;duantu zatočí</h2>Magnety ji otočí zpátky k&nbsp;mezeře. Čím je rychlejší, tím větší oblouk opíše.</li>
+    </ul>
+    <div class="zapis dole" data-krok="4"><p><b>Cyklotron</b> je kruhový urychlovač. Částice v&nbsp;něm obíhá <b>po spirále</b>.</p></div>
+  </div>
+</section>
+
+<section class="cast karty" id="synchrotron" data-nazev="cyklotron a synchrotron" data-nadpis="Proč je LHC tak velký?">
+<div class="dvojice">
+    <div data-krok="1"><div class="kresba" id="s-cyklotron"></div><h2>Cyklotron</h2><p>Magnetické pole je pořád stejné, a&nbsp;tak se dráha zvětšuje. Pro velké energie by magnet musel být obrovský.</p></div>
+    <div data-krok="2"><div class="kresba" id="s-synchrotron"></div><h2>Synchrotron</h2><p>Magnetické pole postupně sílí, a&nbsp;tak dráha zůstává stejná. Magnety stačí postavit jen kolem trubice.</p></div>
+  </div>
+  <p class="zlute" data-krok="3">Cyklotron z&nbsp;roku 1931 měl v&nbsp;průměru <b>11 až 13&nbsp;cm</b>. LHC je synchrotron a&nbsp;má <b>skoro 9&nbsp;km</b>.</p>
+</section>
+
+<section class="cast karty" id="potreby" data-nazev="zdroj, vakuum, stínění" data-nadpis="Co urychlovač potřebuje?">
+<div class="trojice">
+    <div data-krok="1"><div class="kresba" id="p-zdroj"></div><h2>Iontový zdroj</h2><p>Z&nbsp;plynu se v&nbsp;něm stane plazma: elektrony se od atomů odtrhnou. Zbylé kladné ionty letí do urychlovače.</p></div>
+    <div data-krok="2"><div class="kresba" id="p-vakuum"></div><h2>Vakuum</h2><p>Ve vzduchu by částice narážely do molekul a&nbsp;zpomalily by. Vzduch z&nbsp;trubice odsává vývěva.</p></div>
+    <div data-krok="3"><div class="kresba" id="p-stineni"></div><h2>Stínění</h2><p>Při nárazech vzniká nebezpečné záření. Zadrží ho silné zdi z&nbsp;betonu nebo olova.</p></div>
+  </div>
+  <p class="zlute" data-krok="4">Když se urychlovač <b>vypne</b>, svazek zmizí hned. Ozářené díly ale mohou zářit dál.</p>
+</section>
+
+<section class="cast karty" id="lhc" data-nazev="LHC v CERNu" data-nadpis="Co je LHC?">
+<div class="ctverice">
+    <div data-krok="1"><div class="kresba" id="l-kruh"></div><h2>Největší na světě</h2><p>Kruh dlouhý 27&nbsp;km je asi 100&nbsp;metrů pod zemí u&nbsp;Ženevy, na hranici Švýcarska a&nbsp;Francie.</p></div>
+    <div data-krok="2"><div class="kresba" id="l-magnet"></div><h2>Ledové magnety</h2><p>Přes tisíc velkých magnetů chladí kapalné helium na −271&nbsp;°C. Proud jimi pak teče bez odporu.</p></div>
+    <div data-krok="3"><div class="kresba" id="l-rychlost"></div><h2>Skoro světlo</h2><p>Protony letí téměř rychlostí světla. Dosáhnout jí úplně nemůžou.</p></div>
+    <div data-krok="4"><div class="kresba" id="l-ctyri"></div><h2>Čtyři místa</h2><p>Dva svazky letí proti sobě ve dvou trubicích. Srážejí se na čtyřech místech, kde stojí detektory.</p></div>
+  </div>
+  <p class="zlute" data-krok="5">Od léta 2026 je LHC <b>vypnutý</b> a&nbsp;přestavuje se. Znovu se má rozběhnout <b>v&nbsp;roce 2030</b>.</p>
+</section>
+
+<section class="cast dva" id="priklad" data-nazev="příklad s LHC" data-nadpis="Trocha matematiky">
+<div class="kresba" id="obr-priklad"></div>
+  <div class="bok">
+    <ul class="dily">
+      <li data-krok="1"><h2>a) Jaký má LHC průměr?</h2><i>O</i> = 27&nbsp;km, π ≐ 3,14, <i>d</i> = ? km</li>
+      <li data-krok="2" class="vypocet"><i>d</i> = <i>O</i> : π = 27 : 3,14 ≐ <b>8,6&nbsp;km</b></li>
+      <li data-krok="3"><h2>b) Kolik oběhů za 1&nbsp;s?</h2><i>v</i> = 300&nbsp;000&nbsp;km za sekundu, <i>n</i> = ?</li>
+      <li data-krok="4" class="vypocet"><i>n</i> = 300&nbsp;000 : 27 ≐ <b>11&nbsp;000</b></li>
+    </ul>
+    <p class="pozn" data-krok="4">Kalkulačka ukáže 11&nbsp;111. CERN uvádí 11&nbsp;245, protože počítá s&nbsp;přesnými čísly místo zaokrouhlených.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="srazka" data-nazev="srážka a detektor" data-nadpis="Co vznikne při srážce?">
+<div class="misto" id="misto-srazka"></div>
+  <div class="bok">
+    <button type="button" class="hlavni" id="sra-start">Srazit protony</button>
+    <p id="sra-text"></p>
+    <i class="nic" data-krok="1"></i>
+    <ul class="dily">
+      <li data-krok="2"><h2>Nové částice</h2>Vznikly až při srážce, v&nbsp;protonech předtím nebyly. Pokaždé to dopadne jinak.</li>
+      <li data-krok="3"><h2><i>E</i> = <i>m</i> · <i>c</i><sup>2</sup></h2>Energie pohybu se změnila v&nbsp;hmotnost nových částic.</li>
+    </ul>
+    <div class="zapis dole" data-krok="4"><p>Při srážkách se <b>energie mění v&nbsp;nové částice</b>. Zachytí je <b>detektor</b>.</p></div>
+  </div>
+</section>
+
+<section class="cast karty" id="higgs" data-nazev="Higgsův boson" data-nadpis="Co se našlo v&nbsp;roce 2012?">
+<div class="ctverice osa">
+    <div data-krok="1"><div class="kresba" id="h-predpoved"></div><h2>Předpověď</h2><p class="rok">1964</p><p>Peter Higgs a&nbsp;další fyzici vysvětlili, proč mají některé částice hmotnost. Jejich výpočet potřeboval částici, kterou nikdo neviděl.</p></div>
+    <div data-krok="2"><div class="kresba" id="h-start"></div><h2>Start LHC</h2><p class="rok">10. září 2008</p><p>První protony oblétly celý prstenec.</p></div>
+    <div data-krok="3"><div class="kresba" id="h-objev"></div><h2>Objev</h2><p class="rok">4. července 2012</p><p>Detektory ATLAS a&nbsp;CMS našly novou částici: Higgsův boson. V&nbsp;grafu se ukázala jako hrbolek.</p></div>
+    <div data-krok="4"><div class="kresba" id="h-nobel"></div><h2>Nobelova cena</h2><p class="rok">2013</p><p>Dostali ji Peter Higgs a&nbsp;François Englert za předpověď z&nbsp;roku 1964.</p></div>
+  </div>
+  <p class="zlute" data-krok="5">Higgsův boson se <b>hned rozpadne</b>. Poznáme ho jen podle částic, které po něm zůstanou.</p>
+</section>
+
+<section class="cast karty" id="cesko" data-nazev="urychlovače v Česku" data-nadpis="Kde jsou urychlovače u&nbsp;nás?">
+<div class="trojice">
+    <div data-krok="1"><div class="kresba" id="c-rez"></div><h2>Řež u&nbsp;Prahy</h2><p>V&nbsp;Ústavu jaderné fyziky jich mají pohromadě několik. Zkoumají s&nbsp;nimi jádra a&nbsp;vyrábějí látky pro nemocnice.</p></div>
+    <div data-krok="2"><div class="kresba" id="c-nemocnice"></div><h2>Nemocnice</h2><p>Malé lineární urychlovače ozařují nádory. Najdeš je v&nbsp;nemocnicích po celé zemi.</p></div>
+    <div data-krok="3"><div class="kresba" id="c-proton"></div><h2>Protonové centrum</h2><p>V&nbsp;Praze ozařují nádory protony z&nbsp;cyklotronu. Proton se zastaví v&nbsp;nádoru a&nbsp;za ním už neškodí.</p></div>
+  </div>
+  <p class="zlute" data-krok="4">V&nbsp;Řeži umějí s&nbsp;urychlovačem zjistit i <b>stáří nálezů</b> ze dřeva nebo z&nbsp;kostí.</p>
+</section>
+
+<section class="cast karty" id="vyuziti" data-nazev="kde se používají" data-nadpis="K&nbsp;čemu jsou v&nbsp;běžném životě?">
+<div class="sestice">
+    <div data-krok="1"><div class="kresba" id="v-lecba"></div><h2>Léčba nádorů</h2><p>Záření ničí nemocné buňky.</p></div>
+    <div data-krok="2"><div class="kresba" id="v-vysetreni"></div><h2>Vyšetření</h2><p>Vyrábějí se jimi látky, které v&nbsp;těle ukážou nemoc.</p></div>
+    <div data-krok="3"><div class="kresba" id="v-cipy"></div><h2>Čipy</h2><p>Ionty se vstřelují do křemíku.</p></div>
+    <div data-krok="4"><div class="kresba" id="v-sterilizace"></div><h2>Sterilizace</h2><p>Elektrony ničí bakterie na stříkačkách a&nbsp;obvazech.</p></div>
+    <div data-krok="5"><div class="kresba" id="v-pamatky"></div><h2>Památky</h2><p>Zjistí se složení i&nbsp;stáří starých věcí.</p></div>
+    <div data-krok="6"><div class="kresba" id="v-hmota"></div><h2>Výzkum</h2><p>Zkoumáme, z&nbsp;čeho se skládá hmota.</p></div>
+  </div>
+  <p class="zlute" data-krok="7">Na světě je přes <b>30&nbsp;000 urychlovačů</b>. Většina slouží nemocnicím a&nbsp;průmyslu.</p>
+</section>
+
+<section class="cast" id="pravda" data-nazev="pravda, nebo ne" data-nadpis="Pravda, nebo ne?">
+<ol class="tvrzeni">
+    <li><p>V&nbsp;urychlovači jde urychlit každou částici.</p><p data-krok="1"><b class="ne">NE</b> Jen nabitou. Na neutron pole nepůsobí.</p></li>
+    <li><p>Magnety v&nbsp;LHC protony zrychlují.</p><p data-krok="2"><b class="ne">NE</b> Jen jim zatáčejí dráhu. Zrychluje je elektrické pole.</p></li>
+    <li><p>Proton v&nbsp;LHC letí rychleji než světlo.</p><p data-krok="3"><b class="ne">NE</b> Letí skoro stejně rychle, ale předběhnout ho nemůže.</p></li>
+    <li><p>Urychlovače pomáhají léčit rakovinu.</p><p data-krok="4"><b class="ano">ANO</b> Nádory se jimi ozařují i&nbsp;v&nbsp;českých nemocnicích.</p></li>
+    <li><p>Srážky v&nbsp;LHC můžou zničit Zemi.</p><p data-krok="5"><b class="ne">NE</b> Kosmické záření naráží do vzduchu i&nbsp;s&nbsp;větší energií, a&nbsp;to miliardy let.</p></li>
+  </ol>
+</section>
+
+<section class="cast" id="zapis" data-nazev="zápis" data-nadpis="Co si zapíšeme do sešitu">
+<div id="obr-zapis"></div>
+  <div class="zapis">
+    <p data-krok="1"><b>Urychlovač částic</b> dodá nabitým částicím velkou rychlost a&nbsp;energii.</p>
+    <p data-krok="2"><b>Elektrické pole</b> částice zrychluje, <b>magnetické pole</b> zakřivuje jejich dráhu.</p>
+    <p data-krok="3"><b>Typy</b>: lineární a&nbsp;kruhový (cyklotron, synchrotron). V&nbsp;trubici musí být vakuum.</p>
+    <p data-krok="4"><b>LHC</b> u&nbsp;Ženevy je největší na světě, má obvod 27&nbsp;km. V&nbsp;roce 2012 se v&nbsp;něm našel Higgsův boson.</p>
+    <p data-krok="5"><b>Využití</b>: léčba nádorů, výroba čipů, sterilizace, výzkum.</p>
+  </div>
+</section>
+
+<section class="cast listova" id="list" data-nazev="pracovní list 21" data-nadpis="Otázky z&nbsp;pracovního listu">
+<div class="otazky"></div>
+  <div class="odpoved"><h2></h2><div class="text"></div><button type="button"></button></div>
+</section>
+
+</main>
+
+<div hidden>
+  <div id="obr-model">
+    <div class="scena" id="scena">
+      <canvas id="platno" tabindex="0" role="img" aria-label="Otáčivý model urychlovače: lineární a kruhový urychlovač, cyklotron a detektor"></canvas>
+      <svg id="vodice" aria-hidden="true"></svg>
+      <div id="nahrada"></div>
+      <div class="stitek" data-v="typy" data-kotva="zdroj" data-dx="0" data-dy="-8" data-typ="linearni">zdroj částic</div>
+      <div class="stitek" data-v="typy" data-kotva="elektrody" data-dx="0" data-dy="-9" data-typ="linearni">elektrody</div>
+      <div class="stitek" data-v="typy" data-kotva="terc" data-dx="0" data-dy="-9" data-typ="linearni">terč</div>
+      <div class="stitek" data-v="typy" data-kotva="magnet" data-dx="7" data-dy="-5" data-typ="kruhovy">magnet</div>
+      <div class="stitek" data-v="typy" data-kotva="urychl" data-dx="0" data-dy="-5" data-typ="kruhovy">urychlovací část</div>
+      <div class="stitek" data-v="typy" data-kotva="detektorK" data-dx="11" data-dy="2" data-typ="kruhovy">detektor</div>
+      <div class="stitek" data-v="cyklotron" data-kotva="vrsek" data-dx="8" data-dy="-3">horní magnet</div>
+      <div class="stitek" data-v="cyklotron" data-kotva="spodek" data-dx="8" data-dy="5">dolní magnet</div>
+      <div class="stitek" data-v="cyklotron" data-kotva="duantP" data-dx="-8" data-dy="6">duant</div>
+      <div class="stitek" data-v="cyklotron" data-kotva="duantZ" data-dx="9" data-dy="-5" data-typ="uvnitr">duant</div>
+      <div class="stitek" data-v="cyklotron" data-kotva="draha" data-dx="10" data-dy="0" data-typ="uvnitr">dráha</div>
+      <div class="stitek" data-v="srazka" data-kotva="svazek" data-dx="-2" data-dy="-7">trubice</div>
+      <div class="stitek" data-v="srazka" data-kotva="vnitrni" data-dx="9" data-dy="-9">ukazuje stopy</div>
+      <div class="stitek" data-v="srazka" data-kotva="kalor" data-dx="11" data-dy="0">měří energii</div>
+      <div class="stitek" data-v="srazka" data-kotva="civkaD" data-dx="9" data-dy="5">cívka</div>
+      <div class="stitek" data-v="srazka" data-kotva="miony" data-dx="6" data-dy="9">chytá miony</div>
+    </div>
+    <div class="lista">
+      <button type="button" id="popisky" aria-pressed="true">Popisky</button>
+      <button type="button" id="narovnat">Narovnat</button>
+      <p class="pozn" id="legenda"></p>
+    </div>
+  </div>
+</div>
+<script src="hodina.js?v=20261228a"></script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+/* 1 otázka */
+#otazka.je { grid-template-rows: auto minmax(0, 1fr) auto auto; row-gap: 1.2rem; } #otazka .veta { font-size: 2.2rem; text-align: center; text-wrap: balance; }
+.tipy { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; } .tipy p { border: .2rem solid var(--g-sit); border-radius: .8rem; padding: .6rem; text-align: center; font-size: 2.2rem; font-weight: 600; } #otazka.znam .tipy .spravne { background: #0b7048; border-color: #0b7048; color: #fff; }
+
+/* karty s kresbou a závěrem */
+:is(#kcemu, #cesko, #potreby) .trojice > div { grid-template-rows: minmax(0, 1fr) auto 10.2rem; } #lhc .ctverice > div { grid-template-rows: minmax(0, 1fr) auto 12.4rem; font-size: 1.7rem; } #synchrotron .dvojice > div { grid-template-rows: minmax(0, 1fr) auto 7.6rem; }
+
+/* 3 pole, 4 typy, 10 srážka */
+:is(#cas-text, #sra-text) { font-size: 1.9rem; font-weight: 600; line-height: 1.35; } #typ-popis { display: grid; gap: .7rem; font-size: 1.75rem; line-height: 1.4; } #typ-popis h2 { font-size: 2rem; }
+
+/* 9 příklad */
+#priklad .dily { gap: 1.3rem; font-size: 1.9rem; } #priklad .dily h2 { font-size: 2.1rem; } #priklad .vypocet { font-size: 2.2rem; background: var(--zluta); padding: .5rem 1rem; }
+
+/* 11 Higgsův boson */
+.ctverice.osa > div { grid-template-rows: minmax(0, 1fr) auto auto 14.2rem; row-gap: .3rem; font-size: 1.65rem; }
+
+/* 14 pravda nebo ne */
+.tvrzeni { display: grid; grid-template-rows: repeat(5, 1fr); gap: 1rem; list-style: none; padding: 0; min-height: 0; } .tvrzeni li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 2rem; align-items: center; background: var(--g-pod, #eef1f5); border-radius: .8rem; padding: .4rem 1.8rem; font-size: 2rem; line-height: 1.35; } .tvrzeni p:first-child { font-weight: 600; } .tvrzeni b { margin-right: .7rem; }
+
+/* 15 zápis */
+#zapis .zapis { font-size: 1.9rem; } #obr-zapis { display: grid; grid-template-rows: 13rem 25rem; row-gap: 1rem; }
+
+/* 16 list má jedenáct otázek */
+#list.je { grid-template-columns: 42rem minmax(0, 1fr); column-gap: 2.6rem; } #list .otazky { gap: .3rem; } #list .otazky button { font-size: 1.3rem; line-height: 1.17; padding-block: .2rem; } #list .otazky button > :first-child { width: 2.4rem; }
+.typy { display: grid; grid-template-columns: 1.35fr 1fr; gap: 1.6rem; align-items: center; } .typy .obr-listu { height: 16rem; margin: 0; } .typy .obr-listu svg { width: 100%; height: 100%; max-height: none; } .male2 { font-size: 1.7rem; align-items: start; } .odpoved .text .male2 p + p { margin-top: .4rem; } #list .odpoved h2 { font-size: 2rem; } .pojmy { display: grid; gap: .5rem; font-size: 1.55rem; line-height: 1.26; } .pojmy p { margin: 0; }
