@@ -28,7 +28,7 @@ Zdroj: školní Disk, složka Classroomu „Fyzika 9.A 26/27“, projité 27. 12
 |---|---|---|---|---|
 | 14 | Elektromagnetické vlny a záření | druhy záření, světlo jako vlna i částice, žárovka, luminiscence, fotoefekt, UV a infračervené | posuvník přes celé spektrum s příklady z běžného života | 🟡 |
 | 15 | Atom | Rutherfordův pokus, rozměry, Bohrův model, nukleony, izotop, nuklid, prvek | ostřelování zlaté fólie, stavění atomu z částic, přirovnání velikostí | 🟡 |
-| 16 | Radioaktivita | radionuklidy, čtyři typy záření, pronikavost, výhody a nevýhody | zářič a překážky (papír, hliník, olovo, voda) | ⬜ |
+| 16 | Radioaktivita | radionuklidy, čtyři typy záření, pronikavost, výhody a nevýhody | přeměna jádra, zářič a překážky (papír, hliník, olovo, voda), poločas na 512 jádrech, stáří podle uhlíku 14 | 🟡 |
 | 17 | Jaderná reakce | tři typy reakcí, zákony zachování, výskyt v přírodě, jaderné zbraně | štěpení a řetězová reakce, s moderátorem a bez něj | ⬜ |
 | 18 | Jaderná elektrárna | části, palivo, moderátor, regulační a havarijní tyče, kontejnment, elektrárny v ČR | elektrárna v řezu, tři oddělené okruhy, zasouvání tyčí | ⬜ |
 | 19 | Dopady jaderné energetiky | odpad, havárie, Černobyl a my, bezpečnost | podklad k diskusi: časová osa a ověřená čísla se zdroji | ⬜ |
@@ -58,4 +58,5 @@ Velká část jsou **práce žáků** (prezentace a pracovní listy ke svým té
 - **7:** v listu zůstal dvakrát předvyplněný text z Wordu („Přitáhněte pozornost čtenářů…“) a překlepy „produ“, „Načtni“, „frekvece“. V řešení příkladu 3 je *I*ₘ = 21 V, má být *U* = 21 V. Maximum v zásuvce vychází z 0,7 na 329 V, z √2 na 325 V, hodina ukazuje obojí.
 - ~~**15:** rok 1899 u Rutherforda.~~ Podle řešení se ptá na rozlišení záření alfa a beta, to je správně. Jádro atomu popsal až 1911.
 - **15:** „jádro je 100 000krát menší“ je zaokrouhlené na celý řád. Přesnější poměr je 27 000 (uran) až 60 000 (vodík), hodina to má v poznámce.
-- **16:** poločas přeměny v listu není. Učí ho jinde, nebo se má vynechat?
+- ~~**16:** poločas přeměny v listu není.~~ Vojta ho v hodině chce (28. 12. 2026), je tam i s příklady.
+- **16:** v řešení je mezi výhodami rentgen. Jeho záření vzniká elektřinou, ne přeměnou jader, hodina to říká.

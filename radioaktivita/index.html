@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Vojtěch Konopa">
+<title>Radioaktivita – Fyzika 9</title>
+<link rel="icon" href="../spolecne/ikona-32.png?v=20261228b" sizes="32x32">
+<link rel="icon" href="../spolecne/ikona.svg?v=20261228b" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="../spolecne/ikona-180.png?v=20261228b">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../spolecne/hodina.css?v=20261227i">
+<link rel="stylesheet" href="radioaktivita.css?v=20261228a">
+</head>
+<body>
+<header>
+  <a class="kap" href="../" aria-label="Výběr témat"><b id="kap">16</b><span>Témata</span></a>
+  <div class="nadpisy"><p>Radioaktivita: <span id="nazev-casti"></span></p><h1 id="nadpis"></h1></div>
+  <nav class="listovani" aria-label="Listování hodinou">
+    <button type="button" id="zpet">Zpět</button>
+    <button type="button" id="kolikata" aria-expanded="false" aria-controls="obsah" aria-label="Obsah hodiny"></button>
+    <button type="button" id="dal" class="hlavni"><span id="dal-text"></span><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 0v10L10 5z"/></svg></button>
+    <div id="obsah" hidden><div></div></div>
+  </nav>
+</header>
+<main>
+
+<section class="cast" id="otazka" data-nazev="otázka na začátek" data-nadpis="Co z&nbsp;toho je radioaktivní?">
+  <div class="sestice">
+    <div><div class="kresba" id="v-banan"></div><h2>Banán</h2><p data-krok="1"><b class="ano">ano</b> Je v&nbsp;něm draslík, malá část z&nbsp;něj je radioaktivní draslík&nbsp;40.</p></div>
+    <div><div class="kresba" id="v-zula"></div><h2>Žula</h2><p data-krok="2"><b class="ano">ano</b> Obsahuje stopy uranu a&nbsp;thoria.</p></div>
+    <div><div class="kresba" id="v-dum"></div><h2>Vzduch v&nbsp;domě</h2><p data-krok="3"><b class="ano">ano</b> Ze země do něj proniká plyn radon.</p></div>
+    <div><div class="kresba" id="v-ty"></div><h2>Ty</h2><p data-krok="4"><b class="ano">ano</b> Každou sekundu se v&nbsp;tobě přemění několik tisíc jader.</p></div>
+    <div><div class="kresba" id="v-rentgen"></div><h2>Rentgen v&nbsp;nemocnici</h2><p data-krok="5"><b class="ne">ne</b> Záření vyrábí elektřinou. Když ho vypneš, nic nezáří.</p></div>
+    <div><div class="kresba" id="v-hlasic"></div><h2>Hlásič kouře</h2><p data-krok="6"><b class="ano">ano</b> V&nbsp;některých je kousek americia&nbsp;241.</p></div>
+  </div>
+</section>
+
+<section class="cast" id="objevy" data-nazev="objev" data-nadpis="Kdo na to přišel?">
+  <div class="trojice">
+    <div data-krok="1"><div class="kresba" id="o-becquerel"></div><h2>Henri Becquerel</h2><p class="rok">1896</p><p>Uranová sůl nechala stopu na zabalené fotografické desce, i&nbsp;když byla v&nbsp;tmavé zásuvce.</p></div>
+    <div data-krok="2"><div class="kresba" id="o-curie"></div><h2>Marie a&nbsp;Pierre Curieovi</h2><p class="rok">1898</p><p>Ve smolinci z&nbsp;Jáchymova objevili dva nové prvky: polonium a&nbsp;radium.</p></div>
+    <div data-krok="3"><div class="kresba" id="o-nobel"></div><h2>Nobelova cena</h2><p class="rok">1903</p><p>Za výzkum radioaktivity ji dostali všichni tři.</p></div>
+  </div>
+  <p class="zlute" data-krok="4"><b>Radioaktivita</b> je samovolná přeměna nestabilních atomových jader. Jádra při ní vysílají záření.</p>
+</section>
+
+<section class="cast dva" id="premena" data-nazev="přeměna jádra" data-nadpis="Co se v&nbsp;jádře stane?">
+  <div class="misto" id="misto-premena"></div>
+  <div class="bok">
+    <div class="dvojtlac" id="pre-vyber"><button type="button" data-h="alfa">alfa</button><button type="button" data-h="beta">beta</button><button type="button" data-h="gama">gama</button><button type="button" data-h="neutrony">neutrony</button></div>
+    <button type="button" class="hlavni" id="pre-hraj"></button>
+    <div id="pre-popis"><h2 id="pre-nadpis"></h2><p id="pre-text"></p><p class="rovnice" id="pre-rovnice"></p></div>
+    <i class="nic" data-krok="1"></i><i class="nic" data-krok="2"></i><i class="nic" data-krok="3"></i><i class="nic" data-krok="4"></i>
+    <div class="zapis dole" data-krok="5"><p>Při přeměně alfa a&nbsp;beta vznikne <b>jiný prvek</b>, protože se změní počet protonů.</p></div>
+    <p class="pozn" id="pre-pozn"></p>
+  </div>
+</section>
+
+<section class="cast" id="druhy" data-nazev="druhy záření" data-nadpis="Jaké druhy záření rozlišujeme?">
+  <div class="ctverice">
+    <div data-krok="1"><div class="kresba" id="d-alfa"></div><h2 class="kladny">alfa (α)</h2><p>Jádra helia: 2&nbsp;protony a&nbsp;2&nbsp;neutrony.</p><p class="naboj">náboj 2+</p></div>
+    <div data-krok="2"><div class="kresba" id="d-beta"></div><h2 class="zaporny">beta (β)</h2><p>Rychlé elektrony, které vznikly v&nbsp;jádře.</p><p class="naboj">náboj 1−</p></div>
+    <div data-krok="3"><div class="kresba" id="d-gama"></div><h2 class="gama">gama (γ)</h2><p>Elektromagnetické vlnění jako světlo, jen s&nbsp;mnohem větší energií.</p><p class="naboj">bez náboje</p></div>
+    <div data-krok="4"><div class="kresba" id="d-neutrony"></div><h2 class="neutron">neutronové (n)</h2><p>Volné neutrony, hlavně z&nbsp;jaderných reaktorů.</p><p class="naboj">bez náboje</p></div>
+  </div>
+  <p class="zlute" data-krok="5">Všechny čtyři druhy vyrážejí z&nbsp;atomů elektrony, neutrony nepřímo. Říká se jim <b>ionizující záření</b>.</p>
+</section>
+
+<section class="cast dva" id="pronika" data-nazev="pronikavost záření" data-nadpis="Co které záření zastaví?">
+  <div class="misto" id="misto-pronika"></div>
+  <div class="bok">
+    <ul class="dily">
+      <li data-krok="1"><h2 class="kladny">Alfa</h2>Zastaví ho list papíru. Ve vzduchu uletí pár centimetrů.</li>
+      <li data-krok="2"><h2 class="zaporny">Beta</h2>Zastaví ho několik milimetrů hliníku.</li>
+      <li data-krok="3"><h2 class="gama">Gama</h2>Olovo nebo silný beton ho zeslabí, část vždycky projde.</li>
+      <li data-krok="4"><h2 class="neutron">Neutrony</h2>Olovem projdou. Zpomalí je a&nbsp;zachytí voda nebo beton.</li>
+    </ul>
+    <div class="zapis dole" data-krok="5"><p><b>Pronikavost</b>: nejmenší má alfa, pak beta, největší gama a&nbsp;neutrony.</p></div>
+  </div>
+</section>
+
+<section class="cast dva" id="stineni" data-nazev="stínění záření gama" data-nadpis="Jak silná deska stačí?">
+  <div class="kresba" id="obr-stineni"></div>
+  <div class="bok">
+    <div class="trojtlac" id="sti-vyber"><button type="button" data-h="olovo">olovo</button><button type="button" data-h="ocel">ocel</button><button type="button" data-h="beton">beton</button></div>
+    <div class="posuv" style="--b:var(--gama)"><label for="sti-d">Tloušťka desky</label><output id="sti-dv" for="sti-d"></output><input type="range" id="sti-d" min="0" max="16" step="0.1"></div>
+    <div class="hodnoty jedna"><p>Projde <b id="sti-p"></b></p></div>
+    <ul class="dily">
+      <li data-krok="1"><h2>Polovina</h2>Zeslabit záření na polovinu dokáže 0,7&nbsp;cm olova, 1,6&nbsp;cm oceli nebo 4,8&nbsp;cm betonu.</li>
+      <li data-krok="2"><h2>A&nbsp;znovu polovina</h2>Dvakrát silnější deska propustí čtvrtinu, třikrát silnější osminu.</li>
+    </ul>
+    <div class="zapis dole" data-krok="3"><p>Záření gama deska jen <b>zeslabí</b>. Čím je silnější a&nbsp;hustší, tím méně projde.</p></div>
+    <p class="pozn">Platí pro záření cesia&nbsp;137. Kreslíme jen 20&nbsp;paprsků.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="polocas" data-nazev="poločas přeměny" data-nadpis="Kdy se které jádro přemění?">
+  <div class="misto" id="misto-polocas"></div>
+  <div class="bok">
+    <div class="dvojtlac" id="pol-vyber"><button type="button" data-h="radon">radon&nbsp;222</button><button type="button" data-h="jod">jod&nbsp;131</button><button type="button" data-h="cesium">cesium&nbsp;137</button><button type="button" data-h="uhlik">uhlík&nbsp;14</button></div>
+    <div class="posuv" style="--b:var(--jadro)"><label for="pol-x">Uplynulo</label><output id="pol-xv" for="pol-x"></output><input type="range" id="pol-x" min="0" max="6" step="0.1"></div>
+    <div class="hraj"><button type="button" class="hlavni" id="pol-hraj"></button><p>Zbývá <b class="cis" id="pol-n"></b> z&nbsp;512</p></div>
+    <div class="kresba" id="obr-graf"></div>
+    <p class="veta" data-krok="1">Nikdo neví, které jádro je na řadě. Víme jen, kolik jich zbude.</p>
+    <div class="zapis dole" data-krok="2"><p><b>Poločas přeměny</b> <span class="v">T</span> je doba, za kterou se přemění <b>polovina</b> jader. <span data-krok="3">Za další poločas zase polovina ze zbytku.</span></p></div>
+  </div>
+</section>
+
+<section class="cast" id="nuklidy" data-nazev="známé radionuklidy" data-nadpis="Jak dlouhé jsou poločasy?">
+  <div class="tabulka" id="nuk-tab"></div>
+  <p class="zlute" data-krok="2">Krátký poločas: látka hodně září, ale <b>brzy zmizí</b>. Dlouhý poločas: září málo, ale <b>zůstane</b>.</p>
+  <p class="pozn">Srovnáváme stejný počet jader. Poločasy jsou zaokrouhlené a&nbsp;délky pruhů nejsou ve správném poměru, krátké by jinak nebyly vidět.</p>
+</section>
+
+<section class="cast" id="pocitani" data-nazev="příklady s poločasem" data-nadpis="Kolik toho zbude?">
+  <div id="poc-ulohy"></div>
+</section>
+
+<section class="cast dva" id="stari" data-nazev="stáří podle uhlíku 14" data-nadpis="Jak se pozná stáří kosti?">
+  <div class="kresba" id="obr-stari"></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--jadro)"><label for="sta-r">Zemřel před</label><output id="sta-rv" for="sta-r"></output><input type="range" id="sta-r" min="0" max="30000" step="100"></div>
+    <div class="hodnoty jedna"><p>Uhlíku 14&nbsp;zbývá <b id="sta-p"></b></p></div>
+    <ul class="dily">
+      <li data-krok="1"><h2>Za života</h2>Uhlík 14&nbsp;vzniká ve vzduchu. Rostliny ho berou z&nbsp;něj, zvířata a&nbsp;lidé z&nbsp;potravy.</li>
+      <li data-krok="2"><h2>Po smrti</h2>Nový už nepřibývá a&nbsp;starý se přeměňuje na dusík.</li>
+      <li data-krok="3"><h2>Měření</h2>Podle toho, kolik ho zbylo, se spočítá stáří.</li>
+    </ul>
+    <div class="zapis dole" data-krok="4"><p>Muž z&nbsp;ledovce <b>Ötzi</b> zemřel asi před 5&nbsp;300&nbsp;lety. Uhlíku 14&nbsp;v&nbsp;něm zbyla o&nbsp;něco víc než polovina.</p></div>
+    <p class="pozn">Sahá to asi do 50&nbsp;000&nbsp;let. Starší věci ho mají příliš málo.</p>
+  </div>
+</section>
+
+<section class="cast" id="davka" data-nazev="odkud máme záření" data-nadpis="Odkud dostáváme nejvíc záření?">
+  <div class="kresba" id="obr-davka"></div>
+  <p class="zlute" data-krok="2">Nejvíc ho dostáváme <b>z&nbsp;přírody</b>. Proti radonu v&nbsp;domě pomáhá větrat a&nbsp;utěsnit podlahu.</p>
+  <p class="pozn">Průměr na obyvatele Česka, odhad Státního ústavu radiační ochrany z&nbsp;let 1998&nbsp;až 2003.</p><i class="nic" data-krok="1"></i>
+</section>
+
+<section class="cast" id="vyuziti" data-nazev="využití" data-nadpis="K čemu je radioaktivita dobrá?">
+  <div class="sestice">
+    <div data-krok="1"><div class="kresba" id="u-lekarstvi"></div><h2>Lékařství</h2><p>ozařování nádorů, vyšetření PET, sterilizace nástrojů</p></div>
+    <div data-krok="2"><div class="kresba" id="u-energetika"></div><h2>Energetika</h2><p>jaderné elektrárny</p></div>
+    <div data-krok="3"><div class="kresba" id="u-prumysl"></div><h2>Průmysl</h2><p>kontrola svarů, měření tloušťky</p></div>
+    <div data-krok="4"><div class="kresba" id="u-veda"></div><h2>Archeologie</h2><p>stáří podle uhlíku&nbsp;14</p></div>
+    <div data-krok="5"><div class="kresba" id="u-potraviny"></div><h2>Potraviny</h2><p>ozáření zničí v&nbsp;koření bakterie</p></div>
+    <div data-krok="6"><div class="kresba" id="u-domacnost"></div><h2>Domácnost</h2><p>hlásiče kouře</p></div>
+  </div>
+</section>
+
+<section class="cast" id="ochrana" data-nazev="nebezpečí a ochrana" data-nadpis="Čím škodí a&nbsp;jak se chránit?">
+  <div class="skody">
+    <div class="kresba" id="obr-znacka"></div>
+    <ul>
+      <li data-krok="1">Ničí živé buňky a&nbsp;poškozuje DNA. Hrozí <b>nemoc z&nbsp;ozáření</b> a&nbsp;rakovina.</li>
+      <li data-krok="2">Odpad z&nbsp;elektráren je nebezpečný <b>desítky tisíc let</b>.</li>
+      <li data-krok="3">Hrozí havárie (Černobyl 1986, Fukušima 2011) a&nbsp;zneužití v&nbsp;jaderných zbraních.</li>
+      <li data-krok="4">Záření <b>nevidíme ani necítíme</b>, odhalí ho jen přístroj.</li>
+    </ul>
+  </div>
+  <div class="trojice">
+    <div data-krok="5"><div class="kresba" id="c-cas"></div><h2>Čas</h2><p>Být u&nbsp;zdroje co nejkratší dobu.</p></div>
+    <div data-krok="6"><div class="kresba" id="c-vzdalenost"></div><h2>Vzdálenost</h2><p>Dvakrát dál od malého zdroje je záření čtyřikrát slabší.</p></div>
+    <div data-krok="7"><div class="kresba" id="c-stineni"></div><h2>Stínění</h2><p>Dát mezi sebe a&nbsp;zdroj olovo, beton nebo vodu.</p></div>
+  </div>
+</section>
+
+<section class="cast" id="zapis" data-nazev="zápis" data-nadpis="Co si zapíšeme do sešitu">
+  <div id="obr-zapis"></div>
+  <div class="zapis">
+    <p data-krok="1"><b>Radioaktivita</b> je samovolná přeměna nestabilních jader. Jádra při ní vysílají záření.</p>
+    <p data-krok="2"><b>Druhy záření</b>: alfa (jádra helia), beta (elektrony), gama (vlnění) a&nbsp;neutronové.</p>
+    <p data-krok="3"><b>Zastaví je</b>: alfa papír, beta hliník, gama zeslabí olovo, neutrony voda nebo beton.</p>
+    <p data-krok="4"><b>Poločas přeměny</b> <span class="v">T</span> je doba, za kterou se přemění polovina jader.</p>
+    <p data-krok="5"><b>Ochrana</b>: krátký čas, velká vzdálenost, stínění.</p>
+  </div>
+</section>
+
+<section class="cast listova" id="list" data-nazev="pracovní list 16" data-nadpis="Otázky z&nbsp;pracovního listu">
+  <div class="otazky"></div>
+  <div class="odpoved"><h2></h2><div class="text"></div><button type="button"></button></div>
+</section>
+
+</main>
+
+<div hidden>
+  <div id="obr-model">
+    <div class="scena" id="scena">
+      <canvas id="platno" tabindex="0" role="img" aria-label="Otáčivý model: přeměna atomového jádra, pronikání záření překážkami nebo kostka z 512 jader"></canvas>
+      <svg id="vodice" aria-hidden="true"></svg>
+      <div id="nahrada"></div>
+      <div class="stitek" data-v="premena" data-kotva="jadro" data-dx="-5" data-dy="-4" data-typ="alfa" data-faze="pred">uran&nbsp;238</div>
+      <div class="stitek" data-v="premena" data-kotva="jadro" data-dx="-5" data-dy="-4" data-typ="alfa" data-faze="po">thorium&nbsp;234</div>
+      <div class="stitek kladny" data-v="premena" data-kotva="castice" data-dx="1" data-dy="-6" data-typ="alfa" data-faze="po">částice alfa</div>
+      <div class="stitek" data-v="premena" data-kotva="jadro" data-dx="-5" data-dy="-4" data-typ="beta" data-faze="pred">uhlík&nbsp;14</div>
+      <div class="stitek" data-v="premena" data-kotva="jadro" data-dx="-5" data-dy="-4" data-typ="beta" data-faze="po">dusík&nbsp;14</div>
+      <div class="stitek zaporny" data-v="premena" data-kotva="castice" data-dx="1" data-dy="-6" data-typ="beta" data-faze="po">elektron</div>
+      <div class="stitek" data-v="premena" data-kotva="jadro" data-dx="-5" data-dy="-4" data-typ="gama" data-faze="pred">baryum&nbsp;137&nbsp;s&nbsp;přebytkem energie</div>
+      <div class="stitek" data-v="premena" data-kotva="jadro" data-dx="-5" data-dy="-4" data-typ="gama" data-faze="po">baryum&nbsp;137&nbsp;v&nbsp;klidu</div>
+      <div class="stitek gama" data-v="premena" data-kotva="castice" data-dx="0" data-dy="-6" data-typ="gama" data-faze="po">záření gama</div>
+      <div class="stitek" data-v="premena" data-kotva="jadro" data-dx="-5" data-dy="-4" data-typ="neutrony" data-faze="pred">uran&nbsp;236</div>
+      <div class="stitek" data-v="premena" data-kotva="zlomekA" data-dx="-3" data-dy="-5" data-typ="neutrony" data-faze="po">baryum&nbsp;141</div>
+      <div class="stitek" data-v="premena" data-kotva="zlomekB" data-dx="3" data-dy="5" data-typ="neutrony" data-faze="po">krypton&nbsp;92</div>
+      <div class="stitek neutron" data-v="premena" data-kotva="neutrony" data-dx="-7" data-dy="-3" data-typ="neutrony" data-faze="po">3&nbsp;neutrony</div>
+      <div class="stitek" data-v="pronika" data-kotva="papir" data-dx="0" data-dy="-3">papír</div>
+      <div class="stitek" data-v="pronika" data-kotva="hlinik" data-dx="0" data-dy="-3">hliník</div>
+      <div class="stitek" data-v="pronika" data-kotva="olovo" data-dx="0" data-dy="-3">olovo</div>
+      <div class="stitek" data-v="pronika" data-kotva="voda" data-dx="0" data-dy="-3">voda</div>
+      <div class="stitek kladny" data-v="pronika" data-kotva="z_alfa" data-kdy="1">α</div>
+      <div class="stitek zaporny" data-v="pronika" data-kotva="z_beta" data-kdy="2">β</div>
+      <div class="stitek gama" data-v="pronika" data-kotva="z_gama" data-kdy="3">γ</div>
+      <div class="stitek neutron" data-v="pronika" data-kotva="z_neutrony" data-kdy="4">n</div>
+    </div>
+    <div class="lista">
+      <button type="button" id="popisky" aria-pressed="true">Popisky</button>
+      <button type="button" id="narovnat">Narovnat</button>
+      <p class="pozn" id="legenda"></p>
+    </div>
+  </div>
+</div>
+<script src="hodina.js?v=20261228a"></script>
+</body>
+</html>
