@@ -19,6 +19,7 @@ Web: [mrkonopa.github.io/fyzika](https://mrkonopa.github.io/fyzika/)
 - `mereni-proudu/`: Měření střídavého proudu (list 7)
 - `transformator/`: Transformátor (listy 8 a 9)
 - `elektrarny/`: Elektrárny a skladování energie (list 10)
+- `proud-v-kapalinach/`: Proud v kapalinách (list 11)
 
 ## Práce s projektem
 ```bash

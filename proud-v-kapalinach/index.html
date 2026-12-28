@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Vojtěch Konopa">
+<title>Proud v kapalinách – Fyzika 9</title>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../spolecne/hodina.css?v=20261227i">
+<link rel="stylesheet" href="kapaliny.css?v=20261228a">
+</head>
+<body>
+<header>
+  <a class="kap" href="../" aria-label="Výběr témat"><b id="kap">11</b><span>Témata</span></a>
+  <div class="nadpisy"><p>Proud v&nbsp;kapalinách: <span id="nazev-casti"></span></p><h1 id="nadpis"></h1></div>
+  <nav class="listovani" aria-label="Listování hodinou">
+    <button type="button" id="zpet">Zpět</button>
+    <button type="button" id="kolikata" aria-expanded="false" aria-controls="obsah" aria-label="Obsah hodiny"></button>
+    <button type="button" id="dal" class="hlavni"><span id="dal-text"></span><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 0v10L10 5z"/></svg></button>
+    <div id="obsah" hidden><div></div></div>
+  </nav>
+</header>
+<main>
+
+<section class="cast" id="otazka" data-nazev="otázka na začátek" data-nadpis="Vede voda elektrický proud?">
+  <div class="dvojice">
+    <div><h2>destilovaná voda</h2><div class="kresba" id="o-destilovana" data-krok="1"></div><p class="verdikt-o" data-krok="1">Žárovka <b>nesvítí</b>.</p></div>
+    <div><h2>slaná voda</h2><div class="kresba" id="o-slana" data-krok="2"></div><p class="verdikt-o" data-krok="2">Žárovka <b>svítí</b>.</p></div>
+  </div>
+  <p class="zlute" data-krok="3">Čistá voda proud skoro nevede. Záleží na tom, <b>co je v&nbsp;ní rozpuštěné</b>.</p>
+</section>
+
+<section class="cast dva" id="pokus" data-nazev="pokus se čtyřmi kapalinami" data-nadpis="Která kapalina rozsvítí žárovku?">
+  <div class="misto" id="misto-pokus"></div>
+  <div class="bok">
+    <div class="ctverice" id="pokus-vyber">
+      <button type="button" data-h="destilovana">destilovaná voda</button>
+      <button type="button" data-h="cukr">voda s&nbsp;cukrem</button>
+      <button type="button" data-h="vodovod">voda z&nbsp;vodovodu</button>
+      <button type="button" data-h="sul">slaná voda</button>
+    </div>
+    <button type="button" id="pokus-zkus" class="hlavni"></button>
+    <div class="hodnoty"><p>Žárovka <b id="pokus-sviti"></b></p><p>Proud <b class="proud cis" id="pokus-ma"></b></p></div>
+    <div class="zapis proc" id="pokus-proc"><h2></h2><p></p></div>
+    <p class="pozn dole">Půl litru vody, ve slané je 10&nbsp;g soli. Proud je vypočítaný.</p>
+  </div>
+</section>
+
+<section class="cast" id="ionty" data-nazev="co přenáší náboj" data-nadpis="Proč sůl pomůže a&nbsp;cukr ne?">
+  <div class="dvojice">
+    <div><h2>kuchyňská sůl (NaCl)</h2><div class="kresba" id="obr-sul"></div><p data-krok="1">Rozpadne se na <b class="kladny">kladné</b> ionty sodíku a&nbsp;<b class="zaporny">záporné</b> ionty chloru. Ty se ve vodě volně pohybují.</p></div>
+    <div><h2>cukr</h2><div class="kresba" id="obr-cukr"></div><p data-krok="2">Rozpustí se na celé molekuly. Molekuly cukru <b>nemají náboj</b>, a&nbsp;tak proud nepřenášejí.</p></div>
+  </div>
+  <p class="zlute" data-krok="3">Kapalina, která obsahuje <b>volné ionty</b>, vede proud. Říká se jí <b>elektrolyt</b>.</p>
+</section>
+
+<section class="cast dva" id="chod" data-nazev="kam jdou ionty" data-nadpis="Co se děje mezi elektrodami?">
+  <div class="misto" id="misto-chod"></div>
+  <div class="bok">
+    <ul class="dily">
+      <li data-krok="1"><h2>Elektrody</h2><b>Anoda</b> je spojená s&nbsp;pólem&nbsp;+, <b>katoda</b> s&nbsp;pólem&nbsp;−.</li>
+      <li data-krok="2"><h2 class="kladny">Kladné ionty Na<sup>+</sup></h2>Po zapnutí proudu je přitahuje katoda, protože je záporná.</li>
+      <li data-krok="3"><h2 class="zaporny">Záporné ionty Cl<sup>−</sup></h2>Přitahuje je anoda, protože je kladná.</li>
+      <li data-krok="4"><h2>Elektrolýza</h2>U&nbsp;anody vzniká jedovatý <b>chlor</b>, u&nbsp;katody <b>vodík</b>. Vodík je z&nbsp;vody: ta si elektrony vezme snáz než Na<sup>+</sup>. Sodík zůstává v&nbsp;roztoku.</li>
+    </ul>
+    <div class="zapis dole" data-krok="5"><p>Proud má směr od <b>+</b> k&nbsp;<b>−</b>, ve vodičích i&nbsp;v&nbsp;kapalině. Je to směr, kterým jdou kladné ionty.</p></div>
+  </div>
+</section>
+
+<section class="cast dva" id="sul" data-nazev="kolik soli" data-nadpis="Co když soli přidáme?">
+  <div class="misto" id="misto-sul"></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--inkoust)"><label for="sul-g">Sůl v&nbsp;půl litru vody</label><output id="sul-gv" for="sul-g"></output><input type="range" id="sul-g" min="0" max="10" step="1"></div>
+    <div class="hodnoty"><p>Žárovka <b id="sul-sviti"></b></p><p>Proud <b class="proud cis" id="sul-ma"></b></p></div>
+    <ul class="dily">
+      <li data-krok="1"><h2>Víc soli</h2>Víc iontů, a&nbsp;tak kapalinou projde větší proud.</li>
+      <li data-krok="2"><h2>Ještě víc soli</h2>Proud už roste pomaleji, protože ho omezuje i&nbsp;žárovka.</li>
+    </ul>
+    <div class="zapis dole" data-krok="3"><p>Čím víc volných iontů, tím <b>menší odpor</b> kapalina má.</p></div>
+    <p class="pozn">Vypočítáno pro baterii 9&nbsp;V a&nbsp;elektrody 6&nbsp;cm od sebe.</p>
+  </div>
+</section>
+
+<section class="cast" id="rozdil" data-nazev="kov a elektrolyt" data-nadpis="Čím se liší proud v&nbsp;drátu a&nbsp;v&nbsp;kapalině?">
+  <div class="srovnani">
+    <span></span><h2>kov</h2><h2>elektrolyt</h2>
+    <span></span><div class="kresba" id="obr-kov"></div><div class="kresba" id="obr-elektrolyt"></div>
+    <h3 data-krok="1">Co přenáší proud</h3><p data-krok="1">volné <b class="zaporny">elektrony</b></p><p data-krok="1"><b class="kladny">kladné</b> i&nbsp;<b class="zaporny">záporné</b> ionty</p>
+    <h3 data-krok="2">Kam jdou</h3><p data-krok="2">elektrony k&nbsp;pólu&nbsp;+</p><p data-krok="2">kladné k&nbsp;pólu&nbsp;−, záporné k&nbsp;pólu&nbsp;+</p>
+    <h3 data-krok="3">Co udělá proud s&nbsp;látkou</h3><p data-krok="3">nezmění ji, jen ji zahřeje</p><p data-krok="3">změní ji, probíhá <b>elektrolýza</b></p>
+  </div>
+  <p class="pozn">Zjednodušeno: částice jsou zvětšené, zrychlené a&nbsp;je jich málo. Hnědé kuličky v&nbsp;kovu jsou kladné ionty, které zůstávají na místě.</p>
+</section>
+
+<section class="cast dva" id="pokoveni" data-nazev="pokovování" data-nadpis="Jak dostat měď na klíč?">
+  <div class="kresba" id="obr-pokoveni"></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--proud)"><label for="kov-i">Proud</label><output id="kov-iv" for="kov-i"></output><input type="range" id="kov-i" min="0" max="1" step="0.1"></div>
+    <div class="posuv" style="--b:var(--inkoust)"><label for="kov-t">Čas</label><output id="kov-tv" for="kov-t"></output><input type="range" id="kov-t" min="0" max="60" step="5"></div>
+    <p class="vysledek">Na klíči je mědi <b class="cis" id="kov-m"></b></p>
+    <ul class="dily">
+      <li data-krok="1">Ionty mědi jdou ke klíči a&nbsp;usadí se na něm.</li>
+      <li data-krok="2">Dvakrát větší proud: dvakrát víc mědi.</li>
+      <li data-krok="3">Dvakrát delší čas: zase dvakrát víc mědi.</li>
+    </ul>
+    <div class="zapis dole" data-krok="4"><p>Pokovovaný předmět je <b>katoda</b>. Z&nbsp;měděné anody ubývá tolik mědi, kolik se jí usadí.</p></div>
+  </div>
+</section>
+
+<section class="cast" id="vyuziti" data-nazev="využití" data-nadpis="K&nbsp;čemu je proud v&nbsp;kapalině dobrý?">
+  <div class="ctyri">
+    <div data-krok="1"><div class="kresba" id="v-hlinik"></div><h2>Výroba hliníku</h2><p>Proud prochází taveninou, která má skoro 1&nbsp;000&nbsp;°C. Tekutý hliník se sbírá na dně.</p></div>
+    <div data-krok="2"><div class="kresba" id="v-med"></div><h2>Čištění mědi</h2><p>Surová měď se rozpouští a&nbsp;na druhé elektrodě vzniká měď čistá přes 99,9&nbsp;%. Hodí se na vodiče.</p></div>
+    <div data-krok="3"><div class="kresba" id="v-kovani"></div><h2>Pokovování</h2><p>Tenká vrstva zinku, niklu, chromu nebo zlata chrání před rezavěním a&nbsp;zdobí.</p></div>
+    <div data-krok="4"><div class="kresba" id="v-akumulator"></div><h2>Autobaterie</h2><p>Šest článků po 2&nbsp;V dá dohromady 12&nbsp;V. Elektrolyt je zředěná kyselina sírová.</p></div>
+  </div>
+</section>
+
+<section class="cast" id="pozor" data-nazev="na co dát pozor" data-nadpis="Proč je mokrá ruka nebezpečná?">
+  <div class="odpory">
+    <h2>Odpor lidského těla</h2>
+    <div class="odpor"><span>suchá kůže</span><div class="mira"><div id="sucha-pruh"></div></div><b class="cis">až 100&nbsp;000&nbsp;Ω</b></div>
+    <div class="odpor" data-krok="1"><span>mokrá kůže</span><div class="mira"><div id="mokra-pruh"></div></div><b class="cis">asi 1&nbsp;000&nbsp;Ω</b></div>
+    <p data-krok="2">Na kůži je pot a&nbsp;sůl, s&nbsp;vodou z&nbsp;nich je elektrolyt. Při napětí 230&nbsp;V pak projde tělem asi <b class="cis" id="mokra-proud"></b>. Srdce může zastavit i&nbsp;menší proud.</p>
+    <p class="zlute" data-krok="3"><b>Ani suchá kůže tě neochrání.</b> Při 230&nbsp;V její odpor prudce klesne.</p>
+  </div>
+  <div class="trojice">
+    <div data-krok="4"><div class="kresba" id="p-ruce"></div><p>Na přístroje a&nbsp;vypínače <b>nesahej mokrou rukou</b>.</p></div>
+    <div data-krok="4"><div class="kresba" id="p-vana"></div><p>Fén ani mobil na nabíječce <b>nepatří k&nbsp;vaně</b>.</p></div>
+    <div data-krok="4"><div class="kresba" id="p-hasit"></div><p>Hořící elektrický přístroj <b>nehas vodou</b>.</p></div>
+  </div>
+</section>
+
+<section class="cast" id="zapis" data-nazev="zápis" data-nadpis="Co si zapíšeme do sešitu">
+  <div id="obr-zapis"></div>
+  <div class="zapis">
+    <p data-krok="1">Kapalina vede proud, když obsahuje <b>volné ionty</b>. Říká se jí <b>elektrolyt</b>: roztoky solí, kyselin a&nbsp;zásad, taveniny solí.</p>
+    <p data-krok="2"><b>Kladné</b> ionty jdou ke <b>katodě</b>&nbsp;(−), <b>záporné</b> k&nbsp;<b>anodě</b>&nbsp;(+).</p>
+    <p data-krok="3"><b>Elektrolýza</b>: na elektrodách se vylučují látky a&nbsp;roztok se mění.</p>
+    <p data-krok="4">Využití: výroba hliníku, čištění mědi, pokovování, akumulátory.</p>
+    <p data-krok="5">Mokrá kůže vede proud. Na elektrické přístroje nesaháme mokrou rukou.</p>
+  </div>
+</section>
+
+<section class="cast listova" id="list" data-nazev="pracovní list 11, otázky 1 až 5" data-nadpis="Otázky z&nbsp;pracovního listu">
+  <div class="otazky"></div>
+  <div class="odpoved"><h2></h2><div class="text"></div><button type="button"></button></div>
+</section>
+
+<section class="cast listova" id="list2" data-nazev="pracovní list 11, otázky 6 až 9" data-nadpis="Otázky z&nbsp;pracovního listu">
+  <div class="otazky"></div>
+  <div class="odpoved"><h2></h2><div class="text"></div><button type="button"></button></div>
+</section>
+
+</main>
+
+<div hidden>
+  <div id="obr-model">
+    <div class="scena" id="scena">
+      <canvas id="platno" tabindex="0" role="img" aria-label="Otáčivý model: baterie, spínač, kádinka s&nbsp;kapalinou a&nbsp;dvěma elektrodami, žárovka a&nbsp;ampérmetr v&nbsp;jednom obvodu"></canvas>
+      <svg id="vodice" aria-hidden="true"></svg>
+      <div id="nahrada"></div>
+      <div class="stitek" data-v="pokus" data-kotva="kapalina" id="kapalina"></div>
+      <div class="stitek" data-v="pokus" data-kotva="elektrody" data-dx="-5" data-dy="-9.4">elektrody z&nbsp;uhlíku</div>
+      <div class="stitek" data-v="pokus" data-kotva="baterie" data-dx="-6.4" data-dy="2">baterie</div>
+      <div class="stitek" data-v="pokus" data-kotva="spinac" data-dx="-0.6" data-dy="-5">spínač</div>
+      <div class="stitek" data-v="pokus" data-kotva="zarovka" data-dx="1.5" data-dy="-9">žárovka</div>
+      <div class="stitek" data-v="pokus" data-kotva="ampermetr" data-dx="4" data-dy="-5">ampérmetr</div>
+      <div class="stitek" data-v="chod" data-kotva="anoda" data-dx="-7.5" data-dy="-1" data-kdy="1">anoda&nbsp;+</div>
+      <div class="stitek" data-v="chod" data-kotva="katoda" data-dx="7.5" data-dy="-1" data-kdy="1">katoda&nbsp;−</div>
+      <div class="slovy" data-v="chod" data-kotva="odPlusu" data-kdy="1">od pólu&nbsp;+</div>
+      <div class="slovy" data-v="chod" data-kotva="kMinusu" data-kdy="1">k&nbsp;pólu&nbsp;−</div>
+      <div class="stitek" data-v="chod" data-kotva="vodik" data-dx="9" data-dy="1" data-kdy="4">vodík</div>
+      <div class="stitek" data-v="chod" data-kotva="chlor" data-dx="-9" data-dy="1" data-kdy="4">chlor</div>
+      <div class="stitek proud" data-v="chod" data-kotva="proud" data-dx="0" data-dy="-9" data-kdy="5">proud</div>
+    </div>
+    <div class="lista">
+      <button type="button" id="popisky" aria-pressed="true">Popisky</button>
+      <button type="button" id="narovnat">Narovnat</button>
+      <p class="pozn" id="legenda"></p>
+    </div>
+  </div>
+</div>
+<script src="hodina.js?v=20261228a"></script>
+</body>
+</html>
