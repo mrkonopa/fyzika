@@ -36,3 +36,5 @@
 - **28. 12. 2026, údaje s jedním zdrojem.** Po chybě v grafu prošly všechny hotové hodiny druhou kontrolou. Hodina 2 měla rok elektromagnetu 1824, víc zdrojů uvádí předvedení roku 1825, opraveno. → Každý rok, číslo a prvenství má v `zdroje.md` dva nezávislé zdroje, hlídá to `tests/zdroje.cjs`.
 - **28. 12. 2026, adresa zdroje z paměti.** Při psaní `zdroje.md` byla u proudu blesku stránka, která to číslo podle výpisu neuváděla. → Adresu a hodnotu opsat z výpisu, který je právě vidět, a před uložením ji zkontrolovat.
 - **28. 12. 2026, náhrada bez 3D.** Počítadlo hlásilo 16 elektronů, kresba bez 3D jich měla 4. → Test porovnává číslo na obrazovce s tím, kolik částic je nakreslených, i v náhradní kresbě.
+- **28. 12. 2026, koloběžka couvala.** V hodině 4 měla řídítka vlevo, ale silnice i kola se hýbaly, jako by jela doprava. Test hlídal jen to, že se kola točí. Chybu našel Vojta. → U všeho, co jede nebo se točí, kontrolovat i směr proti tomu, kde má věc předek.
+- **28. 12. 2026, svářeč k sobě.** Kresba v hodině 12 měla elektrodu špičkou k tělu. → U kreseb člověka při práci si projít, jak by to doopravdy držel.

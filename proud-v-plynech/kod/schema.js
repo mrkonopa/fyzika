@@ -63,10 +63,10 @@ export function oblouk2d({ s = 0, zhavi = false, vede = false } = {}) {
     ${text(100, 366, '+', { c: 'znak' })}${text(800, 366, '−', { c: 'znak' })}`, 'oblouk2d');
 }
 export const OBLOUK = {
-  svarovani: () => svg(420, 250, 'Svářeč s kuklou svařuje obloukem', `
-    <path d="M30 214h186v22H30ZM228 214h162v22H228Z" fill="${KOV}"/><circle cx="222" cy="196" r="54" fill="#ffe9a8" opacity=".75"/><path d="M214 214l8 -22l8 22Z" fill="#ffb347"/>${vyboj('M222 210l-5 -10l9 -8l-4 -10', { w: 4 })}
-    ${cara('M222 180L272 96', '#c98a2b', 9)}${cara('M264 110L300 60', ink, 18)}${cara('M300 60Q350 40 396 78', ink, 7)}
-    <path d="M24 214Q24 146 92 142Q160 146 166 214Z" fill="#3b6ea8"/>${cara('M142 178L254 122', '#3b6ea8', 24)}<circle cx="266" cy="112" r="15" fill="${DREVO}"/><path d="M46 70Q46 18 96 18Q142 18 148 62L142 122Q104 144 64 124Z" fill="#38424e"/><path d="M100 58H144L142 84H102Z" fill="#7fc4a4" stroke="#1d2833" stroke-width="4"/>`),
+  svarovani: () => svg(420, 250, 'Svářeč s kuklou svařuje obloukem směrem od sebe', `
+    <path d="M30 214h252v22H30ZM294 214h96v22H294Z" fill="${KOV}"/><circle cx="288" cy="196" r="54" fill="#ffe9a8" opacity=".75"/><path d="M280 214l8 -22l8 22Z" fill="#ffb347"/>${vyboj('M288 210l-5 -10l9 -8l-4 -10', { w: 4 })}
+    ${cara('M214 92Q206 34 262 32Q340 30 396 66', ink, 7)}<g class="z-elektroda" data-spicka="288 180" data-ruka="236 118">${cara('M288 180L236 118', '#c98a2b', 9)}</g>${cara('M243 126L214 92', ink, 18)}
+    <path d="M24 214Q24 146 92 142Q160 146 166 214Z" fill="#3b6ea8"/>${cara('M136 172L222 108', '#3b6ea8', 24)}${cara('M96 118V160', '#2f5a8c', 36)}<circle cx="231" cy="106" r="15" fill="${DREVO}"/><path d="M46 70Q46 18 96 18Q142 18 148 62L142 122Q104 144 64 124Z" fill="#38424e"/><path d="M100 58H144L142 84H102Z" fill="#7fc4a4" stroke="#1d2833" stroke-width="4"/>`),
   pec: () => svg(420, 250, 'Oblouková pec: elektrody shora, oblouk a roztavená ocel', `
     <path d="M70 96V196Q70 232 106 232H314Q350 232 350 196V96Z" fill="#6f7d8b"/><path d="M92 150V192Q92 212 112 212H308Q328 212 328 192V150Z" fill="#ff8a1f"/><path d="M92 150Q150 140 210 150T328 150V164H92Z" fill="#ffd36b"/>
     ${[150, 210, 270].map((x) => `<rect x="${x - 13}" y="14" width="26" height="100" fill="#38424e"/>${vyboj(`M${x} 116l-5 10l9 8l-4 14`, { w: 4 })}`).join('')}<path d="M58 96H362V74H58Z" fill="${TMAVY}"/>${[150, 210, 270].map((x) => `<rect x="${x - 13}" y="66" width="26" height="40" fill="#38424e"/>`).join('')}`),
