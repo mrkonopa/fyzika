@@ -22,6 +22,7 @@ Web: [mrkonopa.github.io/fyzika](https://mrkonopa.github.io/fyzika/)
 - `proud-v-kapalinach/`: Proud v kapalinách (list 11)
 - `proud-v-plynech/`: Proud v plynech (list 12)
 - `polovodice/`: Polovodiče (list 13)
+- `elektromagneticke-vlny/`: Elektromagnetické vlny a záření (list 14)
 
 ## Práce s projektem
 ```bash

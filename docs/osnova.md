@@ -26,7 +26,7 @@ Zdroj: školní Disk, složka Classroomu „Fyzika 9.A 26/27“, projité 27. 12
 ## Záření a jádro
 | č. | Hodina | Co list probírá | Nápad na model nebo animaci | Stav |
 |---|---|---|---|---|
-| 14 | Elektromagnetické vlny a záření | druhy záření, světlo jako vlna i částice, žárovka, luminiscence, fotoefekt, UV a infračervené | posuvník přes celé spektrum s příklady z běžného života | ⬜ |
+| 14 | Elektromagnetické vlny a záření | druhy záření, světlo jako vlna i částice, žárovka, luminiscence, fotoefekt, UV a infračervené | posuvník přes celé spektrum s příklady z běžného života | 🟡 |
 | 15 | Atom | Rutherfordův pokus, rozměry, Bohrův model, nukleony, izotop, nuklid, prvek | ostřelování zlaté fólie, stavění atomu z částic, přirovnání velikostí | ⬜ |
 | 16 | Radioaktivita | radionuklidy, čtyři typy záření, pronikavost, výhody a nevýhody | zářič a překážky (papír, hliník, olovo, voda) | ⬜ |
 | 17 | Jaderná reakce | tři typy reakcí, zákony zachování, výskyt v přírodě, jaderné zbraně | štěpení a řetězová reakce, s moderátorem a bez něj | ⬜ |

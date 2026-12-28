@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Vojtěch Konopa">
+<title>Elektromagnetické vlny a záření – Fyzika 9</title>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../spolecne/hodina.css?v=20261227i">
+<link rel="stylesheet" href="elektromagneticke-vlny.css?v=20261228a">
+</head>
+<body>
+<header>
+  <a class="kap" href="../" aria-label="Výběr témat"><b id="kap">14</b><span>Témata</span></a>
+  <div class="nadpisy"><p>Elektromagnetické vlny a&nbsp;záření: <span id="nazev-casti"></span></p><h1 id="nadpis"></h1></div>
+  <nav class="listovani" aria-label="Listování hodinou">
+    <button type="button" id="zpet">Zpět</button>
+    <button type="button" id="kolikata" aria-expanded="false" aria-controls="obsah" aria-label="Obsah hodiny"></button>
+    <button type="button" id="dal" class="hlavni"><span id="dal-text"></span><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 0v10L10 5z"/></svg></button>
+    <div id="obsah" hidden><div></div></div>
+  </nav>
+</header>
+<main>
+
+<section class="cast" id="otazka" data-nazev="otázka na začátek" data-nadpis="Co má společného rádio a&nbsp;rentgen?">
+  <div class="trojice">
+    <div><div class="kresba" id="o-radio"></div><h2>rádio</h2><p data-krok="1">zachytí rádiové vlny</p></div>
+    <div><div class="kresba" id="o-duha"></div><h2>duha</h2><p data-krok="1">je z&nbsp;viditelného světla</p></div>
+    <div><div class="kresba" id="o-rentgen"></div><h2>rentgen</h2><p data-krok="1">svítí rentgenovým zářením</p></div>
+  </div>
+  <p class="tez" data-krok="2">A&nbsp;taky: Wi-Fi, mikrovlnka, teplo od kamen, opalování, dálkový ovladač.</p>
+  <p class="zlute" data-krok="3">Všechno je to <b>elektromagnetické vlnění</b>. Liší se jen vlnovou délkou.</p>
+</section>
+
+<section class="cast dva" id="vlna" data-nazev="elektromagnetická vlna" data-nadpis="Co se vlastně vlní?">
+  <div class="misto" id="misto-vlna"></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--inkoust)"><label for="vln-l">Vlnová délka</label><output id="vln-lv" for="vln-l"></output><input type="range" id="vln-l" min="1.5" max="4" step="0.5"></div>
+    <div class="hodnoty jedna"><p>Frekvence (počet kmitů za sekundu) <b class="cis" id="vln-f"></b></p></div>
+    <ul class="dily">
+      <li data-krok="1"><h2 class="kladny">Elektrické pole</h2>Kmitá nahoru a&nbsp;dolů.</li>
+      <li data-krok="2"><h2 class="zaporny">Magnetické pole</h2>Kmitá zároveň s&nbsp;ním, ale kolmo na něj.</li>
+      <li data-krok="3"><h2>Vlnová délka <span class="v">λ</span></h2>Vzdálenost dvou sousedních vrcholů.</li>
+    </ul>
+    <div class="zapis dole" data-krok="4"><p>Vlna nepotřebuje žádnou látku. Ve vakuu letí vždycky stejně rychle, asi <b>300&nbsp;000&nbsp;km/s</b>.</p><p>Kratší vlna má <b>vyšší frekvenci</b>.</p></div>
+  </div>
+</section>
+
+<section class="cast" id="spektrum" data-nazev="elektromagnetické spektrum" data-nadpis="Jaké druhy záření známe?">
+  <div class="pas"><div id="obr-spektrum"></div><input type="range" id="spe-l" min="0" max="340" step="1" aria-label="Vlnová délka"></div>
+  <div class="druh">
+    <div class="kresba" id="obr-druh"></div>
+    <div class="popis"><h2 id="spe-jmeno"></h2><p id="spe-text"></p><p id="spe-uziti"></p></div>
+    <div class="miry"><div class="kresba" id="obr-vlnka"></div><p>Vlnová délka <b class="cis" id="spe-lam"></b></p><p>Asi jako <b id="spe-jako"></b></p><p>Frekvence <b class="cis" id="spe-f"></b></p></div>
+  </div>
+  <p class="pozn">Každý dílek pod pásem je 1&nbsp;000krát kratší než ten vlevo od něj. Vlnka je jen pro představu, ve skutečnosti se zkracuje mnohem víc. Hranice nejsou ostré a&nbsp;různé zdroje je kladou trochu jinam.</p>
+</section>
+
+<section class="cast dva" id="barvy" data-nazev="viditelné světlo a barvy" data-nadpis="Co je schované v&nbsp;bílém světle?">
+  <div class="misto" id="misto-barvy"></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--inkoust)"><label for="bar-nm">Vlnová délka</label><output id="bar-nmv" for="bar-nm"></output><input type="range" id="bar-nm" min="380" max="750" step="5"></div>
+    <p class="vysledek"><span id="bar-vzorek"></span><b id="bar-jmeno"></b></p>
+    <ul class="dily">
+      <li data-krok="1"><h2>Hranol</h2>Rozloží bílé světlo na barvy. Každou totiž ohne trochu jinak.</li>
+      <li data-krok="2"><h2>Pořadí barev</h2>Nejvíc se ohne fialová, nejmíň červená.</li>
+      <li data-krok="3"><h2>Duha</h2>Místo hranolu jsou v&nbsp;ní kapky vody.</li>
+    </ul>
+    <div class="zapis dole" data-krok="4"><p>Barvu určuje <b>vlnová délka</b>. Vidíme asi od <b>380&nbsp;nm</b> (fialová) do <b>750&nbsp;nm</b> (červená).</p></div>
+    <p class="pozn">1&nbsp;nm (nanometr) je miliontina milimetru.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="zarovka" data-nazev="žárovka a teplotní záření" data-nadpis="Proč klasická žárovka hlavně topí?">
+  <div class="kresba" id="obr-zarovka"></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--kladny)"><label for="zar-c">Teplota</label><output id="zar-cv" for="zar-c"></output><input type="range" id="zar-c" min="500" max="6000" step="100"></div>
+    <div class="hodnoty"><p>Jak svítí <b id="zar-jak"></b></p><p>Z&nbsp;toho světlo <b class="cis" id="zar-p"></b></p></div>
+    <ul class="dily">
+      <li data-krok="1"><h2>Žhavé vlákno</h2>Proud ho rozpálí asi na 2&nbsp;400&nbsp;°C. Každé těleso takhle horké svítí.</li>
+      <li data-krok="2"><h2>Samé teplo</h2>Skoro všechno je infračervené záření.</li>
+      <li data-krok="3"><h2>Víc to nejde</h2>Teplejší by svítilo líp, ale wolfram asi při 3&nbsp;400&nbsp;°C taje.</li>
+    </ul>
+    <div class="zapis dole" data-krok="4"><p>Žárovka využívá <b>teplotní záření</b>. Na světlo promění <b>jen asi 5&nbsp;%</b> energie.</p></div>
+    <p class="pozn">Vypočítáno pro ideální zářič. Ve skutečnosti křivka s&nbsp;teplotou hodně roste.</p>
+  </div>
+</section>
+
+<section class="cast" id="luminiscence" data-nazev="luminiscence" data-nadpis="Může něco svítit a&nbsp;nebýt horké?">
+  <div class="trojice">
+    <div data-krok="1"><div class="kresba" id="l-zarivka"></div><h2>zářivka</h2><p>Uvnitř vzniká ultrafialové záření. Vrstva na skle ho promění na světlo.</p></div>
+    <div data-krok="2"><div class="kresba" id="l-svetluska"></div><h2>světluška</h2><p>Světlo vzniká chemickou reakcí v&nbsp;jejím zadečku.</p></div>
+    <div data-krok="3"><div class="kresba" id="l-bankovka"></div><h2>bankovka pod UV lampou</h2><p>V&nbsp;papíru se rozsvítí vlákna. Pomáhají poznat, že je pravá.</p></div>
+  </div>
+  <p class="zlute" data-krok="4"><b>Luminiscence</b> je studené světlo. Svítí tak i&nbsp;LED: místo 60&nbsp;W jí stačí asi 9&nbsp;W.</p>
+</section>
+
+<section class="cast dva" id="sterbiny" data-nazev="vlna, nebo částice" data-nadpis="Je světlo vlna, nebo proud částic?">
+  <div class="kresba" id="obr-sterbiny"></div>
+  <div class="bok">
+    <div class="trojtlac" id="ste-vyber">
+      <button type="button" data-h="dve">2&nbsp;štěrbiny</button>
+      <button type="button" data-h="jedna">1&nbsp;štěrbina</button>
+      <button type="button" data-h="slabe">slabé světlo</button>
+    </div>
+    <div class="posuv" style="--b:var(--inkoust)"><label for="ste-nm">Barva světla</label><output id="ste-nmv" for="ste-nm"></output><input type="range" id="ste-nm" min="400" max="700" step="10"></div>
+    <ul class="dily">
+      <li data-krok="1"><h2>Dvě štěrbiny</h2>Vlny z&nbsp;nich se skládají. Někde se zesílí, jinde vyruší. Vzniknou pruhy.</li>
+      <li data-krok="2"><h2>Jedna štěrbina</h2>Vlna se nemá s&nbsp;čím skládat a&nbsp;pruhy zmizí.</li>
+      <li data-krok="3"><h2>Hodně slabé světlo</h2>Dopadá po tečkách, tedy po částicích. Říkáme jim <b>fotony</b>. A&nbsp;stejně složí pruhy!</li>
+    </ul>
+    <div class="zapis dole" data-krok="4"><p>Světlo se chová jako <b>vlna</b> i&nbsp;jako <b>proud částic</b>. Je to <b>dualismus</b>.</p></div>
+    <p class="pozn">Velikosti nejsou ve správném poměru, skutečné štěrbiny jsou užší než milimetr.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="fotoefekt" data-nazev="fotoefekt" data-nadpis="Může světlo vyrazit z&nbsp;kovu elektron?">
+  <div class="misto" id="misto-fotoefekt"></div>
+  <div class="bok">
+    <div class="trojtlac" id="fot-vyber">
+      <button type="button" data-h="cervene">červené</button>
+      <button type="button" data-h="modre">modré</button>
+      <button type="button" data-h="uv">UV</button>
+    </div>
+    <button type="button" id="fot-sila"></button>
+    <div class="hodnoty"><p>Jeden foton má <b class="cis" id="fot-e"></b></p><p>Elektrony <b id="fot-stav"></b></p></div>
+    <ul class="dily">
+      <li data-krok="1"><h2>Viditelné světlo</h2>Ze zinku nevyrazí nic, ani když ho je hodně.</li>
+      <li data-krok="2"><h2>Ultrafialové záření</h2>Elektrony vyrazí, i&nbsp;když je slabé.</li>
+      <li data-krok="3"><h2>Proč?</h2>Elektron vyráží vždycky <b>jeden foton</b>. V&nbsp;zinku na to potřebuje aspoň <span class="cis">4,3&nbsp;eV</span>.</li>
+    </ul>
+    <div class="zapis dole" data-krok="4"><p><b>Fotoefekt</b>: světlo vyráží z&nbsp;kovu elektrony. Využívají ho třeba čidla.</p></div>
+    <p class="pozn">Elektronvolt (eV) je malá jednotka energie. Ve skutečnosti vyrazí elektron jen málokterý foton.</p>
+  </div>
+</section>
+
+<section class="cast" id="fyzici" data-nazev="čtyři fyzikové" data-nadpis="Kdo měl o&nbsp;světle pravdu?">
+  <div class="ctverice">
+    <div data-krok="1"><p class="tabor vlna">vlna</p><div class="kresba" id="f-huygens"></div><h2>Christiaan Huygens</h2><p class="rok">1690</p><p>Světlo se šíří jako vlna.</p></div>
+    <div data-krok="2"><p class="tabor castice">částice</p><div class="kresba" id="f-newton"></div><h2>Isaac Newton</h2><p class="rok">1704</p><p>Světlo je proud drobných částic.</p></div>
+    <div data-krok="3"><p class="tabor vlna">vlna</p><div class="kresba" id="f-young"></div><h2>Thomas Young</h2><p class="rok">1801</p><p>Světlo se skládá jako vlny. Dokázal to pokusy.</p></div>
+    <div data-krok="4"><p class="tabor castice">částice</p><div class="kresba" id="f-einstein"></div><h2>Albert Einstein</h2><p class="rok">1905</p><p>Světlo přichází po fotonech. Vysvětlil tím fotoefekt.</p></div>
+  </div>
+  <p class="zlute" data-krok="5">Obě strany měly kus pravdy. Světlo je <b>vlna i&nbsp;proud částic</b>.</p>
+</section>
+
+<section class="cast dva" id="slunce" data-nazev="záření ze Slunce" data-nadpis="Co k&nbsp;nám ze Slunce doletí?">
+  <div class="kresba" id="obr-slunce"></div>
+  <div class="bok">
+    <ul class="dily">
+      <li data-krok="1"><h2>Viditelné světlo</h2>Projde atmosférou skoro celé. Projde i&nbsp;část rádiových vln.</li>
+      <li data-krok="2"><h2>Infračervené záření</h2>Část projde a&nbsp;hřeje nás. Zbytek zadrží hlavně vodní pára.</li>
+      <li data-krok="3"><h2>Ultrafialové záření</h2>UVA projde. UVB zadrží z&nbsp;velké části ozonová vrstva, UVC úplně.</li>
+      <li data-krok="4"><h2>Rentgenové a&nbsp;gama</h2>Slunce ho vydává jen málo. Atmosféra ho zastaví.</li>
+    </ul>
+    <div class="zapis dole" data-krok="5"><p>Slunce vyzařuje hlavně <b>viditelné světlo</b>, <b>infračervené</b> a&nbsp;<b>ultrafialové</b> záření.</p></div>
+    <p class="pozn">Velikosti a&nbsp;výšky nejsou ve správném poměru, barvy neviditelného záření jsou jen pro rozlišení.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="uv" data-nazev="ultrafialové záření a kůže" data-nadpis="Které UV záření nám škodí?">
+  <div class="kresba" id="obr-uv"></div>
+  <div class="bok">
+    <ul class="dily">
+      <li data-krok="1"><h2 class="uv">UVA</h2>Dojde až do škáry. Kůže po něm rychleji <b>stárne</b>.</li>
+      <li data-krok="2"><h2 class="uv">UVB</h2>Zastaví se v&nbsp;pokožce a&nbsp;<b>spálí</b> ji. V&nbsp;malé dávce ale pomáhá: kůže díky němu tvoří vitamin D.</li>
+      <li data-krok="3"><h2 class="uv">UVC</h2><b>Nejškodlivější.</b> Ze Slunce k&nbsp;nám nedojde. Vydávají ho lampy na ničení bakterií.</li>
+    </ul>
+    <div class="zapis dole" data-krok="4"><p>UVA i&nbsp;UVB můžou způsobit <b>rakovinu kůže</b>. Chrání nás stín, oblečení, brýle a&nbsp;krém, hlavně kolem poledne.</p></div>
+    <p class="pozn">Sílu záření hlásí předpověď jako UV index. Chránit se máme od čísla&nbsp;3.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="infra" data-nazev="infračervené záření" data-nadpis="Jak uvidíme teplo?">
+  <div class="kresba" id="obr-infra"></div>
+  <div class="bok">
+    <div class="dvojtlac" id="inf-vyber">
+      <button type="button" data-h="ocima">očima</button>
+      <button type="button" data-h="kamerou">termokamerou</button>
+    </div>
+    <div class="posuv" style="--b:var(--kladny)"><label for="inf-t">Teplota hrnku</label><output id="inf-tv" for="inf-t"></output><input type="range" id="inf-t" min="10" max="90" step="5"></div>
+    <ul class="dily">
+      <li data-krok="1"><h2>Očima</h2>Nepoznáš, jestli je v&nbsp;hrnku horký čaj, nebo studená voda.</li>
+      <li data-krok="2"><h2>Termokamerou</h2>Zachytí infračervené záření a&nbsp;teplotu ukáže barvou.</li>
+      <li data-krok="3"><h2>Září všechno</h2>I&nbsp;ty, stůl a&nbsp;zeď. Teplejší těleso září víc.</li>
+    </ul>
+    <div class="zapis dole" data-krok="4"><p>Infračervené záření zachytí <b>termokamera</b>, přístroj pro <b>noční vidění</b> a&nbsp;<b>infračervený teploměr</b>. Kůží ho cítíme jako teplo.</p></div>
+    <p class="pozn">Barvy v&nbsp;termokameře nejsou skutečné, přiřadil je počítač.</p>
+  </div>
+</section>
+
+<section class="cast" id="zapis" data-nazev="zápis" data-nadpis="Co si zapíšeme do sešitu">
+  <div id="obr-zapis"></div>
+  <div class="zapis">
+    <p data-krok="1"><b>Elektromagnetické vlnění</b> je kmitání elektrického a&nbsp;magnetického pole. Ve vakuu letí asi 300&nbsp;000&nbsp;km/s.</p>
+    <p data-krok="2"><b>Sedm druhů</b> se liší vlnovou délkou. Na obrázku je nahoře nejdelší, dole nejkratší.</p>
+    <p data-krok="3"><b>Dualismus</b>: světlo se chová jako vlna i&nbsp;jako proud částic (fotonů).</p>
+    <p data-krok="4"><b>Teplotní záření</b>: těleso svítí, protože je žhavé (žárovka). <b>Luminiscence</b>: svítí a&nbsp;horké není (LED, zářivka).</p>
+    <p data-krok="5"><b>Fotoefekt</b>: světlo vyráží z&nbsp;kovu elektrony.</p>
+  </div>
+</section>
+
+<section class="cast listova" id="list" data-nazev="pracovní list 14, otázky 1 až 5" data-nadpis="Otázky z&nbsp;pracovního listu">
+  <div class="otazky"></div>
+  <div class="odpoved"><h2></h2><div class="text"></div><button type="button"></button></div>
+</section>
+
+<section class="cast listova" id="list2" data-nazev="pracovní list 14, otázky 6 až 9" data-nadpis="Otázky z&nbsp;pracovního listu">
+  <div class="otazky"></div>
+  <div class="odpoved"><h2></h2><div class="text"></div><button type="button"></button></div>
+</section>
+
+</main>
+
+<div hidden>
+  <div id="obr-model">
+    <div class="scena" id="scena">
+      <canvas id="platno" tabindex="0" role="img" aria-label="Otáčivý model: elektromagnetická vlna, hranol s&nbsp;duhou nebo zinková destička pod lampou"></canvas>
+      <svg id="vodice" aria-hidden="true"></svg>
+      <div id="nahrada"></div>
+      <div class="slovy kladny" data-v="vlna" data-kotva="elektricke" data-kdy="1">elektrické pole</div>
+      <div class="slovy zaporny" data-v="vlna" data-kotva="magneticke" data-kdy="2">magnetické pole</div>
+      <div class="slovy" data-v="vlna" data-kotva="lambda" data-kdy="3"><span class="v">λ</span></div>
+      <div class="slovy" data-v="vlna" data-kotva="smer">směr šíření</div>
+      <div class="stitek" data-v="barvy" data-kotva="bile" data-dx="-2" data-dy="-9">bílé světlo</div>
+      <div class="stitek" data-v="barvy" data-kotva="hranol" data-dx="9" data-dy="9">skleněný hranol</div>
+      <div class="stitek" data-v="barvy" data-kotva="stopa" data-dx="-2" data-dy="-12" data-kdy="1"><span id="bar-stitek"></span></div>
+      <div class="stitek" data-v="fotoefekt" data-kotva="lampa" data-dx="13" data-dy="-1"><span id="fot-lampa"></span></div>
+      <div class="stitek" data-v="fotoefekt" data-kotva="zinek" data-dx="7" data-dy="7">zinková destička</div>
+      <div class="stitek zaporny" data-v="fotoefekt" data-kotva="elektron" data-dx="9" data-dy="2" data-co="leti">elektron</div>
+    </div>
+    <div class="lista">
+      <button type="button" id="popisky" aria-pressed="true">Popisky</button>
+      <button type="button" id="narovnat">Narovnat</button>
+      <p class="pozn" id="legenda"></p>
+    </div>
+  </div>
+</div>
+<script src="hodina.js?v=20261228a"></script>
+</body>
+</html>
