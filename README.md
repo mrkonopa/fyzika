@@ -20,6 +20,7 @@ Web: [mrkonopa.github.io/fyzika](https://mrkonopa.github.io/fyzika/)
 - `transformator/`: Transformátor (listy 8 a 9)
 - `elektrarny/`: Elektrárny a skladování energie (list 10)
 - `proud-v-kapalinach/`: Proud v kapalinách (list 11)
+- `proud-v-plynech/`: Proud v plynech (list 12)
 
 ## Práce s projektem
 ```bash

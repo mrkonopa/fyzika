@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Vojtěch Konopa">
+<title>Proud v plynech – Fyzika 9</title>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../spolecne/hodina.css?v=20261227i">
+<link rel="stylesheet" href="plyny.css?v=20261228a">
+</head>
+<body>
+<header>
+  <a class="kap" href="../" aria-label="Výběr témat"><b id="kap">12</b><span>Témata</span></a>
+  <div class="nadpisy"><p>Proud v&nbsp;plynech: <span id="nazev-casti"></span></p><h1 id="nadpis"></h1></div>
+  <nav class="listovani" aria-label="Listování hodinou">
+    <button type="button" id="zpet">Zpět</button>
+    <button type="button" id="kolikata" aria-expanded="false" aria-controls="obsah" aria-label="Obsah hodiny"></button>
+    <button type="button" id="dal" class="hlavni"><span id="dal-text"></span><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 0v10L10 5z"/></svg></button>
+    <div id="obsah" hidden><div></div></div>
+  </nav>
+</header>
+<main>
+
+<section class="cast" id="otazka" data-nazev="otázka na začátek" data-nadpis="Vede vzduch elektrický proud?">
+  <div class="dvojice">
+    <div><h2>mezera v&nbsp;drátu</h2><div class="kresba" id="o-mezera"></div><p class="verdikt-o" data-krok="1">Žárovka <b>nesvítí</b>. Vzduch proud nevede.</p></div>
+    <div><h2>bouřka</h2><div class="kresba" id="o-blesk" data-krok="2"></div><p class="verdikt-o" data-krok="2">Blesk <b>projde</b> vzduchem až na zem.</p></div>
+  </div>
+  <p class="zlute" data-krok="3">Vzduch je běžně <b>izolant</b>. Vodivým se stane, když v&nbsp;něm vzniknou <b>volné částice s&nbsp;nábojem</b>.</p>
+</section>
+
+<section class="cast dva" id="podminky" data-nazev="pokus se dvěma deskami" data-nadpis="Kdy začne vzduch vést proud?">
+  <div class="misto" id="misto-podminky"></div>
+  <div class="bok">
+    <div class="ctverice" id="pod-vyber">
+      <button type="button" data-h="nic">jen vzduch</button>
+      <button type="button" data-h="svicka">plamen svíčky</button>
+      <button type="button" data-h="zaric">ionizující záření</button>
+      <button type="button" data-h="napeti">vyšší napětí</button>
+    </div>
+    <button type="button" id="pod-zapni" class="hlavni"></button>
+    <div class="hodnoty"><p>Napětí zdroje <b class="cis" id="pod-kv"></b></p><p>Proud <b class="proud" id="pod-proud"></b></p></div>
+    <div class="zapis proc" id="pod-proc"><h2></h2><p></p></div>
+    <p class="pozn dole">1&nbsp;kV je 1&nbsp;000&nbsp;V. Ručička jen ukazuje, že proud prochází.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="srazky" data-nazev="srážky částic" data-nadpis="Co se děje mezi deskami?">
+  <div class="misto" id="misto-srazky"></div>
+  <div class="bok">
+    <ul class="dily">
+      <li data-krok="1"><h2>Molekuly vzduchu</h2>Nemají náboj, proud nepřenesou.</li>
+      <li data-krok="2"><h2 class="zaporny">Volný elektron</h2>Ve vzduchu jich vždycky pár je. Kladná deska je přitahuje a&nbsp;zrychluje.</li>
+      <li data-krok="3"><h2 class="kladny">Ionizace nárazem</h2>Elektron vyrazí z&nbsp;molekuly další elektron. Zbude z&nbsp;ní kladný ion.</li>
+      <li data-krok="4"><h2>Lavina</h2>Každý elektron vyrazí další.</li>
+    </ul>
+    <p class="vysledek" data-krok="2">Elektronů v&nbsp;lavině <b class="cis zaporny" id="lav-n"></b></p>
+    <div class="zapis dole" data-krok="5"><p>Proud v&nbsp;plynu přenášejí <b class="zaporny">elektrony</b> a&nbsp;<b>ionty</b>, <b class="kladny">kladné</b> i&nbsp;<b class="zaporny">záporné</b>. Záporný ion vznikne, když molekula elektron zachytí.</p></div>
+  </div>
+</section>
+
+<section class="cast dva" id="jiskra" data-nazev="napětí a mezera" data-nadpis="Kdy přeskočí jiskra?">
+  <div class="misto" id="misto-jiskra"></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--inkoust)"><label for="jis-kv">Napětí</label><output id="jis-kvv" for="jis-kv"></output><input type="range" id="jis-kv" min="0" max="50" step="1"></div>
+    <div class="posuv" style="--b:var(--inkoust)"><label for="jis-mm">Mezera mezi deskami</label><output id="jis-mmv" for="jis-mm"></output><input type="range" id="jis-mm" min="2" max="15" step="1"></div>
+    <div class="hodnoty"><p>Je potřeba <b class="cis" id="jis-treba"></b></p><p>Mezi deskami <b id="jis-stav"></b></p></div>
+    <ul class="dily">
+      <li data-krok="1"><h2>Vyšší napětí</h2>Elektrické pole zesílí, vzduch se ionizuje a&nbsp;přeskočí jiskra.</li>
+      <li data-krok="2"><h2>Menší mezera</h2>Stačí menší napětí.</li>
+    </ul>
+    <div class="zapis dole" data-krok="3"><p>Na každý milimetr vzduchu je potřeba asi <b>3&nbsp;000&nbsp;V</b>.</p></div>
+    <p class="pozn">Vypočítáno pro hladké desky. Bezpečnou vzdálenost od drátů z&nbsp;toho neurčíš!</p>
+  </div>
+</section>
+
+<section class="cast dva" id="blesk" data-nazev="blesk zpomaleně" data-nadpis="Jak vzniká blesk?">
+  <div class="kresba" id="obr-blesk"></div>
+  <div class="bok">
+    <ul class="dily">
+      <li data-krok="1"><h2>Náboje v&nbsp;mraku</h2>V&nbsp;mraku do sebe narážejí kousky ledu. Nahoře je pak <b class="kladny">kladný</b> náboj, dole <b class="zaporny">záporný</b>.</li>
+      <li data-krok="2"><h2>Země pod mrakem</h2>Spodek mraku odpuzuje elektrony v&nbsp;zemi. Povrch se tím nabije <b class="kladny">kladně</b>.</li>
+      <li data-krok="3"><h2>Vůdčí výboj</h2>Skáče k&nbsp;zemi po úsecích asi 50&nbsp;m. Z&nbsp;vysokého místa mu jde naproti další výboj.</li>
+      <li data-krok="4"><h2>Hlavní výboj</h2>Projde proud kolem <b>30&nbsp;000&nbsp;A</b>. Vzduch se ohřeje asi na <b>30&nbsp;000&nbsp;°C</b>.</li>
+      <li data-krok="5"><h2>Hrom</h2>Rozžhavený vzduch se prudce roztáhne.</li>
+    </ul>
+    <p class="pozn dole">Zpomaleno. Ve skutečnosti to trvá zlomek sekundy. Velikosti nejsou ve správném poměru.</p>
+  </div>
+</section>
+
+<section class="cast" id="oblouk" data-nazev="elektrický oblouk" data-nadpis="Co je elektrický oblouk?">
+  <div class="horni">
+    <div class="kresba" id="obr-oblouk"></div>
+    <ul class="dily">
+      <li data-krok="1"><h2>Dotyk</h2>Uhlíky projde velký proud a&nbsp;jejich konce se rozžhaví.</li>
+      <li data-krok="2"><h2>Oddálení</h2>Horký vzduch mezi nimi je ionizovaný. Proud jde dál a&nbsp;oblouk oslnivě svítí.</li>
+      <li data-krok="3"><h2>Teplota</h2>Několik <b>tisíc&nbsp;°C</b>. Do oblouku se nedívej, poškodí ti oči.</li>
+    </ul>
+  </div>
+  <div class="trojice">
+    <div data-krok="4"><div class="kresba" id="ob-svarovani"></div><p><b>Svařování</b>: oblouk kov roztaví.</p></div>
+    <div data-krok="4"><div class="kresba" id="ob-pec"></div><p><b>Oblouková pec</b>: taví se v&nbsp;ní ocel.</p></div>
+    <div data-krok="4"><div class="kresba" id="ob-lampa"></div><p><b>Stará promítačka</b>: oblouk jí svítil.</p></div>
+  </div>
+</section>
+
+<section class="cast dva" id="trubice" data-nazev="výboj ve zředěném plynu" data-nadpis="Proč zředěný plyn vede snáz?">
+  <div class="kresba" id="obr-trubice"></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--inkoust)"><label for="tru-p">Odčerpáváme vzduch</label><output id="tru-pv" for="tru-p"></output><input type="range" id="tru-p" min="0" max="6" step="1"></div>
+    <div class="hodnoty"><p>Je potřeba asi <b class="cis" id="tru-treba"></b></p><p>Trubice <b id="tru-stav"></b></p></div>
+    <ul class="dily">
+      <li data-krok="1"><h2>Běžný tlak</h2>Elektron hned do něčeho narazí. Nestihne se pořádně rozběhnout.</li>
+      <li data-krok="2"><h2>Zředěný vzduch</h2>Molekul je málo. Elektron se mezi srážkami rozběhne víc, a&nbsp;tak stačí menší napětí.</li>
+    </ul>
+    <div class="zapis dole" data-krok="3"><p>Výboj ve zředěném plynu svítí. Říká se mu <b>doutnavý</b>. Barva závisí na plynu.</p></div>
+    <p class="pozn">Vypočítáno pro trubici dlouhou 30&nbsp;cm. Běžný tlak vzduchu je asi 100&nbsp;kPa. Teček je jen pár.</p>
+  </div>
+</section>
+
+<section class="cast" id="vyuziti" data-nazev="využití" data-nadpis="Kde nám výboj v&nbsp;plynu slouží?">
+  <div class="ctyri">
+    <div data-krok="1"><div class="kresba" id="v-zarivka"></div><h2>Zářivka</h2><p>Výboj ve rtuťových parách dává neviditelné ultrafialové záření. Bílá vrstva na skle ho mění na světlo.</p></div>
+    <div data-krok="2"><div class="kresba" id="v-neon"></div><h2>Neonová reklama</h2><p>Ve skleněné trubici je zředěný plyn. Neon svítí oranžovočerveně, jiné plyny jinak.</p></div>
+    <div data-krok="3"><div class="kresba" id="v-svicka"></div><h2>Zapalovací svíčka</h2><p>Elektrická jiskra zapálí v&nbsp;motoru směs benzínu a&nbsp;vzduchu.</p></div>
+    <div data-krok="4"><div class="kresba" id="v-zkousecka"></div><h2>Zkoušečka</h2><p>Malá doutnavka se rozsvítí a&nbsp;ukáže, že je ve vodiči napětí.</p></div>
+  </div>
+</section>
+
+<section class="cast" id="pozor" data-nazev="na co dát pozor" data-nadpis="Čím je vysoké napětí zrádné?">
+  <div class="dvojice">
+    <div data-krok="1"><h2>Výboj přeskočí i&nbsp;bez dotyku</h2><div class="kresba" id="p-trolej"></div><p>V&nbsp;troleji je až <b>25&nbsp;000&nbsp;V</b>. Na vagony ani na stožáry nikdy nelez.</p></div>
+    <div data-krok="2"><h2>Nebezpečný je i&nbsp;drát na zemi</h2><div class="kresba" id="p-krok"></div><p>Při dlouhém kroku je mezi nohama velké napětí. Říká se mu <b>krokové napětí</b>.</p></div>
+  </div>
+  <p class="zlute" data-krok="3">Ke spadlému drátu nechoď. Když jsi u&nbsp;něj, odejdi <b>malými krůčky</b> a&nbsp;volej <b>112</b>.</p>
+</section>
+
+<section class="cast" id="bourka" data-nazev="bouřka" data-nadpis="Jak daleko je bouřka?">
+  <div class="kresba" id="obr-bourka"></div>
+  <div class="dole-bourka">
+    <div class="pocitej">
+      <div class="posuv" style="--b:var(--inkoust)"><label for="bou-s">Od blesku do hromu napočítáš</label><output id="bou-sv" for="bou-s"></output><input type="range" id="bou-s" min="0" max="30" step="1"></div>
+      <p class="vysledek">Bouřka je daleko asi <b class="cis" id="bou-km"></b></p>
+      <p data-krok="1">Světlo vidíš hned. Zvuk urazí <b>1&nbsp;kilometr asi za 3&nbsp;sekundy</b>.</p>
+    </div>
+    <ul class="dily">
+      <li data-krok="2"><h2>Méně než 30 sekund</h2>Schovej se v&nbsp;domě nebo v&nbsp;zavřeném autě.</li>
+      <li data-krok="3"><h2>Venku</h2>Ne pod strom, ne ke stožáru, ne do vody.</li>
+      <li class="zapis" data-krok="4"><h2>Není se kam schovat?</h2>Dřepni si s&nbsp;nohama u&nbsp;sebe. Na zem si nelehej, kvůli krokovému napětí.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="cast" id="zapis" data-nazev="zápis" data-nadpis="Co si zapíšeme do sešitu">
+  <div id="obr-zapis"></div>
+  <div class="zapis">
+    <p data-krok="1">Vzduch i&nbsp;jiné plyny jsou za běžných podmínek <b>izolanty</b>.</p>
+    <p data-krok="2">Plyn vede proud, když se <b>ionizuje</b>: vysokou teplotou, zářením nebo silným elektrickým polem.</p>
+    <p data-krok="3">Proud v&nbsp;plynu přenášejí <b>volné elektrony a&nbsp;ionty</b>.</p>
+    <p data-krok="4"><b>Jiskrový výboj</b>: blesk, zapalovací svíčka. <b>Oblouk</b>: svařování, tavení kovů. <b>Výboj ve zředěném plynu</b>: zářivky, neony.</p>
+    <p data-krok="5">K&nbsp;vysokému napětí se nepřibližujeme. Výboj přeskočí <b>i&nbsp;bez dotyku</b>.</p>
+  </div>
+</section>
+
+<section class="cast listova" id="list" data-nazev="pracovní list 12, otázky 1 až 5" data-nadpis="Otázky z&nbsp;pracovního listu">
+  <div class="otazky"></div>
+  <div class="odpoved"><h2></h2><div class="text"></div><button type="button"></button></div>
+</section>
+
+<section class="cast listova" id="list2" data-nazev="pracovní list 12, otázky 6 až 10" data-nadpis="Otázky z&nbsp;pracovního listu">
+  <div class="otazky"></div>
+  <div class="odpoved"><h2></h2><div class="text"></div><button type="button"></button></div>
+</section>
+
+</main>
+
+<div hidden>
+  <div id="obr-model">
+    <div class="scena" id="scena">
+      <canvas id="platno" tabindex="0" role="img" aria-label="Otáčivý model: zdroj vysokého napětí, dvě kovové desky proti sobě a&nbsp;ampérmetr v&nbsp;jednom obvodu, mezi deskami je vzduch"></canvas>
+      <svg id="vodice" aria-hidden="true"></svg>
+      <div id="nahrada"></div>
+      <div class="stitek" data-v="podminky jiskra" data-kotva="zdroj" data-dx="4" data-dy="5">zdroj vysokého napětí</div>
+      <div class="stitek" data-v="podminky" data-kotva="ampermetr" data-dx="-3" data-dy="5.6">citlivý ampérmetr</div>
+      <div class="stitek" data-v="podminky jiskra" data-kotva="desky" data-dx="8" data-dy="-5">kovové desky</div>
+      <div class="stitek" data-v="podminky" data-kotva="svicka" data-dx="7" data-dy="5" data-co="svicka">svíčka</div>
+      <div class="stitek" data-v="podminky" data-kotva="zaric" data-dx="-10" data-dy="-1" data-co="zaric">zdroj záření</div>
+      <div class="stitek" data-v="srazky" data-kotva="plus" data-dx="0" data-dy="-17">deska&nbsp;+</div>
+      <div class="stitek" data-v="srazky" data-kotva="minus" data-dx="0" data-dy="-17">deska&nbsp;−</div>
+      <div class="stitek" data-v="srazky" data-kotva="molekula" data-dx="-6" data-dy="-3.6" data-kdy="1" data-do="4">molekula vzduchu</div>
+      <div class="stitek zaporny" data-v="srazky" data-kotva="prvni" data-dx="0" data-dy="5" data-kdy="2" data-do="2">volný elektron</div>
+      <div class="stitek kladny" data-v="srazky" data-kotva="kation" data-dx="4.5" data-dy="5" data-kdy="3" data-od="1">kladný ion</div>
+      <div class="stitek zaporny" data-v="srazky" data-kotva="anion" data-dx="6.7" data-dy="-10.6" data-kdy="5" data-od="4.7">záporný ion</div>
+      <div class="slovy proud" data-v="srazky" data-kotva="proud" data-kdy="5">proud</div>
+    </div>
+    <div class="lista">
+      <button type="button" id="popisky" aria-pressed="true">Popisky</button>
+      <button type="button" id="narovnat">Narovnat</button>
+      <p class="pozn" id="legenda"></p>
+    </div>
+  </div>
+</div>
+<script src="hodina.js?v=20261228a"></script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+:root { --kladny: #c62828; --zaporny: #1d55b0; --jiskra: #7a4fe0; }
+.kladny { color: var(--kladny); } .zaporny { color: var(--zaporny); }
+.schema text { font-size: 28px; } .schema .znak { font-size: 46px; font-weight: 700; } .schema .udaj { font-size: 34px; font-weight: 700; }
+.zapis p, .dily li, .dvojice p, .trojice p, .ctyri p, .pocitej p { text-wrap: pretty; } #pozor p { text-wrap: balance; } .kresba { min-height: 0; min-width: 0; } .bok { gap: 1.1rem; } .bok .dily { gap: 1rem; font-size: 1.7rem; } .bok > button { width: 100%; }
+.pozn { text-wrap: balance; } .lista button { flex: none; } .zlute { text-wrap: balance; background: var(--zluta); padding: .8rem 1.5rem; font-size: 2.1rem; text-align: center; }
+.ctverice { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; } .ctverice button { padding: 0 .4rem; font-size: 1.5rem; } .ctverice [aria-pressed=true] { background: var(--inkoust); color: #fff; }
+.hodnoty { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; } .hodnoty p { border: .14rem solid var(--g-sit); padding: .5rem 1rem; font-size: 1.6rem; font-weight: 500; white-space: nowrap; } .hodnoty b { display: block; font-size: 2.2rem; line-height: 1.25; white-space: nowrap; }
+.proc { visibility: hidden; } .proc.odkryto { visibility: visible; } .proc h2 { font-size: 1.8rem; }
+.vysledek { border: .14rem solid var(--g-sit); padding: .6rem 1.2rem; font-size: 1.7rem; font-weight: 500; } .vysledek b { font-size: 2.6rem; line-height: 1.1; margin-left: .6rem; }
+
+/* 1 otázka, 9 pozor */
+#otazka.je, #pozor.je { grid-template-rows: minmax(0, 1fr) auto; row-gap: 1.2rem; } .dvojice { display: grid; grid-template-columns: 1fr 1fr; column-gap: 4rem; min-height: 0; } .dvojice > div { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; row-gap: .8rem; min-height: 0; text-align: center; } .dvojice h2 { font-size: 2.3rem; } .dvojice p { font-size: 1.85rem; } .dvojice .verdikt-o { font-size: 2.1rem; }
+
+/* 5 blesk */
+#blesk .dily { gap: .8rem; font-size: 1.6rem; line-height: 1.32; } #blesk .dily h2 { font-size: 1.75rem; }
+
+/* 6 oblouk */
+#oblouk.je { grid-template: minmax(0, 1.12fr) minmax(0, 1fr) / minmax(0, 1fr); row-gap: 1.4rem; } .horni { display: grid; grid-template-columns: minmax(0, 1fr) 38rem; column-gap: 3rem; min-height: 0; } .horni .dily { gap: 1rem; font-size: 1.8rem; align-content: center; }
+.trojice { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 2.6rem; min-height: 0; border-top: .14rem solid var(--g-sit); padding-top: 1.2rem; } .trojice > div { display: grid; grid-template-rows: minmax(0, 1fr) auto; row-gap: .6rem; min-height: 0; text-align: center; font-size: 1.75rem; line-height: 1.3; }
+
+/* 8 využití */
+.ctyri { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); gap: 1.6rem 3rem; min-height: 0; } .ctyri > div { display: grid; grid-template: auto minmax(0, 1fr) / 21.5rem minmax(0, 1fr); column-gap: 1.8rem; row-gap: .5rem; align-content: center; min-height: 0; border-top: .14rem solid var(--g-sit); padding-top: 1.2rem; } .ctyri .kresba { grid-row: 1 / 3; } .ctyri h2 { font-size: 2.2rem; } .ctyri p { font-size: 1.8rem; line-height: 1.36; }
+
+/* 10 bouřka */
+#bourka.je { grid-template-rows: minmax(0, 1fr) auto; row-gap: 1.2rem; } .dole-bourka { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); column-gap: 4rem; } .pocitej { display: grid; row-gap: .9rem; align-content: start; font-size: 1.85rem; } .pocitej .vysledek { font-size: 1.8rem; } .pocitej label { font-size: 1.7rem; } .pocitej output { font-size: 2.2rem; }
+#bourka .dily { gap: .8rem; font-size: 1.8rem; } #bourka .zapis h2 { font-size: 1.9rem; margin: 0; }
+
+/* 11 zápis, 12 a 13 list */
+#zapis .zapis { font-size: 1.95rem; gap: 1.1rem; padding: 1.6rem 2.2rem; } #zapis.je { grid-template-columns: 40rem minmax(0, 1fr); column-gap: 3rem; } #obr-zapis { height: 24rem; }
+.listova.je { grid-template-columns: 35rem minmax(0, 1fr); column-gap: 3rem; } .listova .otazky button { font-size: 1.6rem; } #list2 .otazky button > :first-child { width: 2.6rem; } .odpoved .text .male { font-size: 1.9rem; margin-top: 1.8rem; } .odpoved .text p + ul { margin-top: 1.3rem; } .odpoved .obr-listu { height: 20rem; margin-top: 1.6rem; } .odpoved .obr-listu .schema { height: 100%; }
+#nahrada .nahradni { max-height: 34rem; } #nahrada p { margin-top: .6rem; text-align: center; } .bez-modelu :is(#popisky, #narovnat) { display: none; }
+#obsah div { grid-auto-flow: column; grid-template: repeat(7, auto) / max-content max-content; column-gap: 1rem; } #obsah button { white-space: nowrap; }
+.slovy { font-size: 1.8rem; font-weight: 700; margin-top: -2.3rem; }
