@@ -26,3 +26,15 @@ Otázky a základ odpovědí jsou z listu 7 Vojtěcha Konopy a z jeho řešení.
 - „Stejně“ platí při zaokrouhlení na celé volty.
 - Konvice 2 000 W je jen příklad: 2 000 W : 120 V ≐ 16,7 A, 2 000 W : 230 V ≐ 8,7 A. Ztráty ve stejném kabelu jsou *R* · *I*², tedy (230 : 120)² ≐ 3,7krát menší.
 - Osciloskop na obrazovce běží 250krát pomaleji.
+
+## Ověřeno dvěma zdroji
+
+Roky, prvenství a čísla z obrazovek, druhá kontrola 28. 12. 2026. U hvězdičky jde stránka odsud číst jen ve výpisu vyhledávače, ne celá.
+
+| Údaj | Zdroj | Druhý zdroj |
+|---|---|---|
+| Dřív se u nás používalo 120 V, později 220 V | [ČEZ](https://www.cez.cz/cs/pro-media/tiskove-zpravy/vykon-elektraren-stoupl-za-sto-let-28krat-vyroba-elektriny-dokonce-80krat.-energetika-vsak-resi-podobne-vyzvy-43748) | pracovní list s řešením od Vojtěcha Konopy |
+| Z 220 V se přešlo na 230 V kvůli stejnému napětí v Evropě | [Wikipedie](https://en.wikipedia.org/wiki/Mains_electricity) | [VUT v Brně](https://dspace.vut.cz/server/api/core/bitstreams/231d04a6-e202-4b4c-b186-0bc24f761dcc/content)*, pracovní list s řešením od Vojtěcha Konopy |
+| 50 Hz | [Wikipedie](https://cs.wikipedia.org/wiki/Elektrick%C3%A1_z%C3%A1suvka) | [Swissgrid](https://www.swissgrid.ch/en/home/operation/regulation/frequency.html)* |
+
+Maximum 325 V je vlastní výpočet √2 · 230 V.

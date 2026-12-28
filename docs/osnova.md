@@ -14,7 +14,7 @@ Zdroj: školní Disk, složka Classroomu „Fyzika 9.A 26/27“, projité 27. 12
 | 7 | Měření střídavého proudu | efektivní a maximální hodnota, čtení z grafu, 230 V v síti, osm otázek | osciloskop s posuvníkem napětí a frekvence | 🟡 |
 | 8 | Transformátor | popis, značky, transformační poměr, ztráty, kde ho najdeme | jádro se dvěma cívkami, posuvníky závitů, výstupní napětí, zahřívání jádra | 🟡 |
 | 9 | Transformátor, příklady | dvanáct příkladů na závity, napětí a poměr | příklady s nápovědou ve třech krocích, kontrola na modelu z hodiny 8 | 🟡 |
-| 10 | Elektrárny a skladování energie | druhy elektráren, baterie, přečerpávací elektrárna, stlačený vzduch, setrvačník, křížovka | přečerpávací elektrárna v řezu, den a noc | ⬜ |
+| 10 | Elektrárny a skladování energie | druhy elektráren, baterie, přečerpávací elektrárna, stlačený vzduch, setrvačník, křížovka | přečerpávací elektrárna v řezu, den a noc | 🟡 |
 
 ## Vedení elektrického proudu
 | č. | Hodina | Co list probírá | Nápad na model nebo animaci | Stav |

@@ -25,7 +25,7 @@ const chovani = {
     const hotove = hodiny.filter((h) => h[2]), okna = await Promise.all([0, 1, 2].map(() => otevri(1366, 768, { cesta: '' })));
     let proslo = 0; await Promise.all(okna.map(async ({ p }, poradi) => { for (const [c, nazev, odkaz] of hotove.filter((_, i) => i % okna.length === poradi)) {
       await p.click(`main a:has(b:text-is("${c}"))`); await p.waitForSelector('.cast.je'); await p.waitForTimeout(300);
-      const kde = await p.evaluate(() => ({ kap: document.getElementById('kap').textContent, cast: document.querySelector('.cast.je'), id: document.querySelector('.cast.je').id, nazev: document.querySelector('.nadpisy p').textContent }));
+      const kde = await p.evaluate(() => ({ kap: document.getElementById('kap').textContent, cast: document.querySelector('.cast.je'), id: document.querySelector('.cast.je').id, nazev: document.querySelector('.nadpisy p').textContent.replace(/\u00a0/g, ' ') }));
       const kotva = odkaz.split('#')[1];
       over(kotva ? kde.id === kotva : kde.kap === String(c), `hodina ${c} otevřela ${kde.kap}, část ${kde.id}`); over(kde.nazev.startsWith(nazev.split(',')[0]), `hodina ${c} „${nazev}“ otevřela „${kde.nazev}“`);
       // zpátky na výběr témat z každé obrazovky hodiny, na každé je odkaz vidět a jde trefit prstem
@@ -38,7 +38,7 @@ const chovani = {
       }
       proslo++;
     } }));
-    over(proslo === hotove.length && proslo >= 9, `prošlo se ${proslo} hodin z ${hotove.length}`);
+    over(proslo === hotove.length && proslo >= 10, `prošlo se ${proslo} hodin z ${hotove.length}`);
     await Promise.all(okna.map((o) => o.konec()));
   },
   // telefon, iPad na výšku a nízké okno: stránka se posouvá jen dolů a dojde se až na konec

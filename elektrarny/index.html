@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Vojtěch Konopa">
+<title>Elektrárny a skladování energie – Fyzika 9</title>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../spolecne/hodina.css?v=20261227i">
+<link rel="stylesheet" href="elektrarny.css?v=20261227m">
+</head>
+<body>
+<header>
+  <a class="kap" href="../" aria-label="Výběr témat"><b id="kap">10</b><span>Témata</span></a>
+  <div class="nadpisy"><p>Elektrárny a&nbsp;skladování energie: <span id="nazev-casti"></span></p><h1 id="nadpis"></h1></div>
+  <nav class="listovani" aria-label="Listování hodinou">
+    <button type="button" id="zpet">Zpět</button>
+    <button type="button" id="kolikata" aria-expanded="false" aria-controls="obsah" aria-label="Obsah hodiny"></button>
+    <button type="button" id="dal" class="hlavni"><span id="dal-text"></span><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 0v10L10 5z"/></svg></button>
+    <div id="obsah" hidden><div></div></div>
+  </nav>
+</header>
+<main>
+
+<section class="cast" id="otazka" data-nazev="otázka na začátek" data-nadpis="Odkud je elektřina v&nbsp;zásuvce?">
+  <p class="uvod">Které elektrárny jí v&nbsp;Česku vyrábějí nejvíc?</p>
+  <div class="prehled" id="prehled"></div>
+  <div class="pata"><p class="zlute" data-krok="3">Tepelné a&nbsp;jaderné elektrárny vyrobí dohromady <b class="cis" id="prvni-dva"></b> elektřiny. V&nbsp;jaderných i&nbsp;ve většině tepelných roztáčí generátor <b>horká pára</b>.</p>
+  <p class="pozn">Výroba za rok <span id="rok"></span>, data Českého statistického úřadu, zaokrouhleno na celá procenta.</p></div>
+</section>
+
+<section class="cast" id="druhy" data-nazev="druhy elektráren" data-nadpis="Co roztáčí generátor?">
+  <div class="volby" id="druhy-vyber"><button type="button" data-h="tepelna">tepelná</button><button type="button" data-h="jaderna">jaderná</button><button type="button" data-h="vodni">vodní</button><button type="button" data-h="vetrna">větrná</button><button type="button" data-h="slunecni">sluneční</button></div>
+  <div class="kresba" id="obr-druhy"></div>
+  <ol class="retezec" id="druhy-retez"></ol>
+  <div class="zapis" id="druhy-proc"><p></p></div>
+  <p class="pozn" id="druhy-pozn"></p>
+</section>
+
+<section class="cast" id="den" data-nazev="proč ji schovávat" data-nadpis="Proč elektřinu schovávat?">
+  <div class="hlava"><p class="uvod">Elektřina v&nbsp;síti se musí vyrábět přesně tehdy, kdy ji někdo spotřebuje.</p><div class="volby" id="den-vyber"><button type="button" data-h="duben">jarní den</button><button type="button" data-h="leden">zimní den</button></div></div>
+  <div class="kresba" id="obr-den"></div>
+  <div class="trojtext">
+    <p data-krok="1">V&nbsp;poledne svítí slunce a&nbsp;elektřiny je dost. Přečerpávací elektrárny <b class="voda">čerpají vodu nahoru</b>.</p>
+    <p data-krok="2">Ráno a&nbsp;večer slunce nestačí. Voda teče dolů a&nbsp;elektrárny <b class="energie">vyrábějí</b>.</p>
+    <p class="zlute" data-krok="3">V&nbsp;zimě je slunce slabší. Čerpá se <b>i&nbsp;v&nbsp;noci</b>, kdy lidé spí a&nbsp;spotřeba klesne.</p>
+  </div>
+  <p class="pozn">Skutečný provoz <span id="den-popis"></span>, hodinové průměry, data ČEPS. Dolní graf má jiné měřítko než horní.</p>
+</section>
+
+<section class="cast dva" id="nadrze" data-nazev="přečerpávací elektrárna" data-nadpis="Jak schovat elektřinu do vody?">
+  <div class="misto" id="misto-nadrze"></div>
+  <div class="bok">
+    <ul class="dily">
+      <li data-krok="1"><h2>Horní nádrž</h2>Voda nahoře má polohovou energii.</li>
+      <li data-krok="2"><h2>Přivaděč</h2>Šikmý tunel, kterým voda teče dolů i&nbsp;nahoru.</li>
+      <li data-krok="3"><h2>Stroj v&nbsp;podzemí</h2>Jeden stroj umí obojí: vodu čerpat i&nbsp;vyrábět z&nbsp;ní elektřinu.</li>
+      <li data-krok="4"><h2>Dolní nádrž</h2>Zachytí vodu, aby se dala znovu použít.</li>
+    </ul>
+    <div class="zapis dole" data-krok="5"><p>Elektřinu schováme jako <b>polohovou energii vody</b>.</p></div>
+  </div>
+</section>
+
+<section class="cast dva" id="chod" data-nazev="den a večer" data-nadpis="Kdy voda teče nahoru a&nbsp;kdy dolů?">
+  <div class="misto" id="misto-chod"></div>
+  <div class="bok">
+    <div class="ctverice" id="chod-vyber">
+      <button type="button" data-h="moc">V&nbsp;poledne je elektřiny moc</button>
+      <button type="button" data-h="malo">Večer je elektřiny málo</button>
+      <button type="button" data-h="plna">Horní nádrž je plná</button>
+      <button type="button" data-h="prazdna">Horní nádrž je prázdná</button>
+    </div>
+    <button type="button" id="chod-zkus" class="hlavni"></button>
+    <p class="verdikt">Elektrárna <b id="chod-stav"></b>.</p>
+    <div class="hodnoty"><p>Voda <b class="voda" id="chod-voda"></b></p><p>Elektřina <b class="energie" id="chod-el"></b></p></div>
+    <div class="zapis proc" id="chod-proc"><h2></h2><p></p></div>
+  </div>
+</section>
+
+<section class="cast" id="kolik" data-nazev="energie vody" data-nadpis="Kolik energie je v&nbsp;horní nádrži?">
+  <div class="kresba" id="obr-kolik"></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--voda)"><label for="kolik-v">Voda nahoře</label><output class="cis" id="kolik-vv" for="kolik-v"></output><input type="range" id="kolik-v" min="0" max="2.7" step="0.1"></div>
+    <div class="posuv" style="--b:var(--med)"><label for="kolik-h">Výška nad dolní nádrží</label><output class="cis" id="kolik-hv" for="kolik-h"></output><input type="range" id="kolik-h" min="0" max="510" step="10"></div>
+    <div class="vysledek"><p>Uložená energie <b class="cis energie" id="kolik-e"></b></p><p class="pozn">Stačí na <span class="cis" id="kolik-m"></span> nabití mobilu (15&nbsp;Wh).</p></div>
+    <ul class="dily">
+      <li data-krok="1">Dvakrát víc vody, <b>dvakrát víc energie</b>.</li>
+      <li data-krok="2">Dvakrát větší výška, <b>dvakrát víc energie</b>.</li>
+    </ul>
+    <div class="zapis" data-krok="3"><p class="vzor"><span class="v">E</span> = <span class="v">m</span> · <span class="v">g</span> · <span class="v">h</span></p><p>1&nbsp;m³ vody (1&nbsp;000&nbsp;kg) z&nbsp;výšky 510&nbsp;m: 1&nbsp;000&nbsp;·&nbsp;10&nbsp;·&nbsp;510 = 5&nbsp;100&nbsp;000&nbsp;J = 5,1&nbsp;MJ</p></div>
+    <p class="dole" data-krok="4"><b>Dlouhé Stráně:</b> 2,7&nbsp;milionu&nbsp;m³ a&nbsp;510&nbsp;m. Při plném výkonu 650&nbsp;MW to vydrží <b>asi 6&nbsp;hodin</b>.</p>
+  </div>
+</section>
+
+<section class="cast" id="cesko" data-nazev="přečerpávací elektrárny u nás" data-nadpis="Kde v&nbsp;Česku přečerpáváme vodu?">
+  <div class="tabulka">
+    <div data-krok="1"><div class="pve"><h2>Dlouhé Stráně</h2><p>Jeseníky, od roku 1996</p></div><div class="mira"><div style="width:100%"></div></div><p class="cislo cis">650&nbsp;MW</p><p class="fakt">Největší výkon i&nbsp;spád (510&nbsp;m) v&nbsp;Česku. Stroje jsou schované v&nbsp;podzemí. Z&nbsp;klidu na plný výkon se dostane za 90&nbsp;sekund.</p></div>
+    <div data-krok="2"><div class="pve"><h2>Dalešice</h2><p>řeka Jihlava, od roku 1978</p></div><div class="mira"><div style="width:73.8%"></div></div><p class="cislo cis">480&nbsp;MW</p><p class="fakt">Spád jen 90&nbsp;m, zato hodně vody. Přehrada dává vodu i&nbsp;jaderné elektrárně Dukovany.</p></div>
+    <div data-krok="3"><div class="pve"><h2>Štěchovice</h2><p>řeka Vltava, od roku 1947</p></div><div class="mira"><div style="width:6.9%"></div></div><p class="cislo cis">45&nbsp;MW</p><p class="fakt">Nejmenší a&nbsp;nejstarší z&nbsp;těch tří, stroj je nový z&nbsp;roku 1996. Horní nádrž je na kopci Homole.</p></div>
+  </div>
+  <p class="zlute" data-krok="4">Dohromady <b class="cis">1&nbsp;175&nbsp;MW</b>. To je asi desetina toho, co Česko spotřebovalo v&nbsp;zimní poledne na grafu (11&nbsp;700&nbsp;MW).</p>
+</section>
+
+<section class="cast" id="uloziste" data-nazev="další úložiště" data-nadpis="Jak jinak elektřinu schovat?">
+  <div class="hlava"><div class="volby" id="uloziste-vyber"><button type="button" data-h="vzduch">stlačený vzduch</button><button type="button" data-h="setrvacnik">setrvačník</button><button type="button" data-h="baterie">akumulátor</button></div><button type="button" id="uloziste-zkus" class="hlavni"></button></div>
+  <div class="kresba" id="obr-uloziste"></div>
+  <div class="trojtext dvojtext">
+    <p id="uloz-tam"></p>
+    <p id="uloz-zpet"></p>
+    <p class="zlute" id="uloz-druh"></p>
+  </div>
+  <p class="pozn">Oranžové šipky: kudy jde elektrická energie. Velikosti nejsou ve správném poměru.</p>
+</section>
+
+<section class="cast" id="setrvacnik" data-nazev="energie setrvačníku" data-nadpis="Co když ho roztočíme rychleji?">
+  <div class="kresba" id="obr-setrvacnik"></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--sek)"><label for="set-n">Otáčky za minutu</label><output class="cis" id="set-nv" for="set-n"></output><input type="range" id="set-n" min="0" max="3000" step="250"></div>
+    <div class="vysledek"><p>Uložená energie <b class="cis energie" id="set-e"></b></p><p class="pozn">Ocelový kotouč 1,5&nbsp;tuny. Tady se točí zpomaleně.</p></div>
+    <p class="veta" data-krok="1">Dvakrát větší otáčky, <b>čtyřikrát víc energie</b>.</p>
+    <ul class="dily teck" data-krok="2">
+      <li><h2>Co setrvačník potřebuje?</h2></li>
+      <li><b>pevný materiál</b>: ocel nebo uhlíková vlákna</li>
+      <li><b>vakuum</b> a&nbsp;<b>magnetická ložiska</b>, aby ho nic nebrzdilo</li>
+      <li>bezpečný <b>kryt</b>, kdyby se roztrhl</li>
+    </ul>
+    <div class="zapis dole" data-krok="3"><p>Nabije se a&nbsp;vybije <b>rychle</b> a&nbsp;vydrží mnoho cyklů. Pomáhá na sekundy a&nbsp;minuty.</p></div>
+  </div>
+</section>
+
+<section class="cast" id="porovnani" data-nazev="porovnání úložišť" data-nadpis="Kolik energie dostaneme zpátky?">
+  <p class="uvod">Do úložiště pošleme 100&nbsp;kWh. Kolik se jich vrátí do sítě?</p>
+  <div class="tabulka" id="vraceni"></div>
+  <p class="zlute" data-krok="5">Žádné úložiště nevrátí všechno. Zbytek energie se změní hlavně na <b>teplo</b>.</p>
+</section>
+
+<section class="cast" id="zapis" data-nazev="zápis" data-nadpis="Co si zapíšeme do sešitu">
+  <div id="obr-zapis"></div>
+  <div class="zapis">
+    <p>V&nbsp;elektrárně roztáčí <b>generátor</b> pára (tepelná, jaderná), voda nebo vítr. <b>Sluneční</b> elektrárna generátor nemá.</p>
+    <p data-krok="1"><b>Přečerpávací elektrárna:</b> když je elektřiny přebytek, čerpá vodu do horní nádrže. Když je jí málo, voda teče dolů přes turbínu a&nbsp;vyrábí. Největší jsou <b>Dlouhé Stráně</b>.</p>
+    <p data-krok="2">Energii uložíme také do <b>akumulátoru</b> (chemická), do <b>setrvačníku</b> (pohybová) nebo do <b>stlačeného vzduchu</b>.</p>
+    <p data-krok="3">Žádné úložiště nevrátí všechnu energii, část se změní na teplo.</p>
+  </div>
+</section>
+
+<section class="cast listova" id="list" data-nazev="pracovní list 10, otázky 1 až 7" data-nadpis="Otázky z&nbsp;pracovního listu">
+  <div class="sloupec-otazek"><div class="otazky"></div><div class="zdroj-listu"><p class="pozn">Otázky: Mgr.&nbsp;Jan Podpěra, metodický list NEZkreslené vědy „Skladování energie“, Akademie věd&nbsp;ČR.</p><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=utAwU1ww_7s">Video</a><a target="_blank" rel="noopener" href="https://www.otevrenaveda.cz/export/sites/otevrenaveda/.content/files/metodicke-listy/S04E08-Skladovani-energie.pdf">List</a></div></div>
+  <div class="odpoved"><h2></h2><div class="text" aria-live="polite"></div><button type="button" class="hlavni"></button></div>
+</section>
+
+<section class="cast listova" id="list2" data-nazev="pracovní list 10, otázky 8 až 14" data-nadpis="Otázky z&nbsp;pracovního listu">
+  <div class="sloupec-otazek"><div class="otazky"></div><div class="zdroj-listu"><p class="pozn">Otázky: Mgr.&nbsp;Jan Podpěra, metodický list NEZkreslené vědy „Skladování energie“, Akademie věd&nbsp;ČR.</p><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=utAwU1ww_7s">Video</a><a target="_blank" rel="noopener" href="https://www.otevrenaveda.cz/export/sites/otevrenaveda/.content/files/metodicke-listy/S04E08-Skladovani-energie.pdf">List</a></div></div>
+  <div class="odpoved"><h2></h2><div class="text" aria-live="polite"></div><button type="button" class="hlavni"></button></div>
+</section>
+
+<section class="cast" id="krizovka" data-nazev="doplňovačka" data-nadpis="Vyluštíš tajenku?">
+  <div class="levo"><div class="mrizka"></div>
+    <div class="taj-text"><p class="otaz">Víte, na jakém principu funguje? Jaké má výhody a&nbsp;nevýhody? Kdy se používal? Používá se v&nbsp;současné době?</p>
+    <div class="zapis reseni"><p><b>Gyrobus</b> je autobus s&nbsp;roztočeným <b>setrvačníkem</b>. Na zastávkách ho znovu roztočil elektromotor.</p><p><b>Výhody:</b> nepotřebuje trolej, je tichý a&nbsp;nemá výfuk. <b>Nevýhody:</b> je těžký a&nbsp;na jedno roztočení ujel jen asi 6&nbsp;km.</p><p>Jezdil v&nbsp;50.&nbsp;letech 20.&nbsp;století třeba ve Švýcarsku a&nbsp;v&nbsp;Belgii. Dnes už ne.</p></div></div>
+  </div>
+  <div class="napovedy"></div>
+</section>
+</main>
+
+<div hidden>
+  <div id="obr-model">
+    <div class="scena" id="scena">
+      <canvas id="platno" tabindex="0" role="img" aria-label="Otáčivý model: přečerpávací elektrárna v&nbsp;řezu, horní nádrž, tunel, stroj v&nbsp;podzemí a&nbsp;dolní nádrž"></canvas>
+      <svg id="vodice" aria-hidden="true"></svg>
+      <div id="nahrada"></div>
+      <div class="stitek" data-v="nadrze" data-kotva="horni" data-dx="0" data-dy="-6.5" data-kdy="d1">horní nádrž</div>
+      <div class="stitek" data-v="nadrze" data-kotva="privadec" data-dx="-9.5" data-dy="5" data-kdy="d2">přivaděč</div>
+      <div class="stitek" data-v="nadrze" data-kotva="generator" data-dx="11" data-dy="8.4" data-kdy="d3">motor a&nbsp;generátor</div>
+      <div class="stitek" data-v="nadrze" data-kotva="turbina" data-dx="-11" data-dy="4" data-kdy="d3">čerpadlo a&nbsp;turbína</div>
+      <div class="stitek" data-v="nadrze" data-kotva="dolni" data-dx="10.2" data-dy="3.2" data-kdy="d4">dolní nádrž</div>
+      <div class="stitek" data-v="chod" data-kotva="generator" data-dx="11" data-dy="8.4" data-kdy="cerpa">běží jako motor</div>
+      <div class="stitek" data-v="chod" data-kotva="turbina" data-dx="-11" data-dy="4" data-kdy="cerpa">běží jako čerpadlo</div>
+      <div class="stitek" data-v="chod" data-kotva="generator" data-dx="11" data-dy="8.4" data-kdy="vyrabi">běží jako generátor</div>
+      <div class="stitek" data-v="chod" data-kotva="turbina" data-dx="-11" data-dy="4" data-kdy="vyrabi">běží jako turbína</div>
+    </div>
+    <div class="lista">
+      <button type="button" id="popisky" aria-pressed="true">Popisky</button>
+      <button type="button" id="narovnat">Narovnat</button>
+      <p class="pozn"><span id="legenda">Bílé šipky: voda. Oranžové: elektrická energie. </span>Velikosti nejsou ve správném poměru.</p>
+    </div>
+  </div>
+</div>
+<script src="hodina.js?v=20261227m"></script>
+</body>
+</html>

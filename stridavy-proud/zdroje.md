@@ -30,3 +30,13 @@ Otázky a základ odpovědí jsou z listu 6 Vojtěcha Konopy a z jeho řešení.
 - Který směr je v grafu nad osou, je volba. Směr proudu v modelu odpovídá Lenzovu zákonu, test ho kontroluje z tvaru drátu a z pólů, i u otáčejícího se magnetu a u komutátoru.
 - „Čas je zastavený“: model ukazuje okamžik za otáčení. Kdyby se cívka opravdu zastavila, proud by netekl.
 - Model alternátoru má trvalý magnet a jednu dvojici cívek, ve skutečnosti je to elektromagnet a tři vinutí (napsáno i na obrazovce). Dynamo v modelu má jednu cívku, skutečná jich mají víc a jejich proud je vyrovnanější.
+
+## Ověřeno dvěma zdroji
+
+Roky, prvenství a čísla z obrazovek, druhá kontrola 28. 12. 2026. U hvězdičky jde stránka odsud číst jen ve výpisu vyhledávače, ne celá.
+
+| Údaj | Zdroj | Druhý zdroj |
+|---|---|---|
+| V české zásuvce 230 V | [Wikipedie](https://cs.wikipedia.org/wiki/Elektrick%C3%A1_z%C3%A1suvka) | [VUT v Brně](https://dspace.vut.cz/server/api/core/bitstreams/231d04a6-e202-4b4c-b186-0bc24f761dcc/content)* |
+| Evropa 50 Hz, USA 60 Hz | [Wikipedie](https://en.wikipedia.org/wiki/Utility_frequency) | [Swissgrid](https://www.swissgrid.ch/en/home/operation/regulation/frequency.html)* |
+| Dvoupólový alternátor: 50 Hz je 3 000 otáček za minutu | [Wikipedie](https://en.wikipedia.org/wiki/Utility_frequency) | [ČEZ](https://www.cez.cz/edee/content/microsites/elektrina/fyz5.htm), vlastní výpočet 50 · 60 |

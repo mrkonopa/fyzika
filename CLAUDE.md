@@ -26,6 +26,8 @@ Doprovod k hodinám fyziky v 9. třídě: 3D modely, animace, videa a vysvětlen
 
 ## Fyzika musí být správně
 - Každé tvrzení, hodnotu a vzorec ověř ze zdroje (učebnice, encyklopedie, ČEZ, SÚJB, NASA…) a zdroj zapiš k hodině. Údaje, které se mění (podíl jádra na výrobě, počet hlavic), piš s rokem.
+- **Dva nezávislé zdroje** pro každý rok, číslo a tvrzení „první, nejvíc, nejstarší“ na obrazovce. Patří do tabulky „Ověřeno dvěma zdroji“ v `zdroje.md`, hlídá ji `tests/zdroje.cjs`. Když se zdroje liší nebo druhý chybí, řekni to Vojtovi hned a sám. Vlastní výpočet z cizích dat vždycky označ jako vlastní výpočet a napiš postup.
+- **Když Vojta něco zpochybní**, nejdřív to ověř jiným zdrojem, než jaký jsi použil, a teprve potom odpověz. Za údajem bez nového ověření si nestůj.
 - **Model a výpočet mají jeden zdroj:** simulace počítá z téhož vzorce, který je ve výkladu, a test ho přepočítá nezávisle. Animace nesmí tvrdit něco jiného než text (směr proudu, póly, směr elektronů, poměr závitů).
 - Zjednodušení přiznej přímo v popisku („velikosti nejsou ve správném poměru“, „barvy jsou jen pro rozlišení“).
 - Zápis: desetinná **čárka**, mezera mezi číslem a jednotkou (230 V), pevná mezera, minus „−“, veličiny kurzívou, správné skloňování. Dohodnutý směr proudu od + k −, elektrony opačně, vždy napiš, co šipka znamená.

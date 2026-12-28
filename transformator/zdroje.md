@@ -26,3 +26,13 @@ Otázky, příklady a základ odpovědí jsou z listů 8 a 9 Vojtěcha Konopy a 
 - Model počítá ideální transformátor bez ztrát a bez zátěže. Šipky proudu v primární cívce proto ukazují jen magnetizační proud, který jde o čtvrt periody za napětím.
 - Teploměr a barva u plechů nejsou spočítané, ukazují jen, že s počtem plechů tepla ubývá.
 - Závity ve schématech jsou naznačené, v modelu je 1 závit za 100.
+
+## Ověřeno dvěma zdroji
+
+Roky, prvenství a čísla z obrazovek, druhá kontrola 28. 12. 2026. U hvězdičky jde stránka odsud číst jen ve výpisu vyhledávače, ne celá.
+
+| Údaj | Zdroj | Druhý zdroj |
+|---|---|---|
+| Přenosová soustava v Česku má nejvýš 400 kV | [ČEPS](https://www.ceps.cz/cs/prenosova-soustava) | [Wikipedie](https://cs.wikipedia.org/wiki/P%C5%99enosov%C3%A1_soustava) |
+| Generátor v Temelíně 24 kV | [ČEZ](https://www.cez.cz/cs/o-cez/vyrobni-zdroje/jaderna-energetika/jaderna-energetika-v-ceske-republice/ete/technologie-a-zabezpeceni-1) | nezávislý druhý zdroj nemáme, ČEZ je původce údaje |
+| USB má základní napětí 5 V | [Wikipedie](https://en.wikipedia.org/wiki/USB_hardware) | nezávislý druhý zdroj nemáme, údaj je i na štítku nabíječky |

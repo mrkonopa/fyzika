@@ -80,7 +80,7 @@ const chovani = {
   async model() {
     const { p, konec } = await otevri(1280, 720); await jdi(p, MODEL); await klidne(p); const zaklad = ['cívka', 'baterie', 'vypínač', 'sponky']; overStul(await model(p), { tece: false, drzi: [0] }, 'na začátku'); await maStitky(p, [...zaklad, 'jádro'], 'vypnuto'); await dal(p, 3); await klidne(p); overStul(await model(p), { tece: true, drzi: [11] }, 'třetí krok');
     for (const [t, j] of [[1, 0], [0, 0], [0, 1], [1, 1]]) { await volba(p, 'm-proud', t); await volba(p, 'm-jadro', j); await klidne(p); overStul(await model(p), { tece: !!t, drzi: [t && j ? 11 : 0], jadro: [!!j] }, `proud ${t}, jádro ${j}`); await maStitky(p, [...zaklad, ...(j ? ['jádro'] : []), ...(t && j ? ['N', 'S'] : [])], `proud ${t}, jádro ${j}`); }
-    const s = await stitky(p); over(s.find((q) => q.t === 'N').y > s.find((q) => q.t === 'S').y + 80, 'severní pól má být dole u sponek'); await dal(p, 1); const t = await text(p, '#model .dily'); over(/1824/.test(t) && /200 g/.test(t) && /4 kg/.test(t), `text: ${t}`);
+    const s = await stitky(p); over(s.find((q) => q.t === 'N').y > s.find((q) => q.t === 'S').y + 80, 'severní pól má být dole u sponek'); await dal(p, 1); const t = await text(p, '#model .dily'); over(/1825/.test(t) && /200 g/.test(t) && /4 kg/.test(t), `text: ${t}`);
     // sponky padají a zvedají se plynule
     await volba(p, 'm-proud', 0); over(!(await p.evaluate(() => window.__hodina.model.stoji())), 'sponky mají spadnout plynule'); await klidne(p);
     await p.click('#popisky'); over(!(await stitky(p)).length, 'popisky nejdou vypnout'); await p.click('#popisky');

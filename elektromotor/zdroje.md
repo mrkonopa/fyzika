@@ -21,3 +21,11 @@ Ověřeno 27. 12. 2026. Základem otázek a odpovědí je pracovní list 4 a jeh
 - U Faradayova pokusu se směr síly počítá z proudu a pole horního pólu. Velikosti nejsou ve skutečném poměru.
 - Rotor střídavého motoru zaostává za polem v kresbě o 12 %, ve skutečnosti jen o málo. Na obrazovce je to napsané.
 - Energie v baterii koloběžky a podíl energie, která se vrátí (60 %), jsou jen pro představu. Je to napsané u kresby.
+
+## Ověřeno dvěma zdroji
+
+Roky, prvenství a čísla z obrazovek, druhá kontrola 28. 12. 2026. U hvězdičky jde stránka odsud číst jen ve výpisu vyhledávače, ne celá.
+
+| Údaj | Zdroj | Druhý zdroj |
+|---|---|---|
+| Faraday roku 1821, drát kroužil kolem magnetu, první elektromotor | [Wikipedie](https://en.wikipedia.org/wiki/Electric_motor) | [IEEE Spectrum](https://spectrum.ieee.org/200-years-ago-faraday-invented-the-electric-motor)*, [APS](https://www.aps.org/apsnews/2001/08/faraday-electromagnetism)*, pracovní list s řešením od Vojtěcha Konopy |
