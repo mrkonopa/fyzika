@@ -29,8 +29,8 @@ export function vytvorModel(platno, barvy) {
   const prstence = [[1.25, 1.95], [2.6, 1.9], [3.5, 0.95], [3.5, -0.95], [2.6, -1.9], [1.25, -1.95]].map(([r, y]) => { const m = pridej(stroj, new TorusGeometry(r, 0.085, 14, 90, st(360 - 2 * VYREZ)), L.civky[2]); m.rotation.set(-Math.PI / 2, 0, st(-90 + VYREZ)); m.position.y = y; m.userData.y = y; return m; });
   // komora ze dvou polovin s výřezem vpředu
   const komora = [[0, 180], [180, 360]].map(([a, b]) => { const g = skupina(stroj), prof = [...body(0.84, a, b, 1.55, 24), ...body(0.76, a, b, 1.55, 24).reverse()]; pridej(g, new LatheGeometry([...prof, prof[0]], 90, st(VYREZ), st(360 - 2 * VYREZ)), L.komora[0]); for (const u of [VYREZ, 360 - VYREZ]) pridej(g, new ShapeGeometry(new Shape(prof)), L.komora[1]).rotation.y = st(u - 90); return g; });
-  // plazma: prstenec a žhavější střed
-  const plazmy = (g, mat) => [[0.6, mat[0]], [0.34, mat[1]]].map(([a, m]) => { const p = new Mesh(new LatheGeometry(body(a), 120), m); g.add(p); return p; }); plazmy(stroj, L.plazma);
+  // plazma: prstenec a žhavější střed; kreslí se až nakonec, jinak by závity cívky za ním ležely přes něj
+  const plazmy = (g, mat) => [[0.6, mat[0]], [0.34, mat[1]]].map(([a, m], i) => { const p = new Mesh(new LatheGeometry(body(a), 120), m); p.renderOrder = i + 1; g.add(p); return p; }); plazmy(stroj, L.plazma);
 
   // ---------- 2 co drží plazma: siločáry a proud ----------
   const duch = sviti(0xe06bb0, 0.2), modra = latka(0x2b6d94, { roughness: 0.45 }), cervena = latka(0xc0391b, { roughness: 0.45 }), jadro = latka(0xc62828, { roughness: 0.4 }); { const p = new Mesh(new LatheGeometry(body(0.62), 120), duch); pole.add(p); }

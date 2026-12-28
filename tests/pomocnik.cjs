@@ -45,6 +45,7 @@ const zmer = () => {
     }
   }
   for (const x of radky) { const q = document.elementFromPoint((x.l + x.r) / 2, (x.o + x.d) / 2); if (q && getComputedStyle(x.blok).pointerEvents !== 'none' && !q.closest('svg, #obsah') && !x.blok.closest('svg') && !q.contains(x.blok) && !x.blok.contains(q)) vady.push(`text je zakrytý: „${x.t}“ pod ${q.tagName} ${q.className || q.id}`); }
+  for (const b of document.querySelectorAll('header button, header a, .cast.je button')) if (videt(b) && !b.closest('#obsah')) { const q = b.getBoundingClientRect(); for (const x of radky) { const v = (x.d - x.o) * 0.2; if (!b.contains(x.blok) && !x.blok.contains(b) && Math.min(x.r, q.right) - Math.max(x.l, q.left) > 2 && Math.min(x.d + v, q.bottom) - Math.max(x.o - v, q.top) > 2) vady.push(`tlačítko překrývá text: „${x.t}“ × „${b.textContent.trim()}“`); } }
   for (const x of radky) if (x.l < -1 || x.r > W + 1 || x.o < 0 || x.d > H) vady.push(`text mimo obraz: „${x.t}“`);
   for (let i = 0; i < radky.length; i++) for (let j = i + 1; j < radky.length; j++) {
     const a = radky[i], b = radky[j];

@@ -26,7 +26,7 @@ try {
 // ---------- kreslení, jen když je proč ----------
 const scena = $('scena'), umisti = popiskyModelu(scena, $('vodice'), css);
 const kresli = () => { if (!ceka) { ceka = true; posledni = performance.now(); requestAnimationFrame(snimek); } };
-const viditelny = (p) => (p.dataset.typ === 'uvnitr' ? stav.posun > 0.5 : !p.dataset.typ || p.dataset.typ === stav.typ);
+const viditelny = (p) => (p.dataset.typ === 'uvnitr' ? stav.posun > 0.8 : !p.dataset.typ || p.dataset.typ === stav.typ);
 const napis = (id, t) => { if ($(id).innerHTML !== t) $(id).innerHTML = t; };
 function snimek(cas) {
   ceka = false; const dt = Math.min(Math.max(cas - posledni, 0), 100) / 1000; posledni = cas; let dal = false;
@@ -68,7 +68,7 @@ const DEJ = {
   elektricke: { proton: 'Proton se rozjede k záporné desce a <b>zrychluje</b>.', elektron: 'Elektron se rozjede opačně, ke kladné desce. I on <b>zrychluje</b>.', neutron: 'Neutron nemá náboj. Pole s ním <b>nic neudělá</b>.' },
   magneticke: { proton: 'Protonu pole <b>zatáčí dráhu</b>. Rychlost mu nezmění.', elektron: 'Elektron má opačný náboj, a tak zatáčí <b>na druhou stranu</b>.', neutron: 'Neutron nemá náboj. Letí dál <b>rovně</b>.' },
 };
-const LEGENDA = { typy: { linearni: 'Červené elektrody jsou kladné, modré záporné. Napětí se střídá.', kruhovy: 'Obě barvy kuliček jsou protony. Ve skutečnosti je magnetů mnohem víc.' }, cyklotron: 'Červený duant je kladný, modrý záporný. Dráha je zjednodušená.', srazka: 'Skutečné detektory jsou mnohem složitější. Tečky jsou částice bez náboje.' };
+const LEGENDA = { typy: { linearni: 'Červené elektrody jsou kladné, modré záporné. Napětí se střídá.', kruhovy: 'Obě barvy kuliček jsou protony. Magnety jsou jen kreslené průhledné a je jich mnohem víc.' }, cyklotron: 'Červený duant je kladný, modrý záporný. Dráha je zjednodušená.', srazka: 'Skutečné detektory jsou mnohem složitější. Tečky jsou částice bez náboje.' };
 function textySrazky() { const f = stav.faze; $('sra-start').disabled = f > 0 && f < 2; napis('sra-text', f === 0 ? 'Protony čekají.' : f < 1 ? 'Protony letí proti sobě.' : f < 2 ? 'Srážka!' : pevne('Zelené stopy až ven jsou miony, těžší příbuzní elektronů.')); }
 function textyPole() { napis('obr-pole', vPoli(stav.pole, stav.castice, stav.t)); $('cas-start').disabled = stav.bezi; }
 function prekresli() {

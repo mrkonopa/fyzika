@@ -36,7 +36,7 @@ function zapojeni() {
 // ---------- kreslení, jen když je proč ----------
 const scena = $('scena'), umisti = popiskyModelu(scena, $('vodice'), css);
 const kresli = () => { if (!ceka) { ceka = true; posledni = performance.now(); requestAnimationFrame(snimek); } };
-const viditelny = (p) => (!p.dataset.kdy || krokuVidet(cast) >= +p.dataset.kdy) && (!p.dataset.orb || (p.dataset.orb === 'neon') === (stav.orb.co === 'neon'));
+const viditelny = (p) => (!p.dataset.kdy || krokuVidet(cast) >= +p.dataset.kdy) && (!p.dataset.orb || (p.dataset.orb === 'neon') === (stav.orb.co === 'neon')) && (p.dataset.kotva !== 'elektron' || model.dojel()); // elektron dostane popisek, až se zastaví
 const napis = (id, t) => { if ($(id).innerHTML !== t) $(id).innerHTML = t; };
 const DOBA = 3.2; let cestaKlic = '', cesta = []; // za kolik sekund částice proletí obrázkem
 function snimek(cas) {

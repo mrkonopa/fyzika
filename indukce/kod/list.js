@@ -10,5 +10,5 @@ export const OTAZKY = otazky([
   { o: 'Jak se tento elektrický proud nazývá?', a: '<p>Indukovaný proud.</p>' },
   { o: 'Napiš různé způsoby, jak lze velikost indukovaného proudu zvýšit.', a: '<ul><li>rychlejším pohybem magnetu (rychlejší změnou magnetického pole)</li><li>silnějším magnetem</li><li>větším počtem závitů cívky</li><li>vložením železného jádra do cívky</li></ul>' },
   { o: 'Nakresli pokus, ve kterém je vidět, jak funguje elektromagnetická indukce.', a: `${pokus({ x: -2.9, dilky: 4, pohyb: 1, trida: 'velke', popisky: { magnet: 'magnet', civka: 'cívka', pristroj: 'ampérmetr' } })}` },
-  { o: 'Napiš příklady využití elektromagnetické indukce.', a: '<ul><li>generátory v elektrárnách, dynamo na kole, alternátor v autě</li><li>transformátory</li><li>indukční varná deska</li><li>bezdrátové nabíjení mobilu a zubního kartáčku</li><li>dynamický mikrofon, snímač elektrické kytary</li><li>detektory kovů, indukční smyčky u semaforů, bezkontaktní platební karty</li></ul>' },
+  { o: 'Napiš příklady využití elektromagnetické indukce.', a: '<ul><li>generátory v elektrárnách, dynamo na kole, alternátor v autě</li><li>transformátory, indukční varná deska</li><li>bezdrátové nabíjení mobilu a zubního kartáčku</li><li>dynamický mikrofon, snímač elektrické kytary</li><li>detektory kovů, indukční smyčky u semaforů, bezkontaktní platební karty</li></ul>' },
 ]);
