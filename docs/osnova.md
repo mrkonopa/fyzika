@@ -26,7 +26,7 @@ Zdroj: školní Disk, složka Classroomu „Fyzika 9.A 26/27“, projité 27. 12
 ## Záření a jádro
 | č. | Hodina | Co list probírá | Nápad na model nebo animaci | Stav |
 |---|---|---|---|---|
-| 14 | Elektromagnetické vlny a záření | druhy záření, světlo jako vlna i částice, žárovka, luminiscence, fotoefekt, UV a infračervené | posuvník přes celé spektrum s příklady z běžného života | ⬜ |
+| 14 | Elektromagnetické vlny a záření | druhy záření, světlo jako vlna i částice, žárovka, luminiscence, fotoefekt, UV a infračervené | posuvník přes celé spektrum s příklady z běžného života | 🟡 |
 | 15 | Atom | Rutherfordův pokus, rozměry, Bohrův model, nukleony, izotop, nuklid, prvek | ostřelování zlaté fólie, stavění atomu z částic, přirovnání velikostí | ⬜ |
 | 16 | Radioaktivita | radionuklidy, čtyři typy záření, pronikavost, výhody a nevýhody | zářič a překážky (papír, hliník, olovo, voda) | ⬜ |
 | 17 | Jaderná reakce | tři typy reakcí, zákony zachování, výskyt v přírodě, jaderné zbraně | štěpení a řetězová reakce, s moderátorem a bez něj | ⬜ |
@@ -52,7 +52,7 @@ Velká část jsou **práce žáků** (prezentace a pracovní listy ke svým té
 - **9:** příklady 4, 5, 6, 8 a 9 počítají s 220 V, příklady 2 a 3 s 230 V. Návrh: nechat, jinak by výsledky nevycházely celé.
 - **6:** u obrázku je maximum 320 V, přesně vychází 230 · √2 ≐ 325 V. Hodina 6 ho neuvádí, hodina 7 má 325 V.
 - **12:** list o plynech má v nadpisu číslo 11.
-- **13:** v levém obrázku přechodu P–N (P vlevo, N vpravo, + na P) míří značka diody doleva, má mířit doprava od P k N. Žárovka tam svítí správně. Hodina má vlastní kresbu.
+- **13:** v levém obrázku přechodu P–N (P vlevo, N vpravo, + na P) míří značka diody doleva, má mířit doprava od P k N. Hodina má vlastní kresbu.
 - **7:** v listu zůstal dvakrát předvyplněný text z Wordu („Přitáhněte pozornost čtenářů…“) a překlepy „produ“, „Načtni“, „frekvece“. V řešení příkladu 3 je *I*ₘ = 21 V, má být *U* = 21 V. Maximum v zásuvce vychází z 0,7 na 329 V, z √2 na 325 V, hodina ukazuje obojí.
 - **15:** otázka spojuje Rutherforda s rokem 1899. Jádro atomu ale popsal až v květnu 1911 (ověřeno u American Physical Society). Rok 1899 patří nejspíš k rozlišení záření alfa a beta, to je potřeba ještě ověřit. Na co se list ptá?
 - **16:** poločas přeměny v listu není. Učí ho jinde, nebo se má vynechat?
