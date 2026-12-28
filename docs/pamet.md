@@ -37,4 +37,4 @@
 - **28. 12. 2026, adresa zdroje z paměti.** Při psaní `zdroje.md` byla u proudu blesku stránka, která to číslo podle výpisu neuváděla. → Adresu a hodnotu opsat z výpisu, který je právě vidět, a před uložením ji zkontrolovat.
 - **28. 12. 2026, náhrada bez 3D.** Počítadlo hlásilo 16 elektronů, kresba bez 3D jich měla 4. → Test porovnává číslo na obrazovce s tím, kolik částic je nakreslených, i v náhradní kresbě.
 - **28. 12. 2026, koloběžka couvala.** V hodině 4 měla řídítka vlevo, ale silnice i kola se hýbaly, jako by jela doprava. Test hlídal jen to, že se kola točí. Chybu našel Vojta. → U všeho, co jede nebo se točí, kontrolovat i směr proti tomu, kde má věc předek.
-- **28. 12. 2026, svářeč k sobě.** Kresba v hodině 12 měla elektrodu špičkou k tělu. → U kreseb člověka při práci si projít, jak by to doopravdy držel.
+- **28. 12. 2026, svářeč k sobě a s kabelem ve vzduchu.** Kresba v hodině 12 měla elektrodu špičkou k tělu a po první opravě kabel trčel nahoru a doprava do prázdna. → U kreseb člověka při práci si projít celou scénu, ne jen vytčený kus: jak to drží, odkud co vede a na čem co stojí.
