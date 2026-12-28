@@ -68,8 +68,9 @@ const ANIMACE = {
   },
   generator(dt) {
     jizda(jz, dt, stav.rezim); jz.cesta += jz.v * dt; if (jz.v === 0) stav.rezim = stav.rezim === 'jet' ? 'jet' : '';
-    const g = $('obr-kolobezka'), tece = stav.rezim && jz.v > 0 ? stav.rezim : ''; $('g-energie').setAttribute('width', (258 * jz.e).toFixed(1)); $('g-cesta').setAttribute('transform', `translate(${(100 - ((jz.cesta * 520) % 100)).toFixed(1)} 0)`);
-    for (const k of g.querySelectorAll('.kolo-t')) k.setAttribute('transform', `rotate(${((jz.cesta * 414) % 360).toFixed(1)})`);
+    // řídítka jsou vlevo: koloběžka jede doleva, silnice pod ní ubíhá doprava a kola se točí proti směru hodinových ručiček
+    const g = $('obr-kolobezka'), tece = stav.rezim && jz.v > 0 ? stav.rezim : ''; $('g-energie').setAttribute('width', (258 * jz.e).toFixed(1)); $('g-cesta').setAttribute('transform', `translate(${((jz.cesta * 520) % 100).toFixed(1)} 0)`);
+    for (const k of g.querySelectorAll('.kolo-t')) k.setAttribute('transform', `rotate(${(-(jz.cesta * 414) % 360).toFixed(1)})`);
     if (g.dataset.tok !== tece) { g.dataset.tok = tece; $('g-tok').innerHTML = tok(tece); }
     udaje(); return jz.v > 0 || stav.rezim === 'jet';
   },

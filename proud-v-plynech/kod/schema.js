@@ -63,10 +63,14 @@ export function oblouk2d({ s = 0, zhavi = false, vede = false } = {}) {
     ${text(100, 366, '+', { c: 'znak' })}${text(800, 366, '−', { c: 'znak' })}`, 'oblouk2d');
 }
 export const OBLOUK = {
-  svarovani: () => svg(420, 250, 'Svářeč s kuklou svařuje obloukem', `
-    <path d="M30 214h186v22H30ZM228 214h162v22H228Z" fill="${KOV}"/><circle cx="222" cy="196" r="54" fill="#ffe9a8" opacity=".75"/><path d="M214 214l8 -22l8 22Z" fill="#ffb347"/>${vyboj('M222 210l-5 -10l9 -8l-4 -10', { w: 4 })}
-    ${cara('M222 180L272 96', '#c98a2b', 9)}${cara('M264 110L300 60', ink, 18)}${cara('M300 60Q350 40 396 78', ink, 7)}
-    <path d="M24 214Q24 146 92 142Q160 146 166 214Z" fill="#3b6ea8"/>${cara('M142 178L254 122', '#3b6ea8', 24)}<circle cx="266" cy="112" r="15" fill="${DREVO}"/><path d="M46 70Q46 18 96 18Q142 18 148 62L142 122Q104 144 64 124Z" fill="#38424e"/><path d="M100 58H144L142 84H102Z" fill="#7fc4a4" stroke="#1d2833" stroke-width="4"/>`),
+  svarovani: () => svg(420, 250, 'Svářeč v kukle stojí u stolu a svařuje obloukem směrem od sebe, kabel vede od držáku po zemi ke svářečce', `
+    <path d="M6 243H414" stroke="${KOV}" stroke-width="5"/><path d="M262 152V241M388 152V241" stroke="${TMAVY}" stroke-width="10"/><path d="M240 140h62v14h-62ZM308 140h98v14h-98Z" fill="${KOV}"/>
+    <circle class="z-zare" cx="305" cy="126" r="42" fill="#ffe9a8" opacity=".8"/><path d="M297 142l8 -16l8 16Z" fill="#ffb347"/>${vyboj('M305 140l-4 -8l7 -6l-3 -8', { w: 3.4 })}
+    <g class="z-kabel">${cara('M238 92C214 98 212 130 216 168C221 216 214 238 180 238H120C88 238 92 212 66 212', ink, 6)}</g>
+    <rect x="10" y="178" width="58" height="56" rx="7" fill="#bf3f0b"/><path d="M22 178v-12h34v12" fill="none" stroke="${ink}" stroke-width="5"/><circle cx="27" cy="196" r="7" fill="#fff"/><path d="M42 192h16M42 200h16" stroke="#fff" stroke-width="4"/><circle cx="21" cy="238" r="6" fill="${ink}"/><circle cx="57" cy="238" r="6" fill="${ink}"/>
+    ${cara('M146 156L128 231h13', '#33475f', 19)}${cara('M156 156L170 231h13', '#3e5570', 19)}<path d="M126 96Q128 76 150 74Q174 76 176 98L172 166H132Z" fill="#3b6ea8"/><path d="M152 100L178 104L176 186H148Z" fill="#8a6a3f"/>
+    <g class="z-elektroda">${cara('M305 118L279 84', '#c98a2b', 6)}</g>${cara('M281 84L238 92', ink, 12)}${cara('M152 94L190 124L246 92', '#2f5a8c', 18)}<circle cx="255" cy="89" r="12" fill="#6d4f2a"/>
+    <g transform="rotate(12 156 46)"><path d="M128 44Q128 12 158 12Q186 14 186 44L182 78Q164 88 146 78Q128 70 128 44Z" fill="#38424e"/><path d="M160 36H187L185 56H160Z" fill="#7fc4a4" stroke="#1d2833" stroke-width="3.5"/></g>`),
   pec: () => svg(420, 250, 'Oblouková pec: elektrody shora, oblouk a roztavená ocel', `
     <path d="M70 96V196Q70 232 106 232H314Q350 232 350 196V96Z" fill="#6f7d8b"/><path d="M92 150V192Q92 212 112 212H308Q328 212 328 192V150Z" fill="#ff8a1f"/><path d="M92 150Q150 140 210 150T328 150V164H92Z" fill="#ffd36b"/>
     ${[150, 210, 270].map((x) => `<rect x="${x - 13}" y="14" width="26" height="100" fill="#38424e"/>${vyboj(`M${x} 116l-5 10l9 8l-4 14`, { w: 4 })}`).join('')}<path d="M58 96H362V74H58Z" fill="${TMAVY}"/>${[150, 210, 270].map((x) => `<rect x="${x - 13}" y="66" width="26" height="40" fill="#38424e"/>`).join('')}`),

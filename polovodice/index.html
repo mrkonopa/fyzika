@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Vojtěch Konopa">
+<title>Polovodiče – Fyzika 9</title>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../spolecne/hodina.css?v=20261227i">
+<link rel="stylesheet" href="polovodice.css?v=20261228a">
+</head>
+<body>
+<header>
+  <a class="kap" href="../" aria-label="Výběr témat"><b id="kap">13</b><span>Témata</span></a>
+  <div class="nadpisy"><p>Polovodiče: <span id="nazev-casti"></span></p><h1 id="nadpis"></h1></div>
+  <nav class="listovani" aria-label="Listování hodinou">
+    <button type="button" id="zpet">Zpět</button>
+    <button type="button" id="kolikata" aria-expanded="false" aria-controls="obsah" aria-label="Obsah hodiny"></button>
+    <button type="button" id="dal" class="hlavni"><span id="dal-text"></span><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 0v10L10 5z"/></svg></button>
+    <div id="obsah" hidden><div></div></div>
+  </nav>
+</header>
+<main>
+
+<section class="cast" id="otazka" data-nazev="otázka na začátek" data-nadpis="Co mají tyhle věci společného?">
+  <div class="trojice">
+    <div><div class="kresba" id="o-mobil"></div><h2>mobil</h2><p data-krok="1">Čipy: procesor a&nbsp;paměť</p></div>
+    <div><div class="kresba" id="o-panel"></div><h2>solární panel</h2><p data-krok="1">Solární články</p></div>
+    <div><div class="kresba" id="o-led"></div><h2>LED žárovka</h2><p data-krok="1">Svítivé diody</p></div>
+  </div>
+  <p class="tez" data-krok="2">A&nbsp;taky: televize, nabíječky, auta, pračky, dálkové ovladače, hodinky.</p>
+  <p class="zlute" data-krok="3">Uvnitř je <b>polovodič</b>, nejčastěji křemík. Jednou proud vede a&nbsp;jindy ne. A&nbsp;my to umíme řídit.</p>
+</section>
+
+<section class="cast dva" id="krystal" data-nazev="krystal křemíku" data-nadpis="Jak drží křemík pohromadě?">
+  <div class="misto" id="misto-krystal"></div>
+  <div class="bok">
+    <ul class="dily">
+      <li data-krok="1"><h2>Atom</h2>Má <b class="zaporny">4 valenční elektrony</b>. To jsou ty vnější, které tvoří vazby.</li>
+      <li data-krok="2"><h2>Vazby</h2>Spojí se se 4 sousedy. V&nbsp;každé vazbě jsou 2 elektrony, od každého atomu jeden.</li>
+      <li data-krok="3"><h2>Krystal</h2>Takhle jsou propojené všechny atomy.</li>
+    </ul>
+    <div class="zapis dole" data-krok="4"><p>V&nbsp;mrazu a&nbsp;ve tmě sedí skoro všechny elektrony ve vazbách. Volné skoro nejsou, a&nbsp;tak je křemík <b>téměř izolant</b>.</p></div>
+    <p class="pozn">Křemík je po kyslíku druhý nejčastější prvek v&nbsp;zemské kůře. Je i&nbsp;v&nbsp;písku.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="vedeni" data-nazev="volný elektron a díra" data-nadpis="Kdy začne křemík vést proud?">
+  <div class="misto" id="misto-vedeni"></div>
+  <div class="bok">
+    <ul class="dily">
+      <li data-krok="1"><h2 class="zaporny">Volný elektron</h2>Teplo nebo světlo dodá elektronu energii a&nbsp;ten se uvolní z&nbsp;vazby.</li>
+      <li data-krok="2"><h2 class="kladny">Díra</h2>Tak říkáme prázdnému místu, které po něm zbylo. Chová se jako kladný náboj.</li>
+      <li data-krok="3"><h2>Zapneme zdroj</h2>Elektron jde ke kladnému pólu. Do díry přeskakují elektrony ze sousedních vazeb, a&nbsp;tak se díra posouvá k&nbsp;zápornému.</li>
+    </ul>
+    <div class="zapis dole" data-krok="4"><p>Proud přenášejí <b class="zaporny">elektrony</b> i&nbsp;<b class="kladny">díry</b>. Vznikají ve dvojicích. Je to <b>vlastní vodivost</b>.</p></div>
+  </div>
+</section>
+
+<section class="cast" id="dira" data-nazev="zkuste si to ve třídě" data-nadpis="Jak se může pohybovat díra?">
+  <div class="kresba" id="obr-dira"></div>
+  <ul class="dily trisloupce">
+    <li data-krok="1"><h2>Jeden krok</h2>Žák vedle volné židle si přesedne. Volná je teď ta jeho.</li>
+    <li data-krok="2"><h2>A&nbsp;další</h2>Žáci se posouvají <b class="zaporny">doleva</b>, volné místo putuje <b class="kladny">doprava</b>.</li>
+    <li data-krok="3"><h2>V&nbsp;křemíku</h2>Místo žáků přeskakují elektrony, místo volné židle je díra. Z&nbsp;každé vazby je tu jen jeden elektron.</li>
+  </ul>
+  <p class="zlute" data-krok="4">Díra není skutečná částice. Je to místo, kde <b>elektron chybí</b>.</p>
+</section>
+
+<section class="cast dva" id="primesi" data-nazev="příměsi, typ N a typ P" data-nadpis="Co udělá jeden cizí atom?">
+  <div class="misto" id="misto-primesi"></div>
+  <div class="bok">
+    <div class="trojtlac" id="pri-vyber">
+      <button type="button" data-h="si">čistý křemík</button>
+      <button type="button" data-h="fosfor">fosfor</button>
+      <button type="button" data-h="bor">bor</button>
+    </div>
+    <button type="button" id="pri-zapni" class="hlavni"></button>
+    <div class="hodnoty"><p>Valenčních elektronů <b class="cis" id="pri-val"></b></p><p>Proud <b class="proud" id="pri-proud"></b></p></div>
+    <div class="zapis proc" id="pri-proc"><h2></h2><p></p></div>
+    <p class="pozn dole">Stačí asi 1&nbsp;atom příměsi na 100&nbsp;000&nbsp;000 atomů křemíku. Tady jsou 2&nbsp;ze&nbsp;20, aby bylo na co koukat.</p>
+  </div>
+</section>
+
+<section class="cast" id="cidla" data-nazev="termistor a fotorezistor" data-nadpis="Jak krystal pozná teplo a&nbsp;světlo?">
+  <div class="dvojice">
+    <div><h2>termistor</h2><div class="kresba" id="obr-teplo"></div>
+      <div class="posuv" style="--b:var(--kladny)"><label for="cid-c">Teplota</label><output id="cid-cv" for="cid-c"></output><input type="range" id="cid-c" min="0" max="100" step="5"></div>
+      <p class="vysledek">Odpor <b class="cis" id="cid-rc"></b></p>
+      <p data-krok="1">Teplo uvolní víc elektronů a&nbsp;děr. Odpor klesne. Hlídá tak teplotu třeba v&nbsp;ledničce nebo kávovaru.</p></div>
+    <div><h2>fotorezistor</h2><div class="kresba" id="obr-svetlo"></div>
+      <div class="posuv" style="--b:var(--svetlo)"><label for="cid-l">Osvětlení</label><output id="cid-lv" for="cid-l"></output><input type="range" id="cid-l" min="0" max="5" step="1"></div>
+      <p class="vysledek">Odpor <b class="cis" id="cid-rl"></b></p>
+      <p data-krok="2">Světlo udělá totéž. Hlídá třeba lampu, která se večer sama rozsvítí.</p></div>
+  </div>
+  <p class="zlute" data-krok="3">Víc volných elektronů a&nbsp;děr, <b>menší odpor</b>. Kovům odpor s&nbsp;teplotou naopak roste.</p>
+  <p class="pozn">Vypočítáno pro jeden běžný termistor a&nbsp;fotorezistor, jiné mají jiné hodnoty. Lux (lx) je jednotka osvětlení. Počet teček je jen pro představu.</p>
+</section>
+
+<section class="cast dva" id="dioda" data-nazev="dioda a přechod PN" data-nadpis="Kterým směrem pustí dioda proud?">
+  <div class="misto" id="misto-dioda"></div>
+  <div class="bok">
+    <div class="trojtlac" id="dio-vyber">
+      <button type="button" data-h="nic">bez zdroje</button>
+      <button type="button" data-h="propustny">+ na P</button>
+      <button type="button" data-h="zaverny">+ na N</button>
+    </div>
+    <p class="vysledek">Žárovka <b id="dio-stav"></b></p>
+    <ul class="dily">
+      <li data-krok="1"><h2>Přechod PN</h2>Na hranici elektrony zaplní díry. Vznikne <b>hradlová vrstva</b> bez volných nábojů.</li>
+      <li data-krok="2"><h2>Propustný směr</h2>Díry a&nbsp;elektrony jdou proti sobě, vrstva se ztenčí a&nbsp;proud prochází.</li>
+      <li data-krok="3"><h2>Závěrný směr</h2>Zdroj je odtáhne od sebe, vrstva se rozšíří a&nbsp;proud neprochází.</li>
+    </ul>
+    <div class="zapis dole se-znackou" data-krok="4"><div id="dio-znacka"></div><p>Dioda pustí proud <b>jen jedním směrem</b>. Trojúhelník ve značce ukazuje kterým.</p></div>
+  </div>
+</section>
+
+<section class="cast dva" id="usmernovac" data-nazev="usměrňovač" data-nadpis="K&nbsp;čemu jsou diody v&nbsp;nabíječce?">
+  <div class="nad-sebou"><div class="kresba" id="obr-obvod"></div><div class="kresba" id="obr-prubeh"></div></div>
+  <div class="bok">
+    <div class="trojtlac" id="usm-vyber">
+      <button type="button" data-h="bez">bez diody</button>
+      <button type="button" data-h="jedna">1&nbsp;dioda</button>
+      <button type="button" data-h="ctyri">4&nbsp;diody</button>
+    </div>
+    <div class="casova"><div class="posuv" style="--b:var(--inkoust)"><label for="usm-t">Čas (hodně zpomalený)</label><input type="range" id="usm-t" min="0" max="200" step="1"></div><button type="button" id="usm-hraj"></button></div>
+    <ul class="dily">
+      <li data-krok="1"><h2>Bez diody</h2>Proud ze zásuvky pořád mění směr.</li>
+      <li data-krok="2"><h2>Jedna dioda</h2>Pustí jen polovinu vln, zbytek zadrží.</li>
+      <li data-krok="3"><h2>Čtyři diody</h2>Pustí každou vlnu jinou cestou. Žárovkou jde proud pořád stejným směrem.</li>
+    </ul>
+    <div class="zapis dole" data-krok="4"><p>Dioda proud <b>usměrňuje</b>. Mobil potřebuje stejnosměrný, proto jsou diody v&nbsp;každé nabíječce.</p></div>
+    <p class="pozn">Hnědé šipky ukazují směr proudu. Úbytek napětí na diodách zanedbáváme. V&nbsp;nabíječce proud ještě vyhladí kondenzátor.</p>
+  </div>
+</section>
+
+<section class="cast" id="led" data-nazev="LED a solární článek" data-nadpis="Co dělá přechod PN se světlem?">
+  <div class="dvojice">
+    <div data-krok="1"><h2>LED: z&nbsp;proudu světlo</h2><div class="kresba" id="obr-led"></div><p>Elektron zapadne do díry. Energie, která mu přebývá, odletí jako světlo.</p></div>
+    <div data-krok="2"><h2>solární článek: ze světla proud</h2><div class="kresba" id="obr-clanek"></div><p>Světlo uvolní elektron a&nbsp;díru. Přechod je pošle každého na jinou stranu a&nbsp;vznikne napětí.</p></div>
+  </div>
+  <p class="zlute" data-krok="3">Obojí je <b>přechod PN</b>, jen to běží obráceně.</p>
+  <p class="pozn">Hnědé šipky ukazují směr proudu. Uvnitř solárního článku jde proud od − k&nbsp;+, jako v&nbsp;každém zdroji.</p>
+</section>
+
+<section class="cast dva" id="tranzistor" data-nazev="tranzistor" data-nadpis="Jak malý proud řídí velký?">
+  <div class="kresba" id="obr-tranzistor"></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--proud)"><label for="tra-ib">Proud do báze</label><output id="tra-ibv" for="tra-ib"></output><input type="range" id="tra-ib" min="0" max="15" step="1"></div>
+    <div class="hodnoty"><p>Kolektorem jde <b class="cis proud" id="tra-ic"></b></p><p>Žárovka <b id="tra-stav"></b></p></div>
+    <ul class="dily">
+      <li data-krok="1"><h2>Zavřeno</h2>Do báze nic neteče, a&nbsp;tak nejde proud ani žárovkou.</li>
+      <li data-krok="2"><h2>Zesiluje</h2>Malý proud do báze pustí <b>stokrát větší</b> proud žárovkou.</li>
+      <li data-krok="3"><h2>Spíná</h2>Je otevřený naplno. Zapnuto a&nbsp;vypnuto jsou v&nbsp;počítači jednička a&nbsp;nula.</li>
+    </ul>
+    <div class="zapis dole" data-krok="4"><p>Tranzistor <b>zesiluje</b> a&nbsp;<b>spíná</b>. Má dva přechody PN.</p></div>
+    <p class="pozn">Zesílení 100 je příklad, bývají to desítky až stovky. Hnědé šipky: proud od&nbsp;+ k&nbsp;−.</p>
+  </div>
+</section>
+
+<section class="cast" id="historie" data-nazev="od elektronky k čipu" data-nadpis="Co bylo před polovodiči?">
+  <div class="trojice">
+    <div data-krok="1"><div class="kresba" id="h-elektronka"></div><h2>elektronka</h2><p>Skleněná baňka se žhavým vláknem. Velká, křehká a&nbsp;pořádně topí.</p><p class="cislo">Počítač ENIAC (1945) jich měl asi <b>18&nbsp;000</b> a&nbsp;vážil asi <b>27&nbsp;tun</b>.</p></div>
+    <div data-krok="2"><div class="kresba" id="h-tranzistor"></div><h2>tranzistor</h2><p>Zvládne totéž, ale je malý a&nbsp;nic v&nbsp;něm nežhne.</p><p class="cislo">Poprvé fungoval v&nbsp;prosinci <b>1947</b> v&nbsp;Bellových laboratořích v&nbsp;USA.</p></div>
+    <div data-krok="3"><div class="kresba" id="h-cip"></div><h2>čip</h2><p>Spousta tranzistorů na jednom kousku křemíku. Je to <b>integrovaný obvod</b>.</p><p class="cislo">Čip Apple A17 Pro v&nbsp;mobilu (2023) jich má <b>19&nbsp;miliard</b>.</p></div>
+  </div>
+  <p class="zlute" data-krok="4">Čip v&nbsp;mobilu má asi <b><span id="his-krat"></span> víc</b> tranzistorů, než měl ENIAC elektronek.</p>
+</section>
+
+<section class="cast" id="zapis" data-nazev="zápis" data-nadpis="Co si zapíšeme do sešitu">
+  <div id="obr-zapis"></div>
+  <div class="zapis">
+    <p data-krok="1"><b>Polovodič</b> vede proud hůř než vodič a&nbsp;líp než izolant. Záleží na teplotě, světle a&nbsp;příměsích.</p>
+    <p data-krok="2">V&nbsp;čistém křemíku přenášejí proud <b>volné elektrony a&nbsp;díry</b>.</p>
+    <p data-krok="3"><b>Typ N</b>: příměs s&nbsp;5 valenčními elektrony, vedou hlavně elektrony. <b>Typ P</b>: příměs se 3, vedou hlavně díry.</p>
+    <p data-krok="4"><b>Dioda</b> má přechod PN. Pustí proud jen jedním směrem, a&nbsp;tak ho <b>usměrňuje</b>.</p>
+    <p data-krok="5"><b>Tranzistor</b> malým proudem řídí velký. <b>Zesiluje a&nbsp;spíná</b>.</p>
+  </div>
+</section>
+
+<section class="cast listova" id="list" data-nazev="pracovní list 13, otázky 1 až 6" data-nadpis="Otázky z&nbsp;pracovního listu">
+  <div class="otazky"></div>
+  <div class="odpoved"><h2></h2><div class="text"></div><button type="button"></button></div>
+</section>
+
+<section class="cast listova" id="list2" data-nazev="pracovní list 13, otázky 7 až 11" data-nadpis="Otázky z&nbsp;pracovního listu">
+  <div class="otazky"></div>
+  <div class="odpoved"><h2></h2><div class="text"></div><button type="button"></button></div>
+</section>
+
+</main>
+
+<div hidden>
+  <div id="obr-model">
+    <div class="scena" id="scena">
+      <canvas id="platno" tabindex="0" role="img" aria-label="Otáčivý model: krystal křemíku, mřížka s&nbsp;elektrony a&nbsp;dírami nebo dioda v&nbsp;obvodu se žárovkou"></canvas>
+      <svg id="vodice" aria-hidden="true"></svg>
+      <div id="nahrada"></div>
+      <div class="stitek" data-v="krystal" data-kotva="atom" data-dx="-14" data-dy="3" data-do="1">atom křemíku</div>
+      <div class="stitek zaporny" data-v="krystal" data-kotva="valencni" data-dx="7" data-dy="-6" data-do="1">valenční elektron</div>
+      <div class="stitek" data-v="krystal" data-kotva="vazba" data-dx="4" data-dy="-8" data-kdy="2" data-do="2">vazba</div>
+      <div class="stitek" data-v="vedeni" data-kotva="mAtom" data-dx="-1" data-dy="5.4" data-do="2">atom křemíku</div>
+      <div class="stitek" data-v="vedeni" data-kotva="mVazba" data-dx="0" data-dy="6" data-do="2">vazba ze 2 elektronů</div>
+      <div class="stitek zaporny" data-v="vedeni" data-kotva="volny" data-dx="-7" data-dy="5" data-kdy="1" data-do="2" data-od="1.4">volný elektron</div>
+      <div class="stitek kladny" data-v="vedeni" data-kotva="dira" data-dx="6" data-dy="-5" data-kdy="2" data-do="2">díra</div>
+      <div class="stitek" data-v="primesi" data-kotva="primes" data-dx="3.6" data-dy="11.4" data-co="fosfor">atom fosforu</div>
+      <div class="stitek" data-v="primesi" data-kotva="primes" data-dx="3.6" data-dy="11.4" data-co="bor">atom boru</div>
+      <div class="slovy proud" data-v="vedeni primesi" data-kotva="proud" data-co="proud">proud</div>
+      <div class="stitek" data-v="dioda" data-kotva="vrstva" data-dx="0" data-dy="-11.4" data-kdy="1">hradlová vrstva</div>
+      <div class="stitek kladny" data-v="dioda" data-kotva="typP" data-dx="-1" data-dy="-6.6">typ P: díry</div>
+      <div class="stitek zaporny" data-v="dioda" data-kotva="typN" data-dx="1" data-dy="-6.6">typ N: elektrony</div>
+    </div>
+    <div class="lista">
+      <button type="button" id="popisky" aria-pressed="true">Popisky</button>
+      <button type="button" id="narovnat">Narovnat</button>
+      <p class="pozn" id="legenda"></p>
+    </div>
+  </div>
+</div>
+<script src="hodina.js?v=20261228a"></script>
+</body>
+</html>
