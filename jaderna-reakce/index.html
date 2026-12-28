@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Vojtěch Konopa">
+<title>Jaderná reakce – Fyzika 9</title>
+<link rel="icon" href="../spolecne/ikona-32.png?v=20261228b" sizes="32x32">
+<link rel="icon" href="../spolecne/ikona.svg?v=20261228b" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="../spolecne/ikona-180.png?v=20261228b">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../spolecne/hodina.css?v=20261227i">
+<link rel="stylesheet" href="../spolecne/jadro.css?v=20261228a">
+<link rel="stylesheet" href="jaderna-reakce.css?v=20261228a">
+</head>
+<body>
+<header>
+  <a class="kap" href="../" aria-label="Výběr témat"><b id="kap">17</b><span>Témata</span></a>
+  <div class="nadpisy"><p>Jaderná reakce: <span id="nazev-casti"></span></p><h1 id="nadpis"></h1></div>
+  <nav class="listovani" aria-label="Listování hodinou">
+    <button type="button" id="zpet">Zpět</button>
+    <button type="button" id="kolikata" aria-expanded="false" aria-controls="obsah" aria-label="Obsah hodiny"></button>
+    <button type="button" id="dal" class="hlavni"><span id="dal-text"></span><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 0v10L10 5z"/></svg></button>
+    <div id="obsah" hidden><div></div></div>
+  </nav>
+</header>
+<main>
+
+<section class="cast karty" id="otazka" data-nazev="otázka na začátek" data-nadpis="Kde se skrývá víc energie?">
+<div class="dvojice">
+    <div><div class="kresba" id="o-peleta"></div><h2>Jedna uranová peleta</h2><p>Tabletka paliva pro jadernou elektrárnu.</p></div>
+    <div><div class="kresba" id="o-uhli"></div><h2>Celá tuna uhlí</h2><p>Hromada asi metr vysoká.</p></div>
+  </div>
+  <p class="zlute" data-krok="1">Je to <b>přibližně stejně</b>. Uhlí hoří a&nbsp;jeho jádra se nemění. V&nbsp;uranu se mění <b>samotná jádra</b>.</p>
+</section>
+
+<section class="cast dva" id="typy" data-nazev="tři typy jaderných reakcí" data-nadpis="Co všechno se s&nbsp;jádry může stát?">
+<div class="misto" id="misto-typy"></div>
+  <div class="bok">
+    <div class="trojtlac" id="typ-vyber"><button type="button" data-h="stepeni">štěpení</button><button type="button" data-h="fuze">fúze</button><button type="button" data-h="premena">přeměna</button></div>
+    <button type="button" class="hlavni" id="typ-hraj"></button>
+    <div id="typ-popis"><h2 id="typ-nadpis"></h2><p id="typ-text"></p><p class="rovnice" id="typ-rovnice"></p></div>
+    <i class="nic" data-krok="1"></i><i class="nic" data-krok="2"></i><i class="nic" data-krok="3"></i>
+    <div class="zapis dole" data-krok="4"><p>Při <b>jaderné reakci</b> se mění atomová jádra a&nbsp;uvolní se energie. Vzniknou <b>jiné prvky</b>.</p></div>
+    <p class="pozn" id="typ-pozn"></p>
+  </div>
+</section>
+
+<section class="cast karty" id="zakony" data-nazev="zákony zachování" data-nadpis="Které jádro v&nbsp;rovnici chybí?">
+<div id="zak-radky"></div>
+  <p class="zlute" data-krok="4">Při jaderné reakci se zachovává <b>počet nukleonů</b>, <b>elektrický náboj</b> a <b>energie</b>.</p>
+</section>
+
+<section class="cast dva" id="hmotnost" data-nazev="odkud je energie" data-nadpis="Kam se ztratil kousek hmotnosti?">
+<div class="kresba" id="obr-vaha"></div>
+  <div class="bok">
+    <div class="hodnoty"><p>před štěpením <b id="hm-pred"></b></p><p data-krok="1">po štěpení <b id="hm-po"></b></p></div>
+    <ul class="dily">
+      <li data-krok="2"><h2>Chybí asi 0,1&nbsp;%</h2>Úlomky a&nbsp;neutrony jsou dohromady o&nbsp;kousek lehčí než uran s&nbsp;neutronem na začátku.</li>
+      <li data-krok="3"><h2>Změnilo se to na energii</h2>Vypočítal to Albert Einstein: <b class="einstein"><span class="v">E</span> = <span class="v">m</span> · <span class="v">c</span><sup>2</sup></b></li>
+      <li data-krok="4"><h2>Rychlost světla je obrovská</h2>Proto i&nbsp;z&nbsp;malinkého kousku hmotnosti vznikne spousta energie.</li>
+    </ul>
+    <div class="zapis dole" data-krok="5"><p>Rozštěpením <b>1&nbsp;kg uranu 235</b> zmizí asi 1&nbsp;gram hmotnosti a&nbsp;uvolní se tolik tepla jako z <b id="hm-uhli"></b> uhlí.</p></div>
+    <p class="pozn">Hmotnost je v&nbsp;atomových hmotnostních jednotkách, proton má asi 1. Rozdíl misek je zvětšený.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="retez" data-nazev="řetězová reakce" data-nadpis="Co udělají neutrony, které vyletí?">
+<div class="misto" id="misto-retez"></div>
+  <div class="bok">
+    <div class="dvojtlac" id="ret-vyber"><button type="button" data-h="volna">bez tyčí</button><button type="button" data-h="rizena">s&nbsp;tyčemi</button></div>
+    <div class="posuv" style="--b:var(--jadro)"><label for="ret-x">Vlna štěpení</label><output id="ret-xv" for="ret-x"></output><input type="range" id="ret-x" min="0" max="6.9" step="0.1"></div>
+    <button type="button" class="hlavni" id="ret-hraj"></button>
+    <div class="hodnoty"><p>právě se štěpí <b id="ret-ted"></b></p><p>už se rozštěpilo <b id="ret-celkem"></b></p></div>
+    <p class="veta" data-krok="1">Každé štěpení uvolní další neutrony. Když dva z&nbsp;nich trefí další jádra, počet štěpení se <b>zdvojnásobuje</b>.</p>
+    <p class="veta" data-krok="2">Regulační tyče přebytečné neutrony <b>pohltí</b>. Pokračuje jen jeden z&nbsp;každého štěpení.</p>
+    <div class="zapis dole" data-krok="3"><p><b>Řetězová reakce</b>: neutrony z&nbsp;jednoho štěpení způsobí další štěpení.</p></div>
+  </div>
+</section>
+
+<section class="cast dva" id="rizeni" data-nazev="řízení reakce" data-nadpis="Jak se reakce udrží na uzdě?">
+<div class="kresba" id="obr-rizeni"></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--jadro)"><label for="riz-k">Kolik neutronů pokračuje</label><output id="riz-kv" for="riz-k"></output><input type="range" id="riz-k" min="0.7" max="1.5" step="0.05"></div>
+    <p class="veta" id="riz-text"></p>
+    <ul class="dily">
+      <li data-krok="1"><h2>Právě 1</h2>Počet štěpení se nemění. Tak běží reaktor v&nbsp;elektrárně.</li>
+      <li data-krok="2"><h2>Méně než 1</h2>Reakce vyhasíná. Tyče se zasunou a&nbsp;reaktor se zastaví.</li>
+      <li data-krok="3"><h2>Víc než 1</h2>Štěpení přibývá čím dál rychleji.</li>
+    </ul>
+    <div class="zapis dole" data-krok="4"><p>Reaktor řídí <b>regulační tyče</b>. Pohlcují neutrony, aby z&nbsp;každého štěpení pokračoval průměrně jen <b>jeden</b>.</p></div>
+    <p class="pozn">Začínáme se 100 štěpeními. Neutrony, které nepokračují, pohltí tyče a&nbsp;okolí, nebo uletí ven.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="moderator" data-nazev="moderátor" data-nadpis="Proč se neutrony musí zpomalit?">
+<div class="kresba" id="obr-moderator"></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--voda)"><label for="mod-n">Srážek s&nbsp;vodíkem ve vodě</label><output id="mod-nv" for="mod-n"></output><input type="range" id="mod-n" min="0" max="18" step="1"></div>
+    <div class="hodnoty jedna"><p>Rychlost <b id="mod-v"></b></p></div>
+    <ul class="dily">
+      <li data-krok="1"><h2>Rychlý neutron</h2>Ze štěpení vyletí tak rychle, že další jádro uranu 235 většinou nerozštěpí.</li>
+      <li data-krok="2"><h2>Srážky ve vodě</h2>Naráží do jader vodíku a&nbsp;při každé srážce předá část energie.</li>
+      <li data-krok="3"><h2>Pomalý neutron</h2>Uran 235 rozštěpí několiksetkrát snáz.</li>
+    </ul>
+    <div class="zapis dole" data-krok="4"><p><b>Moderátor</b> je látka, která zpomaluje neutrony. Bývá to voda, někde grafit.</p></div>
+    <p class="pozn">Počítáme průměrnou srážku, ve skutečnosti je každá jiná. Velikosti nejsou ve správném poměru.</p>
+  </div>
+</section>
+
+<section class="cast karty" id="priroda" data-nazev="reakce v přírodě" data-nadpis="Děje se to i&nbsp;bez člověka?">
+<div class="trojice">
+    <div data-krok="1"><div class="kresba" id="p-slunce"></div><h2>Slunce a&nbsp;hvězdy</h2><p class="typ">fúze</p><p>Vodík se v&nbsp;nich slučuje na helium. Proto svítí.</p></div>
+    <div data-krok="2"><div class="kresba" id="p-hornina"></div><h2>Horniny</h2><p class="typ">přeměna</p><p>Uran v&nbsp;kameni se pomalu přeměňuje, vzniká z&nbsp;něj i&nbsp;radon.</p></div>
+    <div data-krok="3"><div class="kresba" id="p-oklo"></div><h2>Oklo v&nbsp;Gabonu</h2><p class="typ">štěpení</p><p>Asi před 2 miliardami let tu v&nbsp;ložisku uranu běžela řetězová reakce sama od sebe.</p></div>
+  </div>
+  <p class="zlute" data-krok="4">V&nbsp;Oklu pomohla podzemní <b>voda</b>: zpomalovala neutrony. Když se vyvařila, reakce ustala, a&nbsp;po čase se rozběhla znovu.</p>
+</section>
+
+<section class="cast" id="vyuziti" data-nazev="využití" data-nadpis="K&nbsp;čemu jsou jaderné reakce dobré?">
+<div class="sestice">
+    <div data-krok="1"><div class="kresba" id="u-elektrarna"></div><h2>Elektrárny</h2><p>teplo ze štěpení vyrábí elektřinu</p></div>
+    <div data-krok="2"><div class="kresba" id="u-ponorka"></div><h2>Pohon lodí</h2><p>ponorky, letadlové lodě a&nbsp;ledoborce</p></div>
+    <div data-krok="3"><div class="kresba" id="u-lekarstvi"></div><h2>Lékařství</h2><p>reaktory vyrábějí radionuklidy pro nemocnice</p></div>
+    <div data-krok="4"><div class="kresba" id="u-vyzkum"></div><h2>Výzkum</h2><p>neutrony ukážou, jak je látka složená</p></div>
+    <div data-krok="5"><div class="kresba" id="u-sonda"></div><h2>Vesmír</h2><p>přeměna plutonia 238 napájí vzdálené sondy</p></div>
+    <div data-krok="6"><div class="kresba" id="u-zbrane"></div><h2>Zbraně</h2><p>jaderné bomby a&nbsp;hlavice raket</p></div>
+  </div>
+</section>
+
+<section class="cast karty" id="bomba" data-nazev="jaderná bomba" data-nadpis="Vybuchne elektrárna jako bomba?">
+<div class="dvojice">
+    <div><h2>Palivo v&nbsp;elektrárně</h2><div class="kresba" id="b-reaktor"></div><p data-krok="1">Uranu 235 je jen <b>3 až 5&nbsp;%</b>. Reakci hlídají tyče, energie se uvolňuje pomalu.</p></div>
+    <div><h2>Náplň uranové bomby</h2><div class="kresba" id="b-bomba"></div><p data-krok="2">Uranu 235 je tu asi <b>90&nbsp;%</b>. Reakci nic nebrzdí a&nbsp;energie se uvolní ve zlomku sekundy.</p></div>
+  </div>
+  <p class="zlute" data-krok="3"><b>Jako jaderná bomba elektrárna vybouchnout nemůže.</b> Principem bomby je neřízená řetězová reakce uranu 235 nebo plutonia 239.</p>
+  <p class="pozn">Oranžová kolečka jsou uran 235, šedá uran 238. I&nbsp;v&nbsp;elektrárně ale může dojít k&nbsp;jiné havárii, o&nbsp;té je další hodina.</p>
+</section>
+
+<section class="cast karty" id="hirosima" data-nazev="Hirošima a Nagasaki" data-nadpis="Kde bomby opravdu vybuchly?">
+<div class="trojice">
+    <div data-krok="1"><div class="kresba" id="h-dom"></div><h2>Hirošima</h2><p class="rok">6.&nbsp;8.&nbsp;1945</p><p>Uranová bomba. Do konce roku zemřelo asi <b>140&nbsp;000&nbsp;lidí</b>.</p></div>
+    <div data-krok="2"><div class="kresba" id="h-oblak"></div><h2>Nagasaki</h2><p class="rok">9.&nbsp;8.&nbsp;1945</p><p>Plutoniová bomba. Do konce roku zemřelo asi <b>70&nbsp;000&nbsp;lidí</b>.</p></div>
+    <div data-krok="3"><div class="kresba" id="h-jerab"></div><h2>Přeživší</h2><p class="rok">celá desetiletí</p><p>Častěji onemocněli <b>leukémií a&nbsp;dalšími nádory</b>.</p></div>
+  </div>
+  <p class="zlute" data-krok="4">Zabíjela <b>tlaková vlna, žár a&nbsp;záření</b>. Od té doby jaderné zbraně nikdo ve válce nepoužil.</p>
+  <p class="pozn">Počty obětí jsou odhady a&nbsp;zdroje se liší. Budova v&nbsp;Hirošimě zůstala stát a&nbsp;dnes je památníkem. Papírový jeřáb je symbol míru a&nbsp;připomíná Sadako Sasakiovou, která na leukémii zemřela ve dvanácti letech.</p>
+</section>
+
+<section class="cast" id="hlavice" data-nazev="jaderné hlavice" data-nadpis="Kolik jaderných hlavic je na světě?">
+<div class="kresba" id="obr-hlavice"></div>
+  <p class="zlute"><b>Asi 12&nbsp;200</b> na začátku roku 2026. Jedna značka je 100 hlavic.</p>
+  <ul class="dily">
+    <li data-krok="1"><h2>Kdo je má</h2>Asi 86&nbsp;% patří <b class="teplo">Rusku a&nbsp;USA</b>. Zbytek mají Čína, Francie, Velká Británie, Indie, Pákistán, Izrael a&nbsp;Severní Korea.</li>
+    <li data-krok="2"><h2>Co by udělala jaderná válka</h2>Zničila by města a&nbsp;zamořila okolí. Saze z&nbsp;požárů by zastínily Slunce: ochlazení, neúroda a&nbsp;hlad po celém světě. Říká se tomu <b>jaderná zima</b>.</li>
+  </ul>
+  <p class="pozn">Počet je odhad institutů SIPRI a&nbsp;FAS, státy přesná čísla tají. Jaderná zima je výsledek počítačových modelů.</p>
+</section>
+
+<section class="cast" id="zapis" data-nazev="zápis" data-nadpis="Co si zapíšeme do sešitu">
+<div id="obr-zapis"></div>
+  <div class="zapis">
+    <p data-krok="1"><b>Jaderná reakce</b>: mění se atomová jádra a&nbsp;uvolní se energie. Typy: štěpení, fúze (syntéza), radioaktivní přeměna.</p>
+    <p data-krok="2"><b>Zachovává se</b> počet nukleonů, elektrický náboj a&nbsp;energie.</p>
+    <p data-krok="3"><b>Řetězová reakce</b>: neutrony z&nbsp;jednoho štěpení způsobí další.</p>
+    <p data-krok="4"><b>Moderátor</b> neutrony zpomaluje, <b>regulační tyče</b> je pohlcují.</p>
+    <p data-krok="5"><b>V&nbsp;elektrárně</b> je reakce řízená, <b>v&nbsp;bombě</b> neřízená.</p>
+  </div>
+</section>
+
+<section class="cast listova" id="list" data-nazev="pracovní list 17" data-nadpis="Otázky z&nbsp;pracovního listu">
+<div class="otazky"></div>
+  <div class="odpoved"><h2></h2><div class="text"></div><button type="button"></button></div>
+</section>
+
+</main>
+
+<div hidden>
+  <div id="obr-model">
+    <div class="scena" id="scena">
+      <canvas id="platno" tabindex="0" role="img" aria-label="Otáčivý model: štěpení, fúze a přeměna jádra, nebo řetězová reakce mezi 150 jádry uranu"></canvas>
+      <svg id="vodice" aria-hidden="true"></svg>
+      <div id="nahrada"></div>
+      <div class="stitek neutron" data-v="typy" data-kotva="pred0" data-dx="-2" data-dy="-5" data-typ="stepeni" data-faze="pred">neutron</div>
+      <div class="stitek" data-v="typy" data-kotva="pred1" data-dx="3" data-dy="-4" data-typ="stepeni" data-faze="pred">uran 235</div>
+      <div class="stitek" data-v="typy" data-kotva="mezi" data-dx="-3" data-dy="-4" data-typ="stepeni" data-faze="mezi">uran 236, vydrží jen okamžik</div>
+      <div class="stitek" data-v="typy" data-kotva="po0" data-dx="-3" data-dy="-5" data-typ="stepeni" data-faze="po">baryum 141</div>
+      <div class="stitek" data-v="typy" data-kotva="po1" data-dx="6" data-dy="-5" data-typ="stepeni" data-faze="po">krypton 92</div>
+      <div class="stitek neutron" data-v="typy" data-kotva="po2" data-dx="9" data-dy="-1" data-typ="stepeni" data-faze="po">3&nbsp;neutrony</div>
+      <div class="stitek" data-v="typy" data-kotva="pred0" data-dx="-3" data-dy="-6" data-typ="fuze" data-faze="pred">deuterium (vodík 2)</div>
+      <div class="stitek" data-v="typy" data-kotva="pred1" data-dx="3" data-dy="-6" data-typ="fuze" data-faze="pred">tritium (vodík 3)</div>
+      <div class="stitek" data-v="typy" data-kotva="po0" data-dx="-4" data-dy="-6" data-typ="fuze" data-faze="po">helium 4</div>
+      <div class="stitek neutron" data-v="typy" data-kotva="po1" data-dx="3" data-dy="-5" data-typ="fuze" data-faze="po">neutron</div>
+      <div class="stitek" data-v="typy" data-kotva="pred0" data-dx="-4" data-dy="-4" data-typ="premena" data-faze="pred">radium 226</div>
+      <div class="stitek" data-v="typy" data-kotva="po0" data-dx="-4" data-dy="-4" data-typ="premena" data-faze="po">radon 222</div>
+      <div class="stitek kladny" data-v="typy" data-kotva="po1" data-dx="2" data-dy="-6" data-typ="premena" data-faze="po">částice alfa</div>
+      <div class="stitek" data-v="retez" data-kotva="uran" data-dx="-4" data-dy="-5">jádro uranu 235</div>
+      <div class="stitek" data-v="retez" data-kotva="ulomky" data-dx="16" data-dy="13" data-typ="rozstepene">rozštěpené jádro</div>
+      <div class="stitek" data-v="retez" data-kotva="tyc" data-dx="7" data-dy="-2" data-typ="tyce">regulační tyč</div>
+    </div>
+    <div class="lista">
+      <button type="button" id="popisky" aria-pressed="true">Popisky</button>
+      <button type="button" id="narovnat">Narovnat</button>
+      <p class="pozn" id="legenda"></p>
+    </div>
+  </div>
+</div>
+<script src="hodina.js?v=20261228a"></script>
+</body>
+</html>

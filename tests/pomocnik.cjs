@@ -44,6 +44,7 @@ const zmer = () => {
       for (const q of r.getClientRects()) if (q.width > 1) radky.push({ blok, t: n.data.trim().slice(0, 30), l: q.left, r: q.right, o: q.top + q.height * 0.22, d: q.bottom - q.height * 0.22 });
     }
   }
+  for (const x of radky) { const q = document.elementFromPoint((x.l + x.r) / 2, (x.o + x.d) / 2); if (q && getComputedStyle(x.blok).pointerEvents !== 'none' && !q.closest('svg') && !x.blok.closest('svg') && !q.contains(x.blok) && !x.blok.contains(q)) vady.push(`text je zakrytý: „${x.t}“ pod ${q.tagName} ${q.className || q.id}`); }
   for (const x of radky) if (x.l < -1 || x.r > W + 1 || x.o < 0 || x.d > H) vady.push(`text mimo obraz: „${x.t}“`);
   for (let i = 0; i < radky.length; i++) for (let j = i + 1; j < radky.length; j++) {
     const a = radky[i], b = radky[j];

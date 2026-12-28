@@ -29,7 +29,7 @@ Zdroj: školní Disk, složka Classroomu „Fyzika 9.A 26/27“, projité 27. 12
 | 14 | Elektromagnetické vlny a záření | druhy záření, světlo jako vlna i částice, žárovka, luminiscence, fotoefekt, UV a infračervené | posuvník přes celé spektrum s příklady z běžného života | 🟡 |
 | 15 | Atom | Rutherfordův pokus, rozměry, Bohrův model, nukleony, izotop, nuklid, prvek | ostřelování zlaté fólie, stavění atomu z částic, přirovnání velikostí | 🟡 |
 | 16 | Radioaktivita | radionuklidy, čtyři typy záření, pronikavost, výhody a nevýhody | přeměna jádra, zářič a překážky (papír, hliník, olovo, voda), poločas na 512 jádrech, stáří podle uhlíku 14 | 🟡 |
-| 17 | Jaderná reakce | tři typy reakcí, zákony zachování, výskyt v přírodě, jaderné zbraně | štěpení a řetězová reakce, s moderátorem a bez něj | ⬜ |
+| 17 | Jaderná reakce | tři typy reakcí, zákony zachování, výskyt v přírodě, jaderné zbraně | štěpení a řetězová reakce, s moderátorem a bez něj | 🟡 |
 | 18 | Jaderná elektrárna | části, palivo, moderátor, regulační a havarijní tyče, kontejnment, elektrárny v ČR | elektrárna v řezu, tři oddělené okruhy, zasouvání tyčí | ⬜ |
 | 19 | Dopady jaderné energetiky | odpad, havárie, Černobyl a my, bezpečnost | podklad k diskusi: časová osa a ověřená čísla se zdroji | ⬜ |
 | 20 | Jaderná fúze | slučování ve hvězdách, proč nejde samo, tokamak, udržení horkého plazmatu, rozdíl proti štěpení, výhody a nevýhody | tokamak v řezu, plazma držené magnetickým polem | ⬜ |

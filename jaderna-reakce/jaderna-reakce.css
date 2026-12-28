@@ -1,0 +1,20 @@
+/* 2 typy, 5 řetězová reakce */
+#typ-popis { font-size: 1.75rem; line-height: 1.38; display: grid; gap: .7rem; } #typ-popis h2 { font-size: 2rem; } #typ-rovnice { gap: .4rem; flex-wrap: nowrap; } #typ-rovnice .znak { font-size: .62em; } #typ-rovnice .znak > :nth-child(2) { font-size: 2.8rem; } #typ-rovnice .znak > :nth-child(odd) { font-size: 1.4rem; } #typ-rovnice { font-size: 2rem; }
+#retez .bok { gap: .9rem; } #retez .veta { font-size: 1.65rem; line-height: 1.36; } #retez .zapis { padding: .8rem 1.2rem; font-size: 1.7rem; }
+
+/* 1 otázka, 3 zákony, 4 hmotnost */
+#otazka .dvojice > div { grid-template-rows: minmax(0, 1fr) auto 2.6rem; } #otazka .dvojice h2 { font-size: 2.4rem; } #otazka .zlute { font-size: 2.2rem; }
+#zak-radky { display: grid; grid-template-rows: repeat(3, minmax(0, 1fr)); min-height: 0; gap: 1rem; } .zakon { display: grid; grid-template-columns: minmax(0, 1fr) 31rem; column-gap: 2rem; align-items: center; border: .14rem solid var(--g-sit); border-radius: 1rem; padding: .6rem 2rem; } .zakon .rovnice { font-size: 2.8rem; gap: .9rem; flex-wrap: nowrap; } .zakon .znak { font-size: 1em; } .zakon .znak > :nth-child(2) { font-size: 4.4rem; } .zakon .soucty { font-size: 1.8rem; line-height: 1.5; } .zakon .soucty p { display: flex; justify-content: space-between; gap: 1rem; white-space: nowrap; }
+.zakon .obal { display: grid; } .zakon .rovnice { grid-area: 1 / 1; } .zakon .po-odkryti, .zakon.znam .pred-odkrytim { visibility: hidden; } .zakon.znam .po-odkryti { visibility: visible; }
+.tajne { display: grid; place-items: center; width: 9.6rem; height: 7rem; background: var(--zluta); border-radius: .8rem; font-weight: 700; font-size: 4rem; }
+.einstein { white-space: nowrap; } #hmotnost .einstein { font-size: 2.2rem; }
+.kolik { display: inline-flex; align-items: center; gap: .3rem; }
+
+/* 6 řízení, 8 příroda, 10 bomba, 11 Hirošima, 12 hlavice */
+#riz-text { font-weight: 700; font-size: 1.8rem; min-height: 2.6rem; }
+#priroda .trojice > div { grid-template-rows: minmax(0, 1fr) auto auto 7.6rem; } #priroda .typ { font-weight: 700; color: var(--teplo); font-size: 1.9rem; }
+#bomba.je { grid-template-rows: minmax(0, 1fr) auto auto; row-gap: .8rem; } #bomba .dvojice > div { grid-template-rows: auto minmax(0, 1fr) 5.2rem; } #bomba .zlute { font-size: 1.95rem; }
+#hirosima.je { grid-template-rows: minmax(0, 1fr) auto auto; row-gap: .8rem; } #hirosima .trojice > div { grid-template-rows: minmax(0, 1fr) auto auto 7.4rem; } #hirosima .zlute { font-size: 2rem; } #hirosima .rok { font-size: 2rem; }
+#hlavice.je { grid-template-rows: minmax(0, 1fr) auto auto auto; row-gap: 1rem; } #hlavice .dily { display: grid; grid-template-columns: 1fr 1.25fr; column-gap: 3rem; font-size: 1.75rem; line-height: 1.38; } #hlavice .dily h2 { font-size: 2rem; }
+#zapis .zapis { font-size: 1.85rem; } #obr-zapis { height: auto; display: grid; gap: 1rem; } #obr-zapis .schema { height: 12.6rem; }
+.typy3 { display: grid; gap: .8rem; } .typy3 > div { display: grid; grid-template-columns: minmax(0, 1fr) 25rem; column-gap: 1.6rem; align-items: center; } .odpoved .typy3 .schema { height: 10.6rem; } .odpoved .typy3 p { font-size: 1.8rem; line-height: 1.36; } .typy3 .schema text { font-size: 34px; }
