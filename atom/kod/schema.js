@@ -1,4 +1,5 @@
 // Kresby hodiny: půlení drátku, objevy, let kolem jádra, přirovnání velikostí, síly, zápis prvku, izotopy, vývoj modelů a náhrady 3D modelů.
+import { VYBER, mista, obrys, laloku, polomer } from './orbitaly.js';
 import { NB, cislo, delkaText, kousek, atomu, draha, ATOM_ZLATA, JADRO_ZLATA, PRIROVNANI, zvetsenyAtom, shluk, sirka, protony, vrstvy, odpor, drzi, ATOMY, SMERY, jak } from './vypocet.js';
 const ink = 'var(--inkoust)', tl = 'var(--tlum)', ZAP = 'var(--zaporny)', KLAD = 'var(--kladny)', NEU = '#8b97a3', ZLA = '#e6ac1f', TMAVY = '#59636e', SILA = '#0b7048';
 const f1 = (x) => (+x).toFixed(1), rada = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join('');
@@ -106,3 +107,12 @@ export function pokus2d({ strili }) {
     ${strili ? `${cara(`M150 ${Y}H${X}`, KLAD, 5)}${SMERY.slice(0, 21).filter((u, i, p) => p.indexOf(u) === i).map((u) => { const [x, y] = konec(u, R - 24); return sipka(X, Y, x, y, KLAD, jak(u) === 'rovne' ? 4 : 3, 0.7); }).join('')}` : ''}${text(125, 310, 'zářič v olovu')}${text(X, 318, 'zlatá fólie')}${text(646, 44, 'stínítko', { a: 'start' })}`);
 }
 export const atom2d = ({ p, n, e, obal = true }) => svg(800, 420, `Model atomu: protony ${p}, neutrony ${n}, elektrony ${obal ? e : 0}`, `${obal ? drahy2d(400, 210, e, [118, 188], 15) : ''}${p + n ? jadro2d(400, 210, p, n, Math.min(24, 47 / sirka(p + n))) : ''}`);
+
+// orbital bez 3D: tečky a obrys bubliny v rovině obrázku
+const BUBLINY = { s1: '#d98a00', s2: '#6d7f93', p2x: '#0b7048', p2: '#1d55b0', p2z: '#8a3fb3' };
+export function orbital2d({ co, hledani, bublina }) {
+  const X = 330, Y = 240, m = 205 / VYBER[co].dosah, bod = ([x, y]) => `${f1(X + m * x)} ${f1(Y - m * y)}`, styl = (o) => { const b = co === 'neon' ? BUBLINY[o] : ZAP; return `fill="${b}" fill-opacity=".16" stroke="${b}" stroke-width="4"`; };
+  const tecky = mista(co).slice(0, hledani).map((q) => `M${bod(q)}h0`).join('');
+  const obaly = bublina ? VYBER[co].z.filter((o) => o !== 'p2z').map((o) => (laloku(o) ? obrys(o).map((b) => `<path d="M${b.map(bod).join('L')}Z" ${styl(o)}/>`).join('') : `<circle cx="${X}" cy="${Y}" r="${f1(m * polomer(o))}" ${styl(o)}/>`)).join('') : '';
+  return svg(660, 480, 'Místa, kde jsme elektron našli', `<path class="tecky" d="${tecky}" stroke="${ZAP}" stroke-width="${hledani > 300 ? 3.6 : hledani > 30 ? 6 : 12}" stroke-linecap="round" opacity=".7"/><g class="bubliny">${obaly}</g>${kulka(X, Y, 8, KLAD)}`);
+}

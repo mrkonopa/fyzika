@@ -1,4 +1,5 @@
 // Vlastní kresby. Velikosti nejsou ve správném poměru.
+import { vez2d } from '../../spolecne/kod/kresby.js';
 const ink = 'var(--inkoust)', sv = '#e6edf5', st = '#aeb8c2', tm = '#59636e';
 
 // malá značka transformátoru: jádro a dvě cívky; vic = na které straně je víc závitů
@@ -23,7 +24,7 @@ const USEK = [[110, '24 kV'], [325, '400 kV'], [512, '110 kV'], [682, '22 kV'], 
 export const cesta = `<svg viewBox="0 0 1030 340" role="img" aria-label="Cesta elektřiny z elektrárny přes vedení a transformátory až k nabíječce">
   <path d="M0 252 H1030" stroke="${st}" stroke-width="4"/>
   <path d="M170 205 H205 M245 205 C270 205 270 138 ${325 - 38} 138 H${325 + 38} C380 138 385 205 405 205 M445 205 C465 205 465 165 ${512 - 28} 165 H${512 + 28} C560 165 565 205 582 205 M618 205 C635 205 640 180 ${682 - 14} 180 H${682 + 14} C725 180 730 205 747 205 M783 205 H815 M873 205 H897 M933 205 H955" fill="none" stroke="${ink}" stroke-width="3"/>
-  <g fill="${sv}" stroke="${ink}" stroke-width="3.5"><path d="M18 250 C38 200 34 160 28 118 H82 C76 160 72 200 92 250 Z"/><path d="M72 250 C92 205 89 175 84 140 H130 C125 175 122 205 142 250 Z"/><path d="M130 250 V190 H172 V250 Z"/></g>
+  <g fill="${sv}" stroke="${ink}" stroke-width="3.5">${vez2d(56, 249, 0.5, sv, ink)}${vez2d(116, 249, 0.42, sv, ink)}<path d="M130 250 V190 H172 V250 Z"/></g>
   <g fill="#d3dce6"><circle cx="52" cy="104" r="13"/><circle cx="66" cy="92" r="15"/><circle cx="86" cy="84" r="12"/><circle cx="108" cy="128" r="10"/><circle cx="121" cy="119" r="12"/><circle cx="137" cy="112" r="9"/></g>
   ${stozar(325, 148, 40)}${stozar(512, 108, 30)}
   <path d="M682 250 V165 M668 180 H696" stroke="${tm}" stroke-width="5"/>

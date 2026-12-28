@@ -9,7 +9,7 @@ const hodiny = [...cti('index.html').matchAll(/<li>(?:<a href="([^"]+)">)?<b>(\d
 
 async function vypocty() {
   const osnova = [...cti('docs/osnova.md').matchAll(/^\| (\d+) \| ([^|]+?) \|/gm)].map(([, c, n]) => [+c, n]);
-  over(osnova.length === 19, `v osnově je ${osnova.length} hodin, čekám 19`);
+  over(osnova.length === 21, `v osnově je ${osnova.length} hodin, čekám 21`);
   over(JSON.stringify(hodiny.map(([c, n]) => [c, n])) === JSON.stringify(osnova), `čísla nebo názvy se liší od osnovy: ${JSON.stringify(osnova.filter(([c, n], i) => hodiny[i]?.[0] !== c || hodiny[i]?.[1] !== n))}`);
   const oblasti = [...cti('docs/osnova.md').matchAll(/^## (.+)\n\| č\. \| Hodina/gm)].map((m) => m[1]), nadpisy = [...cti('index.html').matchAll(/<h2>(.*?)<\/h2>/g)].map((m) => text(m[1]));
   over(JSON.stringify(oblasti) === JSON.stringify(nadpisy), `oblasti se liší od osnovy: ${nadpisy}`);
@@ -17,6 +17,8 @@ async function vypocty() {
   const slozky = new Set(hodiny.filter((h) => h[2]).map((h) => h[2].split('/')[0]));
   over(JSON.stringify([...slozky].sort()) === JSON.stringify([...HODINY].sort()), `odkazy vedou na ${[...slozky]}, hotové hodiny jsou ${HODINY}`);
   for (const h of HODINY) over(fs.existsSync(path.join(KOREN, h, 'index.html')), `chybí ${h}/index.html`);
+  // ikonka na kartě prohlížeče: na každé stránce všechny tři podoby a správná cesta
+  for (const f of ['index.html', ...HODINY.map((h) => `${h}/index.html`)]) { const v = [...cti(f).matchAll(/<link rel="(icon|apple-touch-icon)" href="([^"?]+)\?v=\d{8}[a-z]"/g)].map(([, r, u]) => `${r} ${path.posix.join(path.posix.dirname(f), u)}`); over(v.join() === 'icon spolecne/ikona-32.png,icon spolecne/ikona.svg,apple-touch-icon spolecne/ikona-180.png', `${f}: ikonka ${v}`); }
 }
 
 const chovani = {
@@ -34,12 +36,21 @@ const chovani = {
         if (i > 1) { await p.goto(zacatek); await p.waitForSelector('.cast.je'); await p.click('#kolikata'); await p.click(`#obsah button:nth-child(${i})`); await p.waitForTimeout(100); }
         const id = await p.evaluate(() => document.querySelector('.cast.je').id), q = await p.locator('a.kap').boundingBox();
         over(q.height >= 44 && q.width >= 44 && q.x >= 0 && q.y >= 0, `hodina ${c}, ${id}: návrat na témata je malý nebo mimo obraz`);
-        await p.click('a.kap'); await p.waitForSelector('main ol'); over(await p.textContent('h1') === 'Fyzika 9' && await p.locator('main li').count() === 19, `z hodiny ${c}, obrazovky ${id} se nejde vrátit`);
+        await p.click('a.kap'); await p.waitForSelector('main ol'); over(await p.textContent('h1') === 'Fyzika 9' && await p.locator('main li').count() === 21, `z hodiny ${c}, obrazovky ${id} se nejde vrátit`);
       }
       proslo++;
     } }));
     over(proslo === hotove.length && proslo >= 15, `prošlo se ${proslo} hodin z ${hotove.length}`);
     await Promise.all(okna.map((o) => o.konec()));
+  },
+  // ikonka: obrázky se načtou, mají správnou velikost a obě PNG vypadají stejně jako SVG
+  async ikona() {
+    const { p, konec } = await otevri(400, 300, { cesta: '' });
+    for (const [f, n] of [['spolecne/ikona-32.png', 32], ['spolecne/ikona-180.png', 180]]) {
+      const m = await p.evaluate(async ([png, n]) => { const nacti = async (u) => { const i = new Image(); i.src = u; await i.decode(); return i; }, body = (i) => { const c = document.createElement('canvas'); c.width = c.height = n; const g = c.getContext('2d'); g.drawImage(i, 0, 0, n, n); return g.getImageData(0, 0, n, n).data; }; const a = await nacti(png), b = await nacti('spolecne/ikona.svg'), x = body(a), y = body(b); let jine = 0, kolik = 0; for (let i = 0; i < n * n; i++) { if (y[4 * i + 3] < 255) continue; kolik++; if (Math.max(...[0, 1, 2].map((k) => Math.abs(x[4 * i + k] - y[4 * i + k]))) > 60) jine++; } const s = 4 * (n * (n >> 1) + (n >> 1)); return { w: a.naturalWidth, h: a.naturalHeight, jine: jine / kolik, kolik, stred: [...x.slice(s, s + 3)] }; }, [f, n]);
+      over(m.w === n && m.h === n, `${f}: ${m.w} × ${m.h}`); over(m.kolik > n * n * 0.9 && m.jine < 0.03, `${f} se liší od SVG v ${(m.jine * 100).toFixed(1)} % bodů`); over(m.stred[0] > 180 && m.stred[1] < 110, `${f}: jádro uprostřed má být červené, je ${m.stred}`);
+    }
+    await konec();
   },
   // telefon, iPad na výšku a nízké okno: stránka se posouvá jen dolů a dojde se až na konec
   async posouvani() {
@@ -56,7 +67,7 @@ const chovani = {
 async function pruchod(w, h) {
   const { p, konec } = await otevri(w, h, { cesta: '' }), m = await p.evaluate(zmer);
   over(m.vady.length === 0, `${w}×${h} rozcestník: ${m.vady.slice(0, 3).join(' | ')}`); if (w * 9 >= h * 16 - 9) over(m.nejmensi >= 0.022, `${w}×${h}: nejmenší písmo ${(m.nejmensi * 100).toFixed(2)} % výšky`);
-  over(await p.locator('main a').count() === hodiny.filter((x) => x[2]).length && await p.locator('main li').count() === 19, 'nesedí počet hodin na stránce');
+  over(await p.locator('main a').count() === hodiny.filter((x) => x[2]).length && await p.locator('main li').count() === 21, 'nesedí počet hodin na stránce');
   await konec();
 }
 

@@ -110,7 +110,7 @@ export const VYUZITI = {
 
 // ---------- 9 nebezpečí ----------
 export const trolej2d = () => svg(760, 430, 'Člověk na střeše vagonu, z troleje na něj přeskakuje výboj', `
-  <rect width="760" height="430" rx="14" fill="#eaf2f9"/>${cara('M0 392H760', TMAVY, 10)}${cara('M0 52H760', ink, 6)}${cara('M90 392V20M90 34H260', TMAVY, 12)}${text(640, 36, 'trolej', { v: 30 })}
+  <rect width="760" height="430" rx="14" fill="#eaf2f9"/>${cara('M0 392H760', TMAVY, 10)}${cara('M0 52H760', ink, 6)}${cara('M90 392V20M90 34H260M90 74L150 34', TMAVY, 12)}${cara('M236 34V52', TMAVY, 7)}<rect x="168" y="23" width="34" height="22" rx="5" fill="#a0673a"/>${text(640, 36, 'trolej', { v: 30 })}
   <path d="M210 250H730V356H210Z" fill="#7a5a48"/>${cara('M290 250V356M370 250V356M450 250V356M530 250V356M610 250V356M690 250V356', '#5e4334', 5)}<rect x="196" y="348" width="548" height="14" fill="#38424e"/>${[270, 330, 610, 670].map((x) => `<circle cx="${x}" cy="374" r="20" fill="#38424e"/><circle cx="${x}" cy="374" r="7" fill="${KOV}"/>`).join('')}
   ${postava({ hlava: [420, 138], krk: [420, 168], pas: [418, 206], ruce: [[[392, 188], [396, 212]], [[446, 176], [462, 150]]], nohy: [[[400, 228], [396, 246]], [[434, 226], [440, 246]]], w: 16, r: 22 })}
   ${vyboj('M440 54L452 70L436 84L456 98L446 114L464 130L462 146', { w: 5 })}`, 'trolej2d');

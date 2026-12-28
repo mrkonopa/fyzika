@@ -30,7 +30,7 @@ export function vytvorModel(platno, barvy) {
   // ---------- zdroj vysokého napětí a citlivý ampérmetr ----------
   const Z = new Group(); Z.position.set(-3.55, 0, 1.75); pristroj.add(Z); kvadr(Z, [2.3, 1.75, 1.2], [0, 0.9, 0], telo); const displej = { text: '' };
   const cZ = D.deska(2.2, 1.65, (k, PX, w, h) => {
-    k.fillStyle = '#eaf1e2'; k.fillRect(0.1 * PX, 0.1 * PX, w - 0.2 * PX, 0.78 * PX); k.fillStyle = barvy.inkoust; k.font = `700 ${0.62 * PX}px Lexend, sans-serif`; k.fillText(displej.text, w / 2, 0.52 * PX);
+    k.fillStyle = '#eaf1e2'; k.fillRect(0.1 * PX, 0.1 * PX, w - 0.2 * PX, 0.78 * PX); k.fillStyle = barvy.inkoust; k.font = `700 ${(displej.text.length > 6 ? 0.45 : 0.62) * PX}px Lexend, sans-serif`; k.fillText(displej.text, w / 2, 0.52 * PX);
     k.fillStyle = '#ffd43b'; k.beginPath(); k.moveTo(w / 2, 0.98 * PX); k.lineTo(w / 2 + 0.36 * PX, 1.58 * PX); k.lineTo(w / 2 - 0.36 * PX, 1.58 * PX); k.closePath(); k.fill();
     k.fillStyle = '#15233b'; k.beginPath(); [[0.05, 1.1], [-0.12, 1.36], [0, 1.36], [-0.06, 1.54], [0.13, 1.27], [0.01, 1.27]].forEach(([x, y], i) => k[i ? 'lineTo' : 'moveTo'](w / 2 + x * PX, y * PX)); k.fill();
     k.fillStyle = '#fff'; k.font = `700 ${0.5 * PX}px Lexend, sans-serif`; k.fillText('+', 0.4 * PX, 1.3 * PX); k.fillText('−', w - 0.4 * PX, 1.3 * PX);
