@@ -21,7 +21,7 @@ Zdroj: školní Disk, složka Classroomu „Fyzika 9.A 26/27“, projité 27. 12
 |---|---|---|---|---|
 | 11 | Proud v kapalinách | volné ionty, elektrolyt, elektrody, rozdíl proti kovům, využití, nebezpečí | nádoba s elektrodami, pohyb kladných a záporných iontů, přidání soli | 🟡 |
 | 12 | Proud v plynech | ionizace, blesk, elektrický oblouk, výboj ve zředěném plynu, bezpečnost | srážky částic a vznik blesku zpomaleně | 🟡 |
-| 13 | Polovodiče | křemík, valenční elektrony, díry, příměsi, typ N a P | krystal křemíku, výměna jednoho atomu za příměs, pohyb elektronu a díry | ⬜ |
+| 13 | Polovodiče | křemík, valenční elektrony, díry, příměsi, typ N a P | krystal křemíku, výměna jednoho atomu za příměs, pohyb elektronu a díry | 🟡 |
 
 ## Záření a jádro
 | č. | Hodina | Co list probírá | Nápad na model nebo animaci | Stav |
@@ -52,6 +52,7 @@ Velká část jsou **práce žáků** (prezentace a pracovní listy ke svým té
 - **9:** příklady 4, 5, 6, 8 a 9 počítají s 220 V, příklady 2 a 3 s 230 V. Návrh: nechat, jinak by výsledky nevycházely celé.
 - **6:** u obrázku je maximum 320 V, přesně vychází 230 · √2 ≐ 325 V. Hodina 6 ho neuvádí, hodina 7 má 325 V.
 - **12:** list o plynech má v nadpisu číslo 11.
+- **13:** v levém obrázku přechodu P–N (P vlevo, N vpravo, + na P) míří značka diody doleva, má mířit doprava od P k N. Žárovka tam svítí správně. Hodina má vlastní kresbu.
 - **7:** v listu zůstal dvakrát předvyplněný text z Wordu („Přitáhněte pozornost čtenářů…“) a překlepy „produ“, „Načtni“, „frekvece“. V řešení příkladu 3 je *I*ₘ = 21 V, má být *U* = 21 V. Maximum v zásuvce vychází z 0,7 na 329 V, z √2 na 325 V, hodina ukazuje obojí.
 - **15:** otázka spojuje Rutherforda s rokem 1899. Jádro atomu ale popsal až v květnu 1911 (ověřeno u American Physical Society). Rok 1899 patří nejspíš k rozlišení záření alfa a beta, to je potřeba ještě ověřit. Na co se list ptá?
 - **16:** poločas přeměny v listu není. Učí ho jinde, nebo se má vynechat?
