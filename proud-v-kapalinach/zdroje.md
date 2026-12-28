@@ -27,7 +27,8 @@ Proudy v pokusu jsou **vlastní výpočet**, nikdo je takhle neměřil.
 ## Co je zjednodušené
 
 - Ionty jsou zvětšené, zrychlené a je jich málo: jedna dvojice v modelu znamená 1 g soli, tedy asi 10²² dvojic. Ve skutečnosti se ionty posouvají asi o tisícinu milimetru za sekundu (vlastní výpočet: pohyblivost sodíku 5,19 · 10⁻⁸ m²/(V·s) podle [Wikipedie](https://en.wikipedia.org/wiki/Electrical_mobility), v kapalině asi 1 V na 6 cm). Ion, který dojde k elektrodě, začne v modelu znovu od začátku.
-- Molekuly vody mezi ionty nejsou nakreslené. V roztoku zůstává hydroxid sodný, o tom hodina nemluví.
+- Molekuly vody mezi ionty nejsou nakreslené. Voda se u katody rozloží na vodík a ionty OH⁻, v roztoku tak vzniká hydroxid sodný. O OH⁻ hodina nemluví.
+- Kladný ion v modelu u katody zmizí a objeví se znovu u anody. Neznamená to, že se z něj stal sodík.
 - Ve slabém roztoku vzniká u anody vedle chloru i kyslík.
 - Anoda je kladná jen při elektrolýze. U baterie, která sama dodává proud, je kladným pólem katoda. Odpověď na otázku 5 to připomíná.
 - Kladné ionty v kovu ve skutečnosti kmitají na místě, elektrony se pohybují neuspořádaně a jen pomalu se posouvají k pólu +.
@@ -42,8 +43,8 @@ Proudy v pokusu jsou **vlastní výpočet**, nikdo je takhle neměřil.
 | Voda z vodovodu má vodivost 0,02 až 0,08 S/m, počítáme s 0,04 | [Wikipedie](https://en.wikipedia.org/wiki/Conductivity_(electrolytic)) | [Státní zdravotní ústav](https://archiv.szu.cz/modules/makepdf/make.php?id=863)*: v Česku průměrně 0,02 až 0,06 S/m |
 | Destilovaná voda proud skoro nevede (do 0,0001 S/m) | [Wikipedie](https://en.wikipedia.org/wiki/Conductivity_(electrolytic)) | [University of Oregon](https://cider.uoregon.edu/node/379)*: měřič ukáže nulu |
 | Mořská voda má asi 5 S/m (kontrola vzorce pro slanou vodu) | [Wikipedie](https://en.wikipedia.org/wiki/Conductivity_(electrolytic)) | výpočet programem [pyEQL](https://pypi.org/project/pyEQL/) |
-| Rozkladné napětí slané vody 2,19 V | [patent US 11499239](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/11499239)* | [Wikipedie, tabulka potenciálů](https://en.wikipedia.org/wiki/Standard_electrode_potential_(data_page)) |
-| Vodík u katody, chlor u anody | [Wikipedie](https://cs.wikipedia.org/wiki/Elektrol%C3%BDza) | [Masarykova univerzita](https://is.muni.cz/el/sci/jaro2012/C8720/um/elektrochemie_pokra.pdf)* |
+| Rozkladné napětí slané vody 2,19 V | [OpenStax, učebnice chemie](https://chem.libretexts.org/Bookshelves/General_Chemistry/Chemistry_1e_(OpenSTAX)/17%3A_Electrochemistry/17.7%3A_Electrolysis) | [Wikipedie, tabulka potenciálů](https://en.wikipedia.org/wiki/Standard_electrode_potential_(data_page)) |
+| U katody vzniká vodík z vody (−0,83 V), ne sodík (−2,71 V), ten zůstává v roztoku; u anody chlor | [OpenStax, učebnice chemie](https://chem.libretexts.org/Bookshelves/General_Chemistry/Chemistry_1e_(OpenSTAX)/17%3A_Electrochemistry/17.7%3A_Electrolysis) | [Wikipedie](https://cs.wikipedia.org/wiki/Elektrol%C3%BDza), [Masarykova univerzita](https://is.muni.cz/el/sci/jaro2012/C8720/um/elektrochemie_pokra.pdf)* |
 | Tavenina při výrobě hliníku má skoro 1 000 °C | [Wikipedie](https://en.wikipedia.org/wiki/Hall%E2%80%93H%C3%A9roult_process): 940 až 980 °C | [oEnergetice.cz](https://oenergetice.cz/elektrina/zpracovani-hliniku-od-mineralu-az-po-kabel)*: asi 960 °C |
 | Měď po čištění má čistotu přes 99,9 % | [LibreTexts](https://chem.libretexts.org/Bookshelves/General_Chemistry/ChemPRIME_(Moore_et_al.)/17%3A_Electrochemical_Cells/17.05%3A_Refining_of_Copper): na vodiče 99,95 % | [Wikipedie](https://en.wikipedia.org/wiki/Copper_extraction) a [Hindalco, výrobce mědi](https://www.hindalco.com/businesses/copper/cathodes)*: 99,99 % |
 | Autobaterie: šest článků po 2 V, dohromady 12 V, zředěná kyselina sírová | [Wikipedie](https://en.wikipedia.org/wiki/Automotive_battery) | [návod k nabíječce, Madal Bal](https://static.madalbal.cz/documents/8897300.pdf)*, [Conrad](https://conrad.cz/cs/clanky/napajeci-zdroje-a-nabijecky/baterie-agm.html)* |
