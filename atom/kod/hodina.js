@@ -3,18 +3,19 @@ import { pracovniList, pevne } from '../../spolecne/kod/list.js';
 import { popiskyModelu } from '../../spolecne/kod/popisky.js';
 import { NB, cislo, delkaText, PULENI, kousek, prirovnani, JADRO_ZLATA, uhel, PRIROVNANI, zvetsenyAtom, NEJVIC, UKOLY, rozbor, ATOMY, IZOTOPY, castic, PROTONU, NEUTRONU, ELEKTRONU } from './vypocet.js';
 import { vytvorModel } from './model.js';
-import { drat2d, OBJEVY, rozptyl2d, drahaVedle, alfaPosun, KRAT, velikost2d, sily2d, znacka2d, izotop2d, MODELY, bohr2d, pokus2d, atom2d } from './schema.js';
+import { drat2d, OBJEVY, rozptyl2d, drahaVedle, alfaPosun, KRAT, velikost2d, sily2d, znacka2d, izotop2d, MODELY, bohr2d, pokus2d, atom2d, orbital2d } from './schema.js';
 import { OTAZKY } from './list.js';
+import { HLEDANI } from './orbitaly.js';
 
 const $ = (id) => document.getElementById(id);
 const css = getComputedStyle(document.documentElement), barva = (n) => css.getPropertyValue(n).trim();
 const klid = matchMedia('(prefers-reduced-motion: reduce)');
-const POHLED = { pokus: 'pokus', bohr: 'atom', stavba: 'atom' }, S_MODELEM = Object.keys(POHLED);
+const POHLED = { pokus: 'pokus', bohr: 'atom', stavba: 'atom', orbitaly: 'orbital' }, S_MODELEM = Object.keys(POHLED);
 const krokuVidet = (id) => new Set([...document.querySelectorAll(`#${id} [data-krok].odkryto`)].map((e) => +e.dataset.krok)).size;
 
 // ---------- stav obrazovek ----------
 const LITHIUM = { p: 3, n: 4, e: 3 }, VODIK = { p: 1, n: 0, e: 1 };
-const stav = { pul: 0, strili: false, roz: { rezim: 'pudink', kolik: 1, faze: 0 }, vel: 'hrasek', sta: { ...VODIK, ukol: 0 }, sil: { co: 'obal', x: 2 }, zna: 'li', izo: 'vodik' };
+const stav = { pul: 0, strili: false, roz: { rezim: 'pudink', kolik: 1, faze: 0 }, vel: 'hrasek', sta: { ...VODIK, ukol: 0 }, sil: { co: 'obal', x: 2 }, zna: 'li', izo: 'vodik', orb: { co: 's1', kolik: 0 } };
 let cast = '', ceka = false, posledni = 0, odkryto = 0, hned = true;
 
 let model = null;
@@ -28,13 +29,14 @@ try {
 function zapojeni() {
   if (cast === 'pokus') return { strili: stav.strili };
   if (cast === 'bohr') return { ...LITHIUM, stoji: krokuVidet(cast) > 3, toci: false };
+  if (cast === 'orbitaly') return { co: stav.orb.co, hledani: HLEDANI[stav.orb.kolik], bublina: krokuVidet(cast) > 2 || stav.orb.co === 'neon' };
   const { p, n, e } = stav.sta; return { p, n, e, stoji: false, toci: true };
 }
 
 // ---------- kreslení, jen když je proč ----------
 const scena = $('scena'), umisti = popiskyModelu(scena, $('vodice'), css);
 const kresli = () => { if (!ceka) { ceka = true; posledni = performance.now(); requestAnimationFrame(snimek); } };
-const viditelny = (p) => !p.dataset.kdy || krokuVidet(cast) >= +p.dataset.kdy;
+const viditelny = (p) => (!p.dataset.kdy || krokuVidet(cast) >= +p.dataset.kdy) && (!p.dataset.orb || (p.dataset.orb === 'neon') === (stav.orb.co === 'neon'));
 const napis = (id, t) => { if ($(id).innerHTML !== t) $(id).innerHTML = t; };
 const DOBA = 3.2; let cestaKlic = '', cesta = []; // za kolik sekund částice proletí obrázkem
 function snimek(cas) {
@@ -48,7 +50,7 @@ function snimek(cas) {
   hned = false; if (jede && !ceka && !document.hidden) { ceka = true; requestAnimationFrame(snimek); }
 }
 document.addEventListener('visibilitychange', () => { if (!document.hidden) kresli(); });
-const nahrada = (z) => napis('nahrada', (cast === 'pokus' ? pokus2d(z) : atom2d(z)).replace('class="schema', 'class="nahradni schema') + '<p>3D model se tady nespustil, místo něj je kresba.</p>');
+const nahrada = (z) => napis('nahrada', ({ pokus: pokus2d, orbitaly: orbital2d }[cast] || atom2d)(z).replace('class="schema', 'class="nahradni schema') + '<p>3D model se tady nespustil, místo něj je kresba.</p>');
 $('popisky').addEventListener('click', () => { const vyp = scena.classList.toggle('bez-popisku'); $('popisky').setAttribute('aria-pressed', !vyp); });
 $('narovnat').addEventListener('click', () => { if (model) { model.vychozi(); kresli(); } });
 model?.ovladani.addEventListener('change', kresli);
@@ -59,7 +61,7 @@ const list2 = pracovniList($('list2'), OTAZKY.slice(6)); [...$('list2').querySel
 const kroky = { stavba: ukoly, list: pracovniList($('list'), OTAZKY.slice(0, 6)), list2 };
 const posuvnik = (id, zmen) => $(id).addEventListener('input', (e) => { zmen(+e.target.value); prekresli(); }), vyber = (id, zmen) => $(id).addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { zmen(b.dataset.h); prekresli(); } });
 posuvnik('pul-n', (x) => { stav.pul = x; }); posuvnik('roz-b', (x) => { stav.roz.kolik = x; }); posuvnik('sil-x', (x) => { stav.sil.x = x; });
-vyber('roz-vyber', (h) => { stav.roz.rezim = h; stav.roz.faze = 0; }); vyber('vel-vyber', (h) => { stav.vel = h; }); vyber('sil-vyber', (h) => { stav.sil.co = h; }); vyber('zna-vyber', (h) => { stav.zna = h; }); vyber('izo-vyber', (h) => { stav.izo = h; });
+vyber('roz-vyber', (h) => { stav.roz.rezim = h; stav.roz.faze = 0; }); vyber('vel-vyber', (h) => { stav.vel = h; }); vyber('sil-vyber', (h) => { stav.sil.co = h; }); vyber('zna-vyber', (h) => { stav.zna = h; }); vyber('izo-vyber', (h) => { stav.izo = h; }); vyber('orb-vyber', (h) => { stav.orb.co = h; }); posuvnik('orb-n', (x) => { stav.orb.kolik = x; });
 $('strilet').addEventListener('click', () => { stav.strili = !stav.strili; prekresli(); });
 $('sta-pocty').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const { c, o } = b.dataset, s = stav.sta; s[c] = Math.max(0, Math.min(NEJVIC[c], s[c] + +o)); prekresli(); });
 
@@ -88,7 +90,8 @@ function prekresli() {
     const { znacka, p, druhy } = IZOTOPY[stav.izo]; vybrano('izo-vyber', stav.izo); $('izo-karty').className = `trojice ${['', 'nuklid', 'izotop', 'prvek'][odkryto]}`;
     napis('izo-karty', druhy.map(([A, jmeno, stab]) => `<div><div class="kresba">${izotop2d(p, A)}</div><h2><sup>${A}</sup>${znacka}${NB} ${jmeno}</h2><p>${castic(p, PROTONU)}, ${castic(A - p, NEUTRONU)}, ${castic(p, ELEKTRONU)}</p><p><b>${stab ? 'stabilní' : 'nestabilní, časem se rozpadá'}</b></p></div>`).join(''));
   }
-  $('legenda').textContent = pevne({ pokus: 'Odražených částic je tu mnohem víc než v pokusu, jinak bychom čekali dlouho.' + (model ? ' Zelené tečky jsou záblesky.' : ''), bohr: 'Velikosti ani vzdálenosti nejsou ve správném poměru, barvy jsou jen pro rozlišení.', stavba: 'Velikosti ani vzdálenosti nejsou ve správném poměru, barvy jsou jen pro rozlišení.' }[cast] || '');
+  if (cast === 'orbitaly') { vybrano('orb-vyber', stav.orb.co); dil('orb-n', stav.orb.kolik); napis('orb-nv', `${cislo(HLEDANI[stav.orb.kolik], 0)}krát`); }
+  $('legenda').textContent = pevne({ pokus: 'Odražených částic je tu mnohem víc než v pokusu, jinak bychom čekali dlouho.' + (model ? ' Zelené tečky jsou záblesky.' : ''), bohr: 'Velikosti ani vzdálenosti nejsou ve správném poměru, barvy jsou jen pro rozlišení.', stavba: 'Velikosti ani vzdálenosti nejsou ve správném poměru, barvy jsou jen pro rozlišení.', orbitaly: 'Každá tečka je jedno místo, kde jsme elektron našli. Jádro je mnohem zvětšené a každý tvar je zvětšený jinak.' }[cast] || '');
   kresli();
 }
 
@@ -101,6 +104,7 @@ function podleKroku(id, n) {
   if (id === 'otazka') stav.pul = n ? PULENI : 0;
   if (id === 'pokus') stav.strili = n > 0;
   if (id === 'rozptyl') Object.assign(stav.roz, { rezim: n > 1 ? 'jadro' : 'pudink', kolik: [1, 1, 1, 0, 1][n], faze: 0 });
+  if (id === 'orbitaly') Object.assign(stav.orb, { co: ['s1', 's1', 's1', 's1', 'p2', 'neon'][n], kolik: [0, 2, 7, 7, 7, 7][n] });
   if (id === 'sily') Object.assign(stav.sil, { co: n > 1 ? 'jadro' : 'obal', x: n > 2 ? 1 : 2 });
 }
 const rizeni = spustHodinu({

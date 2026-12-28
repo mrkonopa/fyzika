@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="../spolecne/ikona-180.png?v=20261228b">
 <link rel="stylesheet" href="../fonts/fonts.css">
 <link rel="stylesheet" href="../spolecne/hodina.css?v=20261227i">
-<link rel="stylesheet" href="atom.css?v=20261228a">
+<link rel="stylesheet" href="atom.css?v=20261228b">
 </head>
 <body>
 <header>
@@ -187,6 +187,22 @@
   <p class="pozn">Velikosti nejsou ve správném poměru. Neutron objevil James Chadwick až v&nbsp;roce 1932.</p>
 </section>
 
+<section class="cast dva" id="orbitaly" data-nazev="orbitaly" data-nadpis="Kde je elektron doopravdy?">
+  <div class="misto" id="misto-orbitaly"></div>
+  <div class="bok">
+    <div class="dvojtlac" id="orb-vyber"><button type="button" data-h="s1">koule</button><button type="button" data-h="p2">činka</button><button type="button" data-h="d3">čtyřlístek</button><button type="button" data-h="neon">neon</button></div>
+    <div class="posuv" style="--b:var(--zaporny)"><label for="orb-n">Hledali jsme ho</label><output id="orb-nv" for="orb-n"></output><input type="range" id="orb-n" min="0" max="7" step="1"></div>
+    <ul class="dily">
+      <li data-krok="1"><h2>Dráha neexistuje</h2>Pokaždé najdeme elektron jinde.</li>
+      <li data-krok="2"><h2>Oblak</h2>Tisíce hledání ukážou, kde bývá nejčastěji.</li>
+      <li data-krok="3"><h2>Bublina neboli orbital</h2>Uvnitř ho najdeme v&nbsp;9&nbsp;případech z&nbsp;10.</li>
+      <li data-krok="4"><h2>Různé tvary</h2>Třeba koule, činka nebo čtyřlístek.</li>
+    </ul>
+    <div class="zapis dole" data-krok="5"><p>Do orbitalu se vejdou <b>nejvýš 2&nbsp;elektrony</b>. První vrstva má 1&nbsp;orbital, druhá&nbsp;4, proto 2 a&nbsp;8&nbsp;elektronů.</p></div>
+    <p class="pozn">Tvary jsou spočítané pro vodík, u&nbsp;neonu jsou jen přibližné.</p>
+  </div>
+</section>
+
 <section class="cast" id="zapis" data-nazev="zápis" data-nadpis="Co si zapíšeme do sešitu">
   <div id="obr-zapis"></div>
   <div class="zapis">
@@ -213,7 +229,7 @@
 <div hidden>
   <div id="obr-model">
     <div class="scena" id="scena">
-      <canvas id="platno" tabindex="0" role="img" aria-label="Otáčivý model: ostřelování zlaté fólie nebo atom složený z&nbsp;protonů, neutronů a&nbsp;elektronů"></canvas>
+      <canvas id="platno" tabindex="0" role="img" aria-label="Otáčivý model: ostřelování zlaté fólie, atom složený z&nbsp;protonů, neutronů a&nbsp;elektronů, nebo orbitaly"></canvas>
       <svg id="vodice" aria-hidden="true"></svg>
       <div id="nahrada"></div>
       <div class="stitek" data-v="pokus" data-kotva="zaric" data-dx="2" data-dy="-6">zářič v&nbsp;olovu</div>
@@ -228,6 +244,10 @@
       <div class="stitek zaporny" data-v="bohr" data-kotva="elektron" data-dx="4" data-dy="6" data-kdy="4">elektron</div>
       <div class="stitek" data-v="bohr" data-kotva="vrstva1" data-dx="-9" data-dy="-7" data-kdy="4">1.&nbsp;vrstva</div>
       <div class="stitek" data-v="bohr" data-kotva="vrstva2" data-dx="6" data-dy="-6" data-kdy="4">2.&nbsp;vrstva</div>
+      <div class="stitek kladny" data-v="orbitaly" data-kotva="orbJadro" data-dx="-10" data-dy="13" data-orb="jeden">jádro</div>
+      <div class="stitek zaporny" data-v="orbitaly" data-kotva="orbBublina" data-dx="7" data-dy="-3" data-kdy="3" data-orb="jeden">orbital</div>
+      <div class="stitek" data-v="orbitaly" data-kotva="orb1" data-dx="-13" data-dy="13" data-orb="neon">1.&nbsp;vrstva: 1&nbsp;orbital</div>
+      <div class="stitek" data-v="orbitaly" data-kotva="orb2" data-dx="9" data-dy="-3" data-orb="neon">2.&nbsp;vrstva: 4&nbsp;orbitaly</div>
     </div>
     <div class="lista">
       <button type="button" id="popisky" aria-pressed="true">Popisky</button>
@@ -236,6 +256,6 @@
     </div>
   </div>
 </div>
-<script src="hodina.js?v=20261228a"></script>
+<script src="hodina.js?v=20261228b"></script>
 </body>
 </html>

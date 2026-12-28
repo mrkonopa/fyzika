@@ -23,6 +23,7 @@ Ověřeno 28. 12. 2026. Otázky jsou doslova z listu 15 od Vojtěcha Konopy, zá
 - **Zvětšený atom:** průměr jádra krát 100 000. Hrášek 5 mm dá 500 m, to je v listu. Mák 1 mm dá 100 m, tenisový míček 6,7 cm dá 6,7 km.
 - **Pět hřišť za sebou:** 500 m / 105 m = 4,8.
 - **Síly v jádře:** odpudivá síla klesá se čtvercem vzdálenosti, jaderná síla se kreslí jen do 2 fm (proton má průměr asi 1,7 fm).
+- **Orbitaly:** hustota pravděpodobnosti je |ψ|² pro atom vodíku (1s, 2s, 2p a 3d). Tečky jsou místa vylosovaná podle ní, bublina je plocha stejné hustoty, uvnitř které je 90 % pravděpodobnosti. Koule 1s má poloměr 2,66 Bohrova poloměru, 2s 9,1. Vlastní výpočet, test ho ověřuje součtem přes celý prostor.
 
 ## Co je zjednodušené
 
@@ -30,6 +31,9 @@ Ověřeno 28. 12. 2026. Otázky jsou doslova z listu 15 od Vojtěcha Konopy, zá
 - V pokusu se odrazí jedna částice z mnoha tisíc. Čísla ve zdrojích se liší podle materiálu a tloušťky (1 z 8 000 u platiny, 1 z 20 000 u zlata), proto na obrazovce přesný počet není. V modelu je odražených mnohem víc a je to u něj napsané.
 - Let kolem jádra nepočítá s elektrony ani s tím, že se jádro zlata trochu pohne.
 - Kuličky v jádře, dráhy a rychlost elektronů jsou jen představa. V malých jádrech jsou kuličky rozestavěné tak, aby šly všechny spočítat.
+- Orbital je přesně řečeno vlnová funkce elektronu. Na obrazovce tak říkáme bublině, která ukazuje, kde elektron nejspíš je.
+- Tvary jsou spočítané pro vodík. U neonu jsou proti sobě ve skutečnosti jinak velké (orbital první vrstvy je mnohem menší), proto u nich stojí „jen přibližné“. Každý tvar je zvětšený jinak a jádro je zvětšené mnohem víc.
+- „Hledání“ elektronu je myšlené: každá tečka je jiný pokus se stejným atomem.
 - Barvy jsou jen pro rozlišení: protony červené, neutrony šedé, elektrony modré.
 
 ## Co na obrazovce schválně není
@@ -56,6 +60,9 @@ Ověřeno 28. 12. 2026. Otázky jsou doslova z listu 15 od Vojtěcha Konopy, zá
 | Přesnější poměr atomu a jádra jsou desítky tisíc | [Atomic nucleus](https://en.wikipedia.org/wiki/Atomic_nucleus) (27 000 až 60 000) | [PBS NOVA](https://www.pbs.org/wgbh/nova/teachers/activities/3012_elegant_13.html)\* (typicky 10 000) |
 | V jádře je víc než 99,9 % hmotnosti atomu | [Atom](https://en.wikipedia.org/wiki/Atom) (99,94 %) | [Ministerstvo energetiky USA, základy jaderné fyziky](https://www.energy.gov/sites/default/files/2026-04/DOE-HDBK-1019-93_VOL1.pdf)\* |
 | Sousední atomy ve zlatě jsou od sebe 0,288 nm | [WebElements](https://winter.group.shef.ac.uk/webelements/gold/crystal_structure.html)\* (288,4 pm) | [Crystallography Open Database](https://crystallography.io/structure/9011612)\* (hrana buňky 406,5 pm, z ní vychází 287,4 pm) |
+| Bublina orbitalu se kreslí tak, aby v ní byl elektron s pravděpodobností 90 % | [Atomic orbital](https://en.wikipedia.org/wiki/Atomic_orbital) | [LibreTexts, 3D orbitaly](https://chem.libretexts.org/Bookshelves/General_Chemistry/Map%3A_Chemistry_-_The_Central_Science_(Brown_et_al.)/06%3A_Electronic_Structure_of_Atoms/6.06%3A_3D_Representation_of_Orbitals) |
+| Do jednoho orbitalu se vejdou nejvýš 2 elektrony | [Atomic orbital](https://en.wikipedia.org/wiki/Atomic_orbital) | [LibreTexts, atomy s více elektrony](https://chem.libretexts.org/Bookshelves/General_Chemistry/Map%3A_Chemistry_-_The_Central_Science_(Brown_et_al.)/06%3A_Electronic_Structure_of_Atoms/6.07%3A_Many-Electron_Atoms) |
+| V první vrstvě je jeden orbital, ve druhé čtyři (2s a tři 2p); s je koule, p činka, většina 3d má čtyři laloky | [Atomic orbital](https://en.wikipedia.org/wiki/Atomic_orbital) | [LibreTexts, 3D orbitaly](https://chem.libretexts.org/Bookshelves/General_Chemistry/Map%3A_Chemistry_-_The_Central_Science_(Brown_et_al.)/06%3A_Electronic_Structure_of_Atoms/6.06%3A_3D_Representation_of_Orbitals) |
 | Do první vrstvy se vejdou 2 elektrony, do druhé 8 | [Electron shell](https://en.wikipedia.org/wiki/Electron_shell) | [LibreTexts](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Chemistry_for_Changing_Times_(Hill_and_McCreary)/03:_Atomic_Structure/3.06:_Electron_Arrangement-_The_Bohr_Model_(Orbits))\* |
 | Jaderná síla je těsně u sebe silnější než elektrická, na vzdálenost pár femtometrů už nepůsobí | [Nuclear force](https://en.wikipedia.org/wiki/Nuclear_force) (silnější asi do 1,7 fm, od 2 až 2,5 fm převládne odpuzování) | [LibreTexts](https://chem.libretexts.org/Courses/CSU_Chico/CHEM_107_-_General_Chemistry_for_Applied_Sciences/CHEM_107_General_Chemistry_for_Applied_Sciences/14:_Nuclear_Chemistry/14.1:_Nuclear_Structure_and_Stability)\* |
 | Vodík 1 a 2 jsou stabilní, vodík 3 (tritium) je radioaktivní | [Isotopes of hydrogen](https://en.wikipedia.org/wiki/Isotopes_of_hydrogen) | [Ministerstvo energetiky USA](https://www.energy.gov/science/doe-explainsisotopes)\*, [IAEA](https://www.iaea.org/newscenter/news/what-is-deuterium)\* |

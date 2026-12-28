@@ -1,6 +1,7 @@
 import { Mesh, MeshBasicMaterial, MeshStandardMaterial, SphereGeometry, CylinderGeometry, TorusGeometry, CircleGeometry, Shape, ExtrudeGeometry, Sprite, SpriteMaterial, CanvasTexture, SRGBColorSpace, Vector3, DoubleSide } from 'three';
 import { zalozScenu } from '../../spolecne/kod/scena.js';
 import { dily } from '../../spolecne/kod/dily.js';
+import { vytvorOblak } from './oblak.js';
 import { shluk, protony, vrstvy, NEJVIC, SMERY } from './vypocet.js';
 
 const RAD = Math.PI / 180, VP = 1.15, R = 3.1, MEZERA = 17 * RAD, RYCHLOST = 5; // výška svazku, poloměr stínítka, půlka mezery u zářiče, rychlost částic
@@ -8,7 +9,7 @@ export const DRAHY = [2.0, 3.05]; // poloměry obou vrstev obalu
 export function vytvorModel(platno, barvy) {
   const zaklad = zalozScenu(platno, barvy, { zem: -0.01, dosah: 6 }), { scena, kamera, ovladani, pridej } = zaklad, S = dily(zaklad, barvy), { latka, skupina, valec, kvadr } = S, v = new Vector3(), w = new Vector3();
   const stinitkoZeme = scena.children.find((m) => m.material?.isShadowMaterial);
-  const pokus = skupina(), atom = skupina(), pohledy = { pokus, atom }; let pohled = 'pokus'; for (const [k, g] of Object.entries(pohledy)) g.visible = k === pohled;
+  const pokus = skupina(), atom = skupina(), orbital = skupina(), pohledy = { pokus, atom, orbital }; let pohled = 'pokus'; for (const [k, g] of Object.entries(pohledy)) g.visible = k === pohled;
   const obrazek = (kresli) => { const p = document.createElement('canvas'); p.width = p.height = 128; kresli(p.getContext('2d')); const t = new CanvasTexture(p); t.colorSpace = SRGBColorSpace; t.anisotropy = 8; return t; };
   const znak = (plus) => obrazek((c) => { c.strokeStyle = '#fff'; c.lineWidth = 20; c.lineCap = 'round'; c.beginPath(); c.moveTo(24, 64); c.lineTo(104, 64); if (plus) { c.moveTo(64, 24); c.lineTo(64, 104); } c.stroke(); }), PLUS = znak(true), MINUS = znak(false);
 
@@ -54,30 +55,35 @@ export function vytvorModel(platno, barvy) {
   // znaménko leží na kuličce vždy z té strany, odkud se díváme
   function natocZnaky() { for (const [pole, rodic, r] of [[nukleony, jadro, RN], [elektrony, obal, RE]]) for (const q of pole) { q.z.visible = q.m.visible && (pole === elektrony || q.proton); if (!q.z.visible) continue; q.m.getWorldPosition(v); w.copy(kamera.position).sub(v).normalize(); q.z.position.copy(v).addScaledVector(w, r * 1.02); } }
 
+  // ---------- 3 oblak elektronu a orbitaly ----------
+  const oblak = vytvorOblak({ skupina, latka, barvy, rodic: orbital, vyska: AY });
+
   // ---------- stav ----------
   let stav = { strili: false, p: 3, n: 4, e: 3, obal: true, stoji: false, toci: false };
-  const SMER = { pokus: new Vector3(-0.28, 0.86, 1).normalize(), atom: new Vector3(0, 0.62, 1).normalize() };
-  const vychozi = () => { const tan = Math.tan((kamera.fov * Math.PI) / 360), vzd = (vys, sir) => Math.max(vys / tan, sir / (tan * kamera.aspect)); if (pohled === 'pokus') zaklad.pohled(SMER.pokus, new Vector3(-0.75, 0.75, 0), vzd(2.6, 4.35) + 1.5); else zaklad.pohled(SMER.atom, new Vector3(0, AY, 0), vzd(2.15, 3.6) + 1.6); };
+  const SMER = { pokus: new Vector3(-0.28, 0.86, 1).normalize(), atom: new Vector3(0, 0.62, 1).normalize(), orbital: new Vector3(0, 0.12, 1).normalize() };
+  const vychozi = () => { const tan = Math.tan((kamera.fov * Math.PI) / 360), vzd = (vys, sir) => Math.max(vys / tan, sir / (tan * kamera.aspect)); if (pohled === 'pokus') zaklad.pohled(SMER.pokus, new Vector3(-0.75, 0.75, 0), vzd(2.6, 4.35) + 1.5); else if (pohled === 'orbital') zaklad.pohled(SMER.orbital, new Vector3(0, AY, 0), vzd(2.55, 2.55) + 0.8); else zaklad.pohled(SMER.atom, new Vector3(0, AY, 0), vzd(2.15, 3.6) + 1.6); };
   const najdi = (proton) => { let nej = null, vys = -9; nukleony.forEach((q) => { if (!q.m.visible || q.proton !== proton) return; const d = q.m.position.z * 0.6 - q.m.position.y * 0.7 + (proton ? -1 : 1) * q.m.position.x; if (d > vys) { vys = d; nej = q; } }); if (nej) nej.m.getWorldPosition(v); return nej ? v.addScaledVector(w.copy(kamera.position).sub(v).normalize(), RN) : v.set(0, AY, 0); };
   const naDraze = (k, u) => v.set(DRAHY[k] * Math.cos(u), AY, -DRAHY[k] * Math.sin(u));
   const kotvy = {
     zaric: () => v.set(ZX, 2.3, 0), folie: () => v.set(0, VP + 0.58, 0), stinitko: () => v.set(R * Math.cos(1.05), VP + 0.45, -R * Math.sin(1.05)), rovne: () => v.set(R, VP + 0.2, 0.05), odchylka: () => { const a = 24 * RAD; return v.set(R * Math.cos(a), VP + 0.1, -R * Math.sin(a)); }, zpet: () => { const a = 141 * RAD; return v.set(R * Math.cos(a), VP + 0.1, -R * Math.sin(a)); }, castice: () => (castice[0].g.visible ? v.copy(castice[0].g.position) : v.set(START, VP, 0)),
     jadro: () => v.set(0, AY + 0.6, 0), proton: () => najdi(true), neutron: () => najdi(false), elektron: () => v.copy(elektrony[2].m.position).add(obal.position), vrstva1: () => naDraze(0, 2.0), vrstva2: () => naDraze(1, 0.75),
+    orbJadro: () => oblak.bod('stred', v), orbBublina: () => oblak.bod('okraj', v), orb1: () => oblak.bod('s1', v), orb2: () => oblak.bod('p2', v),
   };
   sestav(true); rozmistiPokus(); rozmistiAtom();
   return {
     ovladani, vychozi, velikost(a, b) { zaklad.velikost(a, b); vychozi(); },
     pohled(novy) { pohled = novy; for (const [k, g] of Object.entries(pohledy)) g.visible = k === novy; if (stinitkoZeme) stinitkoZeme.visible = novy === 'pokus'; vychozi(); },
-    ukaz(novy, hned) { const jadroJine = novy.p !== undefined && (novy.p !== stav.p || novy.n !== stav.n); stav = { ...stav, ...novy }; if (pohled === 'atom' && (jadroJine || hned)) sestav(hned); if (pohled === 'pokus' && hned) cas = 0; },
+    ukaz(novy, hned) { if (pohled === 'orbital') { oblak.ukaz(novy, hned); return; } const jadroJine = novy.p !== undefined && (novy.p !== stav.p || novy.n !== stav.n); stav = { ...stav, ...novy }; if (pohled === 'atom' && (jadroJine || hned)) sestav(hned); if (pohled === 'pokus' && hned) cas = 0; },
     // posune děj o dt sekund a řekne, jestli se má kreslit dál
     krok(dt, klid) {
+      if (pohled === 'orbital') return oblak.krok(dt, klid);
       if (pohled === 'pokus') { if (stav.strili) cas = klid ? 50 * PERIODA + 0.05 : cas + dt; rozmistiPokus(); return stav.strili && !klid; }
       if (stav.stoji) uhly.forEach((u, k) => { const d = Math.atan2(Math.sin(STOJI[k] - u), Math.cos(STOJI[k] - u)); uhly[k] = u + (klid ? d : d * (1 - Math.exp(-dt * 5))); }); else if (!klid) uhly.forEach((u, k) => { uhly[k] = u + dt * UHEL[k]; }); if (uvolneni < 1) { uvolneni = klid ? 1 : Math.min(1, uvolneni + dt * 1.8); const k = uvolneni === 1 ? 1 : 1 - Math.exp(-dt * 9); for (const q of nukleony) if (q.m.visible) q.m.position.lerp(q.cil, k); }
       if (stav.toci && !klid) jadroV.rotation.y = 0.55 * Math.sin((kyv += dt) * 0.7); else jadroV.rotation.y = kyv = 0; rozmistiAtom(); return !klid;
     },
     vymaz() { cas = 0; }, bod: (n) => zaklad.naPlatne(kotvy[n]()), natoceni: () => zaklad.natoceni(SMER[pohled]), prekresli() { S.cedule.forEach((q) => q()); }, kresli() { if (pohled === 'atom') natocZnaky(); zaklad.kresli(); },
     // pro kontrolu: co je vidět a kde to je
-    kontrola: () => ({ pohled, cas, strili: stav.strili, castic: castice.filter((q) => q.g.visible).map((q) => q.g.position.toArray()), zablesky: znacky.filter((q) => q.visible).map((q) => (Math.atan2(-q.position.z, q.position.x) * 180) / Math.PI), vyska: VP, polomer: R,
+    kontrola: () => ({ pohled, oblak: pohled === 'orbital' ? oblak.kontrola() : null, cas, strili: stav.strili, castic: castice.filter((q) => q.g.visible).map((q) => q.g.position.toArray()), zablesky: znacky.filter((q) => q.visible).map((q) => (Math.atan2(-q.position.z, q.position.x) * 180) / Math.PI), vyska: VP, polomer: R,
       protony: nukleony.filter((q) => q.m.visible && q.proton).map((q) => q.m.position.toArray()), neutrony: nukleony.filter((q) => q.m.visible && !q.proton).map((q) => q.m.position.toArray()), polomerN: RN, znamenek: nukleony.filter((q) => q.z.visible).length, elektrony: elektrony.filter((q) => q.m.visible).map((q) => q.m.position.toArray()), drahy: drahy.map((q) => q.visible) }),
   };
 }
