@@ -44,3 +44,5 @@ Ovládání jako u prezentace: šipky, dálkový ovladač nebo klepnutí, velké
 5. Doplňky po dodělání všech hodin, kam a co určí Vojta. Zatím zmínil animované 3D modely, které se rozloží na díly: jaderný reaktor (hodina 18) a transformátor (hodina 8). Modely proto skládat z pojmenovaných dílů, ať jdou rozložit i zpětně.
 6. Až budou hotové všechny pracovní listy, schovat odpovědi za PIN nebo něco podobného (Vojta 27. 12. 2026). Web i repozitář jsou veřejné, obyčejný PIN proto nezastaví toho, kdo se podívá do kódu. Způsob probrat s Vojtou, až na to dojde.
 7. ✅ Rozcestník hodin. Zbývá odkaz ze stránky projektů na hlavním webu (jiný repozitář, jen na Vojtův pokyn).
+8. Po hodině 19 ještě listy 20 Jaderná fúze (tokamak) a 21 Urychlovač částic (LHC). Vojta 28. 12. 2026.
+9. ✅ Ikonka na kartě prohlížeče (atom na žluté, vybral Vojta 28. 12. 2026). Předloha je `spolecne/ikona.svg`, obě PNG se kreslí z ní a test hlídá, že se shodují. Nová hodina si tři řádky s ikonkou bere z hlavičky předchozí hodiny.

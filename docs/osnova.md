@@ -32,6 +32,8 @@ Zdroj: školní Disk, složka Classroomu „Fyzika 9.A 26/27“, projité 27. 12
 | 17 | Jaderná reakce | tři typy reakcí, zákony zachování, výskyt v přírodě, jaderné zbraně | štěpení a řetězová reakce, s moderátorem a bez něj | ⬜ |
 | 18 | Jaderná elektrárna | části, palivo, moderátor, regulační a havarijní tyče, kontejnment, elektrárny v ČR | elektrárna v řezu, tři oddělené okruhy, zasouvání tyčí | ⬜ |
 | 19 | Dopady jaderné energetiky | odpad, havárie, Černobyl a my, bezpečnost | podklad k diskusi: časová osa a ověřená čísla se zdroji | ⬜ |
+| 20 | Jaderná fúze | slučování ve hvězdách, proč nejde samo, tokamak, udržení horkého plazmatu, rozdíl proti štěpení, výhody a nevýhody | tokamak v řezu, plazma držené magnetickým polem | ⬜ |
+| 21 | Urychlovač částic | cyklotron a synchrotron, vakuum a stínění, LHC a objev z roku 2012, energie a hmotnost, příklad s obvodem LHC, spojování pojmů | cyklotron se spirálou, prstenec LHC a srážka částic | ⬜ |
 
 ## Vesmír
 Témata podle číslování souborů: 1 vznik vesmíru, 2 Slunce, 3 rozdělení planet, 4 Merkur, 5 Venuše, 6 Země, 7 Měsíc, 8 Mars, 9 Jupiter, 10 Saturn, 11 Uran, 12 Neptun, 13 komety, 14 trpasličí planety, 15 souhvězdí, 16 Hubbleův dalekohled, 17 UFO, 18 meteory.
@@ -39,7 +41,7 @@ Témata podle číslování souborů: 1 vznik vesmíru, 2 Slunce, 3 rozdělení 
 Velká část jsou **práce žáků** (prezentace a pracovní listy ke svým tématům), některé se jménem v názvu. Použít jen jako seznam témat. Nápad: jedna otáčivá sluneční soustava, ze které se do témat vstupuje.
 
 ## Názvy souborů na Disku
-`1_magnetické pole cívky s proudem`, `2_elektromagnet`, `3_opakování elektřina`, `4_elektromotor`, `5_elmag_indukce`, `6_střídavý_proud`, `7_měření_střídavého_proudu`, `8_transformátor`, `9_priklady_transformátor` (PDF, text z něj nejde vytáhnout, čti ho jako obrázek), `10_hodina_PL_test` (PDF), `11_vedeni_proudu_kapaliny`, `12_vedeni_proudu_plyny`, `13_vedeni_proudu_polovodice`, `14_el_mag_vlny_a_zareni`, `15_atom`, `16_radioaktivita`, `17_jaderná_reakce`, `18_jaderná_elektrárna`, `19_dopady jaderné energetiky`; k tomu `ELEKTROMAGNETICKÉ SPEKTRUM` a `21_radioaktivita` (PDF).
+`1_magnetické pole cívky s proudem`, `2_elektromagnet`, `3_opakování elektřina`, `4_elektromotor`, `5_elmag_indukce`, `6_střídavý_proud`, `7_měření_střídavého_proudu`, `8_transformátor`, `9_priklady_transformátor` (PDF, text z něj nejde vytáhnout, čti ho jako obrázek), `10_hodina_PL_test` (PDF), `11_vedeni_proudu_kapaliny`, `12_vedeni_proudu_plyny`, `13_vedeni_proudu_polovodice`, `14_el_mag_vlny_a_zareni`, `15_atom`, `16_radioaktivita`, `17_jaderná_reakce`, `18_jaderná_elektrárna`, `19_dopady jaderné energetiky`, `20_jaderná_fůze_tokamak`, `21_urychlovač_částic`; k tomu `ELEKTROMAGNETICKÉ SPEKTRUM` a `21_radioaktivita` (PDF).
 
 **Řešení** jsou mimo složku Classroomu, jako PDF s příponou `_ŘEŠENÍ` a dvoumístným číslem: `01_magnetické pole cívky_ŘEŠENÍ` až `14_el-mag vlny a záření_ŘEŠENÍ`. Řešení k dalším listům jsou jinde a jmenují se jinak: hledej `RESENI` a `FY`. Našla se k listům 15 (atom), 16 (radioaktivita) a 17 (jaderná reakce).
 

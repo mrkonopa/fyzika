@@ -7,7 +7,7 @@ const pocet = { ok: 0 }, vady = [];
 const over = (podm, popis) => { if (podm) pocet.ok++; else vady.push(popis); };
 
 // ---------- prohlížeč ----------
-const TYP = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.woff2': 'font/woff2' };
+const TYP = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.png': 'image/png' };
 const chyby = [], cizi = [];
 async function otevri(w, h, { pred, klid, dotyk, cesta = `${hodina}/` } = {}) {
   const srv = http.createServer((q, r) => { let p = path.join(KOREN, decodeURI(q.url.split('?')[0])); if (p.endsWith('/')) p += 'index.html'; fs.readFile(p, (e, d) => { r.writeHead(e ? 404 : 200, { 'Content-Type': TYP[path.extname(p)] || 'application/octet-stream' }); r.end(d); }); });
