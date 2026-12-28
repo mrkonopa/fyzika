@@ -1,0 +1,24 @@
+:root { --voda: #2b6d94; --tl: #5d6873; }
+/* 1 otázka, 2 druhy */
+#otazka.je { grid-template-rows: minmax(0, 1fr) auto auto; row-gap: 1.4rem; } .volby { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.6rem; } .volby p { border: .2rem solid var(--g-sit); border-radius: 1rem; padding: 1rem; text-align: center; font-size: 2rem; font-weight: 600; display: grid; place-items: center; text-wrap: balance; } .znam .volby p { opacity: .5; } .znam .volby .spravna { opacity: 1; background: var(--zluta); border-color: var(--inkoust); }
+#druhy .trojice > div { grid-template-rows: minmax(0, 1fr) auto 5rem; }
+
+/* 3 okruhy, 5 reaktor */
+#okr-popis { display: grid; gap: .7rem; font-size: 1.75rem; line-height: 1.4; } #okr-popis h2 { font-size: 2rem; }
+#rea-text { font-weight: 700; font-size: 1.8rem; line-height: 1.35; min-height: 2.5rem; } #reaktor .bok { gap: .8rem; } #reaktor .dily { gap: .6rem; font-size: 1.6rem; } #reaktor .zapis { padding: .8rem 1.2rem; font-size: 1.7rem; }
+
+/* 4 energie, 6 pojmy */
+#energie .ctverice > div { grid-template-rows: minmax(0, 1fr) auto 9.8rem; font-size: 1.7rem; } #energie .pomer { display: grid; grid-template-columns: 36fr 64fr; border: .2rem solid var(--inkoust); font-size: 1.8rem; font-weight: 600; text-align: center; } .pomer p { padding: .7rem .5rem; } .pomer p:first-child { background: var(--zluta); border-right: .2rem solid var(--inkoust); }
+#pojmy .ctverice > div { grid-template-rows: minmax(0, 1fr) auto 12.4rem; font-size: 1.7rem; } #pojmy.je { grid-template-rows: minmax(0, 1fr); }
+
+/* 7 po vypnutí, 9 Česko, 10 emise */
+#vypnuti.je, #emise.je { grid-template-rows: minmax(0, 1fr) auto auto; row-gap: 1.2rem; }
+.mapa { display: grid; grid-template-rows: minmax(0, 1fr) 6.6rem auto; row-gap: .8rem; min-height: 0; }
+
+/* 11 výhody a nevýhody */
+.proti { display: grid; grid-template-columns: 1fr 1fr; column-gap: 3rem; min-height: 0; } .proti > div { border: .2rem solid #0b7048; border-radius: 1rem; padding: 1.4rem 2rem; display: grid; align-content: start; gap: 1.2rem; } .proti > div + div { border-color: var(--teplo); } .proti h2 { font-size: 2.4rem; color: #0b7048; } .proti > div + div h2 { color: var(--teplo); } .proti ul { display: grid; gap: 1.7rem; list-style: none; padding: 0; font-size: 2rem; line-height: 1.4; text-wrap: balance; } .proti li b { display: block; font-size: 2.3rem; }
+
+/* 13 zápis, 14 list */
+#list .otazky { gap: .5rem; } #list .otazky button { font-size: 1.4rem; line-height: 1.25; padding-block: .35rem; }
+#zapis .zapis { font-size: 1.8rem; } #obr-zapis { height: 26rem; } .okruhy-barvy { display: flex; justify-content: center; gap: 1.6rem; font-size: 1.7rem; font-weight: 600; } .okruhy-barvy span { color: var(--b); } .okruhy-barvy span::before { content: ''; display: inline-block; width: 1.3rem; height: 1.3rem; border-radius: 50%; background: var(--b); margin-right: .5rem; vertical-align: -.1em; }
+.casti { display: grid; grid-template-columns: minmax(0, 1fr) 21rem; column-gap: 1.4rem; align-items: center; } .odpoved .casti .schema { height: 31rem; } .casti ol { display: grid; gap: .5rem; font-size: 1.8rem; line-height: 1.35; padding-left: 2.4rem; } .casti ol li::marker { font-weight: 700; }

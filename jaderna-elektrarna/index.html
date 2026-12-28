@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Vojtěch Konopa">
+<title>Jaderná elektrárna – Fyzika 9</title>
+<link rel="icon" href="../spolecne/ikona-32.png?v=20261228b" sizes="32x32">
+<link rel="icon" href="../spolecne/ikona.svg?v=20261228b" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="../spolecne/ikona-180.png?v=20261228b">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../spolecne/hodina.css?v=20261227i">
+<link rel="stylesheet" href="../spolecne/jadro.css?v=20261228a">
+<link rel="stylesheet" href="jaderna-elektrarna.css?v=20261228a">
+</head>
+<body>
+<header>
+  <a class="kap" href="../" aria-label="Výběr témat"><b id="kap">18</b><span>Témata</span></a>
+  <div class="nadpisy"><p>Jaderná elektrárna: <span id="nazev-casti"></span></p><h1 id="nadpis"></h1></div>
+  <nav class="listovani" aria-label="Listování hodinou">
+    <button type="button" id="zpet">Zpět</button>
+    <button type="button" id="kolikata" aria-expanded="false" aria-controls="obsah" aria-label="Obsah hodiny"></button>
+    <button type="button" id="dal" class="hlavni"><span id="dal-text"></span><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 0v10L10 5z"/></svg></button>
+    <div id="obsah" hidden><div></div></div>
+  </nav>
+</header>
+<main>
+
+<section class="cast karty" id="otazka" data-nazev="otázka na začátek" data-nadpis="Co stoupá z&nbsp;těch velkých věží?">
+<div class="kresba" id="obr-krajina"></div>
+  <div class="volby"><p>kouř ze spalování</p><p>radioaktivní pára z&nbsp;reaktoru</p><p class="spravna">čistá voda</p></div>
+  <p class="zlute" data-krok="1">Bílý mrak je vodní pára a <b>drobné kapičky vody</b>. S&nbsp;radioaktivní vodou z&nbsp;reaktoru se nikdy nepotkaly.</p>
+</section>
+
+<section class="cast karty" id="druhy" data-nazev="druhy elektráren" data-nadpis="Kam patří jaderná elektrárna?">
+<div class="trojice">
+    <div data-krok="1"><div class="kresba" id="d-para"></div><h2>Turbínu točí pára</h2><p>tepelná elektrárna (uhlí, plyn, biomasa) a&nbsp;jaderná</p></div>
+    <div data-krok="2"><div class="kresba" id="d-voda"></div><h2>Turbínu točí voda nebo vítr</h2><p>vodní a&nbsp;větrná elektrárna</p></div>
+    <div data-krok="3"><div class="kresba" id="d-bez"></div><h2>Bez turbíny</h2><p>sluneční panel vyrobí proud přímo ze světla</p></div>
+  </div>
+  <p class="zlute" data-krok="4">Jaderná elektrárna je vlastně <b>tepelná</b>. Vodu v&nbsp;ní nezahřívá oheň, ale <b>štěpení uranu</b>.</p>
+</section>
+
+<section class="cast dva" id="okruhy" data-nazev="elektrárna v řezu" data-nadpis="Jak se teplo dostane k&nbsp;turbíně?">
+<div class="misto" id="misto-okruhy"></div>
+  <div class="bok">
+    <div class="dvojtlac" id="okr-vyber"><button type="button" data-h="vse">všechno</button><button type="button" data-h="primarni">primární</button><button type="button" data-h="sekundarni">sekundární</button><button type="button" data-h="chladici">chladicí</button></div>
+    <button type="button" class="hlavni" id="okr-bezi"></button>
+    <div id="okr-popis"><h2 id="okr-nadpis"></h2><p id="okr-text"></p></div>
+    <i class="nic" data-krok="1"></i><i class="nic" data-krok="2"></i><i class="nic" data-krok="3"></i>
+    <div class="zapis dole" data-krok="4"><p>Elektrárna má <b>tři oddělené okruhy</b>: primární, sekundární a&nbsp;chladicí. Radioaktivní voda zůstává jen v&nbsp;primárním.</p></div>
+  </div>
+</section>
+
+<section class="cast karty" id="energie" data-nazev="cesta energie" data-nadpis="Kolikrát se energie promění?">
+<div class="ctverice">
+    <div data-krok="1"><div class="kresba" id="e-stepeni"></div><h2>Jaderná energie</h2><p>Jádro uranu se rozštěpí a&nbsp;jeho úlomky vyletí obrovskou rychlostí.</p></div>
+    <div data-krok="2"><div class="kresba" id="e-teplo"></div><h2>Teplo</h2><p>Úlomky narážejí do okolních atomů. Rozkmitají je a&nbsp;palivo se zahřeje.</p></div>
+    <div data-krok="3"><div class="kresba" id="e-pohyb"></div><h2>Pohyb</h2><p>Horká voda vyrobí páru a&nbsp;ta roztočí turbínu.</p></div>
+    <div data-krok="4"><div class="kresba" id="e-elektrina"></div><h2>Elektřina</h2><p>Turbína otáčí generátorem. Ten funguje díky elektromagnetické indukci.</p></div>
+  </div>
+  <div class="pomer" data-krok="5"><p>asi třetina: elektřina</p><p>zbytek: teplo, které odnese chladicí voda</p></div>
+</section>
+
+<section class="cast dva" id="reaktor" data-nazev="reaktor v řezu" data-nadpis="Jak se řídí výkon reaktoru?">
+<div class="misto" id="misto-reaktor"></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--jadro)"><label for="rea-z">Zasunutí tyčí</label><output id="rea-zv" for="rea-z"></output><input type="range" id="rea-z" min="0" max="100" step="1"></div>
+    <div class="hodnoty jedna"><p>Výkon <b id="rea-vykon"></b></p></div>
+    <p id="rea-text"></p>
+    <button type="button" class="hlavni" id="rea-hav">Havarijní odstavení</button>
+    <ul class="dily">
+      <li data-krok="1"><b>Tyče dolů:</b> pohltí víc neutronů, výkon klesá.</li>
+      <li data-krok="2"><b>Tyče nahoru:</b> pohltí méně neutronů, výkon roste.</li>
+      <li data-krok="3"><b>Nebezpečí:</b> tyče pustí elektromagnet a&nbsp;samy spadnou dolů.</li>
+    </ul>
+    <div class="zapis dole" data-krok="4"><p>Výkon reaktoru řídí <b>regulační tyče</b>. Pohlcují neutrony.</p></div>
+    <p class="pozn">Zjednodušený model, rovnováha je v&nbsp;polovině. Ve skutečnosti pomáhá i&nbsp;kyselina boritá ve vodě.</p>
+  </div>
+</section>
+
+<section class="cast" id="pojmy" data-nazev="čtyři důležité pojmy" data-nadpis="Co je co v&nbsp;reaktoru?">
+<div class="ctverice">
+    <div data-krok="1"><div class="kresba" id="j-palivo"></div><h2>Palivové články</h2><p>Svazky tenkých trubek s&nbsp;tabletkami uranu. Probíhá v&nbsp;nich štěpení. V&nbsp;Temelíně jich je v&nbsp;jednom reaktoru 163.</p></div>
+    <div data-krok="2"><div class="kresba" id="j-moderator"></div><h2>Moderátor</h2><p>Zpomaluje neutrony, aby štěpily další jádra. U&nbsp;nás je to obyčejná voda, která zároveň odvádí teplo.</p></div>
+    <div data-krok="3"><div class="kresba" id="j-regulacni"></div><h2>Regulační tyče</h2><p>Pohlcují neutrony. Zasouvají se a&nbsp;vytahují, a&nbsp;tím mění výkon.</p></div>
+    <div data-krok="4"><div class="kresba" id="j-havarijni"></div><h2>Havarijní tyče</h2><p>Čekají nad palivem. Při nebezpečí spadnou dolů a&nbsp;během několika sekund reakci zastaví.</p></div>
+  </div>
+</section>
+
+<section class="cast" id="vypnuti" data-nazev="teplo po vypnutí" data-nadpis="Přestane vypnutý reaktor hřát?">
+<div class="kresba" id="obr-vypnuti"></div>
+  <p class="zlute"><span data-krok="1">Nepřestane.</span> <span data-krok="2">Štěpení skončí, ale úlomky jader se <b>dál radioaktivně přeměňují</b>.</span></p>
+  <p class="veta" data-krok="4">Hodinu po vypnutí topí reaktor pořád asi jako <b>20 tisíc rychlovarných konvic</b>. Proto se musí chladit i&nbsp;vypnutý.</p>
+  <i class="nic" data-krok="3"></i>
+  <p class="pozn">Tepelný výkon jednoho bloku Temelína. Zdroje se trochu liší, záleží i&nbsp;na tom, jak dlouho reaktor předtím běžel. Konvici počítáme 2&nbsp;kW.</p>
+</section>
+
+<section class="cast dva" id="bariery" data-nazev="ochrana okolí" data-nadpis="Co drží radioaktivní látky uvnitř?">
+<div class="kresba" id="obr-bariery"></div>
+  <div class="bok">
+    <ul class="dily">
+      <li data-krok="1"><h2>1. Tableta paliva</h2>Pevná keramika, ve které zůstává většina radioaktivních látek.</li>
+      <li data-krok="2"><h2>2. Obal proutku</h2>Kovová trubka, ve které jsou tablety uzavřené.</li>
+      <li data-krok="3"><h2>3. Primární okruh</h2>Ocelová nádoba reaktoru a&nbsp;silné potrubí.</li>
+      <li data-krok="4"><h2>4. Kontejnment</h2>Obálka kolem toho všeho. V&nbsp;Temelíně je vysoká 56&nbsp;metrů a&nbsp;stěny má silné 1,2&nbsp;metru.</li>
+    </ul>
+    <div class="zapis dole" data-krok="5"><p><b>Kontejnment</b>: ochranná obálka z&nbsp;betonu a&nbsp;oceli. Při havárii zadrží radioaktivní látky uvnitř.</p></div>
+    <p class="pozn">Velikosti nejsou ve správném poměru.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="cesko" data-nazev="jaderné elektrárny v Česku" data-nadpis="Kde máme jaderné elektrárny?">
+<div class="mapa"><div class="kresba" id="obr-cesko"></div><div class="kresba" id="obr-podil" data-krok="3"></div><p class="pozn" data-krok="3">Elektřina vyrobená v&nbsp;Česku v&nbsp;roce 2025, data Český statistický úřad.</p></div>
+  <div class="bok">
+    <ul class="dily">
+      <li data-krok="1"><h2>Dukovany</h2>První česká jaderná elektrárna, vyrábí od roku 1985. Má 4&nbsp;bloky, každý asi 500&nbsp;MW.</li>
+      <li data-krok="2"><h2>Temelín</h2>První elektřinu vyrobil v&nbsp;prosinci 2000. Má 2&nbsp;bloky, každý asi 1&nbsp;100&nbsp;MW.</li>
+      <li data-krok="3"><h2>Podíl na výrobě</h2>V&nbsp;roce 2025 vyrobily obě dohromady <b class="podil-cr"></b> elektřiny vyrobené v&nbsp;Česku.</li>
+    </ul>
+    <div class="zapis dole" data-krok="4"><p>V&nbsp;Česku jsou dvě jaderné elektrárny: <b>Dukovany a&nbsp;Temelín</b>.</p></div>
+  </div>
+</section>
+
+<section class="cast" id="emise" data-nazev="oxid uhličitý" data-nadpis="Kolik CO₂ připadá na 1&nbsp;kWh?">
+<div class="kresba" id="obr-emise"></div>
+  <p class="zlute" data-krok="2">Jaderná elektrárna je na tom <b>podobně jako větrná</b>. Počítá se celý její život: stavba, palivo i&nbsp;odpad.</p>
+  <i class="nic" data-krok="1"></i>
+  <p class="pozn">Střední hodnoty z&nbsp;přehledu IPCC z&nbsp;roku 2014, jednotlivé elektrárny se mohou lišit. Do CO₂ jsou přepočítané i&nbsp;ostatní skleníkové plyny.</p>
+</section>
+
+<section class="cast karty" id="vyhody" data-nazev="výhody a nevýhody" data-nadpis="Je jaderná elektrárna lepší?">
+<div class="proti">
+    <div data-krok="1"><h2>Co mluví pro</h2><ul><li><b>Skoro žádný CO₂</b>za provozu nic nehoří</li><li><b>Málo paliva</b>jedna tabletka uranu dá tolik energie jako tuna uhlí</li><li><b>Vyrábí ve dne i&nbsp;v&nbsp;noci</b>nečeká na slunce ani na vítr</li></ul></div>
+    <div data-krok="2"><h2>Co mluví proti</h2><ul><li><b>Radioaktivní odpad</b>nebezpečný je desítky tisíc let</li><li><b>Dlouhá a&nbsp;drahá stavba</b>Temelín se stavěl od roku 1987, vyrábět začal až v&nbsp;roce 2000</li><li><b>Riziko havárie</b>velká je vzácná, ale může zamořit okolí na desítky let</li></ul></div>
+  </div>
+  <p class="zlute" data-krok="3">Žádná elektrárna není jen dobrá. Vždycky záleží na tom, <b>s&nbsp;čím ji porovnáváš</b>.</p>
+</section>
+
+<section class="cast karty" id="blizko" data-nazev="život u elektrárny" data-nadpis="Bydlel(a) bys blízko elektrárny?">
+<div class="trojice">
+    <div data-krok="1"><div class="kresba" id="b-zareni"></div><h2>Záření</h2><p>Elektrárna přidá za rok nejvýš desítky mikrosievertů. Příroda dá každému průměrně asi 3&nbsp;000.</p></div>
+    <div data-krok="2"><div class="kresba" id="b-dohled"></div><h2>Dohled</h2><p>Okolí hlídají měřicí stanice a&nbsp;Státní úřad pro jadernou bezpečnost.</p></div>
+    <div data-krok="3"><div class="kresba" id="b-priprava"></div><h2>Příprava na havárii</h2><p>Lidé v&nbsp;okolí mají sirény, příručku, co dělat, a&nbsp;jodové tablety.</p></div>
+  </div>
+  <p class="zlute" data-krok="4">Tady není jedna správná odpověď. <b>Co by rozhodlo u&nbsp;tebe?</b></p>
+</section>
+
+<section class="cast" id="zapis" data-nazev="zápis" data-nadpis="Co si zapíšeme do sešitu">
+<div class="se-zapisem"><div id="obr-zapis"></div><p class="okruhy-barvy"><span style="--b:#c0391b">primární</span> <span style="--b:#2b6d94">sekundární</span> <span style="--b:#0b7048">chladicí</span></p></div>
+  <div class="zapis">
+    <p data-krok="1"><b>Jaderná elektrárna</b> je tepelná elektrárna. Teplo vzniká <b>v&nbsp;reaktoru</b> štěpením uranu.</p>
+    <p data-krok="2"><b>Tři oddělené okruhy</b>: primární (voda z&nbsp;reaktoru), sekundární (pára pro turbínu), chladicí (věže).</p>
+    <p data-krok="3"><b>Moderátor</b> zpomaluje neutrony, <b>regulační tyče</b> řídí výkon, <b>havarijní tyče</b> reakci zastaví.</p>
+    <p data-krok="4"><b>Kontejnment</b>: obálka z&nbsp;betonu a&nbsp;oceli, zadrží radioaktivní látky.</p>
+    <p data-krok="5"><b>V&nbsp;Česku</b>: Dukovany a&nbsp;Temelín, v&nbsp;roce 2025 vyrobily <b class="podil-cr"></b> české elektřiny.</p>
+  </div>
+</section>
+
+<section class="cast listova" id="list" data-nazev="pracovní list 18" data-nadpis="Otázky z&nbsp;pracovního listu">
+<div class="otazky"></div>
+  <div class="odpoved"><h2></h2><div class="text"></div><button type="button"></button></div>
+</section>
+
+</main>
+
+<div hidden>
+  <div id="obr-model">
+    <div class="scena" id="scena">
+      <canvas id="platno" tabindex="0" role="img" aria-label="Otáčivý model: jaderná elektrárna v řezu se třemi okruhy, nebo reaktor s palivem a regulačními tyčemi"></canvas>
+      <svg id="vodice" aria-hidden="true"></svg>
+      <div id="nahrada"></div>
+      <div class="stitek" data-v="okruhy" data-kotva="kontejnment" data-dx="-8" data-dy="-5" data-typ="vse primarni">kontejnment</div>
+      <div class="stitek" data-v="okruhy" data-kotva="reaktor" data-dx="-3" data-dy="17" data-typ="vse primarni">reaktor</div>
+      <div class="stitek" data-v="okruhy" data-kotva="parogenerator" data-dx="2.5" data-dy="-13" data-typ="vse primarni sekundarni">parogenerátor</div>
+      <div class="stitek" data-v="okruhy" data-kotva="cerpadlo" data-dx="2" data-dy="9" data-typ="primarni">čerpadlo</div>
+      <div class="stitek" data-v="okruhy" data-kotva="turbina" data-dx="-2" data-dy="-6" data-typ="vse sekundarni">turbína</div>
+      <div class="stitek" data-v="okruhy" data-kotva="generator" data-dx="-1" data-dy="-12" data-typ="vse sekundarni">generátor</div>
+      <div class="stitek" data-v="okruhy" data-kotva="kondenzator" data-dx="0" data-dy="6" data-typ="vse sekundarni chladici">kondenzátor</div>
+      <div class="stitek" data-v="okruhy" data-kotva="vez" data-dx="-1" data-dy="-9" data-typ="vse chladici">chladicí věž</div>
+      <div class="stitek" data-v="reaktor" data-kotva="tyc" data-dx="-17" data-dy="3">regulační tyče</div>
+      <div class="stitek" data-v="reaktor" data-kotva="palivo" data-dx="16" data-dy="3">palivové články</div>
+      <div class="stitek" data-v="reaktor" data-kotva="pohon" data-dx="12" data-dy="0">pohony tyčí</div>
+      <div class="stitek voda" data-v="reaktor" data-kotva="vtok" data-dx="0" data-dy="-6">chladnější voda</div>
+      <div class="stitek teplo" data-v="reaktor" data-kotva="vytok" data-dx="0" data-dy="-6">horká voda</div>
+      <div class="stitek" data-v="reaktor" data-kotva="nadoba" data-dx="10" data-dy="0">ocelová nádoba</div>
+    </div>
+    <div class="lista">
+      <button type="button" id="popisky" aria-pressed="true">Popisky</button>
+      <button type="button" id="narovnat">Narovnat</button>
+      <p class="pozn" id="legenda"></p>
+    </div>
+  </div>
+</div>
+<script src="hodina.js?v=20261228a"></script>
+</body>
+</html>

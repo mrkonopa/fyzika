@@ -1,0 +1,16 @@
+import { otazky } from '../../spolecne/kod/list.js';
+import { elektrarna2d } from './schema.js';
+
+// Otázky z Vojtova listu 18 doslova. Řešení k tomuhle listu není, odpovědi jsou psané ze zdrojů v zdroje.md.
+const p = (...r) => r.map((t) => `<p>${t}</p>`).join(''), ul = (...r) => `<ul>${r.map((t) => `<li>${t}</li>`).join('')}</ul>`, male = (t) => `<p class="male">${t}</p>`;
+export const OTAZKY = otazky([
+  { o: 'Jaké známe druhy elektráren, kam řadíme jadernou elektrárnu?', a: `${ul('<b>tepelné</b> (uhlí, plyn, biomasa),', '<b>jaderné</b>,', '<b>vodní</b> a <b>větrné</b>,', '<b>sluneční</b>.')}${p('Jaderná patří <b>k tepelným</b>: turbínu v ní také roztáčí pára. Vodu ale nezahřívá oheň, nýbrž štěpení uranu.')}` },
+  { o: 'Kde probíhá v jaderné elektrárně jaderná reakce?', a: p('<b>V reaktoru</b>, v palivových článcích s uranem. Místu, kde jsou články pohromadě, se říká <b>aktivní zóna</b>.') },
+  { o: 'Proč je jaderná elektrárna „lepší“ a je to tak jednoduché?', a: `<div class="hustsi">${p('Za provozu nevypouští skoro žádný CO₂, z malého množství paliva získá spoustu energie a vyrábí ve dne i v noci.', '<b>Tak jednoduché to není:</b>')}${ul('zbývá po ní radioaktivní odpad, nebezpečný desítky tisíc let,', 'stavba je drahá a trvá dlouho,', 'velká havárie je vzácná, ale může zamořit okolí na desítky let.')}</div>` },
+  { o: 'Jak vzniká v jaderné elektrárně teplo?', a: p('Neutron <b>rozštěpí jádro uranu 235</b>. Úlomky vyletí obrovskou rychlostí a narážejí do okolních atomů paliva. Ty se rozkmitají, takže se palivo <b>zahřeje</b> a ohřívá vodu, která kolem něj proudí.') },
+  { o: 'Kde v ČR najdeme jaderné elektrárny, kolika procenty zásobují náš trh elektřinou?', a: `${ul('<b>Dukovany</b> na Vysočině, 4 bloky,', '<b>Temelín</b> v jižních Čechách, 2 bloky.')}${p('V roce 2025 vyrobily <b>42 %</b> elektřiny vyrobené v Česku.')}${male('Je to podíl na výrobě. Část elektřiny se vyváží do ciziny.')}` },
+  { o: 'Popiš jednotlivé části jaderné elektrárny.', a: `<div class="casti">${elektrarna2d({ cisla: true })}<ol><li>reaktor (v kontejnmentu)</li><li>parogenerátor</li><li>turbína</li><li>kondenzátor</li><li>generátor</li><li>transformátor</li><li>chladicí věž</li></ol></div>` },
+  { o: 'Vysvětli pojmy: palivové články, moderátor, regulační tyče, havarijní tyče.', a: `<div class="hustsi">${ul('<b>Palivové články:</b> svazky dlouhých tenkých trubek s tabletkami uranu. Probíhá v nich štěpení.', '<b>Moderátor:</b> látka, která zpomaluje neutrony, aby štěpily další jádra. V českých elektrárnách je to obyčejná voda.', '<b>Regulační tyče:</b> pohlcují neutrony. Zasouváním a vytahováním se řídí výkon.', '<b>Havarijní tyče:</b> při nebezpečí spadnou mezi palivo a reakci zastaví.')}</div>` },
+  { o: 'Co je to „kontejnment“ a k čemu slouží?', a: p('<b>Ochranná obálka</b> kolem reaktoru a primárního okruhu: silný beton, uvnitř vyložený ocelí. V Temelíně má stěny silné 1,2 metru.', 'Při havárii <b>zadrží radioaktivní látky uvnitř</b> a chrání reaktor před nárazem zvenku.') },
+  { o: 'Zvládl(a) bys bydlet v blízkosti jaderné elektrárny?', a: `${p('<b>Tady není jedna správná odpověď.</b> Dobrý názor ale stojí na faktech:')}${ul('záření z elektrárny je v okolí mnohem menší než z přírody,', 'okolí hlídají měřicí stanice a lidé mají jodové tablety,', 'velká havárie je vzácná, její následky by ale byly velké.')}` },
+]);
