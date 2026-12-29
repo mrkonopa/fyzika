@@ -1,6 +1,7 @@
 // Společná část kontrol: otevření hodiny v prohlížeči, měření obrazovky a souběžné spouštění částí.
 const { chromium } = require('playwright');
 const http = require('http'), fs = require('fs'), path = require('path');
+const { DATA } = require('./odpovedi.cjs');
 const KOREN = process.env.KOREN || path.join(__dirname, '..');
 const [,, cast, arg] = process.argv, hodina = path.basename(process.argv[1], '.cjs');
 const pocet = { ok: 0 }, vady = [];
@@ -8,18 +9,21 @@ const over = (podm, popis) => { if (podm) pocet.ok++; else vady.push(popis); };
 
 // ---------- prohlížeč ----------
 const TYP = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.png': 'image/png' };
-const chyby = [], cizi = [];
-async function otevri(w, h, { pred, klid, dotyk, cesta = `${hodina}/` } = {}) {
+const chyby = [], cizi = [], DB = 'https://ovajoalbyofenjbbyhcy.supabase.co';
+// Hodina se zkouší jako na učitelově zařízení, tedy s odemčenými odpověďmi; `zamceno` ji otevře tak, jak ji vidí všichni ostatní.
+async function otevri(w, h, { pred, klid, dotyk, zamceno, databaze, cesta = `${hodina}/` } = {}) {
   const srv = http.createServer((q, r) => { let p = path.join(KOREN, decodeURI(q.url.split('?')[0])); if (p.endsWith('/')) p += 'index.html'; fs.readFile(p, (e, d) => { r.writeHead(e ? 404 : 200, { 'Content-Type': TYP[path.extname(p)] || 'application/octet-stream' }); r.end(d); }); });
   await new Promise((r) => srv.listen(0, r));
   const zaklad = `http://localhost:${srv.address().port}`;
   const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
-  const p = await b.newPage({ viewport: { width: w, height: h }, reducedMotion: klid ? 'reduce' : 'no-preference', hasTouch: !!dotyk });
+  const p = await (await b.newContext({ viewport: { width: w, height: h }, reducedMotion: klid ? 'reduce' : 'no-preference', hasTouch: !!dotyk })).newPage();
+  const kde = cesta.split('/')[0]; if (!zamceno && DATA[kde]) { const { VERZE } = await import(path.join(KOREN, 'spolecne/kod/odpovedi.js')); await p.addInitScript((t) => { try { localStorage.setItem('FYZIKA_ODPOVEDI', t); } catch { /* prázdná stránka úložiště nemá */ } }, JSON.stringify({ klic: 'zkouska', verze: VERZE, data: { [kde]: DATA[kde] } })); }
   if (pred) await p.addInitScript(pred);
   p.on('pageerror', (e) => chyby.push(e.message));
   p.on('console', (m) => { if (['error', 'warning'].includes(m.type()) && !/GL Driver|GPU stall/.test(m.text())) chyby.push(m.text()); });
   p.on('response', (r) => { if (r.status() >= 400 && !r.url().includes('favicon')) chyby.push(`${r.status()} ${r.url()}`); });
-  p.on('request', (r) => { if (!r.url().startsWith(zaklad) && !/^(data|blob):/.test(r.url())) cizi.push(r.url()); });
+  if (databaze) await p.route(`${DB}/**`, databaze); // napodobená databáze, jinak se na ni nesmí nic poslat
+  p.on('request', (r) => { if (databaze && r.url().startsWith(DB)) return; if (!r.url().startsWith(zaklad) && !/^(data|blob):/.test(r.url())) cizi.push(r.url()); });
   await p.goto(`${zaklad}/${cesta}`); await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(300);
   return { p, konec: async () => { await b.close(); srv.close(); } };
 }
@@ -84,9 +88,9 @@ async function projdi(p, w, h, { casti, stavy = {}, cekat = [] }) {
 }
 
 // sestavený soubor musí odpovídat zdrojovému kódu
-async function sestaveno() {
-  const { sestav } = require('../sestav.cjs'), r = await sestav(hodina, false);
-  over(r.outputFiles[0].text === fs.readFileSync(path.join(__dirname, '..', hodina, 'hodina.js'), 'utf8'), `${hodina}/hodina.js není sestavený z aktuálního kódu, spusť npm run sestav`);
+async function sestaveno(co = hodina) {
+  const { sestav, soubory } = require('../sestav.cjs'), r = await sestav(co, false);
+  over(r.outputFiles[0].text === fs.readFileSync(soubory(co)[1], 'utf8'), `${co}: skript není sestavený z aktuálního kódu, spusť npm run sestav`);
 }
 
 const VELIKOSTI = ['1920x1080', '1366x768', '1280x800', '1024x768', '1180x820', '1366x1024'];

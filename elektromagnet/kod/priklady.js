@@ -13,4 +13,4 @@ const ukaz = (z, hotovo, krok) => {
     kroky: [pevne(r.kroky[0]), pevne(r.kroky[1]), `<span class="radek vysl"><b>${pevne(r.kroky[2])}</b></span>`],
   };
 };
-export const priklady = (koren) => spolecne(koren, { LIST, nahodny, ukaz });
+export const priklady = (koren) => spolecne(koren, { LIST, nahodny, ukaz, zListu: 2, bezPinu: 1 });

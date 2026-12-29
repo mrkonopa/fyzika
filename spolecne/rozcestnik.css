@@ -11,12 +11,12 @@ li a { flex: 1; color: var(--inkoust); font-weight: 600; text-decoration: none; 
 li a b { background: var(--inkoust); color: #fff; font-weight: 700; }
 li a::after { content: ''; margin-left: auto; border: .75rem solid transparent; border-left: 1.15rem solid currentColor; border-right: 0; }
 li a:hover { background: #d5e0ec; }
-main .pozn { grid-column: 1; align-self: end; }
+.spodek { grid-column: 1; align-self: end; display: flex; align-items: center; justify-content: space-between; gap: 1.4rem; } .spodek button { flex: none; font-size: 1.5rem; font-weight: 600; }
 @media (max-aspect-ratio: 3/2) { :root { --radek: 4.6rem; } }
 /* Nízká obrazovka a displej na výšku: stránka se posouvá */
 @media (orientation: portrait), (max-height: 640px) {
   html { font-size: clamp(10px, 1.2vw, 16px); height: auto; } body { display: block; height: auto; overflow: visible; padding-bottom: 2rem; }
-  header { height: 7.2rem; } main .pozn { margin-top: 1.4rem; }
+  header { height: 7.2rem; } .spodek { margin-top: 1.4rem; }
 }
 @media (max-height: 640px) { :root { --radek: 5.6rem; } }
 @media (orientation: portrait) {

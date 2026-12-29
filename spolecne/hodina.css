@@ -111,3 +111,11 @@ main { min-height: 0; min-width: 0; }
 .zadani { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem 2rem; font-size: 2.5rem; font-weight: 600; border-block: .14rem solid var(--g-sit); padding: 1.2rem .2rem; } .otaznik { font-weight: 700; }
 .kroky { list-style: none; padding: 0; display: grid; grid-template-rows: auto auto 1fr; gap: 1.2rem; min-height: 0; font-size: 2rem; } .kroky li { border-left: .5rem solid var(--g-sit); padding: .3rem 0 .3rem 1.6rem; min-height: 9.6rem; } .kroky .odkryto { border-color: var(--inkoust); } .kroky h2 { font-size: 1.6rem; color: var(--tlum); font-weight: 600; margin-bottom: .5rem; }
 .kroky .telo { display: none; } .kroky .odkryto .telo { display: block; } .kroky .radek { display: flex; align-items: center; gap: .8rem; font-size: 2.5rem; font-weight: 600; white-space: nowrap; } .kroky .vysl { font-size: 3.2rem; margin-top: 1rem; } .kroky .vysl b { font-weight: 700; } .kroky .radek + span:not(.radek) { display: block; margin-top: .5rem; }
+
+/* zámek odpovědí: okno na PIN */
+.zamek { flex: none; margin: 0 .1rem; }
+dialog.pin { margin: auto; border: 0; border-radius: 1.2rem; padding: 2.4rem 2.8rem; width: max(38rem, 19rem + 220px); max-width: calc(100vw - 2rem); max-height: calc(100dvh - 1rem); background: var(--papir); color: var(--inkoust); outline: none; text-align: center; }
+dialog.pin::backdrop { background: rgba(21, 35, 59, .72); }
+.pin h2 { font-size: 2.8rem; line-height: 1.2; font-weight: 700; } .pin p { font-size: 1.6rem; line-height: 1.35; margin-top: .6rem; color: var(--tlum); } .pin .zprava { min-height: 2.7em; margin: 0; display: grid; place-items: center; font-weight: 600; color: var(--prim); } .ceka .zprava { color: var(--tlum); }
+.tecky { display: flex; justify-content: center; gap: 1.2rem; margin-top: 1.6rem; } .tecky i { width: 1.8rem; height: 1.8rem; border-radius: 50%; border: .25rem solid var(--inkoust); } .tecky .plna { background: var(--inkoust); }
+.klavesy { display: grid; grid-template-columns: repeat(3, 1fr); gap: .8rem; } .klavesy button { min-height: max(5.4rem, 48px); padding: 0; font-size: 2.4rem; } .klavesy .uber, .klavesy .zavri { font-size: 1.7rem; background: none; } .klavesy .uber:hover, .klavesy .zavri:hover { background: var(--tlac); } .ceka .klavesy { opacity: .45; }

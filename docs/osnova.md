@@ -50,12 +50,12 @@ Velká část jsou **práce žáků** (prezentace a pracovní listy ke svým té
 - **2:** list i řešení sedí, póly zdroje v úloze 6 přepočítané podle vinutí. V listu je QR kód, který se nepodařilo přečíst, a cizí anglické obrázky, do hodiny se nedaly.
 - **4:** řešení sedí, ale obrázek u otázky 4 je střídavý (indukční) motor. Ten komutátor ani kartáče nemá, odpověď platí pro komutátorový motor. Hodina to u otázky říká. QR kód v listu se nepodařilo přečíst.
 - ~~**8 a 9:** definice transformačního poměru.~~ Podle řešení *p* = U₂ : U₁ = N₂ : N₁, *p* > 1 napětí zvyšuje, *p* < 1 snižuje.
-- ~~**9, příklad 11.**~~ V řešení je zaokrouhlený na 333 závitů. Všech 12 výsledků přepočítáno, sedí.
+- ~~**9, příklad 11.**~~ V řešení je zaokrouhlený. Všech 12 výsledků přepočítáno, sedí.
 - **9:** příklady 4, 5, 6, 8 a 9 počítají s 220 V, příklady 2 a 3 s 230 V. Návrh: nechat, jinak by výsledky nevycházely celé.
 - **6:** u obrázku je maximum 320 V, přesně vychází 230 · √2 ≐ 325 V. Hodina 6 ho neuvádí, hodina 7 má 325 V.
 - **12:** list o plynech má v nadpisu číslo 11.
 - **13:** v levém obrázku přechodu P–N (P vlevo, N vpravo, + na P) míří značka diody doleva, má mířit doprava od P k N. Hodina má vlastní kresbu.
-- **7:** v listu zůstal dvakrát předvyplněný text z Wordu („Přitáhněte pozornost čtenářů…“) a překlepy „produ“, „Načtni“, „frekvece“. V řešení příkladu 3 je *I*ₘ = 21 V, má být *U* = 21 V. Maximum v zásuvce vychází z 0,7 na 329 V, z √2 na 325 V, hodina ukazuje obojí.
+- **7:** v listu zůstal dvakrát předvyplněný text z Wordu („Přitáhněte pozornost čtenářů…“) a překlepy „produ“, „Načtni“, „frekvece“. V řešení příkladu 3 je u výsledku značka *I*ₘ, má být *U*. Maximum v zásuvce vychází z 0,7 na 329 V, z √2 na 325 V, hodina ukazuje obojí.
 - ~~**15:** rok 1899 u Rutherforda.~~ Podle řešení se ptá na rozlišení záření alfa a beta, to je správně. Jádro atomu popsal až 1911.
 - **15:** „jádro je 100 000krát menší“ je zaokrouhlené na celý řád. Přesnější poměr je 27 000 (uran) až 60 000 (vodík), hodina to má v poznámce.
 - ~~**16:** poločas přeměny v listu není.~~ Vojta ho v hodině chce (28. 12. 2026), je tam i s příklady.

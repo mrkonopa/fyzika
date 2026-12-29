@@ -1,13 +1,12 @@
 import { otazky } from '../../spolecne/kod/list.js';
 
-// Otázky z Vojtova listu 19 doslova. Řešení k tomuhle listu není, odpovědi jsou psané ze zdrojů v zdroje.md.
-const p = (...r) => r.map((t) => `<p>${t}</p>`).join(''), ul = (...r) => `<ul>${r.map((t) => `<li>${t}</li>`).join('')}</ul>`, male = (t) => `<p class="male">${t}</p>`, hustsi = (...r) => `<div class="hustsi">${r.join('')}</div>`;
+// Otázky z Vojtova listu 19. Odpovědi tu nejsou, stránka je dostane z databáze po zadání PINu (docs/odpovedi.md).
 export const OTAZKY = otazky([
-  { o: 'Jaká jsou hlavní ekologické nevýhody jaderné elektrárny?', a: `${ul('<b>radioaktivní odpad</b>, nebezpečný desítky tisíc let,', '<b>těžba uranu</b>, která může zamořit podzemní vodu,', '<b>riziko havárie</b>, která zamoří okolí na desítky let,', 'velká <b>spotřeba vody</b> na chlazení.')}${male('Oxidu uhličitého naopak vypouští velmi málo.')}` },
-  { o: 'Co se stává s jaderným palivem po vyjmutí z reaktoru?', a: `${ul('Několik let se chladí <b>v bazénu s vodou</b> hned u reaktoru.', 'Potom se na desítky let přesune do silných <b>kontejnerů v suchém skladu</b> u elektrárny.', 'Nakonec má skončit <b>v hlubinném úložišti</b>, asi 500 metrů pod zemí.')}${male('České úložiště zatím není, otevřít se má v roce 2065. Část zemí palivo přepracovává a znovu používá.')}` },
-  { o: 'Jak dlouho bude jaderné palivo ještě aktivní?', a: p('<b>Desítky tisíc let i déle.</b>', 'Cesium a stroncium, které září nejvíc, z velké části zmizí během několika set let. Plutonium 239 má ale poločas přeměny <b>24 100 let</b>.') },
-  { o: 'Jaké znáte jaderné katastrofy způsobené jadernou elektrárnou. Byly provedeny takové změny, aby se podobným haváriím zabránilo?', a: hustsi(ul('<b>Three Mile Island</b>, USA, 1979,', '<b>Černobyl</b>, dnešní Ukrajina, 1986,', '<b>Fukušima</b>, Japonsko, 2011.'), p('<b>Ano, změny přišly po každé z nich.</b> Reaktory černobylského typu se upravily, provozovatelé se navzájem kontrolují a po Fukušimě dostaly elektrárny další záložní zdroje a chlazení.')) },
-  { o: 'Jsou elektrárny v ČR ohrožené v souvislosti s historií katastrof?', a: `${p('<b>Stejná havárie se tu stát nemůže:</b>')}${ul('máme jiný typ reaktoru, když v něm ubude vody, reakce slábne,', 'nehrozí tu tsunami a silná zemětřesení tu nebývají.')}${p('Riziko ale <b>nikdy není nulové</b>. Proto se elektrárny pořád kontrolují a vylepšují.')}` },
-  { o: 'Jak jsme byli ovlivněni Černobylskou katastrofou?', a: hustsi(ul('Radioaktivní mrak přišel v noci z 29. na 30. dubna 1986. Nejvíc látek spadlo tam, kde pršelo.', 'Za první rok dostal člověk u nás navíc průměrně <b>0,26 až 0,4 mSv</b>. To je asi tolik jako z přírody za jeden až dva měsíce.', 'Cesium 137 je <b>dodnes v lesích</b>, hlavně v houbách a v divočácích.', 'Úřady tehdy o havárii mluvily málo a pozdě.')) },
-  { o: 'Je jádro bezpečný zdroj energie?', a: `${p('<b>Tady si udělej vlastní názor.</b> Opři ho o fakta:')}${ul('na stejné množství elektřiny připadá u jádra mnohem méně obětí než u uhlí, i když se započítá Černobyl,', 'velká havárie je vzácná, má ale obrovské následky,', 'odpad se musí hlídat déle, než existují dnešní státy.')}` },
+  { o: 'Jaká jsou hlavní ekologické nevýhody jaderné elektrárny?' },
+  { o: 'Co se stává s jaderným palivem po vyjmutí z reaktoru?' },
+  { o: 'Jak dlouho bude jaderné palivo ještě aktivní?' },
+  { o: 'Jaké znáte jaderné katastrofy způsobené jadernou elektrárnou. Byly provedeny takové změny, aby se podobným haváriím zabránilo?' },
+  { o: 'Jsou elektrárny v ČR ohrožené v souvislosti s historií katastrof?' },
+  { o: 'Jak jsme byli ovlivněni Černobylskou katastrofou?' },
+  { o: 'Je jádro bezpečný zdroj energie?' },
 ]);

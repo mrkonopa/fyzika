@@ -5,12 +5,12 @@ const { KOREN, over, otevri, zmer, chyby, projdi, sestaveno, spust } = require('
 const blizko = (a, b) => Math.abs(a - b) <= 1e-9 * Math.max(1, Math.abs(b));
 
 // ---------- výpočty: výsledky opsané z řešení listu 9, ne z programu ----------
-const LIST9 = ['= 120\u00a0V', '= 27\u00a0z', '≐ 0,026', '= 30\u00a0z', '≐ 0,018', '= 80\u00a0z', '= 1\u00a0500\u00a0z', '= 66\u00a0V', '= 0,44\u00a0V', '= 200\u00a0V', '≐ 333,3\u00a0z ≐ 333\u00a0z', '= 24\u00a0V'];
+const { X, PRAVE } = require('./odpovedi.cjs')('transformator');
 async function vypocty() {
   await sestaveno();
   const p = await import(path.join(KOREN, 'transformator/kod/priklady.js'));
   over(p.LIST.length === 12, 'list 9 má mít 12 příkladů');
-  p.LIST.forEach((z, i) => over(p.reseni(z).text === LIST9[i], `příklad ${i + 1}: vyšlo „${p.reseni(z).text}“, v řešení je „${LIST9[i]}“`));
+  if (PRAVE) p.LIST.forEach((z, i) => over(p.reseni(z).text === X.list9[i], `příklad ${i + 1}: vyšlo „${p.reseni(z).text}“, v řešení je „${X.list9[i]}“`));
   const druhy = new Set();
   for (let i = 0; i < 3000; i++) {
     const z = p.nahodny(), r = p.reseni(z), v = { ...z, [z.co]: r.x };

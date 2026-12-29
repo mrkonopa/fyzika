@@ -60,4 +60,4 @@ function ukaz(zadani, hotovo) {
     kroky: [r.smer, `<span class="radek">${r.vzorec}</span>`, `<span class="radek">${r.dosazeni}</span><span class="radek vysl">${r.vysledek}</span>${r.ovod ? `<span>${r.ovod}</span>` : ''}`],
   };
 }
-export const priklady = (koren) => spolecne(koren, { LIST, nahodny, ukaz });
+export const priklady = (koren) => spolecne(koren, { LIST, nahodny, ukaz, zListu: LIST.length });

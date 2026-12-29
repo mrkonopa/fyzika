@@ -7,7 +7,7 @@ const LATKY = { 'stroncium 90': 29, 'cesium 137': 30, 'americium 241': 432, 'plu
 const HAVARIE = [[1977, 'Jaslovské Bohunice', 4], [1979, 'Three Mile Island', 5], [1986, 'Černobyl', 7], [2011, 'Fukušima', 7]], OBETI = [['uhlí', '25 až 29', 24.6, 28.67], ['zemní plyn', 'asi 3', 2.8, 2.82], ['jádro', 'méně než 0,1', 0.03, 0.074]];
 const STITKY = { kontejner: ['víka', 'tlustá stěna', 'palivové články', 'člověk'], uloziste: ['šachta', 'chodba', 'palivo ve vrtu', 'skála'], zblizka: ['skála', 'jíl', 'ocelový obal', 'palivo'] }, NADPIS = { kontejner: 'Kontejner v suchém skladu', uloziste: 'Hlubinné úložiště', zblizka: 'Tři vrstvy ochrany' };
 const OTAZKY = ['Jaká jsou hlavní ekologické nevýhody jaderné elektrárny?', 'Co se stává s jaderným palivem po vyjmutí z reaktoru?', 'Jak dlouho bude jaderné palivo ještě aktivní?', 'Jaké znáte jaderné katastrofy způsobené jadernou elektrárnou. Byly provedeny takové změny, aby se podobným haváriím zabránilo?', 'Jsou elektrárny v ČR ohrožené v souvislosti s historií katastrof?', 'Jak jsme byli ovlivněni Černobylskou katastrofou?', 'Je jádro bezpečný zdroj energie?'];
-const ODPOVEDI = [['radioaktivní odpad', 'těžba uranu', 'riziko havárie', 'vody'], ['v bazénu s vodou', 'v suchém skladu', 'v hlubinném úložišti', '2065'], ['Desítky tisíc let i déle', '24 100 let'], ['Three Mile Island , USA, 1979', 'Černobyl , dnešní Ukrajina, 1986', 'Fukušima , Japonsko, 2011', 'změny přišly po každé'], ['jiný typ reaktoru', 'nikdy není nulové'], ['z 29. na 30. dubna 1986', '0,26 až 0,4 mSv', 'dodnes v lesích', 'málo a pozdě'], ['vlastní názor', 'méně obětí než u uhlí']].map((o) => o.map((x) => x.replace(' ,', ',')));
+const { ODPOVEDI, A } = require('./odpovedi.cjs')('dopady-jaderne-energetiky');
 const pct = (x) => (x > 99.95 ? '100 %' : x < 0.1 ? 'skoro nic' : `${x.toFixed(x < 10 ? 1 : 0).replace('.', ',')} %`), sirky = (svg) => [...svg.matchAll(/class="pruh"[^>]* width="([\d.]+)"/g)].map((q) => +q[1]);
 
 // ---------- výpočty a kresby ----------
@@ -31,7 +31,7 @@ async function vypocty() {
   // tvrzení na obrazovce mají zdroj
   for (const x of ['do roku 2037', 'v roce 2065', 'v říjnu 2026', 'asi 30 lidí', 'asi 116 tisíc', 'od 4 do 60 tisíc', 'přes 100 tisíc lidí', 'asi 2 tisíce', 'kolem 14 metrů', 'od roku 1989', 'od roku 1985', '0,26 až 0,4 mSv', 'asi 3 mSv', 'z 29. na 30. dubna 1986', '26. dubna 1986', '11. března 2011', 'desítky tisíc let i déle', 'během několika sekund', 'asi desetkrát závažnější']) { const n = x.toLowerCase(); over(html.toLowerCase().includes(n), `na obrazovce chybí ${x}`); over(tab.toLowerCase().includes(n.replace('v říjnu', 'říjen').replace('kolem', 'vlna kolem').replace('do roku', 'do roku')), `ve zdrojích chybí ${x}`); }
   for (const x of ['Zjednodušený model bez zásahu obsluhy. Pro Černobyl platí při malém výkonu, jaký měl tu noc.', 'Jsou to odhady, různé studie se liší.', 'Odhady se hodně liší.', 'V palivu je i mnoho dalších látek', 'Nebyl to jaderný výbuch jako u bomby.']) over(html.includes(x), `na obrazovce chybí: ${x}`);
-  over(l.OTAZKY.length === 7 && l.OTAZKY.every((q, i) => cisty(q.o) === OTAZKY[i]), 'znění otázek'); l.OTAZKY.forEach((q, i) => over(ODPOVEDI[i].every((x) => cisty(q.a).includes(x)), `odpověď ${i + 1}: ${cisty(q.a)}`));
+  over(l.OTAZKY.length === 7 && l.OTAZKY.every((q, i) => cisty(q.o) === OTAZKY[i]), 'znění otázek'); A.forEach((a, i) => over(ODPOVEDI[i].every((x) => cisty(a).includes(x)), `odpověď ${i + 1}: ${cisty(a)}`));
 }
 
 // ---------- prohlížeč ----------

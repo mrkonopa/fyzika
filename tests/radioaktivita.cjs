@@ -11,7 +11,7 @@ const ROK = 365.25, POLOCAS = { radon: ['Rn', 222, 3.82, '3,8 dne'], jod: ['I', 
 const PULKA = { olovo: 0.7, ocel: 1.6, beton: 4.8 }, ZBYDE = [512, 256, 128, 64, 32, 16, 8], DAVKY = { 'radon v domech': 49, 'záření gama ze země': 17, 'kosmické záření': 14, 'lékařství': 11, 'látky v našem těle': 9 };
 const VERDIKT = { Banán: 'ano', Žula: 'ano', 'Vzduch v domě': 'ano', Ty: 'ano', 'Rentgen v nemocnici': 'ne', 'Hlásič kouře': 'ano' };
 const OTAZKY = ['Co je to radioaktivita?', 'Jaké známe radionuklidy?', 'Jaké 4 typy záření rozlišujeme?', 'Nakresli a popiš pronikavost jednotlivých typů záření.', 'Jaké výhody v jakých oborech může mít radioaktivita?', 'Jaké nevýhody má radioaktivita?'];
-const ODPOVEDI = [['Samovolná přeměna nestabilních atomových jader', 'Henri Becquerel', '1896', 'Curieovi'], ['uran 235', 'uran 238', 'radon 222', 'radium 226', 'uhlík 14', 'jod 131', 'cesium 137'], ['alfa (α) : jádra helia', 'beta (β) : rychlé elektrony', 'gama (γ) : elektromagnetické vlnění', 'neutronové (n) : volné neutrony'], ['α zastaví list papíru', 'β zastaví několik milimetrů hliníku', 'γ zeslabí silná deska z olova nebo betonu', 'n zastaví voda nebo beton'], ['ozařování nádorů', 'jaderné elektrárny', 'kontrola svarů', 'stáří podle uhlíku 14', 'ozařování', 'hlásiče kouře', 'vzniká elektřinou, ne přeměnou jader'], ['poškozuje DNA', 'rakovina', 'desítky tisíc let', 'Černobyl', 'Fukušima', 'jaderné zbraně', 'nevidíme ani necítíme']].map((o) => o.map((t) => t.replace(' :', ':')));
+const { ODPOVEDI, A } = require('./odpovedi.cjs')('radioaktivita');
 
 // ---------- čtení kreseb ----------
 const kulky = (svg, barva) => [...svg.matchAll(new RegExp(`<g><circle cx="([\\d.-]+)" cy="([\\d.-]+)" r="([\\d.]+)" fill="${barva}"`, 'g'))].map((m) => m.slice(1).map(Number));
@@ -55,7 +55,7 @@ async function vypocty() {
   over(Object.keys(s.VECI).length === 6 && Object.keys(s.VYUZITI).length === 6 && Object.keys(s.OCHRANA).length === 3 && Object.keys(s.OBJEVY).length === 3, 'počet kreseb');
   for (const [kdo, rok] of [['Henri Becquerel', '1896'], ['Marie a Pierre Curieovi', '1898'], ['Nobelova cena', '1903'], ['Černobyl', '1986'], ['Fukušima', '2011']]) { over(new RegExp(`${kdo}[^.]{0,20}${rok}`).test(html), `na obrazovce chybí ${kdo} ${rok}`); over(tabulka.includes(rok), `v tabulce chybí ${rok}`); }
   for (const x of ['Radioaktivita je samovolná přeměna nestabilních atomových jader', 'polonium a radium', 'neutrony nepřímo', 'několik tisíc jader', 'Dvakrát dál od malého zdroje je záření čtyřikrát slabší', 'je doba, za kterou se přemění polovina jader', 'alfa papír, beta hliník, gama zeslabí olovo, neutrony voda nebo beton', 'délky pruhů nejsou ve správném poměru']) over(html.includes(x), `na obrazovce chybí: ${x}`);
-  over(l.OTAZKY.length === 6 && l.OTAZKY.every((q, i) => cisty(q.o) === OTAZKY[i]), 'znění otázek'); l.OTAZKY.forEach((q, i) => over(ODPOVEDI[i].every((x) => cisty(q.a).includes(x)), `odpověď ${i + 1}: ${cisty(q.a)}`));
+  over(l.OTAZKY.length === 6 && l.OTAZKY.every((q, i) => cisty(q.o) === OTAZKY[i]), 'znění otázek'); A.forEach((a, i) => over(ODPOVEDI[i].every((x) => cisty(a).includes(x)), `odpověď ${i + 1}: ${cisty(a)}`));
 }
 
 // ---------- prohlížeč ----------

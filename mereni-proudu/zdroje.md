@@ -18,7 +18,7 @@ Otázky a základ odpovědí jsou z listu 7 Vojtěcha Konopy a z jeho řešení.
 
 ## Kde se hodina liší od listu
 - List počítá s 0,7 a u zásuvky vychází 230 V : 0,7 ≐ 329 V. S přesnějším √2 je to 325 V. Hodina ukazuje obojí a říká, proč se čísla liší.
-- V řešení příkladu 3 je u výsledku 21 V značka *I*<sub>m</sub>, správně je to *U*.
+- V řešení příkladu 3 je u výsledku značka *I*<sub>m</sub>, správně je to *U*.
 
 ## Co je v hodině zjednodušené
 - Žárovka má stálý odpor 35 Ω (napsáno na obrazovce). Skutečné vlákno má za studena odpor mnohem menší. Na výsledku pokusu to nic nemění, obě žárovky jsou stejné.

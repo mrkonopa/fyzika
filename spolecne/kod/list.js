@@ -1,26 +1,33 @@
-// Pracovní list: vlevo otázky, vpravo odpověď, která se odkryje až na pokyn.
+import { odemceno, odpovedi, sleduj } from './odpovedi.js';
+import { zadejPin, ZAMEK } from './zamek.js';
+
+// Pracovní list: vlevo otázky, vpravo odpověď, která se odkryje až na pokyn. Bez PINu se listuje jen otázkami.
 export function pracovniList(koren, OTAZKY) {
   const seznam = koren.querySelector('.otazky'), karta = koren.querySelector('.odpoved');
-  let i = 0; const videt = OTAZKY.map(() => false);
+  let i = 0; const odkryte = OTAZKY.map(() => false), videt = (j) => odkryte[j] && odemceno();
   OTAZKY.forEach((q, j) => { const b = document.createElement('button'); b.type = 'button'; b.innerHTML = `<span>${j + 1}</span><span>${q.o}</span>`; b.addEventListener('click', () => { i = j; kresli(); api.zmena(); }); seznam.append(b); });
   const tl = karta.querySelector('button');
-  tl.addEventListener('click', () => { videt[i] = !videt[i]; kresli(); api.zmena(); });
+  tl.addEventListener('click', () => {
+    if (!odemceno()) return zadejPin(() => { odkryte[i] = true; kresli(); api.zmena(); });
+    odkryte[i] = !odkryte[i]; kresli(); api.zmena();
+  });
   function kresli() {
-    [...seznam.children].forEach((b, j) => { b.toggleAttribute('aria-current', j === i); b.classList.toggle('hotova', videt[j]); });
+    [...seznam.children].forEach((b, j) => { b.toggleAttribute('aria-current', j === i); b.classList.toggle('hotova', videt(j)); });
     karta.querySelector('h2').innerHTML = OTAZKY[i].o;
-    karta.querySelector('.text').innerHTML = videt[i] ? OTAZKY[i].a : OTAZKY[i].vzdy || '';
-    karta.classList.toggle('odkryta', videt[i]);
-    tl.textContent = videt[i] ? 'Skrýt odpověď' : 'Ukázat odpověď';
+    karta.querySelector('.text').innerHTML = videt(i) ? odpovedi(koren.id)?.[i] ?? '<p>Odpověď se nenačetla.</p>' : OTAZKY[i].vzdy || '';
+    karta.classList.toggle('odkryta', videt(i));
+    tl.innerHTML = videt(i) ? 'Skrýt odpověď' : `${odemceno() ? '' : ZAMEK}Ukázat odpověď`;
   }
   kresli();
   const api = {
     zmena() {},
-    popis: () => (videt[i] ? 'Další otázka' : 'Ukázat'),
-    zbyva: () => !videt[i] || i < OTAZKY.length - 1,
-    dal() { if (!videt[i]) videt[i] = true; else i++; kresli(); },
-    jdeZpet: () => videt[i] || i > 0,
-    zpet() { if (videt[i]) videt[i] = false; else i--; kresli(); },
+    popis: () => (videt(i) || !odemceno() ? 'Další otázka' : 'Ukázat'),
+    zbyva: () => (odemceno() && !videt(i)) || i < OTAZKY.length - 1,
+    dal() { if (odemceno() && !videt(i)) odkryte[i] = true; else i++; kresli(); },
+    jdeZpet: () => videt(i) || i > 0,
+    zpet() { if (videt(i)) odkryte[i] = false; else i--; kresli(); },
   };
+  sleduj(() => { kresli(); api.zmena(); });
   return api;
 }
 
@@ -29,5 +36,5 @@ const mezery = (t) => t.replace(/(^|[\s>(])([aiouksvz]) (?=[^\s=])/gi, '$1$2\u00
 const jednotky = (t) => t.replace(/(\d) (?=(?:[mk]?[VAWsg]|k?Hz|Ω|%)(?![A-Za-zÀ-ž]))/g, '$1\u00a0'); // a mezi číslem a jednotkou
 const tisice = (t) => t.replace(/(\d) (?=\d{3}(?!\d)(?![^<>]*>))/g, '$1\u00a0'); // a uvnitř čísla (2 000), ne v souřadnicích kreseb
 export const pevne = (t) => tisice(jednotky(mezery(mezery(t))));
-// otázky { o, a, vzdy }: znění, odpověď a co je vidět ještě před odkrytím
-export const otazky = (seznam) => seznam.map((q) => ({ ...q, o: pevne(q.o), a: q.a.startsWith('<svg') ? q.a : pevne(q.a) }));
+// otázky { o, vzdy }: znění a co je vidět ještě před odpovědí
+export const otazky = (seznam) => seznam.map((q) => ({ ...q, o: pevne(q.o) }));

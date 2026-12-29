@@ -7,7 +7,7 @@ const PRVEK = { n: 0, H: 1, He: 2, Kr: 36, Ba: 56, Rn: 86, Ra: 88, U: 92 };
 const REAKCE = { stepeni: [[['n', 1], ['U', 235]], [['Ba', 141], ['Kr', 92], ['n', 1], ['n', 1], ['n', 1]]], fuze: [[['H', 2], ['H', 3]], [['He', 4], ['n', 1]]], premena: [[['Ra', 226]], [['Rn', 222], ['He', 4]]] };
 const HMOTNOSTI = { n: 1.008665, U: 235.043928, Ba: 140.914404, Kr: 91.926173 }, VLNY = [1, 2, 4, 8, 16, 32];
 const OTAZKY = ['Jaké tři typy jaderných reakcí známe? Zakresli je.', 'Zapiš princip jaderné reakce a zákony, které ji doprovází.', 'Může se jaderná reakce objevit v přírodě?', 'K čemu lze jaderná reakce využít?', 'Co stojí za principem jaderné bomby?', 'Kde byly použity jaderné bomby? Jaké následky měly na danou oblast?', 'Kolik je na naší planetě v tento moment jaderných hlavic? Co by se stalo, kdyby jednotlivé státy navzájem jaderné hlavice odpálily?'];
-const ODPOVEDI = [['Štěpení těžkých jader', 'syntéza (fúze)', 'Radioaktivní přeměna'], ['přemění na jiná jádra', 'E = m · c 2', 'energie', 'počtu nukleonů', 'elektrického náboje'], ['Ano.', 'uran, radon', 'fúze ve hvězdách', 'Oklo'], ['jaderné elektrárny', 'ponorek', 'medicínu', 'výzkum', 'zbraně'], ['Neřízená řetězová štěpná reakce', 'uranu 235 nebo plutonia 239'], ['Hirošima (6. 8. 1945)', 'Nagasaki (9. 8. 1945)', '140 000', '70 000', 'nemoc z ozáření', 'leukémii'], ['Asi 12 200', 'leden 2026', '86 %', 'jadernou zimu', 'hlad']];
+const { ODPOVEDI, A } = require('./odpovedi.cjs')('jaderna-reakce');
 const slozeni = (svg) => `${kolik(svg, 'fill="var(--kladny)"')} ${kolik(svg, 'fill="#97a3af"')}`, zapis = (h) => [...h.matchAll(/(?:class="kolik">(\d))?<span class="znak"><span class="cis">(\d+)<\/span><span>(\w+)<\/span><span class="cis">(\d+)</g)].flatMap((q) => Array(+(q[1] || 1)).fill([q[3], +q[2], +q[4]]));
 
 async function vypocty() {
@@ -41,7 +41,7 @@ async function vypocty() {
   over(Object.keys(s.VYUZITI).length === 6 && Object.keys(s.PRIRODA).length === 3, 'počet kreseb');
   for (const x of ['Asi 12 200', '86 %', '140 000 lidí', '70 000 lidí', '6. 8. 1945', '9. 8. 1945', '3 až 5 %', 'asi 90 %', '2 miliardami let', 'několiksetkrát snáz', 've dvanácti letech']) { over(html.includes(x), `na obrazovce chybí ${x}`); over(tab.includes(x), `ve zdrojích chybí ${x}`); }
   for (const x of ['Jako jaderná bomba elektrárna vybouchnout nemůže.', 'zachovává počet nukleonů, elektrický náboj a energie', 'Moderátor je látka, která zpomaluje neutrony', 'pokračoval průměrně jen jeden', 'Rozdíl misek je zvětšený', 'Počty obětí jsou odhady']) over(html.includes(x), `na obrazovce chybí: ${x}`);
-  over(l.OTAZKY.length === 7 && l.OTAZKY.every((q, i) => cisty(q.o) === OTAZKY[i]), 'znění otázek'); l.OTAZKY.forEach((q, i) => over(ODPOVEDI[i].every((x) => cisty(q.a).includes(x)), `odpověď ${i + 1}: ${cisty(q.a)}`));
+  over(l.OTAZKY.length === 7 && l.OTAZKY.every((q, i) => cisty(q.o) === OTAZKY[i]), 'znění otázek'); A.forEach((a, i) => over(ODPOVEDI[i].every((x) => cisty(a).includes(x)), `odpověď ${i + 1}: ${cisty(a)}`));
 }
 
 // ---------- prohlížeč ----------

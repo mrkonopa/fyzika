@@ -58,3 +58,4 @@
 - **29. 12. 2026, počet v textu a v modelu.** U rozkládacího reaktoru text říkal 61 svazků tyčí, model jich měl 55. Našel to až test, který tyče v modelu spočítal. → Každý počet z obrazovky přepočítat přímo v modelu.
 - **29. 12. 2026, pořadí dílů od oka.** Tyče nejdřív vyjížděly z reaktoru dřív než palivo, ve skutečnosti jdou ven s ním. → U rozkládacího modelu ověřit ze zdroje i pořadí, ve kterém se věc opravdu rozebírá, nejen díly.
 - **29. 12. 2026, sdílený soubor.** Přidání do `jaderna-elektrarna/kod/schema.js` nebo `vypocet.js` přesestaví i hodiny 19, 20 a 21, které z nich čerpají. → Po sestavení se podívat na `git status`; co patří jen jedné hodině, dát do vlastního souboru.
+- **29. 12. 2026, PIN a veřejný kód.** Odpovědi schované jen na stránce by zůstaly čitelné v kódu, v testech, v dokumentaci i v historii gitu. → Co má být tajné, nesmí do veřejného repozitáře nikdy, ani jednou. Test `pin` hledá úseky odpovědí ve všech veřejných souborech.

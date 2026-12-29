@@ -1,6 +1,6 @@
 # Zdroje k hodině 3: Opakování elektřiny
 
-Ověřeno 27. 12. 2026. Základem otázek a odpovědí je pracovní list 3 a jeho řešení od Vojtěcha Konopy. Výsledky obou příkladů z listu (36 W a 4 Ω, 336 J) jsou přepočítané a sedí.
+Ověřeno 27. 12. 2026. Základem otázek a odpovědí je pracovní list 3 a jeho řešení od Vojtěcha Konopy. Výsledky obou příkladů z listu jsou přepočítané a sedí.
 
 | Co tvrdíme | Zdroj |
 |---|---|

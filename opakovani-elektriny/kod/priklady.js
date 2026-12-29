@@ -52,4 +52,4 @@ function obrazek(z, r, hotovo) {
   return obvod2d({ rada: 'A', jas: 0.9, popisy: { baterie: `${cislo(z.U)}${NB}V`, rada: iT, zarovka: rT }, popis: 'Schéma: zdroj, spínač, spotřebič a ampérmetr v řadě' });
 }
 const ukaz = (z, hotovo) => { const r = reseni(z); return { zadani: `<div class="cele">${pevne(z.text)}</div>`, obrazek: obrazek(z, r, hotovo), kroky: r.kroky }; };
-export const priklady = (koren) => spolecne(koren, { LIST, nahodny, ukaz });
+export const priklady = (koren) => spolecne(koren, { LIST, nahodny, ukaz, zListu: 2 });
