@@ -21,11 +21,10 @@ async function vypocty() {
   for (const f of ['index.html', ...HODINY.map((h) => `${h}/index.html`)]) { const v = [...cti(f).matchAll(/<link rel="(icon|apple-touch-icon)" href="([^"?]+)\?v=\d{8}[a-z]"/g)].map(([, r, u]) => `${r} ${path.posix.join(path.posix.dirname(f), u)}`); over(v.join() === 'icon spolecne/ikona-32.png,icon spolecne/ikona.svg,apple-touch-icon spolecne/ikona-180.png', `${f}: ikonka ${v}`); }
 }
 
-const chovani = {
-  async odkazy() {
-    // každá hodina v jednom ze tří oken, aby kontrola nerostla s počtem hodin
-    const hotove = hodiny.filter((h) => h[2]), okna = await Promise.all([0, 1, 2].map(() => otevri(1366, 768, { cesta: '' })));
-    let proslo = 0; await Promise.all(okna.map(async ({ p }, poradi) => { for (const [c, nazev, odkaz] of hotove.filter((_, i) => i % okna.length === poradi)) {
+// odkazy tam i zpátky z každé obrazovky; hodiny jsou rozdělené na části, které jdou pustit vedle sebe
+const CASTI_ODKAZU = 21, odkazy = async (cast) => {
+    const hotove = hodiny.filter((h) => h[2]), moje = hotove.filter((_, i) => i % CASTI_ODKAZU === cast), { p, konec } = await otevri(1366, 768, { cesta: '' });
+    let proslo = 0; for (const [c, nazev, odkaz] of moje) {
       await p.click(`main a:has(b:text-is("${c}"))`); await p.waitForSelector('.cast.je'); await p.waitForTimeout(300);
       const kde = await p.evaluate(() => ({ kap: document.getElementById('kap').textContent, cast: document.querySelector('.cast.je'), id: document.querySelector('.cast.je').id, nazev: document.querySelector('.nadpisy p').textContent.replace(/\u00a0/g, ' ') }));
       const kotva = odkaz.split('#')[1];
@@ -39,10 +38,11 @@ const chovani = {
         await p.click('a.kap'); await p.waitForSelector('main ol'); over(await p.textContent('h1') === 'Fyzika 9' && await p.locator('main li').count() === 21, `z hodiny ${c}, obrazovky ${id} se nejde vrátit`);
       }
       proslo++;
-    } }));
-    over(proslo === hotove.length && proslo >= 15, `prošlo se ${proslo} hodin z ${hotove.length}`);
-    await Promise.all(okna.map((o) => o.konec()));
-  },
+    }
+    over(proslo === moje.length && proslo >= 1 && hotove.length === 21, `prošlo se ${proslo} hodin z ${moje.length}, celkem ${hotove.length}`);
+    await konec();
+};
+const chovani = {
   // ikonka: obrázky se načtou, mají správnou velikost a obě PNG vypadají stejně jako SVG
   async ikona() {
     const { p, konec } = await otevri(400, 300, { cesta: '' });
@@ -71,4 +71,5 @@ async function pruchod(w, h) {
   await konec();
 }
 
+for (let i = 0; i < CASTI_ODKAZU; i++) chovani[`odkazy${i + 1}`] = () => odkazy(i);
 spust({ vypocty, chovani, pruchod });

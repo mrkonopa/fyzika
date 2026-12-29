@@ -78,6 +78,7 @@ async function projdi(p, w, h, { casti, stavy = {}, cekat = [] }) {
     if (!videne.has(m.id)) { videne.add(m.id); await stavy[m.id]?.(kontrola); }
     if (m.konec) break;
     await p.keyboard.press('ArrowRight'); if (cekat.includes(m.id)) await p.waitForTimeout(60);
+    await p.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)))); // popisky se s modelem překreslují až v dalším snímku
   }
   over(videne.size === casti, `prošlo se ${videne.size} částí z ${casti}`);
   let zpet = 0; while (!(await p.isDisabled('#zpet')) && zpet < 200) { await p.keyboard.press('ArrowLeft'); zpet++; }
@@ -96,11 +97,12 @@ async function sestaveno(co = hodina) {
 const VELIKOSTI = ['1920x1080', '1366x768', '1280x800', '1024x768', '1180x820', '1366x1024'];
 function spust({ vypocty, chovani, pruchod }) {
   (async () => {
-  if (!cast) { // vše souběžně
+  if (!cast) { // vše vedle sebe, ale nejvýš tolik částí naráz, kolik má počítač jader
     const { spawn } = require('child_process');
     const casti = [['vypocty'], ...Object.keys(chovani).map((k) => ['chovani', k]), ...VELIKOSTI.map((v) => ['pruchod', v])];
-    const kody = await Promise.all(casti.map((a) => new Promise((r) => { let t = ''; const c = spawn(process.execPath, [process.argv[1], ...a], { env: process.env }); c.stdout.on('data', (d) => { t += d; }); c.stderr.on('data', (d) => { t += d; }); c.on('close', (k) => { process.stdout.write(t); r(k); }); })));
-    const spatne = kody.filter(Boolean).length; console.log(`${hodina}: ${spatne ? `NEPROŠLO ${spatne} z ${casti.length} částí` : `prošlo všech ${casti.length} částí`}`); process.exit(spatne ? 1 : 0);
+    const beh = (a) => new Promise((r) => { let t = ''; const c = spawn(process.execPath, [process.argv[1], ...a], { env: process.env }); c.stdout.on('data', (d) => { t += d; }); c.stderr.on('data', (d) => { t += d; }); c.on('close', (k) => { process.stdout.write(t); r(k); }); });
+    const kody = [], fronta = [...casti]; await Promise.all(Array.from({ length: require('os').cpus().length }, async () => { while (fronta.length) kody.push(await beh(fronta.shift())); }));
+    const spatne = kody.filter((k) => k !== 0).length + casti.length - kody.length; console.log(`${hodina}: ${spatne ? `NEPROŠLO ${spatne} z ${casti.length} částí` : `prošlo všech ${casti.length} částí`}`); process.exit(spatne ? 1 : 0);
   }
   if (cast === 'vypocty') await vypocty(); else if (cast === 'chovani') await chovani[arg](); else await pruchod(...arg.split('x').map(Number));
   if (cast !== 'vypocty') { over(chyby.length === 0, `chyby v konzoli: ${chyby.slice(0, 3).join(' | ')}`); over(cizi.length === 0, `požadavky na cizí servery: ${cizi.slice(0, 3)}`); }
