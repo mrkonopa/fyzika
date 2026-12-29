@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="../fonts/fonts.css">
 <link rel="stylesheet" href="../spolecne/hodina.css?v=20261227i">
 <link rel="stylesheet" href="../spolecne/jadro.css?v=20261228a">
-<link rel="stylesheet" href="jaderna-elektrarna.css?v=20261228a">
+<link rel="stylesheet" href="jaderna-elektrarna.css?v=20261229a">
 </head>
 <body>
 <header>
@@ -60,6 +60,18 @@
     <div data-krok="4"><div class="kresba" id="e-elektrina"></div><h2>Elektřina</h2><p>Turbína otáčí generátorem. Ten funguje díky elektromagnetické indukci.</p></div>
   </div>
   <div class="pomer" data-krok="5"><p>asi třetina: elektřina</p><p>zbytek: teplo, které odnese chladicí voda</p></div>
+</section>
+
+<section class="cast dva" id="rozklad" data-nazev="reaktor na díly" data-nadpis="Z&nbsp;čeho se skládá reaktor?">
+<div class="misto" id="misto-rozklad"></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--jadro)"><label for="roz-t">Rozebráno</label><output id="roz-tv" for="roz-t"></output><input type="range" id="roz-t" min="0" max="100" step="1"></div>
+    <button type="button" class="hlavni" id="roz-vse"></button>
+    <div class="dvojtlac" id="roz-vyber"><button type="button" data-h="viko">víko a&nbsp;pohony</button><button type="button" data-h="trubky">ochranné trubky</button><button type="button" data-h="palivo">palivové články</button><button type="button" data-h="tyce">regulační tyče</button><button type="button" data-h="sachta">šachta</button><button type="button" data-h="nadoba">tlaková nádoba</button></div>
+    <div id="roz-popis"><h2 id="roz-nadpis"></h2><p id="roz-text"></p></div>
+    <i class="nic" data-krok="1"></i><i class="nic" data-krok="2"></i><i class="nic" data-krok="3"></i><i class="nic" data-krok="4"></i><i class="nic" data-krok="5"></i><i class="nic" data-krok="6"></i>
+    <div class="zapis dole" data-krok="7"><p>V&nbsp;reaktoru jsou <b>palivové články</b> a&nbsp;v&nbsp;nich <b>regulační tyče</b>. Všechno je v&nbsp;silné ocelové <b>tlakové nádobě</b>.</p></div>
+  </div>
 </section>
 
 <section class="cast dva" id="reaktor" data-nazev="reaktor v řezu" data-nadpis="Jak se řídí výkon reaktoru?">
@@ -167,7 +179,7 @@
 <div hidden>
   <div id="obr-model">
     <div class="scena" id="scena">
-      <canvas id="platno" tabindex="0" role="img" aria-label="Otáčivý model: jaderná elektrárna v řezu se třemi okruhy, nebo reaktor s palivem a regulačními tyčemi"></canvas>
+      <canvas id="platno" tabindex="0" role="img" aria-label="Otáčivý model: jaderná elektrárna v řezu se třemi okruhy, reaktor rozložený na díly, nebo reaktor s palivem a regulačními tyčemi"></canvas>
       <svg id="vodice" aria-hidden="true"></svg>
       <div id="nahrada"></div>
       <div class="stitek" data-v="okruhy" data-kotva="kontejnment" data-dx="-8" data-dy="-5" data-typ="vse primarni">kontejnment</div>
@@ -178,6 +190,12 @@
       <div class="stitek" data-v="okruhy" data-kotva="generator" data-dx="-1" data-dy="-12" data-typ="vse sekundarni">generátor</div>
       <div class="stitek" data-v="okruhy" data-kotva="kondenzator" data-dx="0" data-dy="6" data-typ="vse sekundarni chladici">kondenzátor</div>
       <div class="stitek" data-v="okruhy" data-kotva="vez" data-dx="-1" data-dy="-9" data-typ="vse chladici">chladicí věž</div>
+      <div class="stitek" data-v="rozklad" data-kotva="viko" data-dx="-11" data-dy="-3">víko a&nbsp;pohony</div>
+      <div class="stitek" data-v="rozklad" data-kotva="trubky" data-dx="-2" data-dy="7">ochranné trubky</div>
+      <div class="stitek" data-v="rozklad" data-kotva="tyce" data-dx="0" data-dy="-8">regulační tyče</div>
+      <div class="stitek" data-v="rozklad" data-kotva="palivo" data-dx="1" data-dy="7">palivové články</div>
+      <div class="stitek" data-v="rozklad" data-kotva="sachta" data-dx="0" data-dy="-7.8">šachta</div>
+      <div class="stitek" data-v="rozklad" data-kotva="nadoba" data-dx="4" data-dy="7.5">tlaková nádoba</div>
       <div class="stitek" data-v="reaktor" data-kotva="tyc" data-dx="-17" data-dy="3">regulační tyče</div>
       <div class="stitek" data-v="reaktor" data-kotva="palivo" data-dx="16" data-dy="3">palivové články</div>
       <div class="stitek" data-v="reaktor" data-kotva="pohon" data-dx="12" data-dy="0">pohony tyčí</div>
@@ -192,6 +210,6 @@
     </div>
   </div>
 </div>
-<script src="hodina.js?v=20261228a"></script>
+<script src="hodina.js?v=20261229a"></script>
 </body>
 </html>
