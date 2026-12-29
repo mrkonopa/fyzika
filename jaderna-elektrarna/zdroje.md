@@ -1,6 +1,6 @@
 # Zdroje k hodině 18: Jaderná elektrárna
 
-Ověřeno 28. 12. 2026. Otázky jsou doslova z listu 18 od Vojtěcha Konopy. Řešení k tomuhle listu není, odpovědi jsou napsané ze zdrojů níže. Texty, kresby i 3D modely jsou vlastní, obrázky z listu se nepřebírají. U hvězdičky jde stránka odsud číst jen ve výpisu vyhledávače, ne celá.
+Ověřeno 28. 12. 2026, reaktor na díly 29. 12. 2026. Otázky jsou doslova z listu 18 od Vojtěcha Konopy. Řešení k tomuhle listu není, odpovědi jsou napsané ze zdrojů níže. Texty, kresby i 3D modely jsou vlastní, obrázky z listu se nepřebírají. U hvězdičky jde stránka odsud číst jen ve výpisu vyhledávače, ne celá.
 
 | Co hodina tvrdí | Zdroj |
 |---|---|
@@ -9,6 +9,10 @@ Ověřeno 28. 12. 2026. Otázky jsou doslova z listu 18 od Vojtěcha Konopy. Ře
 | Plášť chladicí věže nesou dvojice šikmých stojek, nahoře se sbíhají, dole se rozcházejí (jen kresba a model, počet stojek je zjednodušený) | [ČEZ, fotografie paty věže v tiskové zprávě o údržbě plášťů v Temelíně](https://www.cez.cz/cs/pro-media/tiskove-zpravy/temelin-chysta-chladici-veze-na-80lety-provoz.-technici-je-zkontrolovali-drony-a-provedli-udrzbu-plaste-242067) |
 | Úlomky štěpení předají energii okolním atomům a palivo se zahřeje | [Nuclear fission](https://en.wikipedia.org/wiki/Nuclear_fission) |
 | Regulační tyče pohlcují neutrony, výkon se řídí i kyselinou boritou ve vodě | [ČEZ, technologie Dukovan](https://www.cez.cz/cs/o-cez/vyrobni-zdroje/jaderna-energetika/jaderna-energetika-v-ceske-republice/edu/technologie-a-zabezpeceni), [Control rod](https://en.wikipedia.org/wiki/Control_rod) |
+| Díly reaktoru: víko na svornících, pohony tyčí, blok ochranných trubek nad palivem, palivové články, šachta s děrovaným dnem, tlaková nádoba | [ČEZ, technologie Temelína](https://www.cez.cz/cs/o-cez/vyrobni-zdroje/jaderna-energetika/jaderna-energetika-v-ceske-republice/ete/technologie-a-zabezpeceni-1), [VVER, řez reaktorem](https://en.wikipedia.org/wiki/VVER) |
+| Při výměně paliva se vyndávají shora: pohony, víko, blok ochranných trubek a potom palivo; palivo jde ven po jednom článku a pod vodou | [ČEZ, otevření reaktoru](https://www.cez.cz/cs/pro-media/tiskove-zpravy/v-temeline-otevreli-reaktor-a-vyvezli-palivo-z-reaktoru-232184), [ČEZ, vyvezení paliva](https://www.cez.cz/nextcez/cs/pro-media/tiskove-zpravy/v-temeline-vyvezli-palivo-z-reaktoru-druheho-bloku-a-pokracuji-v-kontrolach-turbiny-a-bezpecnostnich-systemu-1-201655) |
+| Regulační tyče procházejí blokem ochranných trubek | [ČVUT, plakát o reaktoru](https://energetika.cvut.cz/wp-content/uploads/LSJI_poster_jaderny-reaktor.pdf)\* |
+| Regulační tyče zůstávají v palivových článcích i při jejich vyndávání (VVER 1000) | [finský úřad pro jadernou bezpečnost STUK](https://core.ac.uk/download/33459658.pdf)\*, [patent na horní díl článku](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/10418134)\* |
 | Voda je moderátor a zároveň odvádí teplo | [ČEZ, technologie Dukovan](https://www.cez.cz/cs/o-cez/vyrobni-zdroje/jaderna-energetika/jaderna-energetika-v-ceske-republice/edu/technologie-a-zabezpeceni) |
 | Čtyři bariéry: tableta, obal proutku, primární okruh, kontejnment | [ČEZ, technologie Temelína](https://www.cez.cz/cs/o-cez/vyrobni-zdroje/jaderna-energetika/jaderna-energetika-v-ceske-republice/ete/technologie-a-zabezpeceni-1), [Containment building](https://en.wikipedia.org/wiki/Containment_building) |
 | Kontejnment chrání reaktor i před nárazem zvenku | [Jaderná elektrárna Temelín](https://cs.wikipedia.org/wiki/Jadern%C3%A1_elektr%C3%A1rna_Temel%C3%ADn) |
@@ -18,12 +22,14 @@ Ověřeno 28. 12. 2026. Otázky jsou doslova z listu 18 od Vojtěcha Konopy. Ře
 
 ## Ověřeno dvěma zdroji
 
-Čísla z obrazovek, kontrola 28. 12. 2026. U hvězdičky jde stránka odsud číst jen ve výpisu vyhledávače, ne celá.
+Čísla z obrazovek, kontrola 28. a 29. 12. 2026. U hvězdičky jde stránka odsud číst jen ve výpisu vyhledávače, ne celá.
 
 | Údaj | Zdroj | Druhý zdroj |
 |---|---|---|
 | Voda v reaktoru se ohřeje až na 320 °C, tlak 15,7 MPa (Temelín) | [ČEZ, technologie Temelína](https://www.cez.cz/cs/o-cez/vyrobni-zdroje/jaderna-energetika/jaderna-energetika-v-ceske-republice/ete/technologie-a-zabezpeceni-1) | [Jaderná elektrárna Temelín](https://cs.wikipedia.org/wiki/Jadern%C3%A1_elektr%C3%A1rna_Temel%C3%ADn) |
 | V jednom reaktoru Temelína je 163 palivových článků | [ČEZ, technologie Temelína](https://www.cez.cz/cs/o-cez/vyrobni-zdroje/jaderna-energetika/jaderna-energetika-v-ceske-republice/ete/technologie-a-zabezpeceni-1) | [Jaderná elektrárna Temelín](https://cs.wikipedia.org/wiki/Jadern%C3%A1_elektr%C3%A1rna_Temel%C3%ADn) |
+| Tlaková nádoba v Temelíně je vysoká asi 11 metrů a stěny má silné skoro 20 centimetrů (10,9 m a 193 mm) | [ČEZ, technologie Temelína](https://www.cez.cz/cs/o-cez/vyrobni-zdroje/jaderna-energetika/jaderna-energetika-v-ceske-republice/ete/technologie-a-zabezpeceni-1) | [Jaderná elektrárna Temelín](https://cs.wikipedia.org/wiki/Jadern%C3%A1_elektr%C3%A1rna_Temel%C3%ADn) (11 m, 193 mm) |
+| V jednom reaktoru Temelína je 61 svazků tyčí | [ČEZ, technologie Temelína](https://www.cez.cz/cs/o-cez/vyrobni-zdroje/jaderna-energetika/jaderna-energetika-v-ceske-republice/ete/technologie-a-zabezpeceni-1) | [Jaderná elektrárna Temelín](https://cs.wikipedia.org/wiki/Jadern%C3%A1_elektr%C3%A1rna_Temel%C3%ADn) |
 | Tepelný výkon bloku 3 120 MW, elektrický asi 1 100 MW, tedy asi třetina | [ČEZ](https://www.cez.cz/cs/o-cez/vyrobni-zdroje/jaderna-energetika/jaderna-energetika-v-ceske-republice/ete) (1 125 MW) | [Jaderná elektrárna Temelín](https://cs.wikipedia.org/wiki/Jadern%C3%A1_elektr%C3%A1rna_Temel%C3%ADn) (3 120 MW tepla, 1 086 až 1 125 MW elektřiny) |
 | Tyče drží elektromagnet, spadnou vlastní vahou během několika sekund (2 až 4) | [University of Manchester](https://dalton-nrs.manchester.ac.uk/parts/control_rods.html)\* | [Nuclear Power](https://www.nuclear-power.com/?p=18202)\*, [Control rod](https://en.wikipedia.org/wiki/Control_rod) |
 | Teplo po vypnutí: 6 až 7 % hned, 1 až 2 % za hodinu, 0,4 až 1 % za den | [Decay heat](https://en.wikipedia.org/wiki/Decay_heat) (6,5; 1,5; 0,4 %) | [výcvikový text amerického ministerstva energetiky](https://www.tpub.com/doenuclearphys/nuclearphysics89.htm)\* (7; 2; 1 %), [Nuclear Power](https://nuclear-power.com/nuclear-power/reactor-physics/reactor-operation/residual-heat/decay-heat-decay-energy/)\* (za hodinu 1 %) |
@@ -51,5 +57,6 @@ Ověřeno 28. 12. 2026. Otázky jsou doslova z listu 18 od Vojtěcha Konopy. Ře
 
 - Velikosti a vzdálenosti v 3D elektrárně nejsou ve správném poměru, blok má ve skutečnosti čtyři parogenerátory (Temelín) a víc čerpadel.
 - V modelu reaktoru je aktivní zóna přesně ze 163 článků, přední polovina je odříznutá. Regulačních svazků je v Temelíně 61, model jich ukazuje jen část a jeden svazek kreslí jako jednu tyč.
+- Rozkládací reaktor má všech 163 článků i 61 svazků tyčí, jeden svazek kreslí jako jednu tyč a rozmístění tyčí je zjednodušené. Nádoba je zkrácená (ve skutečnosti je víc než dvakrát vyšší než širší) a má jen dvě hrdla. Palivo vyjede najednou, ve skutečnosti se vyndává po jednom článku. Šachta se při výměně paliva vyndávat nemusí, v modelu jde ven, aby byla vidět.
 - Regulační a havarijní tyče jsou v reaktorech VVER stejné svazky, liší se jen tím, k čemu se zrovna použijí.
 - V Dukovanech plní úlohu kontejnmentu hermetické prostory s barbotážní věží, kupoli má jen Temelín.

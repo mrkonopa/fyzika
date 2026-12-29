@@ -1,13 +1,15 @@
 import { Mesh, MeshBasicMaterial, MeshStandardMaterial, SphereGeometry, CylinderGeometry, BoxGeometry, LatheGeometry, ShapeGeometry, Shape, InstancedMesh, CatmullRomCurve3, Color, Matrix4, Quaternion, Vector2, Vector3, DoubleSide } from 'three';
 import { zalozScenu } from '../../spolecne/kod/scena.js';
 import { dily } from '../../spolecne/kod/dily.js';
-import { MISTA, HORKA } from './vypocet.js';
+import { HORKA } from './vypocet.js';
+import { MISTA } from './dily.js';
+import { rozkladaciReaktor } from './rozklad.js';
 
 export const OKRUHY = ['primarni', 'sekundarni', 'chladici'], ZDVIH = 2.2, ZONA = [0.9, 3.1]; // výška paliva v modelu reaktoru, o tolik se zasouvají tyče
 const st = (x) => (x * Math.PI) / 180;
 export function vytvorModel(platno, barvy) {
-  const zaklad = zalozScenu(platno, barvy, { zem: 0, dosah: 6 }), { scena, kamera, ovladani, pridej } = zaklad, S = dily(zaklad, barvy), { latka, skupina, valec, kvadr, M } = S, v = new Vector3(), mat4 = new Matrix4(), q0 = new Quaternion(), meritko = new Vector3();
-  const elektrarna = skupina(), reaktor = skupina(), pohledy = { elektrarna, reaktor }; let pohled = 'elektrarna'; reaktor.visible = false;
+  const zaklad = zalozScenu(platno, barvy, { zem: 0, dosah: 8 }), { scena, kamera, ovladani, pridej } = zaklad, S = dily(zaklad, barvy), { latka, skupina, valec, kvadr, M } = S, v = new Vector3(), mat4 = new Matrix4(), q0 = new Quaternion(), meritko = new Vector3();
+  const elektrarna = skupina(), reaktor = skupina(), rozklad = skupina(), pohledy = { elektrarna, rozklad, reaktor }; let pohled = 'elektrarna'; reaktor.visible = rozklad.visible = false;
   const beton = latka(0xd9dee4, { roughness: 0.9, side: DoubleSide }), rezBeton = latka(0xaeb8c3, { roughness: 0.9, side: DoubleSide }), kov = latka(0xaab4be, { roughness: 0.4, metalness: 0.35, side: DoubleSide }), rezKov = latka(0x6f7c89, { roughness: 0.6, side: DoubleSide }), palivo = latka(barvy.jadro, { emissive: 0xff8a00, emissiveIntensity: 0.25 }), tmavy = latka(0x2b3a4b, { roughness: 0.5 });
   const pruhledna = (b, o) => new MeshStandardMaterial({ color: b, transparent: true, opacity: o, roughness: 0.35, depthWrite: false, side: DoubleSide });
   // dutá nádoba podle profilu [poloměr, výška]: vpředu má výřez, na hranách řezu je vidět tloušťka stěny
@@ -71,11 +73,14 @@ export function vytvorModel(platno, barvy) {
   const zadni = MISTA.filter((q) => q[1] <= 1e-9), stredni = (q) => Math.abs(q[1]) < 1e-9, clanky = mnoho(reaktor, new CylinderGeometry(0.128, 0.128, ZDVIH, 6), palivo, zadni.length); zadni.forEach(([x, y], i) => { v.set(x * KROK, (ZONA[0] + ZONA[1]) / 2, y * KROK); clanky.setMatrixAt(i, mat4.compose(v, q0, meritko.set(1, 1, 1))); }); clanky.castShadow = clanky.receiveShadow = true;
   const sTyci = zadni.filter((q) => q[2]), tyce = skupina(reaktor), TYC = [0.055, 0.028]; for (const q of sTyci) { const x = q[0] * KROK, z = q[1] * KROK + (stredni(q) ? 0.12 : 0); valec(tyce, TYC[0], ZDVIH, [x, 0, z], tmavy); valec(tyce, TYC[1], 1.6, [x, ZDVIH / 2 + 0.8, z], M.kov); valec(reaktor, 0.075, 0.95, [x, 6.2 - 0.12 * Math.hypot(x, z) ** 2, z], M.kov); }
   const CEST = 7, NAC = 16, vodni = mnoho(reaktor, koule, new MeshStandardMaterial({ roughness: 0.35 }), CEST * NAC), cesty = Array.from({ length: CEST }, (_, i) => { const x = -1.35 + i * 0.45; return drahy([[-3.5, 3.5, 0.2], [-1.86, 3.5, 0.2], [-1.86, 0.62, 0.2], [Math.min(-0.9, x), 0.3, 0.24], [x, 0.55, 0.26], [x, 3.7, 0.26], [Math.max(x + 0.2, 0.6), 4.3, 0.26], [3.5, 4.3, 0.2]]); }), studena = new Color(0x2b6d94), horka = new Color(0xe0431f), pomoc = new Color(); cesty.forEach((k) => { k.arcLengthDivisions = 200; });
-  let stav = { okruh: 'vse', z: 0.5, vykon: 50 };
+  let stav = { okruh: 'vse', z: 0.5, vykon: 50, rozebrano: 0, dil: '' };
   function voda() { cesty.forEach((k, c) => { for (let i = 0; i < NAC; i++) { const f = ((i + c * 0.37) / NAC + tik * 0.075) % 1; k.getPointAt(f, vp); umisti(vodni, c * NAC + i, vp, 0.05); const ohrev = vp.x > -1.7 ? Math.min(1, Math.max(0, (vp.y - ZONA[0]) / ZDVIH)) : 0; vodni.setColorAt(c * NAC + i, pomoc.copy(studena).lerp(horka, ohrev * Math.min(1, stav.vykon / 60))); } }); vodni.instanceMatrix.needsUpdate = true; vodni.instanceColor.needsUpdate = true; }
 
+  // ---------- 3 rozkládací reaktor ----------
+  const naDily = rozkladaciReaktor({ S, pridej, reaktor: rozklad, nadoba, oblouk, barvy });
+
   // ---------- stav a pohledy ----------
-  const SMER = { elektrarna: new Vector3(0.06, 0.4, 1).normalize(), reaktor: new Vector3(0.12, 0.16, 1).normalize() }, CIL = { elektrarna: [0, 1.78, -0.35], reaktor: [0, 3.35, 0] }, MIRY = { elektrarna: [2.75, 4.5, 1.2], reaktor: [3.75, 3.9, 1.4] };
+  const SMER = { elektrarna: new Vector3(0.06, 0.4, 1).normalize(), reaktor: new Vector3(0.12, 0.16, 1).normalize(), rozklad: new Vector3(0.05, 0.2, 1).normalize() }, CIL = { elektrarna: [0, 1.78, -0.35], reaktor: [0, 3.35, 0], rozklad: [-0.1, 4.15, 0] }, MIRY = { elektrarna: [2.75, 4.5, 1.2], reaktor: [3.75, 3.9, 1.4], rozklad: [4.85, 7.15, 1.6] };
   const vychozi = () => { const tan = Math.tan((kamera.fov * Math.PI) / 360), [vys, sir, pred] = MIRY[pohled]; zaklad.pohled(SMER[pohled], new Vector3(...CIL[pohled]), Math.max(vys / tan, sir / (tan * kamera.aspect)) + pred); };
   const kotvy = { reaktor: [-3.35, 0.42, 0.3], parogenerator: [-1.75, 1.76, 0.12], cerpadlo: [-2.4, 0.55, 0.18], kontejnment: [-2.7, 3.08, 0], turbina: [0.1, 1.95, 0], generator: [1.3, 1.88, 0.1], kondenzator: [0.35, 0.24, 0.4], vez: [3.3, 3.1, -0.4], stozar: [1.4, 3.35, -2.2], palivo: [1.1, 1.5, 0.05], nadoba: [2.1, 2.2, 0], pohon: [0.71, 6.5, 0.1], vtok: [-3.0, 3.5, 0.1], vytok: [3.0, 4.3, 0.1] };
   proud(); voda();
@@ -84,12 +89,13 @@ export function vytvorModel(platno, barvy) {
     pohled(novy) { pohled = novy; for (const [k, g] of Object.entries(pohledy)) g.visible = k === novy; vychozi(); },
     ukaz(novy) {
       stav = { ...stav, ...novy }; for (const o of OKRUHY) { const s = stav.okruh === 'vse' || stav.okruh === o; latkyT[o].opacity = s ? 0.42 : 0.1; kulicky[o].material.opacity = s ? 1 : 0.12; } dest.material.opacity = stav.okruh === 'vse' || stav.okruh === 'chladici' ? 0.8 : 0.15;
+      naDily.ukaz(stav.rozebrano, stav.dil);
       tyce.position.y = ZONA[1] + ZDVIH / 2 - stav.z * ZDVIH; palivo.emissiveIntensity = pohled === 'reaktor' ? (1.2 * Math.min(110, stav.vykon)) / 100 : 0.45; sipky[1].color.set(stav.vykon >= HORKA ? 0xc0391b : 0x2b6d94);
     },
     // posune děj o dt sekund a řekne, jestli se má kreslit dál
-    krok(dt, klid) { if (!klid) tik += dt; if (pohled === 'elektrarna') proud(); else voda(); return !klid; },
-    bod: (n) => zaklad.naPlatne(n === 'tyc' ? v.set(-3 * KROK, tyce.position.y + 0.25, 0.18) : v.set(...kotvy[n])), natoceni: () => zaklad.natoceni(SMER[pohled]), prekresli() { S.cedule.forEach((c) => c()); }, kresli: () => zaklad.kresli(),
+    krok(dt, klid) { if (pohled === 'rozklad') return false; if (!klid) tik += dt; if (pohled === 'elektrarna') proud(); else voda(); return !klid; },
+    bod: (n) => zaklad.naPlatne(pohled === 'rozklad' ? v.set(...naDily.bod(n)) : n === 'tyc' ? v.set(-3 * KROK, tyce.position.y + 0.25, 0.18) : v.set(...kotvy[n])), natoceni: () => zaklad.natoceni(SMER[pohled]), prekresli() { S.cedule.forEach((c) => c()); }, kresli: () => zaklad.kresli(),
     // pro kontrolu: co je vidět a kde to je
-    kontrola: () => { const cti = (m, i) => { m.getMatrixAt(i, mat4); mat4.decompose(v, q0.clone(), meritko); return [v.x, v.y, v.z, meritko.x]; }, vse = (m) => Array.from({ length: m.count }, (_, i) => cti(m, i)); return { pohled, tik, okruh: stav.okruh, sviti: OKRUHY.filter((o) => kulicky[o].material.opacity === 1), otoceni: rotor.rotation.x, proudy: pohled === 'elektrarna' ? Object.fromEntries(OKRUHY.map((o) => [o, vse(kulicky[o])])) : {}, cesty: CESTY, stojky: nohy.map(([n, l]) => [l, -l].map((y) => new Vector3(0, y, 0).applyQuaternion(n.quaternion).add(n.position).toArray())), tyceDole: tyce.position.y - ZDVIH / 2, clanku: clanky.count, tyci: sTyci.length, zar: palivo.emissiveIntensity, voda: pohled === 'reaktor' ? vse(vodni) : [] }; },
+    kontrola: () => { const cti = (m, i) => { m.getMatrixAt(i, mat4); mat4.decompose(v, q0.clone(), meritko); return [v.x, v.y, v.z, meritko.x]; }, vse = (m) => Array.from({ length: m.count }, (_, i) => cti(m, i)); return { pohled, rozklad: naDily.kontrola(), tik, okruh: stav.okruh, sviti: OKRUHY.filter((o) => kulicky[o].material.opacity === 1), otoceni: rotor.rotation.x, proudy: pohled === 'elektrarna' ? Object.fromEntries(OKRUHY.map((o) => [o, vse(kulicky[o])])) : {}, cesty: CESTY, stojky: nohy.map(([n, l]) => [l, -l].map((y) => new Vector3(0, y, 0).applyQuaternion(n.quaternion).add(n.position).toArray())), tyceDole: tyce.position.y - ZDVIH / 2, clanku: clanky.count, tyci: sTyci.length, zar: palivo.emissiveIntensity, voda: pohled === 'reaktor' ? vse(vodni) : [] }; },
   };
 }
