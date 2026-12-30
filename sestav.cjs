@@ -1,7 +1,7 @@
 // Sestaví balíček každé hodiny: <hodina>/kod/hodina.js → <hodina>/hodina.js, a skript rozcestníku. Spuštění: npm run sestav
 const esbuild = require('esbuild'), path = require('path');
-const HODINY = ['pole-civky', 'elektromagnet', 'opakovani-elektriny', 'elektromotor', 'transformator', 'indukce', 'stridavy-proud', 'mereni-proudu', 'elektrarny', 'proud-v-kapalinach', 'proud-v-plynech', 'polovodice', 'elektromagneticke-vlny', 'atom', 'radioaktivita', 'jaderna-reakce', 'jaderna-elektrarna', 'dopady-jaderne-energetiky', 'jaderna-fuze', 'urychlovac-castic', 'mars', 'merkur', 'venuse', 'zeme', 'mesic'];
-const VESMIR = ['merkur', 'venuse', 'zeme', 'mesic', 'mars']; // tyhle hodiny jsou v rozcestníku pod stránkou vesmir/
+const HODINY = ['pole-civky', 'elektromagnet', 'opakovani-elektriny', 'elektromotor', 'transformator', 'indukce', 'stridavy-proud', 'mereni-proudu', 'elektrarny', 'proud-v-kapalinach', 'proud-v-plynech', 'polovodice', 'elektromagneticke-vlny', 'atom', 'radioaktivita', 'jaderna-reakce', 'jaderna-elektrarna', 'dopady-jaderne-energetiky', 'jaderna-fuze', 'urychlovac-castic', 'mars', 'merkur', 'venuse', 'zeme', 'mesic', 'jupiter'];
+const VESMIR = ['merkur', 'venuse', 'zeme', 'mesic', 'mars', 'jupiter']; // tyhle hodiny jsou v rozcestníku pod stránkou vesmir/
 const soubory = (co) => (co === 'rozcestnik' ? ['spolecne/kod/rozcestnik.js', 'spolecne/rozcestnik.js'] : [`${co}/kod/hodina.js`, `${co}/hodina.js`]).map((f) => path.join(__dirname, f));
 const sestav = (co, zapsat = true) => esbuild.build({
   entryPoints: [soubory(co)[0]], outfile: soubory(co)[1],

@@ -14,12 +14,12 @@ async function glob(cislo, mista, nazev, pred) {
 }
 // rozkládání rukou, bez tlačítka Ukázat: i nejvzdálenější vrstva zůstane celá v obraze
 async function rukou(p, m) { await posun(p, 'vrs-r', 0); await p.waitForTimeout(100); await posun(p, 'vrs-r', 100); await p.waitForTimeout(150); const kraje = await p.evaluate((ids) => { const m = window.__hodina.model, W = m.platno.clientWidth; return ids.map((i) => Math.round((m.bod(`v-${i}`)[0] / W) * 100)); }, m.VRSTVY.map((q) => q.id)); over(kraje.every((x) => x > 4 && x < 96), `rukou rozložené vrstvy jsou v obraze: ${kraje} % šířky`); }
-async function vrstvy(cislo, m, popisky) {
+async function vrstvy(cislo, m, popisky, posledni = /želez/i) {
   const { p, konec } = await otevri(900, 506); await jdi(p, cislo); let k = await model(p); over(k.cely && Object.values(k.vrstvy).every((q) => !q.videt), 'na začátku celý'); await dal(p); await rozlozeno(p, 1); await p.waitForTimeout(150); k = await model(p); const x = Object.values(k.vrstvy);
   over(!k.cely && x.every((q, i) => q.videt && (!i || q.x > x[i - 1].x) && blizko(q.r / x[0].r, m.VRSTVY[i].r / m.VRSTVY[0].r, 1e-9)), 'rozložené popořadě a ve správném poměru'); await maStitky(p, popisky, 'vrstvy');
   for (let i = 0; i < popisky.length; i++) { await dal(p); k = await model(p); over(Object.values(k.vrstvy).findIndex((q) => q.sviti) === i && await p.locator('#scena .stitek.je:visible').count() === 1 && mezera(await p.locator('#scena .stitek.je').first().textContent()) === popisky[i], `vrstva ${i + 1} svítí`); over(/Jak to víme|není jist|Není to jisté/.test(await text(p, '#vrs-jak')), `vrstva ${i + 1}: odkud to víme`); }
   await rukou(p, m);
-  await posun(p, 'vrs-r', 0); await p.waitForTimeout(100); over((await model(p)).cely && await viditelnych(p, '#scena [data-kotva]') === 0, 'složený bez popisků'); await p.click(`#vrs-vyber [data-h=${m.VRSTVY.at(-1).id}]`); await rozlozeno(p, 1); over(/želez/i.test(await text(p, '#vrs-text')), 'klepnutí na vrstvu planetu rozloží'); await konec();
+  await posun(p, 'vrs-r', 0); await p.waitForTimeout(100); over((await model(p)).cely && await viditelnych(p, '#scena [data-kotva]') === 0, 'složený bez popisků'); await p.click(`#vrs-vyber [data-h=${m.VRSTVY.at(-1).id}]`); await rozlozeno(p, 1); over(posledni.test(await text(p, '#vrs-text')), 'klepnutí na vrstvu planetu rozloží'); await konec();
 }
 // prumery = { id: km }, dny = { id: dny, záporné pozpátku }
 async function srovnani(cislo, prumery, dny, popisky, radku, radkuTab = 5) {
