@@ -11,7 +11,7 @@ async function vypocty() {
   const { TEMATA, PLANETA } = await nacti('vesmir/kod/temata.js'), osnova = fs.readFileSync(path.join(KOREN, 'docs/osnova.md'), 'utf8');
   over(TEMATA.length === 18 && new Set(TEMATA.map((t) => t[0])).size === 18, 'témat je 18'); for (const [n] of TEMATA) over(new RegExp(n.replace('ův', '(ův|ova)'), 'i').test(osnova), `téma ${n} není v osnově`);
   over(TEMATA.filter((t) => t[1]).map((t) => t[1]).join() === VESMIR.map((h) => `../${h}/`).join(), 'hotová témata jsou jiná než sestavené hodiny'); for (const h of VESMIR) over(fs.existsSync(path.join(KOREN, h, 'index.html')), `chybí ${h}`);
-  over(Object.keys(PLANETA).join() === PLANETY.join() && TEMATA[PLANETA.saturn - 1][0] === 'Saturn' && TEMATA[PLANETA.neptun - 1][0] === 'Neptun' && TEMATA[PLANETA.zeme - 1][0] === 'Země', 'čísla listů u planet');
+  over(Object.keys(PLANETA).join() === ['slunce', ...PLANETY].join() && TEMATA[PLANETA.slunce - 1][0] === 'Slunce' && TEMATA[PLANETA.saturn - 1][0] === 'Saturn' && TEMATA[PLANETA.neptun - 1][0] === 'Neptun' && TEMATA[PLANETA.zeme - 1][0] === 'Země', 'čísla listů u planet');
 }
 
 const chovani = {
@@ -31,7 +31,7 @@ const chovani = {
   // klepnutí na planetu, hodina, seznam témat a cesta zpátky
   async klepani() {
     const { p, konec } = await otevriVesmir(1280, 720); await p.click('#dnes'); await p.waitForTimeout(200); over(!(await vidi(p, '#hodina')) && !(await vidi(p, '#cela')), 'bez výběru není hodina');
-    for (const [x, n] of [['neptun', 'Neptun'], ['mars', 'Mars'], ['slunce', 'Slunce']]) { await p.click(`#planety [data-k="${x}"]`); await doletel(p); await p.waitForTimeout(100); over(await text(p, '#jmeno') === n && await vidi(p, '#hodina') && await vidi(p, '#cela'), `klepnutí na ${n}`); if (x === 'slunce') over(await p.getAttribute('#hodina', 'href') === null && /připravuje/.test(await text(p, '#hodina')), `${n}: hodina se připravuje`); else over(await p.getAttribute('#hodina', 'href') === `../${x}/`, `${n}: odkaz na hodinu`); await p.click('#cela'); await doletel(p); await p.waitForTimeout(100); over(await text(p, '#jmeno') === 'Sluneční soustava' && (await k3(p)).vybrana === null, 'zpátky na celou soustavu'); over(Object.values((await k3(p)).planety).every((y) => y.videt && y.draha), 'dráhy jsou zpátky'); }
+    for (const [x, n] of [['neptun', 'Neptun'], ['mars', 'Mars'], ['slunce', 'Slunce']]) { await p.click(`#planety [data-k="${x}"]`); await doletel(p); await p.waitForTimeout(100); over(await text(p, '#jmeno') === n && await vidi(p, '#hodina') && await vidi(p, '#cela'), `klepnutí na ${n}`); over(await p.getAttribute('#hodina', 'href') === `../${x}/`, `${n}: odkaz na hodinu`); await p.click('#cela'); await doletel(p); await p.waitForTimeout(100); over(await text(p, '#jmeno') === 'Sluneční soustava' && (await k3(p)).vybrana === null, 'zpátky na celou soustavu'); over(Object.values((await k3(p)).planety).every((y) => y.videt && y.draha), 'dráhy jsou zpátky'); }
     await p.click('#planety [data-k=mars]'); await p.click('#hodina'); await p.waitForSelector('.cast.je'); over(await text(p, '#kap') === '8', 'tlačítko otevře hodinu Mars'); await p.click('a.kap'); await p.waitForSelector('#temata li'); over(await p.locator('#temata a').count() === VESMIR.length && await p.locator('#temata li').count() === 18, 'seznam témat'); await p.click('a.kap'); await p.waitForSelector('main ol'); over(await text(p, 'h1') === 'Fyzika 9', 'zpátky na témata'); await konec();
   },
   // popisky: žádné dva přes sebe a žádný mimo obraz, i když planety obíhají; za celý rok je Mars skoro pořád pojmenovaný

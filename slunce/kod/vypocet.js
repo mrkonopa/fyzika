@@ -29,10 +29,10 @@ export const CESTA = (() => {
   return b;
 })();
 
-// ---------- vrstvy, poloměry v km; fotosféra je nakreslená tlustší, doopravdy má jen asi 500 km ----------
+// ---------- vrstvy, poloměry v km; fotosféra je nakreslená tlustší, doopravdy má jen pár set km ----------
 export const VRSTVY = [
   { id: 'fotosfera', nazev: 'fotosféra', r: POLOMER, r0: 0.975 * POLOMER, barva: 0xffc23d, povrch: true, jiste: true },
-  { id: 'konvektivni', nazev: 'konvektivní vrstva', r: 0.975 * POLOMER, r0: 0.7 * POLOMER, barva: 0xf28a1e, jiste: true },
+  { id: 'konvektivni', nazev: 'konvektivní vrstva', r: 0.975 * POLOMER, r0: 0.7 * POLOMER, barva: 0xf28a1e, jiste: true, dole: true },
   { id: 'zariva', nazev: 'vrstva v\u00a0zářivé rovnováze', r: 0.7 * POLOMER, r0: 0.25 * POLOMER, barva: 0xe0561c, jiste: true },
   { id: 'jadro', nazev: 'jádro', r: 0.25 * POLOMER, r0: 0, barva: 0xfff0b0, jiste: true },
 ];

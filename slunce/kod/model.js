@@ -1,4 +1,4 @@
-import { Mesh, Vector3, SphereGeometry, MeshBasicMaterial } from 'three';
+import { Mesh, Vector3, SphereGeometry, TorusGeometry, MeshBasicMaterial, Color } from 'three';
 import { zalozPlanetu } from '../../spolecne/kod/planeta3d.js';
 import { naKouli } from '../../spolecne/kod/vesmir3d.js';
 import { VRSTVY, POLOMER, PRUMER, OTOCKA, stupnuZaDen } from './vypocet.js';
@@ -37,7 +37,9 @@ export function vytvorModel(platno) {
   const misto = (sirka, den) => naKouli(sirka, -90 + stupnuZaDen(sirka) * den, 2.03), g = new SphereGeometry(0.062, 20, 14);
   const body = RADA.map((sirka) => { const m = new Mesh(g, new MeshBasicMaterial({ color: sirka ? 0xffffff : 0x3fd0ff })); m.position.copy(misto(sirka, 0)); pohledy.otocka.add(m); return { sirka, m }; });
   const bod = (s) => () => misto(s, dny.value); kotvy['r-rovnik'] = bod(0); kotvy['r-pol'] = bod(75);
-  kotvy.zeme = () => new Vector3(2.2, -0.13, 0); // Země je menší než puntík na konci vodítka, ten proto stojí pod ní
+  // Země je menší než puntík na konci vodítka: kolem ní je kroužek, puntík stojí pod ním a povrch je trochu zesvětlený, aby nezanikla
+  const krouzek = new Mesh(new TorusGeometry(0.1, 0.008, 10, 48), new MeshBasicMaterial({ color: 0xffffff })); krouzek.position.x = 2.2; pohledy.srovnani.add(krouzek);
+  pohledy.srovnani.children[2].children[0].material.emissive = new Color(0x3f86d8); kotvy.zeme = () => new Vector3(2.2, -0.13, 0);
   const videt = M.videt; M.videt = (k) => (k.startsWith?.('r-') ? kotvy[k]().dot(M.kamera.position) > 0.25 * M.kamera.position.length() : videt(k));
   return M;
 }

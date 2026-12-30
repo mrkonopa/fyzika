@@ -80,3 +80,6 @@
 - **30. 12. 2026, který pól Uranu je severní.** Podle astronomů ten nad rovinou drah (sklon 82°, otáčení pozpátku), ale známých 98° měří ten druhý. Model a text by si odporovaly. → U osy otáčení psát, co šipka znamená, slovo „severní“ jen tam, kde platí pravidlo astronomů.
 - **30. 12. 2026, číslo z výpisu vyhledávače.** K tmavým pruhům na Tritonu jsem napsal „přes sto“. Zdroj mluvil o délce přes sto mil, pruhů uvádí asi padesát. → Než jde číslo na obrazovku, přečíst celou větu ve zdroji, ne jen číslo.
 - **30. 12. 2026, jména měsíců na dráze.** Popisky Tritonu a Protea se při obíhání překrývaly. → U dvou těles, která obíhají blízko sebe, dát jméno na dráhu, ne na těleso.
+- **30. 12. 2026, bubliny ve varu.** Šipka ukazovala nahoru, ale bubliny uprostřed zrnka klesaly. Na jednotlivých snímcích to poznat nebylo. → U animace proudění změřit ve dvou časech, kam se částice opravdu pohnuly.
+- **30. 12. 2026, měření na snímku.** Délku oblouku na Slunci jsem změřil sám a NASA u téhož výronu píše jiné číslo (délka před výbuchem). → Měřítko snímku zjistit dvěma způsoby, na obrazovku napsat „vlastní měření“ a rozdíl vysvětlit ve zdrojích.
+- **30. 12. 2026, sabotáž, která nic nezkoušela.** V seznamu chyběla cesta k testu, takže každá vada „prošla“. → Když neprojde ani jedna sabotáž, hledat nejdřív chybu v jejím spouštění.
