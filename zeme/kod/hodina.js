@@ -61,6 +61,6 @@ H.posuvnik('den-h', (x) => { stav.hodina = x; stav.tociDen = false; });
 const klep = (id, fce) => $(id).addEventListener('click', () => { fce(); H.prekresli(); });
 klep('den-ted', () => { const t = nahodinky(Date.now()); jizdy.den.stuj(); stav.den = Math.min(364, t.den); stav.hodina = t.hodina; stav.tociDen = false; });
 klep('den-toci', () => { stav.tociDen = !stav.tociDen; });
-klep('obd-start', () => { if (jizdy.rok.jede()) jizdy.rok.stuj(); else { stav.rok = vRoce(stav.rok); if (stav.rok > 363) stav.rok = 0; jizdy.rok.na(364); } });
+klep('obd-start', () => { if (jizdy.rok.jede()) jizdy.rok.stuj(); else { stav.rok = vRoce(stav.rok); jizdy.rok.na(stav.rok + 365); } });
 klep('pol-vyp', () => { stav.pole = !stav.pole; }); klep('pol-start', () => { stav.veje = !stav.veje; }); klep('ryc-start', () => { stav.letim = !stav.letim; });
 H.spust();
