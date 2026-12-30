@@ -30,7 +30,9 @@ async function vypocty() {
     const soubory = require('child_process').execFileSync('git', ['ls-files', '-co', '--exclude-standard'], { cwd: KOREN, encoding: 'utf8' }).split('\n').filter((f) => /\.(js|cjs|mjs|html|css|md|json|sql|sh)$/.test(f) && fs.existsSync(path.join(KOREN, f)));
     const jenList = (f, x) => !/^[\w-]+\/index\.html$/.test(f) ? x : (x.match(/<section[^>]*id="(list2?|krizovka)"[\s\S]*?<\/section>/g) || []).join('\n'); // výklad na stránce je veřejný schválně
     const texty = soubory.map((f) => [f, cisty(jenList(f, fs.readFileSync(path.join(KOREN, f), 'utf8')).replace(/\\xa0|\\u00a0/g, ' '))]); over(soubory.length > 150 && !soubory.some((f) => f.startsWith('soukrome/')), `veřejných souborů ${soubory.length}`);
-    let useku = 0; for (const h of HODINY) for (const [i, a] of [...DATA[h].list, ...(DATA[h].list2 || [])].entries()) for (const u of cisty(a.replace(/<svg[\s\S]*?<\/svg>/g, '|').replace(/<\/?(p|li|ul|div|dd|dt|h3)\b[^>]*>/g, '|')).split(/\||(?<=[.!?:]) (?=[A-ZÁČĎÉÍŇÓŘŠŤÚŽ])/).map((x) => x.trim()).filter((x) => x.length > 24 && !VYKLAD.includes(x))) { useku++; const kde = texty.filter(([, x]) => x.includes(u)).map(([f]) => f); over(!kde.length, `${h}, odpověď ${i + 1} je veřejně v ${kde}: „${u.slice(0, 60)}“`); }
+    // věty, které má žák posoudit, patří k zadání: smí být v seznamu otázek své hodiny, ale jen bez verdiktu ANO nebo NE
+    const keZadani = {}; for (const h of HODINY) { const l = await nacti(h, 'list'); keZadani[h] = [...(l.ULOHY || []), ...l.OTAZKY].map((q) => (q.vzdy && !/(^|\s)(ANO|NE)(\s|$)/.test(cisty(q.vzdy)) ? (q.vzdy.match(/<li>[\s\S]*?<\/li>/g) || []).map((x) => cisty(x).trim()) : [])); }
+    let useku = 0; for (const h of HODINY) for (const [i, a] of [...DATA[h].list, ...(DATA[h].list2 || [])].entries()) for (const u of cisty(a.replace(/<svg[\s\S]*?<\/svg>/g, '|').replace(/<\/?(p|li|ul|div|dd|dt|h3)\b[^>]*>/g, '|')).split(/\||(?<=[.!?:]) (?=[A-ZÁČĎÉÍŇÓŘŠŤÚŽ])/).map((x) => x.trim()).filter((x) => x.length > 24 && !VYKLAD.includes(x))) { useku++; const kde = texty.filter(([f, x]) => x.includes(u) && !(keZadani[h][i].includes(u) && [`${h}/kod/list.js`, `${h}/hodina.js`].includes(f))).map(([f]) => f); over(!kde.length, `${h}, odpověď ${i + 1} je veřejně v ${kde}: „${u.slice(0, 60)}“`); }
     over(useku > 400, `prohledalo se jen ${useku} úseků`);
   }
   console.log(PRAVE ? '  s pravými odpověďmi' : '  jen se zkušebními odpověďmi (chybí soukrome/)');
@@ -54,7 +56,7 @@ for (let cast = 0; cast < 4; cast++) chovani[`zamceno${cast + 1}`] = async () =>
     }
     over(await ulozeno(p) === null, `${h}: něco se uložilo`); await konec();
   }
-  over(moje.length === 5 && otazek >= 35, `prošlo se ${otazek} otázek`);
+  const ma = moje.reduce((s, h) => s + POCTY[h][0] + (POCTY[h][1] || 0), 0); over(moje.length >= 5 && otazek === ma, `prošlo se ${otazek} otázek z ${ma}`);
 };
 Object.assign(chovani, {
   // celá cesta: špatný PIN, výpadek, moc pokusů, správný PIN, jiná hodina, nové načtení, zamčení na rozcestníku
