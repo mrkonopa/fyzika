@@ -78,3 +78,5 @@
 - **30. 12. 2026, pomalý děj ve správném poměru.** Venuše a Merkur se na srovnání točily správně, tedy skoro vůbec. Vypadalo to jako chyba. → Co je pomalé, jde zrychlit tlačítkem a popisek to řekne předem.
 - **30. 12. 2026, jména planet skákala.** Při běhu času si jméno hledalo volnou stranu na každém snímku, za 40 s přeskočilo 143krát. → Popisek pohyblivé věci drží stranu. Když nemá místo, zeslábne, a vrátí se, až mu vydrží. Test měří posun jména proti planetě.
 - **30. 12. 2026, který pól Uranu je severní.** Podle astronomů ten nad rovinou drah (sklon 82°, otáčení pozpátku), ale známých 98° měří ten druhý. Model a text by si odporovaly. → U osy otáčení psát, co šipka znamená, slovo „severní“ jen tam, kde platí pravidlo astronomů.
+- **30. 12. 2026, číslo z výpisu vyhledávače.** K tmavým pruhům na Tritonu jsem napsal „přes sto“. Zdroj mluvil o délce přes sto mil, pruhů uvádí asi padesát. → Než jde číslo na obrazovku, přečíst celou větu ve zdroji, ne jen číslo.
+- **30. 12. 2026, jména měsíců na dráze.** Popisky Tritonu a Protea se při obíhání překrývaly. → U dvou těles, která obíhají blízko sebe, dát jméno na dráhu, ne na těleso.

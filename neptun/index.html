@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Vojtěch Konopa">
+<title>Neptun – Fyzika 9</title>
+<link rel="icon" href="../spolecne/ikona-32.png?v=20261230c" sizes="32x32">
+<link rel="icon" href="../spolecne/ikona.svg?v=20261230c" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="../spolecne/ikona-180.png?v=20261230c">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../spolecne/hodina.css?v=20261230c">
+<link rel="stylesheet" href="../spolecne/jadro.css?v=20261230c">
+<link rel="stylesheet" href="../spolecne/planeta.css?v=20261230c">
+<link rel="stylesheet" href="neptun.css?v=20261230d">
+</head>
+<body>
+<header>
+  <a class="kap" href="../vesmir/" aria-label="Zpátky na vesmír"><b id="kap">12</b><span>Vesmír</span></a>
+  <div class="nadpisy"><p>Neptun: <span id="nazev-casti"></span></p><h1 id="nadpis"></h1></div>
+  <nav class="listovani" aria-label="Listování hodinou">
+    <button type="button" id="zpet">Zpět</button>
+    <button type="button" id="kolikata" aria-expanded="false" aria-controls="obsah" aria-label="Obsah hodiny"></button>
+    <button type="button" id="dal" class="hlavni"><span id="dal-text"></span><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 0v10L10 5z"/></svg></button>
+    <div id="obsah" hidden><div></div></div>
+  </nav>
+</header>
+<main>
+
+<section class="cast karty" id="otazka" data-nazev="otázka na začátek" data-nadpis="Kterou planetu našli tužkou?">
+<p class="veta">Planety se hledají na obloze. <b>Jednu ale našli dřív na papíře</b> a&nbsp;dalekohled ji pak jen potvrdil.</p>
+  <div class="kresba" id="obr-otazka"></div>
+  <div class="tipy"><p>Saturn</p><p>Uran</p><p class="spravne">Neptun</p></div>
+  <p class="zlute" data-krok="1">Neptun je z&nbsp;planet <b>nejdál</b> a&nbsp;pouhým okem ho nevidíme. Prozradil se tím, že tahal za Uran.</p>
+</section>
+
+<section class="cast dva" id="glob" data-nazev="Neptun v roce 1989" data-nadpis="Co na Neptunu vidíš?">
+<div class="misto" id="misto-glob"></div>
+  <div class="bok">
+    <div class="mista" id="glo-mista"><button type="button" data-h="skvrna">velká tmavá skvrna</button><button type="button" data-h="skutr">skútr</button><button type="button" data-h="rychle">bílé mraky</button></div>
+    <div class="popis"><h2 id="glo-nadpis"></h2><p id="glo-text"></p></div>
+    <i class="nic" data-krok="1"></i><i class="nic" data-krok="2"></i><i class="nic" data-krok="3"></i>
+    <button type="button" id="glo-toci" class="dole"></button>
+  </div>
+</section>
+
+<section class="cast dva" id="barva" data-nazev="jaká je to modrá" data-nadpis="Je Neptun opravdu tak modrý?">
+<div class="kresba" id="obr-barva"></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--planeta)"><label for="bar-z">Zesílení barev</label><output id="bar-zv" for="bar-z"></output><input type="range" id="bar-z" min="0" max="1" step="0.01"></div>
+    <ul class="dily">
+      <li data-krok="1"><h2>Fotka měla zesílené barvy</h2>V&nbsp;roce 1989 je vědci schválně přidali, aby byly vidět mraky a&nbsp;skvrny. Psali to i&nbsp;do popisku, jen se na to časem zapomnělo.</li>
+      <li data-krok="2"><h2>Je to skoro stejná modrá</h2>V&nbsp;roce 2024 barvy přepočítali. Neptun je jen o&nbsp;kousek modřejší než Uran, oběma ji dává metan.</li>
+      <li data-krok="3"><h2>Proč je o&nbsp;kousek modřejší?</h2>Uran má nejspíš silnější vrstvu mlhy, a&nbsp;ta barvu zesvětlí.</li>
+    </ul>
+    <p class="pozn dole">Neptun: Voyager 2, NASA/JPL. Světlou verzi jsme z&nbsp;něj vyrobili sami podle práce z&nbsp;roku 2024.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="poruchy" data-nazev="kdo tahá za Uran" data-nadpis="Proč Uran nejezdil podle plánu?">
+<div class="kresba" id="obr-poruchy"></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--planeta)"><label for="por-r">Rok</label><output id="por-rv" for="por-r"></output><input type="range" id="por-r" min="1781" max="1846.7" step="0.1"></div>
+    <button type="button" id="por-start"></button>
+    <div class="hodnoty"><p>Neptun je <b id="por-k"></b></p><p>a&nbsp;Uran <b id="por-c"></b></p></div>
+    <ul class="dily">
+      <li data-krok="1"><h2>Nejdřív ho popoháněl</h2>Neptun byl vepředu a&nbsp;gravitací Uran přitahoval. Ten jel o&nbsp;chloupek rychleji.</li>
+      <li data-krok="2"><h2>Pak ho brzdil</h2>Rychlejší Uran ho předjel. Neptun ho pak tahal zpátky.</li>
+      <li data-krok="3"><h2>Úloha pozpátku</h2>Urbain Le Verrier z&nbsp;odchylek vypočítal, kde neznámá planeta je. V&nbsp;Anglii to počítal i&nbsp;John Adams.</li>
+    </ul>
+    <p class="pozn dole">Polohy jsou spočítané z&nbsp;tabulky NASA/JPL. Čím delší šipka, tím silnější tah.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="hledani" data-nazev="noc, kdy ho našli" data-nadpis="Najdeš tečku navíc?">
+<div class="kresba" id="obr-hledani"></div>
+  <div class="bok">
+    <p class="uvod">Berlín, 23. září 1846. Johann Galle dostal od Le Verriera dopis: podívejte se sem.</p>
+    <ul class="dily">
+      <li data-krok="1"><h2>Jedna hvězda není na mapě</h2>Galle hlásil, co vidí, a&nbsp;student d’Arrest to hledal v&nbsp;mapě. Našli ji ještě tu noc.</li>
+      <li data-krok="2"><h2>Vedle byl jen o&nbsp;1°</h2>To jsou asi dva Měsíce v&nbsp;úplňku vedle sebe. Na výpočet od stolu skvělá trefa.</li>
+      <li data-krok="3"><h2>Galileo ho viděl už v&nbsp;roce 1612</h2>Zakreslil ho, ale měl ho za hvězdu.</li>
+    </ul>
+    <p class="pozn dole">Hvězdy na kresbě jsou vymyšlené, vzdálenost 1° a&nbsp;velikost Měsíce jsou ve správném poměru.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="svetlo" data-nazev="jak dlouho letí světlo" data-nadpis="Za jak dlouho sem doletí světlo?">
+<div class="kresba" id="obr-svetlo"></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--planeta)"><label for="sve-m">Čas</label><output id="sve-mv" for="sve-m"></output><input type="range" id="sve-m" min="0" max="250" step="1"></div>
+    <button type="button" id="sve-start"></button>
+    <ul class="dily">
+      <li data-krok="1"><h2>K&nbsp;Zemi za 8&nbsp;minut</h2>Světlo je nejrychlejší, co známe. Za sekundu uletí asi 300&nbsp;000&nbsp;km.</li>
+      <li data-krok="2"><h2>K&nbsp;Neptunu přes 4&nbsp;hodiny</h2>Je od Slunce asi 4&nbsp;500&nbsp;milionů km, 30krát dál než my.</li>
+      <li data-krok="3"><h2>Odpověď až za 8&nbsp;hodin</h2>Rádio letí stejně rychle. Než by ti sonda od Neptunu odpověděla, utekla by celá noc.</li>
+    </ul>
+    <p class="pozn dole">Vzdálenosti jsou ve správném poměru, velikosti ne. <i>t</i> = <i>s</i> : <i>v</i></p>
+  </div>
+</section>
+
+<section class="cast dva" id="slunce" data-nazev="Slunce jako tečka" data-nadpis="Jak velké je odtud Slunce?">
+<div class="kresba" id="obr-slunce"></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--planeta)"><label for="slu-k">Díváme se</label><output id="slu-kv" for="slu-k"></output><input type="range" id="slu-k" min="1" max="30" step="0.1"></div>
+    <div class="hodnoty"><p>Slunce je menší <b id="slu-d"></b></p><p>světla je méně <b id="slu-s"></b></p></div>
+    <ul class="dily">
+      <li data-krok="1"><h2>30krát dál, 30krát menší</h2>Z&nbsp;Neptunu vypadá Slunce jen jako hodně jasná hvězda.</li>
+      <li data-krok="2"><h2>Světla je 900krát méně</h2>Rozlije se do šířky i&nbsp;do výšky: 30 · 30 = 900.</li>
+      <li data-krok="3"><h2>Tma tam ale není</h2>V&nbsp;poledne je tam šero asi jako u&nbsp;nás chvíli po západu Slunce.</li>
+    </ul>
+    <p class="pozn dole">Čárkovaný kruh je Slunce, jak ho vidíme ze Země.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="vitr" data-nazev="závod s větrem" data-nadpis="Kdo je rychlejší než vítr?">
+<div class="kresba" id="obr-vitr"></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--planeta)"><label for="vit-t">Závod trvá</label><output id="vit-tv" for="vit-t"></output><input type="range" id="vit-t" min="0" max="1" step="0.01"></div>
+    <button type="button" id="vit-start"></button>
+    <ul class="dily">
+      <li data-krok="1"><h2>Přes 2&nbsp;000&nbsp;km za hodinu</h2>Silnější vítr na žádné planetě neznáme. Předběhl by dopravní letadlo i&nbsp;zvuk u&nbsp;nás na Zemi.</li>
+      <li data-krok="2"><h2>Kde na to bere sílu?</h2>Slunce tu skoro nehřeje. Neptun ale topí zevnitř, vydá víc než dvakrát tolik tepla, kolik dostane.</li>
+      <li data-krok="3"><h2>Nic ho nebrzdí</h2>Nejsou tu hory, lesy ani pevná zem. Přesně se to ale neví.</li>
+    </ul>
+    <p class="pozn dole">Hurikán: 5. stupeň začíná na 252&nbsp;km/h. Letadlo asi 900&nbsp;km/h, zvuk asi 1&nbsp;235&nbsp;km/h.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="skvrna" data-nazev="skvrna, která zmizela" data-nadpis="Kam zmizela velká skvrna?">
+<div class="kresba" id="obr-skvrna"></div>
+  <div class="bok">
+    <div class="mista" id="skv-vyber"><button type="button" data-h="1989">1989</button><button type="button" data-h="1994">1994</button><button type="button" data-h="2018">2018</button></div>
+    <p class="uvod">V&nbsp;roce 1989 měl Neptun bouři širokou jako Země.</p>
+    <ul class="dily">
+      <li data-krok="1"><h2>Za pět let byla pryč</h2>Hubbleův dalekohled ji v&nbsp;roce 1994 nenašel. Zato uviděl novou, na severu.</li>
+      <li data-krok="2"><h2>A&nbsp;pak další</h2>V&nbsp;roce 2018 se na severu objevila zase jiná. Skvrny tu vydrží jen pár let.</li>
+      <li data-krok="3"><h2>Jupiter to umí líp</h2>Jeho rudá skvrna se točí už skoro 200&nbsp;let.</li>
+    </ul>
+    <p class="pozn dole">Poloha a&nbsp;velikost skvrny z&nbsp;roku 1994 jsou jen přibližné. Zdroj snímků: Voyager 2 a&nbsp;Hubble.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="vrstvy" data-nazev="co je uvnitř" data-nadpis="Co je pod mraky?">
+<div class="misto" id="misto-vrstvy"></div>
+  <div class="bok">
+    <div class="posuv" data-jen-3d style="--b:var(--planeta)"><label for="vrs-r">Rozložit</label><output id="vrs-rv" for="vrs-r"></output><input type="range" id="vrs-r" min="0" max="100" step="1"></div>
+    <div class="vyber-vrstvy" id="vrs-vyber"></div>
+    <div class="popis"><h2 id="vrs-nadpis"></h2><p id="vrs-text"></p><p class="jak" id="vrs-jak"></p></div>
+    <i class="nic" data-krok="1"></i><i class="nic" data-krok="2"></i><i class="nic" data-krok="3"></i><i class="nic" data-krok="4"></i>
+  </div>
+</section>
+
+<section class="cast dva" id="obeh" data-nazev="měsíc v protisměru" data-nadpis="Který měsíc jede v protisměru?">
+<div class="misto" id="misto-obeh"></div>
+  <div class="bok">
+    <div class="posuv" data-jen-3d style="--b:var(--planeta)"><label for="obe-d">Uběhlo</label><output id="obe-dv" for="obe-d"></output><input type="range" id="obe-d" min="0" max="12" step="0.1"></div>
+    <button type="button" id="obe-start" data-jen-3d></button>
+    <ul class="dily">
+      <li data-krok="1"><h2>Triton jede pozpátku</h2>Neptun a&nbsp;Proteus se točí jedním směrem, Triton opačně. Z&nbsp;velkých měsíců to nedělá žádný jiný.</li>
+      <li data-krok="2"><h2>Nejspíš je to zajatec</h2>Měsíc, který vznikne u&nbsp;planety, obíhá s&nbsp;ní. Triton sem asi přiletěl zvenku a&nbsp;Neptun si ho chytil.</li>
+      <li data-krok="3"><h2>Podobá se Plutu</h2>Oba jsou z&nbsp;ledu a&nbsp;kamene a&nbsp;podobně velcí. Možná pocházejí ze stejného místa za Neptunem.</li>
+    </ul>
+    <p class="pozn dole">Jeden oběh: Triton 5,9&nbsp;dne, Proteus 1,1&nbsp;dne. Neptun se otočí za 16,1 hodiny.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="triton" data-nazev="Triton zblízka" data-nadpis="Jak to vypadá na Tritonu?">
+<div class="misto" id="misto-triton"></div>
+  <div class="bok">
+    <div class="mista" id="tri-vyber"><button type="button" data-h="cepicka">jižní čepička</button><button type="button" data-h="meloun">melounová kůra</button><button type="button" data-h="pruhy">tmavé pruhy</button><button type="button" data-h="sever">neviděný sever</button></div>
+    <div class="popis"><h2 id="tri-nadpis"></h2><p id="tri-text"></p></div>
+    <i class="nic" data-krok="1"></i><i class="nic" data-krok="2"></i><i class="nic" data-krok="3"></i><i class="nic" data-krok="4"></i>
+    <p class="zlute" data-krok="5">Triton patří k <b>nejstudenějším místům</b>, jaká ve Sluneční soustavě známe, a&nbsp;přesto není mrtvý.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="gejzir" data-nazev="gejzíry v mrazu" data-nadpis="Co tryská z ledu při −235 °C?">
+<div class="kresba" id="obr-gejzir"></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--planeta)"><label for="gej-t">Průběh</label><output id="gej-tv" for="gej-t"></output><input type="range" id="gej-t" min="0" max="1" step="0.01"></div>
+    <button type="button" id="gej-start"></button>
+    <ul class="dily">
+      <li data-krok="1"><h2>Plynný dusík a&nbsp;prach</h2>Sloupec vystoupal asi 8&nbsp;km vysoko, skoro jako Mount Everest. Slabý vítr ho pak roznesl do dálky.</li>
+      <li data-krok="2"><h2>Nejspíš za to může Slunce</h2>Projde průhledným ledem a&nbsp;ohřeje tmavou vrstvu pod ním. Dusík se změní v&nbsp;plyn a&nbsp;prorazí ven.</li>
+      <li data-krok="3"><h2>Jiné vysvětlení je teplo zevnitř</h2>Viděli jsme je jen jednou, v&nbsp;roce 1989. Rozhodnout by to mohla až další sonda.</li>
+    </ul>
+    <p class="pozn dole">Tloušťka ledu není ve správném poměru. Dole vpravo je skutečný snímek tmavých pruhů (NASA/JPL).</p>
+  </div>
+</section>
+
+<section class="cast dva" id="pluto" data-nazev="Pluto a Neptun" data-nadpis="Kdy bylo Pluto blíž než Neptun?">
+<div class="kresba" id="obr-pluto"></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--planeta)"><label for="plu-r">Rok</label><output id="plu-rv" for="plu-r"></output><input type="range" id="plu-r" min="1960" max="2020" step="0.1"></div>
+    <div class="vedle"><button type="button" id="plu-start"></button><button type="button" id="plu-bok"></button></div>
+    <div class="hodnoty"><p>Neptun (mil. km) <b id="plu-n"></b></p><p>Pluto (mil. km) <b id="plu-p"></b></p></div>
+    <ul class="dily">
+      <li data-krok="1"><h2>Dvacet let bylo blíž</h2>Pluto má protáhlou dráhu. V&nbsp;letech 1979 až 1999 bylo ke Slunci blíž než Neptun.</li>
+      <li data-krok="2"><h2>Teď je zase dál</h2>Další výměna přijde až za víc než 200&nbsp;let.</li>
+      <li data-krok="3"><h2>Nesrazí se</h2>Z&nbsp;boku je vidět, že dráha Pluta je šikmo. A&nbsp;kde se dráhy zdánlivě kříží, tam nikdy nejsou oba najednou.</li>
+    </ul>
+    <p class="pozn dole">Dráhy a&nbsp;vzdálenosti od Slunce jsou spočítané z&nbsp;tabulky NASA/JPL.</p>
+  </div>
+</section>
+
+<section class="cast karty" id="sondy" data-nazev="kdo Neptun zkoumal" data-nadpis="Kdo Neptun zkoumal?">
+<div class="sestice">
+    <div data-krok="1"><div class="kresba" id="s-galileo"></div><h2>1612: Galileo Galilei</h2><p>Nakreslil ho vedle Jupiteru a&nbsp;myslel, že je to hvězda.</p></div>
+    <div data-krok="2"><div class="kresba" id="s-vypocet"></div><h2>1846: Le Verrier a&nbsp;Galle</h2><p>Jeden ho vypočítal v&nbsp;Paříži, druhý našel v&nbsp;Berlíně.</p></div>
+    <div data-krok="3"><div class="kresba" id="s-triton"></div><h2>1846: William Lassell</h2><p>Triton našel jen 17&nbsp;dní po objevu planety.</p></div>
+    <div data-krok="4"><div class="kresba" id="s-voyager"></div><h2>1989: Voyager 2</h2><p>Jediný průlet. Od té doby tam nikdo nebyl.</p></div>
+    <div data-krok="5"><div class="kresba" id="s-obeh"></div><h2>2011: první narozeniny</h2><p>Neptun poprvé od svého objevu oběhl Slunce.</p></div>
+    <div data-krok="6"><div class="kresba" id="s-webb"></div><h2>2022: Webbův dalekohled</h2><p>Nejlepší pohled na prstence za víc než 30&nbsp;let.</p></div>
+  </div>
+  <p class="pozn">Neptun: Voyager 2, NASA/JPL, zesílené barvy. Ostatní jsou naše kresby.</p>
+</section>
+
+<section class="cast dva" id="srovnani" data-nazev="Uran a Neptun" data-nadpis="V čem se liší od Uranu?">
+<div class="misto" id="misto-srovnani"></div>
+  <div class="bok">
+    <table class="tabulka"><thead><tr><th></th><th>Uran</th><th>Neptun</th></tr></thead><tbody>
+      <tr data-krok="1"><th>průměr</th><td>51&nbsp;118&nbsp;km</td><td>49&nbsp;528&nbsp;km</td></tr>
+      <tr data-krok="2"><th>hmotnost</th><td>14,5 Země</td><td>17 Zemí</td></tr>
+      <tr data-krok="3"><th>den</th><td>17,2&nbsp;h pozpátku</td><td>16,1&nbsp;h</td></tr>
+      <tr data-krok="4"><th>rok</th><td>84&nbsp;let</td><td>165&nbsp;let</td></tr>
+      <tr data-krok="5"><th>sklon osy</th><td>98°</td><td>28°</td></tr>
+      <tr data-krok="6"><th>od Slunce</th><td>2&nbsp;867 mil. km</td><td>4&nbsp;500 mil. km</td></tr>
+    </tbody></table>
+    <p class="zlute" data-krok="7">Neptun je <b>menší, ale těžší</b>. Na šířku by se do něj vešly skoro 4 Země.</p>
+    <button type="button" id="sro-toci" class="dole"></button>
+  </div>
+</section>
+
+<section class="cast karty tri-karty" id="nevime" data-nazev="co ještě nevíme" data-nadpis="Co o Neptunu ještě nevíme?">
+<div class="trojice">
+    <div data-krok="1"><div class="kresba" id="n-vitr"></div><h2>Proč tam tak fouká?</h2><p>Od Slunce dostává ze všech planet nejméně, a&nbsp;přesto má nejsilnější bouře.</p></div>
+    <div data-krok="2"><div class="kresba" id="n-sever"></div><h2>Co je na severu Tritonu?</h2><p>Byla tam noc. Zblízka máme vyfocenou jen část jižní polokoule a&nbsp;okolí rovníku.</p></div>
+    <div data-krok="3"><div class="kresba" id="n-ocean"></div><h2>Je pod ledem oceán?</h2><p>Triton ho pod ledem mít může. Ověřit by to musela nová sonda.</p></div>
+  </div>
+  <p class="zlute" data-krok="4">Všechno zblízka je z <b>jediného průletu</b> v&nbsp;srpnu 1989.</p>
+</section>
+
+<section class="cast" id="video" data-nazev="video" data-nadpis="Podívej se na video">
+  <a class="platno-videa" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=1HBumk5Vm78">
+    <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47"/><path d="M38 27v46l38-23z"/></svg>
+    <b>Voyager 2: First Spacecraft at Neptune</b><span>NASA JPL</span><span>3&nbsp;min, anglicky</span>
+  </a>
+  <div class="k-videu"><h2>Na co se dívat</h2><ol><li>Jak vypadal Neptun, když se k&nbsp;němu sonda blížila?</li><li>Co překvapilo vědce na Tritonu?</li><li>Poznáš na snímcích velkou tmavou skvrnu?</li></ol><p class="video-tip">Film je anglicky. NEZkreslená věda díl o&nbsp;Neptunu nemá.</p><p class="pozn">Video se otevře na YouTube v&nbsp;novém okně. Potřebuje internet.</p></div>
+</section>
+
+<section class="cast" id="zapis" data-nazev="zápis" data-nadpis="Co si zapíšeme do sešitu">
+<div id="obr-zapis"></div>
+  <div class="zapis">
+    <p data-krok="1"><b>Neptun</b> je osmá planeta a&nbsp;je od Slunce nejdál. Je to ledový obr a&nbsp;nemá pevný povrch.</p>
+    <p data-krok="2"><b>Objev:</b> v&nbsp;roce 1846. Nejdřív ho vypočítali z&nbsp;pohybu Uranu, potom ho našli dalekohledem.</p>
+    <p data-krok="3"><b>Vítr</b> je tu rychlejší než 2&nbsp;000&nbsp;km/h, víc než na kterékoli jiné planetě.</p>
+    <p data-krok="4"><b>Triton</b> je jeho největší měsíc. Obíhá opačně, než se Neptun točí, a&nbsp;tryskají z&nbsp;něj gejzíry.</p>
+    <p data-krok="5"><b>Rok</b> trvá 165&nbsp;let. Světlo ze Slunce sem letí přes 4&nbsp;hodiny. Zblízka ho viděl jen Voyager 2 v&nbsp;roce 1989.</p>
+  </div>
+</section>
+
+<section class="cast listova" id="list" data-nazev="pracovní list 12" data-nadpis="Otázky z pracovního listu">
+<div class="otazky"></div>
+  <div class="odpoved"><h2></h2><div class="text"></div><button type="button"></button></div>
+</section>
+
+</main>
+
+<div hidden>
+  <div id="obr-model">
+    <div class="scena vesmir" id="scena">
+      <canvas id="platno" tabindex="0" role="img" aria-label="Otáčivý model Neptunu"></canvas>
+      <svg id="vodice" aria-hidden="true"></svg>
+      <div id="nahrada"></div>
+      <div class="stitek" data-v="glob" data-kotva="skvrna" data-dx="8" data-dy="8">velká tmavá skvrna</div>
+      <div class="stitek" data-v="glob" data-kotva="skutr" data-dx="-7" data-dy="8">skútr</div>
+      <div class="stitek" data-v="glob" data-kotva="rychle" data-dx="9" data-dy="-7">bílé mraky</div>
+      <div class="stitek" data-v="vrstvy" data-kotva="v-plyn" data-dx="-6" data-dy="-5" data-typ="plyn">mraky a&nbsp;plyn</div>
+      <div class="stitek" data-v="vrstvy" data-kotva="v-plast" data-dx="1" data-dy="-9" data-typ="plast">horký „led“</div>
+      <div class="stitek" data-v="vrstvy" data-kotva="v-jadro" data-dx="2" data-dy="6" data-typ="jadro">kamenné jádro</div>
+      <div class="stitek" data-v="obeh" data-kotva="o-triton" data-dx="4" data-dy="-6">Triton</div>
+      <div class="stitek" data-v="obeh" data-kotva="o-proteus" data-dx="8" data-dy="7">Proteus</div>
+      <div class="stitek" data-v="obeh" data-kotva="o-neptun" data-dx="-8" data-dy="-8">Neptun</div>
+      <div class="stitek" data-v="triton" data-kotva="t-cepicka" data-dx="-9" data-dy="6">jižní čepička</div>
+      <div class="stitek" data-v="triton" data-kotva="t-meloun" data-dx="-9" data-dy="-5">melounová kůra</div>
+      <div class="stitek" data-v="triton" data-kotva="t-pruhy" data-dx="9" data-dy="5">tmavé pruhy</div>
+      <div class="stitek" data-v="triton" data-kotva="t-sever" data-dx="9" data-dy="-6">neviděný sever</div>
+      <div class="stitek" data-v="srovnani" data-kotva="zeme" data-dx="0" data-dy="2.4">Země</div>
+      <div class="stitek" data-v="srovnani" data-kotva="uran" data-dx="0" data-dy="2.4">Uran</div>
+      <div class="stitek" data-v="srovnani" data-kotva="neptun" data-dx="0" data-dy="2.4">Neptun</div>
+    </div>
+    <div class="lista">
+      <button type="button" id="popisky" aria-pressed="true">Popisky</button>
+      <button type="button" id="narovnat">Narovnat</button>
+      <p class="pozn" id="legenda"></p>
+    </div>
+  </div>
+</div>
+<script src="hodina.js?v=20261230d"></script>
+</body>
+</html>
