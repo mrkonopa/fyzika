@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Vojtěch Konopa">
+<title>Merkur – Fyzika 9</title>
+<link rel="icon" href="../spolecne/ikona-32.png?v=20261230b" sizes="32x32">
+<link rel="icon" href="../spolecne/ikona.svg?v=20261230b" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="../spolecne/ikona-180.png?v=20261230b">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../spolecne/hodina.css?v=20261230b">
+<link rel="stylesheet" href="../spolecne/jadro.css?v=20261230b">
+<link rel="stylesheet" href="../spolecne/planeta.css?v=20261230b">
+<link rel="stylesheet" href="merkur.css?v=20261230b">
+</head>
+<body>
+<header>
+  <a class="kap" href="../vesmir/" aria-label="Zpátky na vesmír"><b id="kap">4</b><span>Vesmír</span></a>
+  <div class="nadpisy"><p>Merkur: <span id="nazev-casti"></span></p><h1 id="nadpis"></h1></div>
+  <nav class="listovani" aria-label="Listování hodinou">
+    <button type="button" id="zpet">Zpět</button>
+    <button type="button" id="kolikata" aria-expanded="false" aria-controls="obsah" aria-label="Obsah hodiny"></button>
+    <button type="button" id="dal" class="hlavni"><span id="dal-text"></span><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 0v10L10 5z"/></svg></button>
+    <div id="obsah" hidden><div></div></div>
+  </nav>
+</header>
+<main>
+
+<section class="cast karty" id="otazka" data-nazev="otázka na začátek" data-nadpis="Kolik stupňů je na Merkuru v&nbsp;noci?">
+<p class="veta">Merkur je ke Slunci nejblíž. Ve dne se jeho povrch rozpálí na 430&nbsp;°C. <b>A&nbsp;v&nbsp;noci?</b></p>
+  <div class="kresba" id="obr-teploty"></div>
+  <div class="tipy"><p>asi 200&nbsp;°C</p><p>kolem nuly</p><p class="spravne">asi −180&nbsp;°C</p></div>
+  <p class="zlute" data-krok="1">Na jedné planetě je pekelné horko i&nbsp;třeskutý mráz. <b>Větší rozdíl teplot nemá žádná jiná planeta.</b></p>
+</section>
+
+<section class="cast dva" id="glob" data-nazev="povrch Merkuru" data-nadpis="Co je na Merkuru vidět?">
+<div class="misto" id="misto-glob"></div>
+  <div class="bok">
+    <div class="mista" id="glo-mista"><button type="button" data-h="caloris">pánev Caloris</button><button type="button" data-h="hokusai">kráter Hokusai</button><button type="button" data-h="utes">útes Carnegie</button><button type="button" data-h="pol">severní pól</button></div>
+    <div class="popis"><h2 id="glo-nadpis"></h2><p id="glo-text"></p></div>
+    <i class="nic" data-krok="1"></i><i class="nic" data-krok="2"></i><i class="nic" data-krok="3"></i><i class="nic" data-krok="4"></i>
+    <button type="button" id="glo-toci" class="dole"></button>
+  </div>
+</section>
+
+<section class="cast dva" id="den" data-nazev="den a rok" data-nadpis="Jak dlouhý je na Merkuru den?">
+<div class="kresba" id="obr-den"></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--planeta)"><label for="den-d">Čas</label><output id="den-dv" for="den-d"></output><input type="range" id="den-d" min="0" max="176" step="1"></div>
+    <button type="button" id="den-start"></button>
+    <div class="hodnoty den-hodnoty"><p>otočil se <b id="den-otocka"></b></p><p>oběhl Slunce <b id="den-rok"></b></p><p>u&nbsp;vlaječky <b id="den-doba"></b></p></div>
+    <ul class="dily">
+      <li data-krok="1"><h2>Otočka: 59&nbsp;dní</h2>Země to zvládne za jediný den.</li>
+      <li data-krok="2"><h2>Rok: 88&nbsp;dní</h2>U&nbsp;vlaječky teprve zapadá Slunce.</li>
+      <li data-krok="3"><h2>Den: 176&nbsp;dní</h2>Od východu Slunce do dalšího východu uplynou <b>dva merkurské roky</b>.</li>
+    </ul>
+    <p class="pozn dole">Pohled shora. Merkur je proti dráze mnohokrát zvětšený.</p>
+  </div>
+</section>
+
+<section class="cast karty tri-karty" id="mraz" data-nazev="horko a mráz" data-nadpis="Proč je v&nbsp;noci takový mráz?">
+<div class="trojice">
+    <div data-krok="1"><div class="kresba" id="m-perina"></div><h2>Chybí peřina</h2><p>Zemi v&nbsp;noci hřeje vzduch. Merkur atmosféru skoro nemá, a&nbsp;tak teplo uletí rovnou do vesmíru.</p></div>
+    <div data-krok="2"><div class="kresba" id="m-dlouha"></div><h2>Noc je dlouhá</h2><p>Trvá 88&nbsp;našich dní. Povrch má na chladnutí skoro tři měsíce.</p></div>
+    <div data-krok="3"><div class="kresba" id="m-rozdil"></div><h2>Rozdíl je obří</h2><p>Od −180 do 430&nbsp;°C. Ve dne by se na povrchu roztavilo i&nbsp;olovo.</p></div>
+  </div>
+  <p class="zlute" data-krok="4">Nejteplejší planeta ale Merkur <b>není</b>. Je to Venuše, protože tu její hustá atmosféra hřeje ve dne i&nbsp;v&nbsp;noci.</p>
+</section>
+
+<section class="cast dva" id="vrstvy" data-nazev="co je uvnitř" data-nadpis="Co je uvnitř Merkuru?">
+<div class="misto" id="misto-vrstvy"></div>
+  <div class="bok">
+    <div class="posuv" data-jen-3d style="--b:var(--planeta)"><label for="vrs-r">Rozložit</label><output id="vrs-rv" for="vrs-r"></output><input type="range" id="vrs-r" min="0" max="100" step="1"></div>
+    <div class="vyber-vrstvy" id="vrs-vyber"></div>
+    <div class="popis"><h2 id="vrs-nadpis"></h2><p id="vrs-text"></p><p class="jak" id="vrs-jak"></p></div>
+    <i class="nic" data-krok="1"></i><i class="nic" data-krok="2"></i><i class="nic" data-krok="3"></i><i class="nic" data-krok="4"></i><i class="nic" data-krok="5"></i>
+  </div>
+</section>
+
+<section class="cast dva" id="utes" data-nazev="útes přes kráter" data-nadpis="Co rozřízlo kráter na Merkuru?">
+<div class="misto" id="misto-utes"></div>
+  <div class="bok">
+    <div class="posuv" data-jen-3d style="--b:var(--planeta)"><label for="ute-z">Výška zvětšená</label><output id="ute-zv" for="ute-z"></output><input type="range" id="ute-z" min="1" max="8" step="0.5"></div>
+    <ul class="dily">
+      <li data-krok="1"><h2>Útes Carnegie</h2>Je dlouhý asi 270&nbsp;km a&nbsp;vysoký asi 2&nbsp;km. Sněžka by se za něj schovala.</li>
+      <li data-krok="2"><h2>Co bylo dřív?</h2>Nejdřív kráter, potom útes. Kráter je totiž rozříznutý a&nbsp;jedna jeho půlka leží výš.</li>
+      <li data-krok="3"><h2>Není jediný</h2>Vědci na Merkuru zmapovali skoro 6&nbsp;000 útesů a&nbsp;hřebenů. Něco tu muselo stlačit celou planetu.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="cast dva" id="smrsteni" data-nazev="planeta se smršťuje" data-nadpis="Proč má Merkur vrásky?">
+<div class="kresba" id="obr-smrsteni"></div>
+  <div class="bok">
+    <p>Obří železné jádro pomalu chladne. A&nbsp;co chladne, to se <b>smršťuje</b>, stejně jako koleje v&nbsp;zimě.</p>
+    <div class="posuv" style="--b:var(--planeta)"><label for="smr-x">Poloměr menší</label><output id="smr-xv" for="smr-x"></output><input type="range" id="smr-x" min="0" max="7" step="0.5"></div>
+    <ul class="dily">
+      <li data-krok="1"><h2>Kůra je najednou velká</h2>Praskla a&nbsp;jeden kus se nasunul na druhý. Tak vznikl útes.</li>
+      <li data-krok="2"><h2>O&nbsp;kolik se zmenšil?</h2>Odhady se liší: poloměr je menší o&nbsp;1 až 7&nbsp;km. Celý má 2&nbsp;440&nbsp;km.</li>
+    </ul>
+    <p class="pozn dole">Schéma. Posun kůry i&nbsp;smrštění jsou nakreslené mnohem větší, než jsou doopravdy.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="led" data-nazev="led u pólů" data-nadpis="Jak může být na Merkuru led?">
+<div class="kresba" id="obr-led"></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--planeta)"><label for="led-s">Zeměpisná šířka</label><output id="led-sv" for="led-s"></output><input type="range" id="led-s" min="0" max="90" step="1"></div>
+    <div class="hodnoty jedna"><p>Slunce v&nbsp;poledne nad obzorem <b id="led-v"></b></p></div>
+    <p id="led-text" class="veta-led"></p>
+    <i class="nic" data-krok="1"></i>
+    <p class="zlute" data-krok="2">Osa Merkuru skoro není nakloněná. Slunce proto u&nbsp;pólu nikdy nevystoupá výš a&nbsp;<b>stín v&nbsp;kráteru trvá pořád</b>.</p>
+    <p class="pozn dole">Kráter je v&nbsp;kresbě pětkrát širší než hlubší. Skutečné krátery jsou různé, hranice proto není všude stejná.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="srovnani" data-nazev="Země, Merkur, Měsíc" data-nadpis="Je Merkur větší než Měsíc?">
+<div class="misto" id="misto-srovnani"></div>
+  <div class="bok">
+    <table class="tabulka tri-sloupce"><thead><tr><th></th><th>Země</th><th>Merkur</th><th>Měsíc</th></tr></thead><tbody>
+      <tr data-krok="1"><th>průměr</th><td>12&nbsp;756&nbsp;km</td><td>4&nbsp;879&nbsp;km</td><td>3&nbsp;475&nbsp;km</td></tr>
+      <tr data-krok="2"><th>přitahuje</th><td>10&nbsp;N/kg</td><td>3,7&nbsp;N/kg</td><td>1,6&nbsp;N/kg</td></tr>
+      <tr data-krok="3"><th>otočka</th><td>1&nbsp;den</td><td>59&nbsp;dní</td><td>27&nbsp;dní</td></tr>
+      <tr data-krok="4"><th>vzduch</th><td>dusík, kyslík</td><td>skoro žádný</td><td>skoro žádný</td></tr>
+      <tr data-krok="5"><th>měsíce</th><td>1</td><td>0</td><td>–</td></tr>
+    </tbody></table>
+    <p class="zlute" data-krok="6">Merkur přitahuje <b>stejně silně jako Mars</b>, i&nbsp;když je menší. Může za to těžké železné jádro.</p>
+    <button type="button" id="sro-toci" class="dole"></button>
+  </div>
+</section>
+
+<section class="cast dva" id="roky" data-nazev="merkurské roky" data-nadpis="Kolik by ti na Merkuru bylo let?">
+<div class="kresba" id="obr-roky"></div>
+  <div class="bok">
+    <p>Rok je doba, za kterou planeta oběhne Slunce. Merkuru to trvá jen <b>88&nbsp;dní</b>.</p>
+    <button type="button" id="rok-start">Pustit jeden pozemský rok</button>
+    <div class="hodnoty"><p>uběhlo dní <b id="rok-dny"></b></p><p>oběhů Merkuru <b id="rok-obehy"></b></p></div>
+    <i class="nic" data-krok="1"></i>
+    <div class="odkryj" data-krok="2"><div class="posuv" style="--b:var(--planeta)"><label for="rok-v">Na Zemi máš</label><output id="rok-vv" for="rok-v"></output><input type="range" id="rok-v" min="10" max="80" step="1"></div>
+    <p class="radek"><b>Merkurských let</b><span id="rok-text"></span></p></div>
+    <p class="zlute dole" data-krok="3">Merkur je nejrychlejší planeta: letí průměrně 47&nbsp;km za sekundu. Z&nbsp;Prahy do Brna by byl <b>za čtyři sekundy</b>.</p>
+  </div>
+</section>
+
+<section class="cast karty tri-karty" id="sondy" data-nazev="sondy" data-nadpis="Kdo se k&nbsp;Merkuru dostal?">
+<div class="trojice">
+    <div data-krok="1"><div class="kresba" id="s-mariner"></div><h2>1974: Mariner&nbsp;10</h2><p>První u&nbsp;Merkuru. Třikrát kolem něj proletěl a&nbsp;vyfotil necelou polovinu povrchu.</p></div>
+    <div data-krok="2"><div class="kresba" id="s-messenger"></div><h2>2011: MESSENGER</h2><p>Kroužil kolem něj čtyři roky, schovaný za štítem proti Slunci. Zmapoval celý povrch.</p></div>
+    <div data-krok="3"><div class="kresba" id="s-bepi"></div><h2>2026: BepiColombo</h2><p>Evropsko-japonská mise se dvěma sondami. Letěla osm let, krouží tu od listopadu 2026.</p></div>
+  </div>
+  <p class="zlute" data-krok="4">Na Merkuru <b>zatím nic nepřistálo</b>. Bez vzduchu nejde brzdit padákem, jen motorem.</p>
+</section>
+
+<section class="cast karty tri-karty" id="nevime" data-nazev="co ještě nevíme" data-nadpis="Co o&nbsp;Merkuru ještě nevíme?">
+<div class="trojice">
+    <div data-krok="1"><div class="kresba" id="n-jadro"></div><h2>Proč má obří jádro?</h2><p>Možná mu velká srážka utrhla kus pláště. Možná vznikl z&nbsp;látky, ve které bylo víc železa. (Planety jsou tu nakreslené stejně velké.)</p></div>
+    <div data-krok="2"><div class="kresba" id="n-stred"></div><h2>Jak velký je střed?</h2><p>Že je uprostřed pevné železo, to se zdá pravděpodobné. Jak velké, to přesně nevíme.</p></div>
+    <div data-krok="3"><div class="kresba" id="n-led"></div><h2>Kde se vzal led?</h2><p>Nejspíš ho přinesly komety, planetky a&nbsp;kosmický prach. Jistotu ale nemáme.</p></div>
+  </div>
+  <p class="zlute" data-krok="4">Odpovědi má hledat <b>BepiColombo</b>. Měřit začne na jaře 2027.</p>
+</section>
+
+<section class="cast" id="video" data-nazev="video" data-nadpis="Podívej se na video">
+  <a class="platno-videa" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=Drh5agiQYzE">
+    <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47"/><path d="M38 27v46l38-23z"/></svg>
+    <b>Průlet kolem Merkuru</b><span>skutečné záběry z&nbsp;8.&nbsp;ledna 2025, ESA</span><span>1&nbsp;min 44&nbsp;s, anglicky</span>
+  </a>
+  <div class="k-videu"><h2>Na co se dívat</h2><ol><li>Které kousky sondy jsou v&nbsp;záběru?</li><li>Kde je na Merkuru den a&nbsp;kde noc?</li><li>Na čem poznáš, že nemá vzduch?</li></ol><p class="video-tip">Tohle není animace. Sonda BepiColombo letěla jen 295&nbsp;km nad povrchem.</p><p class="pozn">Video se otevře na YouTube v&nbsp;novém okně. Potřebuje internet.</p></div>
+</section>
+
+<section class="cast" id="zapis" data-nazev="zápis" data-nadpis="Co si zapíšeme do sešitu">
+<div id="obr-zapis"></div>
+  <div class="zapis">
+    <p data-krok="1"><b>Merkur</b> je nejmenší planeta a&nbsp;je nejblíž Slunci. Nemá žádný měsíc.</p>
+    <p data-krok="2"><b>Atmosféru</b> skoro nemá, proto je ve dne 430&nbsp;°C a&nbsp;v&nbsp;noci −180&nbsp;°C.</p>
+    <p data-krok="3"><b>Povrch</b> je plný kráterů a&nbsp;podobá se Měsíci. V&nbsp;kráterech u&nbsp;pólů je led.</p>
+    <p data-krok="4"><b>Rok</b> trvá 88&nbsp;dní, den od východu k&nbsp;východu Slunce 176&nbsp;dní.</p>
+    <p data-krok="5"><b>Uvnitř</b> má obří železné jádro. Chladne a&nbsp;Merkur se smršťuje.</p>
+  </div>
+</section>
+
+<section class="cast listova" id="list" data-nazev="pracovní list 4" data-nadpis="Otázky z&nbsp;pracovního listu">
+<div class="otazky"></div>
+  <div class="odpoved"><h2></h2><div class="text"></div><button type="button"></button></div>
+</section>
+
+</main>
+
+<div hidden>
+  <div id="obr-model">
+    <div class="scena vesmir" id="scena">
+      <canvas id="platno" tabindex="0" role="img" aria-label="Otáčivý model Merkuru"></canvas>
+      <svg id="vodice" aria-hidden="true"></svg>
+      <div id="nahrada"></div>
+      <div class="stitek" data-v="glob" data-kotva="caloris" data-dx="8" data-dy="-6">pánev Caloris</div>
+      <div class="stitek" data-v="glob" data-kotva="hokusai" data-dx="9" data-dy="-5">kráter Hokusai</div>
+      <div class="stitek" data-v="glob" data-kotva="utes" data-dx="-8" data-dy="-5">útes Carnegie</div>
+      <div class="stitek" data-v="glob" data-kotva="pol" data-dx="9" data-dy="-3">severní pól</div>
+      <div class="stitek" data-v="utes" data-kotva="snezka" data-dx="-8" data-dy="-3">Sněžka 1,6&nbsp;km</div>
+      <div class="stitek" data-v="utes" data-kotva="hrana" data-dx="4" data-dy="-7">útes</div>
+      <div class="stitek" data-v="utes" data-kotva="krater" data-dx="7" data-dy="4">rozříznutý kráter</div>
+      <div class="stitek" data-v="vrstvy" data-kotva="v-kura" data-dx="-3" data-dy="-5" data-typ="kura">kůra</div>
+      <div class="stitek" data-v="vrstvy" data-kotva="v-plast" data-dx="2" data-dy="-5" data-typ="plast">plášť</div>
+      <div class="stitek" data-v="vrstvy" data-kotva="v-jadro" data-dx="-2" data-dy="7" data-typ="jadro">tekuté jádro</div>
+      <div class="stitek" data-v="vrstvy" data-kotva="v-vnitrni" data-dx="1" data-dy="4.6" data-typ="vnitrni">pevný střed?</div>
+      <div class="stitek" data-v="srovnani" data-kotva="zeme" data-dx="0" data-dy="2.4">Země</div>
+      <div class="stitek" data-v="srovnani" data-kotva="merkur" data-dx="0" data-dy="2.4">Merkur</div>
+      <div class="stitek" data-v="srovnani" data-kotva="mesic" data-dx="0" data-dy="2.4">Měsíc</div>
+    </div>
+    <div class="lista">
+      <button type="button" id="popisky" aria-pressed="true">Popisky</button>
+      <button type="button" id="narovnat">Narovnat</button>
+      <p class="pozn" id="legenda"></p>
+    </div>
+  </div>
+</div>
+<script src="hodina.js?v=20261230b"></script>
+</body>
+</html>

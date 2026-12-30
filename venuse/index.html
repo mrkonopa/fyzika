@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Vojtěch Konopa">
+<title>Venuše – Fyzika 9</title>
+<link rel="icon" href="../spolecne/ikona-32.png?v=20261230b" sizes="32x32">
+<link rel="icon" href="../spolecne/ikona.svg?v=20261230b" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="../spolecne/ikona-180.png?v=20261230b">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../spolecne/hodina.css?v=20261230b">
+<link rel="stylesheet" href="../spolecne/jadro.css?v=20261230b">
+<link rel="stylesheet" href="../spolecne/planeta.css?v=20261230b">
+<link rel="stylesheet" href="venuse.css?v=20261230b">
+</head>
+<body>
+<header>
+  <a class="kap" href="../vesmir/" aria-label="Zpátky na vesmír"><b id="kap">5</b><span>Vesmír</span></a>
+  <div class="nadpisy"><p>Venuše: <span id="nazev-casti"></span></p><h1 id="nadpis"></h1></div>
+  <nav class="listovani" aria-label="Listování hodinou">
+    <button type="button" id="zpet">Zpět</button>
+    <button type="button" id="kolikata" aria-expanded="false" aria-controls="obsah" aria-label="Obsah hodiny"></button>
+    <button type="button" id="dal" class="hlavni"><span id="dal-text"></span><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 0v10L10 5z"/></svg></button>
+    <div id="obsah" hidden><div></div></div>
+  </nav>
+</header>
+<main>
+
+<section class="cast karty" id="otazka" data-nazev="otázka na začátek" data-nadpis="Která planeta je nejteplejší?">
+<p class="veta">Merkur je ke Slunci nejblíž, ve dne má 430&nbsp;°C. <b>Je tedy nejteplejší?</b></p>
+  <div class="kresba" id="obr-nej"></div>
+  <div class="tipy"><p>Merkur</p><p class="spravne">Venuše</p><p>Země</p></div>
+  <p class="zlute" data-krok="1">Na Venuši je asi 460&nbsp;°C <b>ve dne i&nbsp;v&nbsp;noci</b>. Přitom je od Slunce skoro dvakrát dál než Merkur.</p>
+</section>
+
+<section class="cast dva" id="glob" data-nazev="povrch Venuše" data-nadpis="Co se schovává pod mraky?">
+<div class="misto" id="misto-glob"></div>
+  <div class="bok">
+    <div class="posuv" data-jen-3d style="--b:var(--planeta)"><label for="glo-m">Mraky</label><output id="glo-mv" for="glo-m"></output><input type="range" id="glo-m" min="0" max="100" step="1"></div>
+    <div class="mista" id="glo-mista"><button type="button" data-h="mraky">bez mraků</button><button type="button" data-h="maxwell">Maxwell Montes</button><button type="button" data-h="maat">Maat Mons</button><button type="button" data-h="venera">Veněra&nbsp;13</button></div>
+    <div class="popis"><h2 id="glo-nadpis"></h2><p id="glo-text"></p></div>
+    <i class="nic" data-krok="1"></i><i class="nic" data-krok="2"></i><i class="nic" data-krok="3"></i><i class="nic" data-krok="4"></i>
+    <button type="button" id="glo-toci" class="dole"></button>
+  </div>
+</section>
+
+<section class="cast dva" id="ovzdusi" data-nazev="cesta dolů" data-nadpis="Co tě čeká cestou dolů?">
+<div class="kresba" id="obr-sestup"></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--planeta)"><label for="ovz-h">Výška nad povrchem</label><output id="ovz-hv" for="ovz-h"></output><input type="range" id="ovz-h" min="0" max="80" step="1"></div>
+    <div class="hodnoty"><p>teplota asi <b id="ovz-t"></b></p><p>tlak proti Zemi <b id="ovz-p"></b></p></div>
+    <ul class="dily">
+      <li data-krok="1"><h2>Mraky z&nbsp;kyseliny</h2>Mezi 70 a&nbsp;48&nbsp;km proletíš mraky z&nbsp;kapiček kyseliny sírové.</li>
+      <li data-krok="2"><h2>Skoro jako doma?</h2>Kolem 50&nbsp;km je tlak podobný jako u&nbsp;nás. Jenže je tu 75&nbsp;°C a&nbsp;nedá se dýchat.</li>
+      <li data-krok="3"><h2>Povrch</h2>Asi 460&nbsp;°C a&nbsp;92krát větší tlak než u&nbsp;nás. Vzduch je tak hustý, že Veněra&nbsp;13 dosedla i&nbsp;bez padáku.</li>
+    </ul>
+    <p class="pozn dole">Výšky odpovídají stupnici, sonda je mnohokrát zvětšená.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="sklenik" data-nazev="skleníkový efekt" data-nadpis="Proč je tam takové horko?">
+<div class="kresba" id="obr-sklenik"></div>
+  <div class="bok">
+    <ul class="dily">
+      <li data-krok="1"><h2>Světlo přichází</h2>Na Venuši ho většinu odrazí mraky. Pohltí ho dokonce míň než Země.</li>
+      <li data-krok="2"><h2>Povrch hřeje</h2>Ohřátý povrch vysílá teplo zpátky nahoru.</li>
+      <li data-krok="3"><h2>Oxid uhličitý ho chytí</h2>Hustá atmosféra teplo pohltí a&nbsp;vrací dolů. Ven ho pronikne jen málo.</li>
+      <li data-krok="4"><h2>Výsledek</h2>Zemi skleník přidá asi 33&nbsp;°C. Venuši <b>přes 500&nbsp;°C</b>.</li>
+    </ul>
+    <button type="button" id="skl-start"></button>
+    <p class="pozn dole">Schéma. Žlutá je světlo, červená teplo. Počty šipek nejsou změřené.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="tlak" data-nazev="tlak" data-nadpis="Jak silně by tě vzduch zmáčkl?">
+<div class="kresba" id="obr-tlak"></div>
+  <div class="bok">
+    <p class="vzorec-velky"><span class="v">F</span> = <span class="v">p</span> · <span class="v">S</span></p>
+    <div class="posuv" style="--b:var(--planeta)"><label for="tla-s">Plocha <span class="v">S</span></label><output id="tla-sv" for="tla-s"></output><input type="range" id="tla-s" min="1" max="100" step="1"></div>
+    <div class="hodnoty"><p>na Zemi <b id="tla-z"></b><small id="tla-zt"></small></p><p>na Venuši <b id="tla-v"></b><small id="tla-vt"></small></p></div>
+    <ul class="dily">
+      <li data-krok="1"><h2>Na dlaň: 0,01&nbsp;m²</h2>Na Venuši by na ni vzduch tlačil jako celý náklaďák.</li>
+      <li data-krok="2"><h2>Na desku lavice: asi 0,35&nbsp;m²</h2>Tlak je pořád stejný, 9&nbsp;200&nbsp;000&nbsp;Pa. Síla roste s&nbsp;plochou.</li>
+      <li data-krok="3"><h2>Jako pod mořem</h2>Stejný tlak je asi 900&nbsp;m pod hladinou.</li>
+    </ul>
+    <p class="pozn dole">Jeden náklaďák je 10&nbsp;tun. Na Zemi počítáme s&nbsp;tlakem 100&nbsp;000&nbsp;Pa.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="den" data-nazev="den a rok" data-nadpis="Kde na Venuši vychází Slunce?">
+<div class="kresba" id="obr-den"></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--planeta)"><label for="den-d">Čas</label><output id="den-dv" for="den-d"></output><input type="range" id="den-d" min="0" max="243" step="1"></div>
+    <button type="button" id="den-start"></button>
+    <div class="hodnoty den-hodnoty"><p>otočila se <b id="den-otocka"></b></p><p>oběhla Slunce <b id="den-rok"></b></p><p>u&nbsp;vlaječky <b id="den-doba"></b></p></div>
+    <ul class="dily">
+      <li data-krok="1"><h2>Na západě</h2>Venuše se otáčí pozpátku. Od východu k&nbsp;východu Slunce uplyne 117&nbsp;dní.</li>
+      <li data-krok="2"><h2>Rok: 225&nbsp;dní</h2>Za tu dobu oběhne kolem Slunce.</li>
+      <li data-krok="3"><h2>Otočka: 243&nbsp;dní</h2>Než se jednou otočí, uplyne <b>víc než celý rok</b>.</li>
+    </ul>
+    <p class="pozn dole">Pohled shora. Venuše je proti dráze mnohokrát zvětšená.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="vrstvy" data-nazev="co je uvnitř" data-nadpis="Co je uvnitř Venuše?">
+<div class="misto" id="misto-vrstvy"></div>
+  <div class="bok">
+    <div class="posuv" data-jen-3d style="--b:var(--planeta)"><label for="vrs-r">Rozložit</label><output id="vrs-rv" for="vrs-r"></output><input type="range" id="vrs-r" min="0" max="100" step="1"></div>
+    <div class="vyber-vrstvy" id="vrs-vyber"></div>
+    <div class="popis"><h2 id="vrs-nadpis"></h2><p id="vrs-text"></p><p class="jak" id="vrs-jak"></p></div>
+    <i class="nic" data-krok="1"></i><i class="nic" data-krok="2"></i><i class="nic" data-krok="3"></i><i class="nic" data-krok="4"></i>
+  </div>
+</section>
+
+<section class="cast dva" id="sopka" data-nazev="sopka Maat Mons" data-nadpis="Jak vypadá sopka na Venuši?">
+<div class="misto" id="misto-sopka"></div>
+  <div class="bok">
+    <div class="posuv" data-jen-3d style="--b:var(--planeta)"><label for="sop-z">Výška zvětšená</label><output id="sop-zv" for="sop-z"></output><input type="range" id="sop-z" min="1" max="15" step="0.5"></div>
+    <ul class="dily">
+      <li data-krok="1"><h2>Maat Mons</h2>Zvedá se asi 5&nbsp;km nad okolí, jako tři Sněžky na sobě. Je ale tak široká, že ve skutečnosti vypadá placatě.</li>
+      <li data-krok="2"><h2>Nejvíc sopek</h2>Víc jich nemá žádná jiná planeta. Na mapách z&nbsp;radaru jich vědci napočítali asi 85&nbsp;000.</li>
+      <li data-krok="3"><h2>Je ještě živá?</h2>Asi ano. V&nbsp;roce 1991 se tu jeden jícen za osm měsíců zvětšil skoro na dvojnásobek.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="cast dva" id="srovnani" data-nazev="Venuše a Země" data-nadpis="Je Venuše dvojče Země?">
+<div class="misto" id="misto-srovnani"></div>
+  <div class="bok">
+    <table class="tabulka"><thead><tr><th></th><th>Země</th><th>Venuše</th></tr></thead><tbody>
+      <tr data-krok="1"><th>průměr</th><td>12&nbsp;756&nbsp;km</td><td>12&nbsp;104&nbsp;km</td></tr>
+      <tr data-krok="2"><th>přitahuje</th><td>10&nbsp;N/kg</td><td>8,9&nbsp;N/kg</td></tr>
+      <tr data-krok="3"><th>teplota</th><td>průměrně 15&nbsp;°C</td><td>asi 460&nbsp;°C</td></tr>
+      <tr data-krok="4"><th>tlak vzduchu</th><td>asi 100&nbsp;000&nbsp;Pa</td><td>92krát větší</td></tr>
+      <tr data-krok="5"><th>vzduch</th><td>dusík, kyslík</td><td>oxid uhličitý</td></tr>
+      <tr data-krok="6"><th>měsíce</th><td>1</td><td>0</td></tr>
+    </tbody></table>
+    <p class="zlute" data-krok="7">Velikostí jsou skoro stejné. Podmínky na povrchu ale nemůžou být <b>rozdílnější</b>.</p>
+    <button type="button" id="sro-toci" class="dole"></button>
+  </div>
+</section>
+
+<section class="cast dva" id="jitrenka" data-nazev="Jitřenka a Večernice" data-nadpis="Kdy Venuši uvidíš na obloze?">
+<div class="kresba" id="obr-obloha"></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--planeta)"><label for="obl-d">Kdy</label><output id="obl-dv" for="obl-d"></output><input type="range" id="obl-d" min="0" max="584" step="1"></div>
+    <button type="button" id="obl-start"></button>
+    <div class="hodnoty"><p>na obloze <b id="obl-n"></b></p><p>od Země <b id="obl-v"></b></p></div>
+    <ul class="dily">
+      <li data-krok="1"><h2>Dvě jména, jedna planeta</h2>Ráno před východem Slunce je to <b>Jitřenka</b>, večer po jeho západu <b>Večernice</b>.</li>
+      <li data-krok="2"><h2>Drží se u&nbsp;Slunce</h2>Obíhá blíž než my, proto se na obloze nevzdálí od Slunce víc než asi 47°.</li>
+      <li data-krok="3"><h2>Nejbližší planeta</h2>Někdy je od nás jen asi 40&nbsp;milionů&nbsp;km. Blíž se k&nbsp;Zemi žádná jiná planeta nedostane.</li>
+    </ul>
+    <p class="pozn dole">Pohled shora, tělesa jsou zvětšená. Dráhy a&nbsp;polohy jsou spočítané.</p>
+  </div>
+</section>
+
+<section class="cast karty tri-karty" id="sondy" data-nazev="sondy" data-nadpis="Kdo Venuši prozkoumal?">
+<div class="trojice">
+    <div data-krok="1"><div class="kresba" id="s-venera7"></div><h2>1970: Veněra&nbsp;7</h2><p>První sonda, která přistála na jiné planetě a&nbsp;ozvala se z&nbsp;ní. Z&nbsp;povrchu vysílala asi 20&nbsp;minut.</p></div>
+    <div data-krok="2"><div class="kresba" id="s-venera13"></div><h2>1982: Veněra&nbsp;13</h2><p>Poslala první barevné snímky povrchu. Vydržela asi dvě hodiny, pak ji zničilo horko a&nbsp;tlak.</p></div>
+    <div data-krok="3"><div class="kresba" id="s-magellan"></div><h2>1990: Magellan</h2><p>Čtyři roky kroužila kolem Venuše. Radarem viděla skrz mraky a&nbsp;zmapovala skoro celý povrch.</p></div>
+  </div>
+  <p class="zlute" data-krok="4">Na povrchu by se roztavilo i&nbsp;olovo. <b>Žádná sonda tam proto dlouho nevydrží.</b></p>
+</section>
+
+<section class="cast karty tri-karty" id="nevime" data-nazev="co ještě nevíme" data-nadpis="Co o&nbsp;Venuši ještě nevíme?">
+<div class="trojice">
+    <div data-krok="1"><div class="kresba" id="n-jadro"></div><h2>Jaké má jádro?</h2><p>Neví se, jestli je tekuté, nebo pevné. Pomohlo by změřit otřesy, ale v&nbsp;tom horku přístroje nevydrží.</p></div>
+    <div data-krok="2"><div class="kresba" id="n-ocean"></div><h2>Bývalo tu moře?</h2><p>Podle některých výpočtů ano, podle jiných tu voda nikdy nebyla tekutá. Stopy zatím chybějí.</p></div>
+    <div data-krok="3"><div class="kresba" id="n-pozpatku"></div><h2>Proč se točí pozpátku?</h2><p>Možná ji otočila dávná srážka. Možná ji zpomalila a&nbsp;obrátila její vlastní těžká atmosféra.</p></div>
+  </div>
+  <p class="zlute" data-krok="4">Odpovědi mají hledat nové sondy <b>DAVINCI, VERITAS a&nbsp;EnVision</b>. Poletí nejdřív kolem roku 2030.</p>
+</section>
+
+<section class="cast" id="video" data-nazev="video" data-nadpis="Podívej se na video">
+  <a class="platno-videa" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=Nf7GRinP4gc">
+    <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47"/><path d="M38 27v46l38-23z"/></svg>
+    <b>Povrch Venuše</b><span>jediné snímky, které máme, The Planetary Society</span><span>1&nbsp;min 28&nbsp;s, anglicky</span>
+  </a>
+  <div class="k-videu"><h2>Na co se dívat</h2><ol><li>Leží tam písek, nebo kameny?</li><li>Jakou barvu má povrch?</li><li>Proč je snímků tak málo?</li></ol><p class="video-tip">Všechny snímky z&nbsp;povrchu pořídily sovětské sondy Veněra.</p><p class="pozn">Video se otevře na YouTube v&nbsp;novém okně. Potřebuje internet.</p></div>
+</section>
+
+<section class="cast" id="zapis" data-nazev="zápis" data-nadpis="Co si zapíšeme do sešitu">
+<div id="obr-zapis"></div>
+  <div class="zapis">
+    <p data-krok="1"><b>Venuše</b> je druhá planeta od Slunce, velká skoro jako Země. Nemá žádný měsíc.</p>
+    <p data-krok="2"><b>Atmosféra</b> je z&nbsp;oxidu uhličitého. Silný skleníkový efekt ji ohřál na 460&nbsp;°C.</p>
+    <p data-krok="3"><b>Tlak</b> je na povrchu asi 92krát větší než u&nbsp;nás.</p>
+    <p data-krok="4"><b>Otáčí se pozpátku</b>, Slunce tam vychází na západě. Otočka trvá 243&nbsp;dní, rok 225&nbsp;dní.</p>
+    <p data-krok="5"><b>Na obloze</b> jí říkáme Jitřenka (ráno), nebo Večernice (večer).</p>
+  </div>
+</section>
+
+<section class="cast listova" id="list" data-nazev="pracovní list 5" data-nadpis="Otázky z&nbsp;pracovního listu">
+<div class="otazky"></div>
+  <div class="odpoved"><h2></h2><div class="text"></div><button type="button"></button></div>
+</section>
+
+</main>
+
+<div hidden>
+  <div id="obr-model">
+    <div class="scena vesmir" id="scena">
+      <canvas id="platno" tabindex="0" role="img" aria-label="Otáčivý model Venuše"></canvas>
+      <svg id="vodice" aria-hidden="true"></svg>
+      <div id="nahrada"></div>
+      <div class="stitek" data-v="glob" data-kotva="maxwell" data-dx="8" data-dy="-6">Maxwell Montes</div>
+      <div class="stitek" data-v="glob" data-kotva="maat" data-dx="9" data-dy="-5">Maat Mons</div>
+      <div class="stitek" data-v="glob" data-kotva="venera" data-dx="-8" data-dy="-5">Veněra&nbsp;13</div>
+      <div class="stitek" data-v="sopka" data-kotva="snezka" data-dx="-5" data-dy="-5">Sněžka 1,6&nbsp;km</div>
+      <div class="stitek" data-v="sopka" data-kotva="vrchol" data-dx="7" data-dy="-6">Maat Mons</div>
+      <div class="stitek" data-v="vrstvy" data-kotva="v-kura" data-dx="-3" data-dy="-5" data-typ="kura">kůra</div>
+      <div class="stitek" data-v="vrstvy" data-kotva="v-plast" data-dx="2" data-dy="-5" data-typ="plast">plášť</div>
+      <div class="stitek" data-v="vrstvy" data-kotva="v-jadro" data-dx="1" data-dy="4.6" data-typ="jadro">jádro</div>
+      <div class="stitek" data-v="srovnani" data-kotva="zeme" data-dx="0" data-dy="2.4">Země</div>
+      <div class="stitek" data-v="srovnani" data-kotva="venuse" data-dx="0" data-dy="2.4">Venuše</div>
+    </div>
+    <div class="lista">
+      <button type="button" id="popisky" aria-pressed="true">Popisky</button>
+      <button type="button" id="narovnat">Narovnat</button>
+      <p class="pozn" id="legenda"></p>
+    </div>
+  </div>
+</div>
+<script src="hodina.js?v=20261230b"></script>
+</body>
+</html>

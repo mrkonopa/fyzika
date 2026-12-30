@@ -15,7 +15,7 @@ export const AU = 149.5978707; // miliony km
 export const SVETLO = 0.299792458; // miliony km za sekundu
 const DEN = 86400000, rad = Math.PI / 180;
 
-export const poloosa = (kdo) => PRVKY[kdo][0][0];
+export const poloosa = (kdo) => PRVKY[kdo][0][0], vystrednost = (kdo) => PRVKY[kdo][0][1];
 // doba oběhu ve dnech: za jak dlouho naroste střední délka o 360°
 export const rok = (kdo) => (360 / (PRVKY[kdo][1][3] - PRVKY[kdo][1][4])) * 36525;
 // bod dráhy [x, y, z] v AU: osa x míří k jarnímu bodu, z kolmo k rovině dráhy Země; anomálie v radiánech

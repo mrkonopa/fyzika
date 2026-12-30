@@ -1,8 +1,8 @@
 // Čísla a vzorce hodiny o Marsu. Zdroje jsou v zdroje.md, přepočítává je tests/mars.cjs.
 import { vzdalenost, letSignalu } from '../../spolecne/kod/drahy.js';
+import { NB, cislo, datum, DEN } from '../../spolecne/kod/cisla.js';
 
-export const NB = '\u00a0';
-export const cislo = (x, mist = 0) => { const [c, d] = Math.abs(x).toFixed(mist).split('.'); return (x < 0 ? '−' : '') + c.replace(/\B(?=(\d{3})+(?!\d))/g, NB) + (d ? `,${d}` : ''); };
+export { NB, cislo, datum, DEN };
 
 // ---------- tíhová síla a výskok ----------
 export const G = { zeme: 10, mars: 3.7 }; // N/kg, jako v pracovním listu
@@ -36,11 +36,10 @@ export const NAMERENO = casOdraz(JADRO);
 export const sedi = (rj) => Math.abs(rj - JADRO) <= 50;
 
 // ---------- signál ----------
-export const DEN = 86400000, DNI = 780; // za 780 dní se Země a Mars dostanou do stejné polohy
+export const DNI = 780; // za 780 dní se Země a Mars dostanou do stejné polohy
 export const signal = (cas) => { const d = vzdalenost('zeme', 'mars', cas); return { d, s: letSignalu(d) }; };
 export function krajni(od, dni = DNI) { let a = null, b = null; for (let i = 0; i <= dni; i++) { const { d } = signal(od + i * DEN); if (!a || d < a.d) a = { d, i }; if (!b || d > b.d) b = { d, i }; } return { nejbliz: a.i, nejdal: b.i }; }
 export const minuty = (s) => { const c = Math.round(s); return `${Math.floor(c / 60)}${NB}min ${String(c % 60).padStart(2, '0')}${NB}s`; };
-export const datum = (cas) => { const d = new Date(cas); return `${d.getUTCDate()}.${NB}${['ledna', 'února', 'března', 'dubna', 'května', 'června', 'července', 'srpna', 'září', 'října', 'listopadu', 'prosince'][d.getUTCMonth()]} ${d.getUTCFullYear()}`; };
 
 // ---------- otáčení a měsíce ----------
 export const DNY = { zeme: 24, mars: 24 + 40 / 60 }; // délka dne v hodinách

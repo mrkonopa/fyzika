@@ -1,0 +1,25 @@
+/* Společné styly hodin o planetách, k tomu hodina.css a jadro.css. Barvu planety (--planeta) dává styl hodiny. */
+:root { --zeme: #1d5fae; }
+.zeme { color: var(--zeme); } .planeta { color: var(--planeta); }
+.vesmir { background: #0b1222; border-color: #0b1222; } .vesmir #vodice path { stroke: #fff; } .vesmir #vodice circle { fill: #fff; } .vesmir .stitek { border-color: #fff; } .vesmir .stitek.je { background: #ffd23f; border-color: #ffd23f; } .vesmir #nahrada p { color: #fff; }
+.popis { display: grid; gap: .7rem; font-size: 1.75rem; line-height: 1.4; } .popis h2 { font-size: 2.1rem; line-height: 1.2; } .popis p { text-wrap: pretty; } .jak { color: var(--tlum); font-size: 1.6rem; } .bok > .dole { margin-top: auto; }
+
+/* otázka */
+#otazka.je { grid-template-rows: auto minmax(0, 1fr) auto auto; row-gap: 1.2rem; } #otazka .veta { font-size: 2.2rem; text-align: center; text-wrap: balance; }
+.tipy { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; } .tipy p { border: .2rem solid var(--g-sit); border-radius: .8rem; padding: .6rem; text-align: center; font-size: 2.2rem; font-weight: 600; } #otazka.znam .tipy .spravne { background: var(--inkoust); border-color: var(--inkoust); color: #fff; }
+
+/* povrch, vrstvy */
+.mista { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; } .mista button { padding: 0 .3rem; font-size: 1.5rem; } .mista [aria-pressed=true], .vyber-vrstvy [aria-pressed=true], #sig-kdy [aria-pressed=true] { background: var(--inkoust); color: #fff; }
+.vyber-vrstvy { display: grid; gap: .5rem; } .vyber-vrstvy button { justify-content: flex-start; font-size: 1.55rem; padding: 0 1rem; } .vyber-vrstvy i { width: 2.2rem; height: 2.2rem; border-radius: .4rem; border: .14rem solid #fff; background: var(--c); flex: none; } .vyber-vrstvy .nejiste i { background: repeating-linear-gradient(135deg, var(--c) 0 .35rem, #fff .35rem .6rem); } .vyber-vrstvy span { margin-left: auto; font-weight: 500; font-size: 1.35rem; }
+
+/* karty, tabulka, vzorec */
+:is(.tri-karty) .trojice > div { grid-template-rows: minmax(0, 1fr) auto 10rem; }
+.tabulka { border-collapse: collapse; width: 100%; font-size: 1.5rem; line-height: 1.25; } .tabulka :is(th, td) { text-align: left; padding: .62rem .5rem; border-bottom: .14rem solid var(--g-sit); vertical-align: top; } .tabulka thead th { font-size: 1.7rem; } .tabulka tbody th { font-weight: 500; color: var(--tlum); } .tabulka td { font-weight: 600; } .tabulka th:first-child { width: 8.4rem; padding-left: 0; }
+.vzorec-velky { font-size: 3.4rem; font-weight: 700; text-align: center; background: var(--zluta); padding: .5rem; } .radek { font-size: 1.9rem; font-weight: 600; line-height: 1.35; display: grid; } .radek b { font-size: 1.8rem; }
+.mise { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); column-gap: 1.8rem; font-size: 1.6rem; line-height: 1.35; } .mise li { border-top: .4rem solid var(--planeta); padding-top: .5rem; min-height: 13rem; text-wrap: pretty; } .mise b { font-size: 2.2rem; } .mise h2 { font-size: 1.8rem; line-height: 1.2; margin-bottom: .3rem; }
+.den-hodnoty p:last-child { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: baseline; }
+.bok .zlute { font-size: 1.7rem; padding: .7rem 1rem; }
+
+#list .otazky button { font-size: 1.5rem; }
+/* zápis, náhradní obrázky bez 3D */
+#obr-zapis { height: auto; } #obr-zapis img { display: block; width: 100%; border-radius: 1rem; } #nahrada img { max-width: 100%; max-height: 40rem; }
