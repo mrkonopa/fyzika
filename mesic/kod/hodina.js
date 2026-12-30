@@ -24,7 +24,7 @@ const VRS = {
 };
 const LEGENDA = { glob: 'Skutečné černobílé snímky z družice Clementine, nádech barvy je přidaný.', faze: 'Měsíc, jak ho vidíme ze severní polokoule. Fáze pro dnešek je spočítaná.', vrstvy: 'Tloušťky jsou ve správném poměru, barvy jen pro rozlišení.', krater: 'Skutečné výšky a snímek z družice LRO.', srovnani: 'Velikosti jsou ve správném poměru, vzdálenosti ne.' };
 const FAZE = {
-  nov: 'Měsíc je mezi námi a Sluncem. Osvětlenou stranu má od nás, proto ho nevidíme.', 'první čtvrť': 'Vidíme osvětlenou pravou půlku. Svítí večer a zapadá kolem půlnoci.', 'úplněk': 'Země je mezi Sluncem a Měsícem. Vidíme celou osvětlenou stranu a svítí celou noc.', 'poslední čtvrť': 'Vidíme osvětlenou levou půlku. Vychází kolem půlnoci a svítí k\u00a0ránu.',
+  nov: 'Měsíc je mezi námi a\u00a0Sluncem. Osvětlenou stranu má od nás, proto ho nevidíme.', 'první čtvrť': 'Vidíme osvětlenou pravou půlku. Svítí večer a\u00a0zapadá kolem půlnoci.', 'úplněk': 'Země je mezi Sluncem a\u00a0Měsícem. Vidíme celou osvětlenou stranu a\u00a0svítí celou noc.', 'poslední čtvrť': 'Vidíme osvětlenou levou půlku. Vychází kolem půlnoci a\u00a0svítí k\u00a0ránu.',
   'dorůstá': 'Osvětlené části přibývá. Svítí pravá strana, tvar připomíná písmeno D.', 'couvá': 'Osvětlené části ubývá. Svítí levá strana, tvar připomíná písmeno C.',
 };
 const CTVRTE = [0, 90, 180, 270].map(dnyPri), dni = (x) => `${cislo(x, 1)}${NB}dne`;

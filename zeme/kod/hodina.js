@@ -27,6 +27,8 @@ const LEGENDA = { den: 'Poloha Země a Slunce je spočítaná. Sklon osy je skut
 const vRoce = (d) => ((d % 365) + 365) % 365; // den se při přejíždění dopředu počítá i přes Nový rok
 const cas = () => kdy(ROK, Math.round(stav.den), stav.hodina), dniVRoce = (d) => kdy(ROK, Math.round(d), 12);
 const dilGlob = () => { dil('glo-h', stav.pokles); napis('glo-hv', stav.pokles < 50 ? 'dnešní' : `−${cislo(Math.round(stav.pokles / 100) * 100)}${NB}m`); const z = zalito(stav.pokles); napis('glo-voda', z > 0 && z < 1 ? `méně než 1${NB}%` : `${cislo(z)}${NB}% povrchu`); };
+// popisek Česka se drží na opačné straně než osa, ať je hodina a den jakýkoli
+const stranou = (p) => { if (p.dataset.kotva === 'cesko') { const [x, y] = H.model.bod('cesko'), [a, b] = H.model.bod('pol'), r = Math.hypot(x - a, y - b) || 1; p.dataset.dx = (8 * (x - a)) / r; p.dataset.dy = (5 * (y - b)) / r; } return true; };
 const panelDen = () => {
   stav.cas = cas(); dil('den-h', stav.hodina); napis('den-hv', hodiny(stav.hodina)); dil('den-d', vRoce(stav.den)); napis('den-dv', datumDne(ROK, Math.round(stav.den)));
   napis('den-je', vyskaSlunce(TADY.sirka, TADY.delka, stav.cas) > -0.833 ? 'den' : 'noc'); napis('den-trva', doba(denSvetla(TADY.sirka, dniVRoce(stav.den)).hodin)); $('den-toci').textContent = stav.tociDen ? 'Zastavit' : 'Otáčet';
@@ -48,7 +50,7 @@ const H = hodinaPlanety({
   },
   obrazovky: {
     otazka: { prekresli() { const n = H.odkryto(); $('otazka').classList.toggle('znam', n > 0); napis('obr-nejbliz', nejbliz(n > 0)); } },
-    den: { model: true, krok(n) { if (!n) { stav.den = DNES; stav.hodina = TED.hodina; stav.tociDen = false; jizdy.den.stuj(); } else { stav.tociDen = !klid.matches; if (n > 1) vpred('den', n === 2 ? LETO : ZIMA); } }, prekresli: panelDen, snimek(dt) { let d = jizdy.den.snimek(dt); if (stav.tociDen) { stav.hodina = (stav.hodina + dt * 2.2) % 24; d = true; } panelDen(); return d; } },
+    den: { model: true, krok(n) { if (!n) { stav.den = DNES; stav.hodina = TED.hodina; stav.tociDen = false; jizdy.den.stuj(); } else { stav.tociDen = !klid.matches; if (n > 1) vpred('den', n === 2 ? LETO : ZIMA); } }, prekresli: panelDen, viditelny: stranou, snimek(dt) { let d = jizdy.den.snimek(dt); if (stav.tociDen) { stav.hodina = (stav.hodina + dt * 2.2) % 24; d = true; } panelDen(); return d; } },
     obdobi: obrazovka('rok', DNES, [], () => kresbaObdobi(), { krok(n) { if (!n) { stav.rok = DNES; jizdy.rok.stuj(); } else vpred('rok', n === 1 ? LETO : ZIMA); } }),
     pole: { krok(n) { stav.pole = n !== 4; }, prekresli: () => kresbaPole(), snimek: bezi('veje', 'vitr', 1, () => kresbaPole()) },
     ovzdusi: obrazovka('vyska', 0, [11, 25, 75, 100], () => kresbaOvzdusi()),

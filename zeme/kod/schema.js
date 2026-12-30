@@ -2,7 +2,7 @@ import { svg, cara, tvar, kruh, text, sipka, hrot, rada, f1, INK, mrak } from '.
 import { cislo, slunce, denSvetla, rozprostre, SKLON, TADY, POLOMER, NEJ, POCASI, OZON, HRANICE, rychlost, LETADLO, DEJINY, naHodinach, STARI } from './vypocet.js';
 
 const TMA = '#0b1222', ZEME = '#1d5fae', TUK = 'font-weight="700"', RAD = Math.PI / 180, NB = '\u00a0', ZLUTA = '#ffd23f', NOC = '#4f86d9';
-const vel = (n, dal = '') => `style="font-size:${n}px" ${dal}`, hvezdy = (w, h, n = 40, mimo = []) => rada(n, (i) => { const x = (i * 197 + 31) % w, y = (i * 113 + 17) % h; return mimo.some(([a, b, c, d]) => x > a && x < c && y > b && y < d) ? '' : kruh(x, y, 1.5 + (i % 3) * 0.7, '#c8d4e4'); });
+const vel = (n, dal = '') => `style="font-size:${n}px" ${dal}`, hvezdy = (w, h, n = 40, mimo = []) => rada(n, (i) => { const x = (i * i * 53 + i * 197 + 31) % w, y = (i * i * 29 + i * 113 + 17) % h; return mimo.some(([a, b, c, d]) => x > a && x < c && y > b && y < d) ? '' : kruh(x, y, 1.5 + (i % 3) * 0.7, '#c8d4e4'); });
 const orez = (id, w, h, o, r = 14) => `<defs><clipPath id="${id}"><rect width="${w}" height="${h}" rx="${r}"/></clipPath></defs><g clip-path="url(#${id})">${o}</g>`;
 const zemekoule = (x, y, r, u = 0) => `<image href="data/koule-zeme.webp" x="${f1(x - r)}" y="${f1(y - r)}" width="${f1(2 * r)}" height="${f1(2 * r)}"${u ? ` transform="rotate(${f1(u)} ${f1(x)} ${f1(y)})"` : ''}/>`;
 
@@ -19,7 +19,7 @@ export function nejbliz(znam) {
 }
 
 // ---------- 3 roční období: pohled na dráhu šikmo shora (25° nad ní), osa míří pořád stejným směrem ----------
-const E = 25 * RAD, D = { x: 560, y: 262, rx: 432 }, ry = D.rx * Math.sin(E), osa = [Math.sin(SKLON * RAD), Math.cos(SKLON * RAD) * Math.cos(E), Math.cos(SKLON * RAD) * Math.sin(E)]; // vpravo, nahoru, k nám
+const E = 22 * RAD, D = { x: 560, y: 268, rx: 432 }, ry = D.rx * Math.sin(E), osa = [Math.sin(SKLON * RAD), Math.cos(SKLON * RAD) * Math.cos(E), Math.cos(SKLON * RAD) * Math.sin(E)]; // vpravo, nahoru, k nám
 const krat = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], kriz = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], jedn = (a) => { const d = Math.hypot(...a); return a.map((x) => x / d); };
 export const OSA_NAKLON = Math.atan2(osa[0], osa[1]) / RAD;
 // kde Země je a odkud na ni svítí Slunce; úhel 180° = letní slunovrat (vlevo), 0° = zimní (vpravo)
@@ -35,7 +35,7 @@ export function obdobi(cas) {
   const z = naDraze(cas), pred = z.y > D.y, v = denSvetla(TADY.sirka, cas).poledne, Y = 838, dil = 1 / Math.tan(v * RAD), L = 168, w = L * rozprostre(v), x0 = 470, h = Y - 560, sx = (y) => x0 - (Y - y) * dil;
   const slunko = kruh(D.x, D.y, 46, '#ffc93c', '#d98200', 6), ted = zemeSPasem(z.x, z.y, 74, z.svit, true);
   const znacky = ZNACKY.map(([n, d]) => { const u = (d + 90) * RAD, x = D.x + D.rx * Math.cos(u), y = D.y - ry * Math.sin(u), bok = d === 90 ? 1 : d === 270 ? -1 : 0, blizko = Math.hypot(x - z.x, y - z.y) < 150; return `${kruh(x, y, 9, '#9fb2cc')}${blizko ? '' : text(x + bok * 26, bok ? y + 11 : d ? y + 46 : y - 26, n, '#dbe5f2', bok > 0 ? 'start' : bok ? 'end' : 'middle', vel(32, TUK))}`; }).join('');
-  return svg(1120, 905, `Země na dráze kolem Slunce. V poledne u nás stojí Slunce ${Math.round(v)} stupňů nad obzorem.`, orez('ob-o', 1120, 905, `<rect width="1120" height="535" fill="${TMA}"/>${hvezdy(1120, 520, 46)}<ellipse cx="${D.x}" cy="${D.y}" rx="${D.rx}" ry="${f1(ry)}" fill="none" stroke="#5f7291" stroke-width="4"/>${hrot(D.x - 230, D.y + ry * Math.sqrt(1 - (230 / D.rx) ** 2) + 1, 17, '#9fb2cc', 1.5)}${znacky}${pred ? slunko + ted : ted + slunko}
+  return svg(1120, 905, `Země na dráze kolem Slunce. V poledne u nás stojí Slunce ${Math.round(v)} stupňů nad obzorem.`, orez('ob-o', 1120, 905, `<rect width="1120" height="535" fill="${TMA}"/>${hvezdy(1120, 520, 46, [[470, 20, 650, 100], [470, 430, 650, 510], [130, 230, 310, 310], [790, 230, 990, 310]])}<ellipse cx="${D.x}" cy="${D.y}" rx="${D.rx}" ry="${f1(ry)}" fill="none" stroke="#5f7291" stroke-width="4"/>${hrot(D.x - 230, D.y + ry * Math.sqrt(1 - (230 / D.rx) ** 2) + 1, 17, '#9fb2cc', 1.5)}${znacky}${pred ? slunko + ted : ted + slunko}
     <g transform="translate(0 535)"><clipPath id="ob-p"><rect width="1120" height="370"/></clipPath><g clip-path="url(#ob-p)" ><g transform="translate(0 -535)"><rect y="535" width="1120" height="370" fill="#a9d3f5"/>
       <path d="M${f1(sx(500))} 500L${x0} ${Y}H${f1(x0 + w)}L${f1(sx(500) + w)} 500Z" fill="#ffe27a" opacity=".85"/>${rada(4, (i) => { const x = x0 + (w * (i + 0.5)) / 4, y = 575; return sipka(x - (Y - y) * dil, y, x, Y - 4, '#d98200', 6, 1.3); })}
       <rect y="${Y}" width="1120" height="70" fill="#4f7d3a"/><rect x="${x0}" y="${Y - 4}" width="${f1(w)}" height="16" rx="6" fill="${ZLUTA}" stroke="${INK}" stroke-width="3"/>
@@ -79,8 +79,8 @@ export function ovzdusi(h, krok) {
     ${krok > 2 ? [[330, 84, 1], [470, 72, 0.7]].map(([x, v, k]) => `<g transform="translate(${x} ${f1(YK(v))}) scale(${k})">${tvar('M-10 -8L-150 -96L-2 -20Z', '#ffd9a0')}${kruh(0, 0, 14, '#fff', '#ffb347', 6)}</g>`).join('') + radek(75, 'meteory') : ''}
     ${[[250, 6, 0.42], [420, 9, 0.5], [540, 4, 0.36]].map(([x, v, k]) => mrak(x, YK(v), k, '#fff', 'none')).join('')}
     ${tvar(`M0 ${Y0}H1120V905H0Z`, '#4f7d3a', INK, 4)}${tvar(`M300 ${Y0}L356 ${f1(YK(5))}L374 ${f1(YK(6))}L396 ${f1(YK(NEJ.everest / 1000))}L424 ${f1(YK(5.4))}L446 ${f1(YK(5))}L500 ${Y0}Z`, '#7d8794', INK, 4)}${tvar(`M380 ${f1(YK(7))}L396 ${f1(YK(NEJ.everest / 1000))}L410 ${f1(YK(7))}L396 ${f1(YK(6.4))}Z`, '#fff')}${text(396, Y0 + 44, `Mount Everest 8,8${NB}km`, '#fff', 'middle', vel(31, TUK))}
-    ${krok > 0 ? `<g transform="translate(910 ${f1(YK(11))})">${tvar('M-52 4Q-60 -8 -44 -8H40Q60 -6 62 2Q50 8 40 8H-40Z', '#fff', INK, 3)}${tvar('M-6 4L-28 26H-14L20 4Z', '#cfd8e2', INK, 3)}${tvar('M-48 -6L-60 -26H-46L-30 -8Z', '#d8432b', INK, 3)}</g>${text(840, YK(11) + 12, 'letadlo', INK, 'end', vel(31, TUK))}` : ''}
-    ${stupnice.map((v) => { const b = v < 35 ? INK : '#fff', y = Math.max(28, YK(v)); return `${cara(`M156 ${f1(YK(v))}h34`, v ? b : '#fff', 5)}${text(146, v ? y + 11 : y + 40, `${v}${NB}km`, v ? b : '#fff', 'end', vel(32, TUK))}`; }).join('')}${cara(`M190 ${f1(YK(120))}V${Y0}`, '#fff', 4)}${raketa}`));
+    ${krok > 0 ? `<g transform="translate(910 ${f1(YK(11))})">${tvar('M-52 4Q-60 -8 -44 -8H40Q60 -6 62 2Q50 8 40 8H-40Z', '#fff', INK, 3)}${tvar('M-6 4L-28 26H-14L20 4Z', '#cfd8e2', INK, 3)}${tvar('M-48 -6L-60 -26H-46L-30 -8Z', '#d8432b', INK, 3)}</g>${text(840, YK(11) + 12, 'letadlo', '#fff', 'end', vel(31, 'class="obrys-tma" font-weight="700"'))}` : ''}
+    ${stupnice.map((v) => { const y = Math.max(28, YK(v)); return `${cara(`M156 ${f1(YK(v))}h34`, '#fff', 5)}${text(146, v ? y + 11 : y + 40, `${v}${NB}km`, '#fff', 'end', vel(32, 'class="obrys-tma" font-weight="700"'))}`; }).join('')}${cara(`M190 ${f1(YK(120))}V${Y0}`, '#fff', 4)}${raketa}`));
 }
 
 // ---------- 8 rychlost otáčení ----------

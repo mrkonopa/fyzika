@@ -59,11 +59,11 @@ export function zalozPlanetu(platno, N) {
       if (pohled === 'srovnani') for (const t of Object.values(telesa)) t.k.rotation.y += (dt * 0.35 * (N.rychlost || 24)) / t.den;
     },
     ukaz(s) {
-      Object.assign(stav, s);
+      const zmena = s.rozlozeno !== stav.rozlozeno; Object.assign(stav, s); // kamera couvá, i když se rozkládá rukou posuvníkem
       if (pohled === 'vrstvy') {
         const x = stav.rozlozeno, a = usek(x, 0, 0.35), b = usek(x, 0.2, 1); cely.visible = !x; viko.visible = x > 0 && a < 0.98; viko.position.set(a * 5.5, a * 0.6, 0); viko.scale.setScalar(1 - 0.25 * a);
         for (const q of N.vrstvy) { const g = vrstvy[q.id]; g.position.x = b * N.posuny[q.id]; g.visible = x > 0; const e = stav.vrstva === q.id ? 0.3 : 0; g.traverse((m) => { if (m.material && m.material !== povrch) m.material.emissive.setHex(e ? q.barva : 0).multiplyScalar(e); }); }
-        const d = vzdal(), ted = kamera.position.distanceTo(ovladani.target); ovladani.maxDistance = d * 1.25; ovladani.minDistance = d * 0.5; if (Math.abs(ted - d) > 0.01 && s.jede) kamera.position.sub(ovladani.target).setLength(d).add(ovladani.target);
+        const d = vzdal(), ted = kamera.position.distanceTo(ovladani.target); ovladani.maxDistance = d * 1.25; ovladani.minDistance = d * 0.5; if (Math.abs(ted - d) > 0.01 && zmena) kamera.position.sub(ovladani.target).setLength(d).add(ovladani.target);
       }
       N.ukaz?.(api, stav); V.scena.updateMatrixWorld();
     },

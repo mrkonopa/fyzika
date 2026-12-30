@@ -24,9 +24,11 @@ export function vytvorModel(platno) {
     s.uniforms.uHladina = hladina; s.uniforms.uVysky = vysky;
     s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nuniform float uHladina; uniform sampler2D uVysky; float jeVoda = 0.0;')
       .replace('#include <map_fragment>', `#include <map_fragment>
+        #ifdef USE_MAP // dokud se mapa nenačte, nejsou souřadnice
         { float v = texture2D(uVysky, vMapUv).r * 255.0 - 128.0, h = sign(v) * 11000.0 * pow(abs(v) / 127.0, 2.0);
           if (h < 0.0) { if (h <= uHladina) { jeVoda = 1.0; if (uHladina < 0.0) diffuseColor.rgb = mix(vec3(0.02, 0.17, 0.42), vec3(0.005, 0.03, 0.14), clamp((uHladina - h) / 4000.0, 0.0, 1.0)); }
-            else diffuseColor.rgb = h > -300.0 ? vec3(0.62, 0.5, 0.29) : mix(vec3(0.5, 0.36, 0.2), vec3(0.17, 0.12, 0.11), clamp((-h - 300.0) / 5700.0, 0.0, 1.0)); } }`)
+            else diffuseColor.rgb = h > -300.0 ? vec3(0.62, 0.5, 0.29) : mix(vec3(0.5, 0.36, 0.2), vec3(0.17, 0.12, 0.11), clamp((-h - 300.0) / 5700.0, 0.0, 1.0)); } }
+        #endif`)
       .replace('#include <normal_fragment_maps>', ShaderChunk.normal_fragment_maps.replace(SVAH, 'mapN.xy *= normalScale * (1.0 - jeVoda);'));
   };
 

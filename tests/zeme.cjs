@@ -67,7 +67,7 @@ const chovani = {
 };
 
 const pruchod = (w, h) => pruchodHodinou(w, h, { casti: 16, cekat: ['den', 'obdobi', 'glob', 'vrstvy', 'ovzdusi', 'rychlost', 'vek'], otazek: 5, krokuOd: 55, stavy: (p) => ({
-  async den(kontrola) { for (const [d, h] of [[0, 0], [80, 6], [171, 13], [171, 22], [260, 18], [364, 23.9]]) { await posun(p, 'den-d', d); await posun(p, 'den-h', h); await kontrola(`den ${d}, ${h} h`); } },
+  async den(kontrola) { for (const [d, h] of [[0, 0], [80, 6], [171, 13], [171, 22], [260, 18], [364, 23.75]]) { await posun(p, 'den-d', d); await posun(p, 'den-h', h); await kontrola(`den ${d}, ${h} h`); } },
   async obdobi(kontrola) { for (const d of [0, 45, 79, 130, 171, 220, 265, 310, 364]) { await posun(p, 'obd-d', d); await kontrola(`den ${d}`); } },
   async glob(kontrola) { for (const o of ['everest', 'melciny', 'hrbet', 'prikop']) { await p.click(`#glo-mista [data-h="${o}"]`); await P.doletel(p); await kontrola(o); } for (const x of [0, 1000, 5000, 11000]) { await posun(p, 'glo-h', x); await kontrola(`hladina ${x}`); } },
   async vrstvy(kontrola) { for (const o of ['kura', 'plast', 'vnejsi', 'vnitrni']) { await p.click(`#vrs-vyber [data-h="${o}"]`); await P.rozlozeno(p, 1); await kontrola(o); } for (const x of [0, 50, 80]) { await posun(p, 'vrs-r', x); await kontrola(`rozložení ${x}`); } },
