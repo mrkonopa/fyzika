@@ -23,7 +23,7 @@ export const naKruhu = (uhel) => [F.x + F.r * Math.cos(uhel * RAD), F.y - F.r * 
 export function shora(uhel) {
   const [x, y] = naKruhu(uhel);
   return svg(780, 492, `Pohled shora: Měsíc je ${Math.round(uhel)} stupňů od směru ke Slunci`, orez('fa-o', 780, 492, `<rect width="780" height="492" fill="${TMA}"/>${rada(5, (i) => sipka(772, 54 + i * 96, 668, 54 + i * 96, ZLUTA, 8, 1.5))}<circle cx="${F.x}" cy="${F.y}" r="${F.r}" fill="none" stroke="#5f7291" stroke-width="4" stroke-dasharray="12 12"/>${cara(`M${F.x} ${F.y}L${f1(x)} ${f1(y)}`, '#fff', 4, 'stroke-dasharray="3 14"')}
-    ${kruh(F.x, F.y, 48, '#3f86d8', '#fff', 4)}${stin(F.x, F.y, 48, 0)}${kruh(x, y, 32, '#e9e5da', '#fff', 4)}${stin(x, y, 32, 0)}${text(F.x, F.y + 96, 'Země', '#fff', 'middle', vel(42, 'class="obrys-tma" font-weight="700"'))}${text(28, 56, 'pohled shora', '#c9d6e8', 'start', vel(36, TUK))}`));
+    ${kruh(F.x, F.y, 48, '#3f86d8', '#fff', 4)}${stin(F.x, F.y, 48, 0)}${kruh(x, y, 32, '#e9e5da', '#fff', 4)}${stin(x, y, 32, 0)}${text(F.x, y > F.y + 40 && Math.abs(x - F.x) < 90 ? F.y - 66 : F.y + 96, 'Země', '#fff', 'middle', vel(42, 'class="obrys-tma" font-weight="700"'))}${text(28, 56, 'pohled shora', '#c9d6e8', 'start', vel(36, TUK))}`));
 }
 
 // ---------- 4 pořád stejná strana ----------
@@ -49,7 +49,7 @@ export function dvaMesice(den) {
     ${den > 3 ? `${hvezda(ax, ay, 0.45)}<g opacity=".45">${kruh(ax, ay, 40, '#3f86d8', '#fff', 4)}${kruh(sx, sy, 24, '#e9e5da', '#fff', 4)}</g>` : ''}${hvezda(zx, zy, 1)}
     <circle cx="${f1(zx)}" cy="${f1(zy)}" r="${B.m}" fill="none" stroke="#5f7291" stroke-width="4" stroke-dasharray="12 12"/>${cara(`M${f1(zx)} ${f1(zy)}L${f1(B.x + (zx - B.x) * 0.38)} ${f1(B.y + (zy - B.y) * 0.38)}`, ZLUTA, 5, 'stroke-dasharray="16 14"')}${cara(`M${f1(zx)} ${f1(zy)}L${f1(mx)} ${f1(my)}`, '#fff', 5)}
     ${kruh(zx, zy, 44, '#3f86d8', '#fff', 5)}${stin(zx, zy, 44, kSlunci(zx, zy))}${kruh(mx, my, 28, '#e9e5da', '#fff', 5)}${stin(mx, my, 28, kSlunci(mx, my))}
-    <rect x="24" y="24" width="${uplnek || den < 0.35 ? 270 : 340}" height="76" rx="14" fill="${obeh || uplnek || den < 0.35 ? ZLUTA : '#22344f'}"/>${text(44, 77, den < 0.35 ? 'úplněk' : obeh ? 'jeden oběh' : uplnek ? 'zase úplněk' : 'Měsíc obíhá', obeh || uplnek || den < 0.35 ? INK : '#fff', 'start', vel(42, TUK))}${text(1096, 60, 'ke stejné hvězdě', '#8fd0ff', 'end', vel(36, 'class="obrys-tma" font-weight="700"'))}`));
+    <rect x="24" y="24" width="${den < 0.35 ? 200 : 306}" height="76" rx="14" fill="${obeh || uplnek || den < 0.35 ? ZLUTA : '#22344f'}"/>${text(44, 77, den < 0.35 ? 'úplněk' : obeh ? 'jeden oběh' : uplnek ? 'zase úplněk' : 'Měsíc obíhá', obeh || uplnek || den < 0.35 ? INK : '#fff', 'start', vel(42, TUK))}${text(1096, 56, 'ke stejné', '#8fd0ff', 'end', vel(36, 'class="obrys-tma" font-weight="700"'))}${text(1096, 98, 'hvězdě', '#8fd0ff', 'end', vel(36, 'class="obrys-tma" font-weight="700"'))}`));
 }
 
 // ---------- 8 jak nejspíš vznikl (čas 0 až 100, jen příběh, ne výpočet) ----------
