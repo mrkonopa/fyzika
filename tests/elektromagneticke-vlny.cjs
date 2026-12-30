@@ -18,7 +18,7 @@ const JMENA = [[380, 'fialová'], [445, 'fialová'], [450, 'modrá'], [480, 'mod
 const FOTON = { cervene: [650, '1,9 eV', false], modre: [450, '2,8 eV', false], uv: [254, '4,9 eV', true] };
 const TEPLOTY = [[500, 'nesvítí', 'skoro nic'], [1000, 'rudě', 'skoro nic'], [1500, 'oranžově', 'skoro nic'], [2000, 'žlutobíle', 'asi 2 %'], [2400, 'žlutobíle', 'asi 5 %'], [3000, 'bíle', 'asi 11 %'], [3500, 'bíle', 'asi 18 %'], [5500, 'bíle', 'asi 37 %'], [6000, 'bíle', 'asi 38 %']];
 const OTAZKY = ['Jaké známe druhy elektromagnetického záření?', 'Co je zvláštního na chování světla?', 'Kteří fyzici zkoumali světlo z každé strany dualismu?', 'Jaké druhy světla vyzařuje Slunce?', 'Jaká je účinnost klasické žárovky, jaký jev využívá pro svou funkci?', 'Co je to luminiscence?', 'Co je to fotoefekt?', 'Jaké druhy UV záření známe, označ, jaké jsou pro nás škodlivé.', 'Jak můžeme pozorovat infračervené záření?'];
-const ODPOVEDI = [['rádiové vlny', 'mikrovlny', 'infračervené záření', 'viditelné světlo', 'ultrafialové záření', 'rentgenové záření', 'záření gama'], ['vlnění', 'proud částic', 'dualismus'], ['vlnění: Christiaan Huygens, Thomas Young', 'částice (fotony): Isaac Newton, Albert Einstein'], ['viditelné světlo', 'infračervené', 'ultrafialové'], ['Jen asi 5 %', 'teplotní záření'], ['Studené světélkování', 'LED'], ['vyráží z jeho povrchu elektrony', 'vnitřní fotoefekt'], ['UVA: stárnutí', 'UVB: spálení', 'UVC: nejškodlivější', 'všechny tři'], ['termokamerou', 'noční vidění', 'infračerveným teploměrem', 'teplo']];
+const { ODPOVEDI, A } = require('./odpovedi.cjs')('elektromagneticke-vlny');
 
 // ---------- čtení kreseb ----------
 const kusu = (svg, t) => svg.split(`class="${t}"`).length - 1, data = (svg, a) => { const m = svg.match(new RegExp(`data-${a}="(-?[\\d.]+)"`)); return m ? +m[1] : NaN; };
@@ -66,7 +66,7 @@ async function vypocty() {
 
 // ---------- pomůcky ----------
 const [OTAZKA, VLNA, SPEKTRUM, BARVY, ZAROVKA, LUMI, STERBINY, FOTO, FYZICI, SLUNCE, UV, INFRA, ZAPIS, LIST, LIST2] = Array.from({ length: 15 }, (_, i) => i + 1);
-const jdi = async (p, n) => { await p.click('#kolikata'); await p.click(`#obsah button:nth-child(${n})`); await p.waitForTimeout(200); };
+const { jdi } = require('./pomocnik.cjs');
 const text = async (p, co) => cisty(await p.locator(co).first().innerHTML());
 const dal = async (p, n) => { for (let i = 0; i < n; i++) await p.keyboard.press('ArrowRight'); await p.waitForTimeout(120); };
 const zpet = async (p, n) => { for (let i = 0; i < n; i++) await p.keyboard.press('ArrowLeft'); await p.waitForTimeout(120); };
@@ -140,7 +140,7 @@ const chovani = {
 
 async function pruchod(w, h2) {
   const { p, konec } = await otevri(w, h2);
-  const r = await projdi(p, w, h2, { casti: 15, cekat: ['vlna', 'barvy', 'sterbiny', 'fotoefekt'], stavy: {
+  const r = await projdi(p, w, h2, { casti: 16, cekat: ['vlna', 'barvy', 'sterbiny', 'fotoefekt'], stavy: {
     async vlna(kontrola) { for (const x of [1.5, 4, 3]) { await posun(p, 'vln-l', x); await kontrola(`vlna ${x}`); } },
     async spektrum(kontrola) { for (const x of [0, 47, 93, 140, 181, 215, 228, 262, 301, 340]) { await posun(p, 'spe-l', x); await kontrola(`spektrum ${x}`); } await posun(p, 'spe-l', 70); },
     async zarovka(kontrola) { for (const x of [500, 3500, 5000, 6000]) { await posun(p, 'zar-c', x); await kontrola(`žárovka ${x}`); } },
@@ -148,7 +148,7 @@ async function pruchod(w, h2) {
     async infra(kontrola) { await p.click('#inf-vyber [data-h="kamerou"]'); for (const x of [10, 90]) { await posun(p, 'inf-t', x); await kontrola(`hrnek ${x}`); } await posun(p, 'inf-t', 70); },
     async list2(kontrola) { for (let i = 1; i <= 4; i++) { await p.click(`#list2 .otazky button:nth-child(${i})`); await p.click('#list2 .odpoved > button'); await kontrola(`otázka ${i + 5}`); await p.click('#list2 .odpoved > button'); } await p.click('#list2 .otazky button:nth-child(1)'); },
   } });
-  over(r.kroku > 65 && r.kroku < 110, `kroků ${r.kroku}`); await p.click('#kolikata'); over(await p.locator('#obsah button').count() === 15, 'obsah má 15 položek'); const o = await p.locator('#obsah').evaluate((x) => { const q = x.getBoundingClientRect(), b = [...x.querySelectorAll('button')]; return { ok: q.left >= 0 && q.bottom <= innerHeight, pres: b.filter((y) => y.scrollWidth > y.clientWidth + 1).length }; }); over(o.ok && !o.pres, `obsah se nevejde ${JSON.stringify(o)}`);
+  over(r.kroku > 65 && r.kroku < 110, `kroků ${r.kroku}`); await p.click('#kolikata'); over(await p.locator('#obsah button').count() === 16, 'obsah má 16 položek'); const o = await p.locator('#obsah').evaluate((x) => { const q = x.getBoundingClientRect(), b = [...x.querySelectorAll('button')]; return { ok: q.left >= 0 && q.bottom <= innerHeight, pres: b.filter((y) => y.scrollWidth > y.clientWidth + 1).length }; }); over(o.ok && !o.pres, `obsah se nevejde ${JSON.stringify(o)}`);
   r.hotovo(); await konec();
 }
 spust({ vypocty, chovani, pruchod });

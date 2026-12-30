@@ -60,3 +60,6 @@ Ověřeno 28. 12. 2026, reaktor na díly 29. 12. 2026. Otázky jsou doslova z li
 - Rozkládací reaktor má všech 163 článků i 61 svazků tyčí, jeden svazek kreslí jako jednu tyč a rozmístění tyčí je zjednodušené. Nádoba je zkrácená (ve skutečnosti je víc než dvakrát vyšší než širší) a má jen dvě hrdla. Palivo vyjede najednou, ve skutečnosti se vyndává po jednom článku. Šachta se při výměně paliva vyndávat nemusí, v modelu jde ven, aby byla vidět.
 - Regulační a havarijní tyče jsou v reaktorech VVER stejné svazky, liší se jen tím, k čemu se zrovna použijí.
 - V Dukovanech plní úlohu kontejnmentu hermetické prostory s barbotážní věží, kupoli má jen Temelín.
+
+## Video
+[Jak funguje jaderná elektrárna](https://www.youtube.com/watch?v=2FGIeUDeZmk), NEZkreslená věda, Akademie věd ČR. Jen odkaz, nic se nepřebírá. Existenci a autora ověřeno 30. 12. 2026 dotazem na YouTube; video odsud přehrát nejde, zhlédnout ho musí učitel. Seznam dílů: [Otevřená věda](https://www.otevrenaveda.cz/cs/pro-skoly-a-verejnost/nezkreslena-veda/), otázky podle toho, co díl probírá: [metodický list](https://www.otevrenaveda.cz/export/sites/otevrenaveda/.content/files/metodicke-listy/S01E08-Jak-funguje-jaderna-elektrarna_.pdf).

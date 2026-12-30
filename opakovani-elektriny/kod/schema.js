@@ -56,7 +56,7 @@ export function vodic2d({ r = 6, faze = 0, w = 1000, tece = true } = {}) {
 }
 
 // ---------- obrázky k veličinám ----------
-const clanek = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><rect x="-150" y="-18" width="14" height="36" rx="4" fill="#8b97a3"/><rect x="-138" y="-46" width="100" height="92" rx="10" fill="#c98a2b"/><path d="M-46 -46H128a10 10 0 0 1 10 10V36a10 10 0 0 1-10 10H-46Z" fill="#2b3a4b"/><path d="M-106 0h36M-88 -18v36M70 0h36" stroke="#fff" stroke-width="9"/></g>`;
+const clanek = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><rect x="-150" y="-18" width="14" height="36" rx="4" fill="#8b97a3"/><rect x="-138" y="-46" width="100" height="92" rx="10" fill="#b3741c"/><path d="M-46 -46H128a10 10 0 0 1 10 10V36a10 10 0 0 1-10 10H-46Z" fill="#2b3a4b"/><path d="M-106 0h36M-88 -18v36M70 0h36" stroke="#fff" stroke-width="9"/></g>`;
 const elektron = (x, y) => `<circle cx="${x}" cy="${y}" r="16" fill="#1450ab"/><path d="M${x - 8} ${y}h16" stroke="#fff" stroke-width="5"/>`;
 const plus = (x, y) => `<circle cx="${x}" cy="${y}" r="24" fill="#c9722c"/><path d="M${x - 11} ${y}h22M${x} ${y - 11}v22" stroke="#fff" stroke-width="5"/>`;
 const trubka = (y, v) => `<rect x="10" y="${y}" width="400" height="${v}" rx="20" fill="#f6e3d3" stroke="#b8621f" stroke-width="5"/>`;

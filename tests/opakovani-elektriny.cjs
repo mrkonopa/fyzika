@@ -1,6 +1,7 @@
 // Kontrola hodiny Opakování elektřiny. Spuštění všeho: npm test, jen téhle hodiny: node tests/opakovani-elektriny.cjs
 const fs = require('fs'), path = require('path');
 const { KOREN, over, otevri, zmer, chyby, projdi, sestaveno, spust } = require('./pomocnik.cjs');
+const { ODPOVEDI, X, PRAVE } = require('./odpovedi.cjs')('opakovani-elektriny');
 const blizko = (a, b, o = 1e-6) => Math.abs(a - b) <= o, nacti = (n) => import(path.join(KOREN, `opakovani-elektriny/kod/${n}.js`));
 const cisty = (t) => t.replace(/<[^>]+>/g, '').replace(/&nbsp;|\u00a0/g, ' ').replace(/\s+/g, ' ').trim(), cislo = (t) => +t.replace(/\s/g, '').replace(',', '.').replace('−', '-');
 const E = 1.54, RI = 0.15, RZ = 5, RA = 0.03, RV = 1e7; // baterie, žárovka a přístroje: hodnoty zapsané v zdroje.md
@@ -76,7 +77,7 @@ async function vypocty() {
 
 // ---------- pomůcky ----------
 const [OTAZKA, OBVOD, POKUS, ZNACKY, VELICINY, OHM, MERENI, SPATNE, VZORCE, PRACE, ZAPIS, LIST, PRIKLADY] = Array.from({ length: 13 }, (_, i) => i + 1);
-const jdi = async (p, n) => { await p.click('#kolikata'); await p.click(`#obsah button:nth-child(${n})`); await p.waitForTimeout(200); };
+const { jdi } = require('./pomocnik.cjs');
 const text = async (p, co) => (await p.locator(co).first().innerText()).replace(/\s+/g, ' ').trim();
 const dal = async (p, n) => { for (let i = 0; i < n; i++) await p.keyboard.press('ArrowRight'); await p.waitForTimeout(120); };
 const volba = async (p, id, h) => { await p.click(`#${id} [data-h="${h}"]`); await p.waitForTimeout(100); };
@@ -148,10 +149,10 @@ const chovani = {
   },
   async list() {
     const { p, konec } = await otevri(1280, 720); await jdi(p, LIST); // odpovědi podle Vojtova řešení listu 3
-    const ma = [['U', 'volt'], ['I', 'ampér'], ['R', 'ohm'], ['menší'], ['ampérmetrem', 'sériovém', 'voltmetrem', 'paralelním'], ['230 V', '1,5 V', '12 V'], ['zdroj napětí, spotřebič, spínač a vodiče', 'uzavřený'], ['W', 'joule'], ['P', 'watt'], ['W', 'P', 't', 'U', 'I'], ['= 36 W', '= 4 Ω'], ['0,2 A', '336 J']]; over(await p.locator('#list .otazky button').count() === ma.length, 'počet otázek');
-    for (const [i, slova] of ma.entries()) { await p.click(`#list .otazky button:nth-child(${i + 1})`); const pred = await text(p, '#list .text'); await p.click('#list .odpoved > button'); const t = await text(p, '#list .text') + (await p.locator('#list .text svg text').allTextContents()).join(' '); over(slova.every((s) => t.includes(s)) && !slova.some((s) => pred.includes(s)), `otázka ${i + 1}: chybí ${slova.filter((s) => !t.includes(s))}, předem ${pred}`); if (i === 6) overSchema((await kresba(p, '#list .text svg')).replace(/><\/(path|circle|rect)>/g, '/>'), { bezSipek: true }, 'list, úloha 7'); if (i === 9) over(await p.locator('#list .text svg').count() === 2 && (await p.locator('#list .text svg').allTextContents()).map((x) => x.replace(/\s/g, '')).join() === 'WPt,PUI', 'trojúhelníky v listu'); }
+    const ma = ODPOVEDI; over(await p.locator('#list .otazky button').count() === ma.length, 'počet otázek');
+    for (const [i, slova] of ma.entries()) { await p.click(`#list .otazky button:nth-child(${i + 1})`); const pred = await text(p, '#list .text'); await p.click('#list .odpoved > button'); const t = await text(p, '#list .text') + (await p.locator('#list .text svg text').allTextContents()).join(' '); over(slova.every((s) => t.includes(s)) && !slova.some((s) => pred.includes(s)), `otázka ${i + 1}: chybí ${slova.filter((s) => !t.includes(s))}, předem ${pred}`); if (PRAVE && i === 6) overSchema((await kresba(p, '#list .text svg')).replace(/><\/(path|circle|rect)>/g, '/>'), { bezSipek: true }, 'list, úloha 7'); if (PRAVE && i === 9) over(await p.locator('#list .text svg').count() === 2 && (await p.locator('#list .text svg').allTextContents()).map((x) => x.replace(/\s/g, '')).join() === X.trojuhelniky, 'trojúhelníky v listu'); }
     await p.click('#list .otazky button:nth-child(1)'); await p.click('#list .odpoved > button'); over(await text(p, '#list .text') === '', 'Skrýt odpověď');
-    await jdi(p, PRIKLADY); const popis = () => p.locator('#priklady .obrazek svg text').allTextContents().then((t) => t.join(' ').replace(/\u00a0/g, ' ')); const cekam = [['12 V', '3 A', '4 Ω', '36 W'], ['28 V', '200 mA', '', '336 J'], ['12 V', '1,5 A', '8 Ω', '1,5 A'], ['', '', '', '360 000 J = 360 kJ']];
+    await jdi(p, PRIKLADY); const popis = () => p.locator('#priklady .obrazek svg text').allTextContents().then((t) => t.join(' ').replace(/\u00a0/g, ' ')); const cekam = X.priklady || [];
     for (const [i, [u, a, r, vysl]] of cekam.entries()) { await p.click(`#priklady .cisla button:nth-child(${i + 1})`); const pred = await popis(); over(i === 0 ? /\?/.test(pred) && !/4 Ω/.test(pred) : i === 2 ? /\?/.test(pred) && !/1,5 A/.test(pred) : true, `příklad ${i + 1}: obrázek prozrazuje výsledek`); await dal(p, 3); const po = await popis(), t = await text(p, '#priklady .kroky'); over([u, a, r].every((x) => po.includes(x)) && !/\?/.test(po) && t.includes(vysl), `příklad ${i + 1}: ${po}, ${t}`); if (i < 3) over(ctiSchema((await kresba(p, '#priklady .obrazek svg')).replace(/><\/(path|circle|rect)>/g, '/>')).rada?.co === 'A', 'v příkladu má být ampérmetr v řadě'); } await konec();
   },
   async nahrada() {
@@ -166,7 +167,7 @@ const chovani = {
 
 async function pruchod(w, h) {
   const { p, konec } = await otevri(w, h);
-  const r = await projdi(p, w, h, { casti: 13, stavy: {
+  const r = await projdi(p, w, h, { casti: 14, stavy: {
     async spatne(kontrola) { for (const co of ['vedleA', 'oba', 'radaV']) { await volba(p, 'spatne-vyber', co); await dal(p, 2); await kontrola(`chyba ${co}`); } await volba(p, 'spatne-vyber', 'radaV'); },
     async ohm(kontrola) { for (const [u, o] of [[12, 2], [10.5, 23], [0, 24]]) { await posun(p, 'ohm-u', u); await posun(p, 'ohm-r', o); await kontrola(`Ohm ${u} V, ${o} Ω`); } },
     async vzorce(kontrola) { await dal(p, 3); for (let i = 0; i < 9; i += 2) { await p.locator('.tri button').nth(i).click(); await kontrola('zakrytý vzorec'); } },
@@ -174,7 +175,7 @@ async function pruchod(w, h) {
     async priklady(kontrola) { for (let i = 0; i < 14; i++) { await p.click('.novy'); await kontrola('náhodný příklad'); await dal(p, 3); await kontrola('náhodný příklad s výsledkem'); } await p.click('.cisla button'); },
   } });
   over(r.kroku > 70 && r.kroku < 130, `kroků ${r.kroku}`);
-  await p.click('#kolikata'); over(await p.locator('#obsah button').count() === 13, 'obsah má 13 položek'); const v = (await p.evaluate(zmer)).vady; over(v.length === 0 || v.every((x) => /přes sebe/.test(x)), `otevřený obsah: ${v.slice(0, 2)}`);
+  await p.click('#kolikata'); over(await p.locator('#obsah button').count() === 14, 'obsah má 14 položek'); const v = (await p.evaluate(zmer)).vady; over(v.length === 0 || v.every((x) => /přes sebe/.test(x)), `otevřený obsah: ${v.slice(0, 2)}`);
   r.hotovo(); await konec();
 }
 

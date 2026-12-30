@@ -7,7 +7,7 @@ const PRVEK = { n: 0, H: 1, He: 2, Kr: 36, Ba: 56, Rn: 86, Ra: 88, U: 92 };
 const REAKCE = { stepeni: [[['n', 1], ['U', 235]], [['Ba', 141], ['Kr', 92], ['n', 1], ['n', 1], ['n', 1]]], fuze: [[['H', 2], ['H', 3]], [['He', 4], ['n', 1]]], premena: [[['Ra', 226]], [['Rn', 222], ['He', 4]]] };
 const HMOTNOSTI = { n: 1.008665, U: 235.043928, Ba: 140.914404, Kr: 91.926173 }, VLNY = [1, 2, 4, 8, 16, 32];
 const OTAZKY = ['Jaké tři typy jaderných reakcí známe? Zakresli je.', 'Zapiš princip jaderné reakce a zákony, které ji doprovází.', 'Může se jaderná reakce objevit v přírodě?', 'K čemu lze jaderná reakce využít?', 'Co stojí za principem jaderné bomby?', 'Kde byly použity jaderné bomby? Jaké následky měly na danou oblast?', 'Kolik je na naší planetě v tento moment jaderných hlavic? Co by se stalo, kdyby jednotlivé státy navzájem jaderné hlavice odpálily?'];
-const ODPOVEDI = [['Štěpení těžkých jader', 'syntéza (fúze)', 'Radioaktivní přeměna'], ['přemění na jiná jádra', 'E = m · c 2', 'energie', 'počtu nukleonů', 'elektrického náboje'], ['Ano.', 'uran, radon', 'fúze ve hvězdách', 'Oklo'], ['jaderné elektrárny', 'ponorek', 'medicínu', 'výzkum', 'zbraně'], ['Neřízená řetězová štěpná reakce', 'uranu 235 nebo plutonia 239'], ['Hirošima (6. 8. 1945)', 'Nagasaki (9. 8. 1945)', '140 000', '70 000', 'nemoc z ozáření', 'leukémii'], ['Asi 12 200', 'leden 2026', '86 %', 'jadernou zimu', 'hlad']];
+const { ODPOVEDI, A } = require('./odpovedi.cjs')('jaderna-reakce');
 const slozeni = (svg) => `${kolik(svg, 'fill="var(--kladny)"')} ${kolik(svg, 'fill="#97a3af"')}`, zapis = (h) => [...h.matchAll(/(?:class="kolik">(\d))?<span class="znak"><span class="cis">(\d+)<\/span><span>(\w+)<\/span><span class="cis">(\d+)</g)].flatMap((q) => Array(+(q[1] || 1)).fill([q[3], +q[2], +q[4]]));
 
 async function vypocty() {
@@ -41,7 +41,7 @@ async function vypocty() {
   over(Object.keys(s.VYUZITI).length === 6 && Object.keys(s.PRIRODA).length === 3, 'počet kreseb');
   for (const x of ['Asi 12 200', '86 %', '140 000 lidí', '70 000 lidí', '6. 8. 1945', '9. 8. 1945', '3 až 5 %', 'asi 90 %', '2 miliardami let', 'několiksetkrát snáz', 've dvanácti letech']) { over(html.includes(x), `na obrazovce chybí ${x}`); over(tab.includes(x), `ve zdrojích chybí ${x}`); }
   for (const x of ['Jako jaderná bomba elektrárna vybouchnout nemůže.', 'zachovává počet nukleonů, elektrický náboj a energie', 'Moderátor je látka, která zpomaluje neutrony', 'pokračoval průměrně jen jeden', 'Rozdíl misek je zvětšený', 'Počty obětí jsou odhady']) over(html.includes(x), `na obrazovce chybí: ${x}`);
-  over(l.OTAZKY.length === 7 && l.OTAZKY.every((q, i) => cisty(q.o) === OTAZKY[i]), 'znění otázek'); l.OTAZKY.forEach((q, i) => over(ODPOVEDI[i].every((x) => cisty(q.a).includes(x)), `odpověď ${i + 1}: ${cisty(q.a)}`));
+  over(l.OTAZKY.length === 7 && l.OTAZKY.every((q, i) => cisty(q.o) === OTAZKY[i]), 'znění otázek'); A.forEach((a, i) => over(ODPOVEDI[i].every((x) => cisty(a).includes(x)), `odpověď ${i + 1}: ${cisty(a)}`));
 }
 
 // ---------- prohlížeč ----------
@@ -87,7 +87,7 @@ const chovani = {
   },
   async klid() { const { p, konec } = await otevri(1280, 720, { klid: true }); await jdi(p, TYPY); await dal(p); let k = await model(p); over(k.cas === KONCE.stepeni && await naprazdno(p) === 0 && await vidi(p, '[data-kotva="po0"][data-typ="stepeni"]'), 'klid: reakce je hned hotová'); await jdi(p, RETEZ); await dal(p); k = await model(p); over(k.celych === 87 && await naprazdno(p) === 0, `klid: řetěz je hned na konci, ${k.celych}`); await konec(); },
 };
-const pruchod = (w, h) => pruchodHodinou(w, h, { casti: 14, cekat: ['typy', 'retez'], otazek: 7, krokuOd: 60, stavy: (p) => ({
+const pruchod = (w, h) => pruchodHodinou(w, h, { casti: 15, cekat: ['typy', 'retez'], otazek: 7, krokuOd: 60, stavy: (p) => ({
   async typy(kontrola) { for (const h2 of ['stepeni', 'fuze', 'premena']) { await p.click(`#typ-vyber [data-h="${h2}"]`); for (const n of [3, 17, 50]) { await kroky(p, 0.1, n); await p.waitForTimeout(60); await kontrola(`${h2} po ${n}`); } } },
   async retez(kontrola) { for (const h2 of ['rizena', 'volna']) { await p.click(`#ret-vyber [data-h="${h2}"]`); for (const x of [0.5, 3.4, 6.9]) { await posun(p, 'ret-x', x); await kontrola(`řetěz ${h2} ${x}`); } } },
   async rizeni(kontrola) { for (const x of [0.7, 1.25, 1.5]) { await posun(p, 'riz-k', x); await kontrola(`řízení ${x}`); } },

@@ -70,11 +70,11 @@ export function premena2d({ typ, hraje }) {
 
 // ---------- stáří podle uhlíku 14 ----------
 export function stari2d(let_, krok = 9) {
-  const X = (t) => 96 + (t * 726) / STARI_MAX, Y = (d) => 330 + 320 * (1 - d / 100), zbylo = zbylyUhlik(let_), TEC = 40, zije = Math.round((TEC * zbylo) / 100);
+  const X = (t) => 112 + (t * 710) / STARI_MAX, Y = (d) => 330 + 320 * (1 - d / 100), zbylo = zbylyUhlik(let_), TEC = 40, zije = Math.round((TEC * zbylo) / 100);
   const kost = 'M150 118Q112 78 82 104Q54 132 92 158Q50 180 78 214Q112 238 152 200H728Q768 238 802 214Q830 180 788 158Q826 132 798 104Q768 78 730 118Z';
   const body = rada(TEC, (i) => { const k = (i * 23) % TEC, x = 176 + (i % 20) * 28, y = i < 20 ? 143 : 175; return `<circle class="${k < zije ? 'zbyl' : 'zmizel'}" cx="${x}" cy="${y}" r="9" fill="${k < zije ? JAD : 'none'}" stroke="${k < zije ? JAD : '#b9ad94'}" stroke-width="3"/>`; });
   const kr = Array.from({ length: 101 }, (_, i) => `${f1(X(i * 300))} ${f1(Y(zbylyUhlik(i * 300)))}`).join('L');
-  return svg(880, 730, `Po ${cislo(let_, 0)} letech zbývá ${cislo(zbylo, 0)} % uhlíku 14`, `${tvar(kost, '#fbf4e2', '#a4936c', 5)}${body}${text(440, 268, `uhlík${NB}14 v${NB}kosti`)}${[100, 50, 25].map((d) => `${cara(`M96 ${Y(d)}H822`, '#cfe0f1', 2.5)}${text(86, Y(d) + 9, `${d}${NB}%`, INK, 'end')}`).join('')}${[0, 5000, 10000, 15000, 20000, 25000, 30000].map((t) => text(X(t), 682, cislo(t, 0))).join('')}${cara('M96 330V650H822', INK, 4)}${cara(`M${kr}`, JAD, 7)}${krok > 3 ? `${cara(`M${X(OTZI)} ${f1(Y(zbylyUhlik(OTZI)))}V650`, SED, 4, 'stroke-dasharray="5 9"')}${text(X(OTZI) + 14, 632, 'Ötzi', SED, 'start')}` : ''}${kruh(X(let_), Y(zbylo), 13, JAD, '#fff', 4)}${text(459, 720, 'před kolika lety')}`);
+  return svg(880, 730, `Po ${cislo(let_, 0)} letech zbývá ${cislo(zbylo, 0)} % uhlíku 14`, `${tvar(kost, '#fbf4e2', '#a4936c', 5)}${body}${text(440, 268, `uhlík${NB}14 v${NB}kosti`)}${[100, 50, 25].map((d) => `${cara(`M112 ${Y(d)}H822`, '#cfe0f1', 2.5)}${text(90, Y(d) + 9, `${d}${NB}%`, INK, 'end')}`).join('')}${[0, 5000, 10000, 15000, 20000, 25000, 30000].map((t) => text(X(t), 682, cislo(t, 0))).join('')}${cara('M112 330V650H822', INK, 4)}${cara(`M${kr}`, JAD, 7)}${krok > 3 ? `${cara(`M${X(OTZI)} ${f1(Y(zbylyUhlik(OTZI)))}V650`, SED, 4, 'stroke-dasharray="5 9"')}${text(X(OTZI) + 14, 632, 'Ötzi', SED, 'start')}` : ''}${kruh(X(let_), Y(zbylo), 13, JAD, '#fff', 4)}${text(467, 720, 'před kolika lety')}`);
 }
 
 // ---------- odkud máme záření ----------

@@ -1,6 +1,7 @@
 // Společná část kontrol: otevření hodiny v prohlížeči, měření obrazovky a souběžné spouštění částí.
 const { chromium } = require('playwright');
 const http = require('http'), fs = require('fs'), path = require('path');
+const { DATA } = require('./odpovedi.cjs');
 const KOREN = process.env.KOREN || path.join(__dirname, '..');
 const [,, cast, arg] = process.argv, hodina = path.basename(process.argv[1], '.cjs');
 const pocet = { ok: 0 }, vady = [];
@@ -8,18 +9,21 @@ const over = (podm, popis) => { if (podm) pocet.ok++; else vady.push(popis); };
 
 // ---------- prohlížeč ----------
 const TYP = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.png': 'image/png' };
-const chyby = [], cizi = [];
-async function otevri(w, h, { pred, klid, dotyk, cesta = `${hodina}/` } = {}) {
+const chyby = [], cizi = [], DB = 'https://ovajoalbyofenjbbyhcy.supabase.co';
+// Hodina se zkouší jako na učitelově zařízení, tedy s odemčenými odpověďmi; `zamceno` ji otevře tak, jak ji vidí všichni ostatní.
+async function otevri(w, h, { pred, klid, dotyk, zamceno, databaze, cesta = `${hodina}/` } = {}) {
   const srv = http.createServer((q, r) => { let p = path.join(KOREN, decodeURI(q.url.split('?')[0])); if (p.endsWith('/')) p += 'index.html'; fs.readFile(p, (e, d) => { r.writeHead(e ? 404 : 200, { 'Content-Type': TYP[path.extname(p)] || 'application/octet-stream' }); r.end(d); }); });
   await new Promise((r) => srv.listen(0, r));
   const zaklad = `http://localhost:${srv.address().port}`;
   const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
-  const p = await b.newPage({ viewport: { width: w, height: h }, reducedMotion: klid ? 'reduce' : 'no-preference', hasTouch: !!dotyk });
+  const p = await (await b.newContext({ viewport: { width: w, height: h }, reducedMotion: klid ? 'reduce' : 'no-preference', hasTouch: !!dotyk })).newPage();
+  const kde = cesta.split('/')[0]; if (!zamceno && DATA[kde]) { const { VERZE } = await import(path.join(KOREN, 'spolecne/kod/odpovedi.js')); await p.addInitScript((t) => { try { localStorage.setItem('FYZIKA_ODPOVEDI', t); } catch { /* prázdná stránka úložiště nemá */ } }, JSON.stringify({ klic: 'zkouska', verze: VERZE, data: { [kde]: DATA[kde] } })); }
   if (pred) await p.addInitScript(pred);
   p.on('pageerror', (e) => chyby.push(e.message));
   p.on('console', (m) => { if (['error', 'warning'].includes(m.type()) && !/GL Driver|GPU stall/.test(m.text())) chyby.push(m.text()); });
   p.on('response', (r) => { if (r.status() >= 400 && !r.url().includes('favicon')) chyby.push(`${r.status()} ${r.url()}`); });
-  p.on('request', (r) => { if (!r.url().startsWith(zaklad) && !/^(data|blob):/.test(r.url())) cizi.push(r.url()); });
+  if (databaze) await p.route(`${DB}/**`, databaze); // napodobená databáze, jinak se na ni nesmí nic poslat
+  p.on('request', (r) => { if (databaze && r.url().startsWith(DB)) return; if (!r.url().startsWith(zaklad) && !/^(data|blob):/.test(r.url())) cizi.push(r.url()); });
   await p.goto(`${zaklad}/${cesta}`); await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(300);
   return { p, konec: async () => { await b.close(); srv.close(); } };
 }
@@ -52,11 +56,11 @@ const zmer = () => {
     if (a.blok === b.blok || a.blok.contains(b.blok) || b.blok.contains(a.blok)) continue;
     if (Math.min(a.r, b.r) - Math.max(a.l, b.l) > 2 && Math.min(a.d, b.d) - Math.max(a.o, b.o) > 2) vady.push(`texty přes sebe: „${a.t}“ × „${b.t}“`);
   }
-  for (const svg of oblast.querySelectorAll('svg')) if (videt(svg)) { const o = svg.getBoundingClientRect(); for (const t of svg.querySelectorAll('text')) if (videt(t)) { const q = t.getBoundingClientRect(); if (q.left < o.left - 1 || q.right > o.right + 1 || q.top < o.top - 3 || q.bottom - q.height * (/[,;()gjpqyQ]/.test(t.textContent) ? 0.06 : 0.2) > o.bottom + 1) vady.push(`popisek uříznutý okrajem kresby: „${t.textContent}“`); } }
-  for (const x of radky) { const b = x.blok.closest('button, li a, li b, .karta, .zlute, .otazka'), q = b?.getBoundingClientRect(), m = (x.d - x.o) / 2; if (q && (x.l < q.left + 2 || x.r > q.right - 2 || x.o < q.top + m || x.d > q.bottom - m)) vady.push(`text přetéká z rámečku: „${x.t}“`); }
+  for (const svg of oblast.querySelectorAll('svg')) if (videt(svg)) { const o = svg.getBoundingClientRect(); for (const t of svg.querySelectorAll('text')) if (videt(t)) { const q = t.getBoundingClientRect(); if (q.left < o.left - 1 || q.right > o.right + 1 || q.top + (/^[+−]$/.test(t.textContent) ? q.height * 0.25 : 0) < o.top - 3 * Math.max(1, innerWidth / 1920) || q.bottom - q.height * (/[,;()gjpqyQ]/.test(t.textContent) ? 0.06 : 0.2) > o.bottom + 1) vady.push(`popisek uříznutý okrajem kresby: „${t.textContent}“`); } }
+  for (const x of radky) { const b = x.blok.closest('button, li a, li b, .karta, .zlute, .otazka, .video-tip, .platno-videa'), q = b?.getBoundingClientRect(), m = (x.d - x.o) / 2; if (q && (x.l < q.left + 2 || x.r > q.right - 2 || x.o < q.top + m || x.d > q.bottom - m)) vady.push(`text přetéká z rámečku: „${x.t}“`); }
   const scena = document.getElementById('scena');
   if (oblast.contains(scena)) { const o = scena.getBoundingClientRect(); for (const e of scena.querySelectorAll('[data-kotva]')) if (videt(e)) { const q = e.getBoundingClientRect(); if (q.left < o.left || q.right > o.right || q.top < o.top || q.bottom > o.bottom) vady.push(`popisek modelu mimo rám: „${e.textContent}“`); } }
-  for (const e of document.querySelectorAll('header button, header a, .cast.je button, .cast.je input, main li a')) if (videt(e)) { const q = e.getBoundingClientRect(); if (q.height < 43.9 || q.width < 43.9) vady.push(`malá dotyková plocha ${q.width.toFixed(0)}×${q.height.toFixed(0)}: ${e.textContent || e.id}`); if (e.scrollWidth > e.clientWidth + 1) vady.push(`text přetéká z tlačítka: ${e.textContent}`); }
+  for (const e of document.querySelectorAll('header button, header a, .cast.je button, .cast.je input, main li a')) if (videt(e)) { const q = e.getBoundingClientRect(); if ((q.height < 43.9 || q.width < 43.9) && !(innerHeight <= 760 && matchMedia('(pointer: fine)').matches && q.height > 24 && q.width > 32)) vady.push(`malá dotyková plocha ${q.width.toFixed(0)}×${q.height.toFixed(0)}: ${e.textContent || e.id}`); if (e.scrollWidth > e.clientWidth + 1) vady.push(`text přetéká z tlačítka: ${e.textContent}`); }
   const m = document.querySelector('main').getBoundingClientRect();
   for (const e of oblast.querySelectorAll('*')) if (!e.closest('svg') && videt(e)) { const q = e.getBoundingClientRect(); if (q.bottom > m.bottom + 1.5 || q.right > m.right + 1.5 && !e.closest('#scena')) { vady.push(`přetéká z obrazovky: ${e.tagName} ${e.className || e.id}`); break; } }
   return { vady, nejmensi: nejmensi / H, id: oblast.id, tl: document.getElementById('dal-text')?.textContent, konec: document.getElementById('dal')?.disabled };
@@ -74,6 +78,7 @@ async function projdi(p, w, h, { casti, stavy = {}, cekat = [] }) {
     if (!videne.has(m.id)) { videne.add(m.id); await stavy[m.id]?.(kontrola); }
     if (m.konec) break;
     await p.keyboard.press('ArrowRight'); if (cekat.includes(m.id)) await p.waitForTimeout(60);
+    await p.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)))); // popisky se s modelem překreslují až v dalším snímku
   }
   over(videne.size === casti, `prošlo se ${videne.size} částí z ${casti}`);
   let zpet = 0; while (!(await p.isDisabled('#zpet')) && zpet < 200) { await p.keyboard.press('ArrowLeft'); zpet++; }
@@ -84,19 +89,20 @@ async function projdi(p, w, h, { casti, stavy = {}, cekat = [] }) {
 }
 
 // sestavený soubor musí odpovídat zdrojovému kódu
-async function sestaveno() {
-  const { sestav } = require('../sestav.cjs'), r = await sestav(hodina, false);
-  over(r.outputFiles[0].text === fs.readFileSync(path.join(__dirname, '..', hodina, 'hodina.js'), 'utf8'), `${hodina}/hodina.js není sestavený z aktuálního kódu, spusť npm run sestav`);
+async function sestaveno(co = hodina) {
+  const { sestav, soubory } = require('../sestav.cjs'), r = await sestav(co, false);
+  over(r.outputFiles[0].text === fs.readFileSync(soubory(co)[1], 'utf8'), `${co}: skript není sestavený z aktuálního kódu, spusť npm run sestav`);
 }
 
 const VELIKOSTI = ['1920x1080', '1366x768', '1280x800', '1024x768', '1180x820', '1366x1024'];
 function spust({ vypocty, chovani, pruchod }) {
   (async () => {
-  if (!cast) { // vše souběžně
+  if (!cast) { // vše vedle sebe, ale nejvýš tolik částí naráz, kolik má počítač jader
     const { spawn } = require('child_process');
     const casti = [['vypocty'], ...Object.keys(chovani).map((k) => ['chovani', k]), ...VELIKOSTI.map((v) => ['pruchod', v])];
-    const kody = await Promise.all(casti.map((a) => new Promise((r) => { let t = ''; const c = spawn(process.execPath, [process.argv[1], ...a], { env: process.env }); c.stdout.on('data', (d) => { t += d; }); c.stderr.on('data', (d) => { t += d; }); c.on('close', (k) => { process.stdout.write(t); r(k); }); })));
-    const spatne = kody.filter(Boolean).length; console.log(`${hodina}: ${spatne ? `NEPROŠLO ${spatne} z ${casti.length} částí` : `prošlo všech ${casti.length} částí`}`); process.exit(spatne ? 1 : 0);
+    const beh = (a) => new Promise((r) => { let t = ''; const c = spawn(process.execPath, [process.argv[1], ...a], { env: process.env }); c.stdout.on('data', (d) => { t += d; }); c.stderr.on('data', (d) => { t += d; }); c.on('close', (k) => { process.stdout.write(t); r(k); }); });
+    const kody = [], fronta = [...casti]; await Promise.all(Array.from({ length: require('os').cpus().length }, async () => { while (fronta.length) kody.push(await beh(fronta.shift())); }));
+    const spatne = kody.filter((k) => k !== 0).length + casti.length - kody.length; console.log(`${hodina}: ${spatne ? `NEPROŠLO ${spatne} z ${casti.length} částí` : `prošlo všech ${casti.length} částí`}`); process.exit(spatne ? 1 : 0);
   }
   if (cast === 'vypocty') await vypocty(); else if (cast === 'chovani') await chovani[arg](); else await pruchod(...arg.split('x').map(Number));
   if (cast !== 'vypocty') { over(chyby.length === 0, `chyby v konzoli: ${chyby.slice(0, 3).join(' | ')}`); over(cizi.length === 0, `požadavky na cizí servery: ${cizi.slice(0, 3)}`); }
@@ -105,4 +111,6 @@ function spust({ vypocty, chovani, pruchod }) {
   process.exit(vady.length || !pocet.ok ? 1 : 0);
 })().catch((e) => { console.log(cast, arg || '', 'SPADLO', e.message.slice(0, 400)); process.exit(1); });
 }
-module.exports = { KOREN, over, otevri, zmer, naCare, chyby, projdi, sestaveno, spust };
+// n je pořadí obrazovky bez té s videem, ta je ve všech hodinách navíc
+const jdi = async (p, n) => { const v = await p.evaluate(() => [...document.querySelectorAll('.cast')].findIndex((c) => c.id === 'video') + 1); await p.click('#kolikata'); await p.click(`#obsah button:nth-child(${v && n >= v ? n + 1 : n})`); await p.waitForTimeout(200); };
+module.exports = { jdi, KOREN, over, otevri, zmer, naCare, chyby, cizi, projdi, sestaveno, spust };

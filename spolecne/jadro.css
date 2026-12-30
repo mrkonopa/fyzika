@@ -22,5 +22,5 @@
 .listova.je { grid-template-columns: 35rem minmax(0, 1fr); column-gap: 3rem; } .listova .otazky button { font-size: 1.6rem; } .odpoved .text .male { font-size: 1.9rem; margin-top: 1.8rem; } .odpoved .text p + ul, .odpoved .text ul + p:not(.male) { margin-top: 1.3rem; } .hustsi ul, .hustsi p { font-size: 2rem; } .hustsi ul { gap: .7rem; }
 .sobr { display: grid; grid-template-columns: minmax(0, 1fr) 22rem; column-gap: 2rem; align-items: center; }
 #nahrada .nahradni { max-height: 34rem; } #nahrada p { margin-top: .6rem; text-align: center; } .bez-modelu :is(#popisky, #narovnat) { display: none; }
-#obsah div { grid-auto-flow: column; grid-template: repeat(8, auto) / max-content max-content; column-gap: 1rem; } #obsah button { white-space: nowrap; }
+#obsah div { grid-auto-flow: column; grid-template: repeat(9, auto) / max-content max-content; column-gap: 1rem; } #obsah button { white-space: nowrap; }
 sup { font-size: .77em; line-height: 0; vertical-align: .42em; } .nic { display: none; }

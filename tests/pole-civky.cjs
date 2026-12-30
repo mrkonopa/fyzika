@@ -3,6 +3,7 @@ const path = require('path');
 const { KOREN, over, otevri, zmer, chyby, projdi, sestaveno, spust } = require('./pomocnik.cjs');
 const blizko = (a, b, o = 1e-6) => Math.abs(a - b) <= o;
 const { krat, skal, minus, delka, cosinus, zKresby, sipkySedi } = require('./civka.cjs');
+const { ODPOVEDI, X, PRAVE } = require('./odpovedi.cjs')('pole-civky');
 
 // Nezávislý výpočet pole: Biotův–Savartův zákon, součet přes krátké kousky drátu (cívka 8 cm, poloměr 2,5 cm, severní pól vpravo). [x, od osy] v metrech, výsledek v teslách na ampérzávit.
 function pole(x, r, kruhu = 80, dilku = 72) {
@@ -33,7 +34,7 @@ async function vypocty() {
 }
 
 // ---------- pomůcky ----------
-const jdi = async (p, n) => { await p.click('#kolikata'); await p.click(`#obsah button:nth-child(${n})`); await p.waitForTimeout(200); };
+const { jdi } = require('./pomocnik.cjs');
 const [OTAZKA, VODIC, CIVKA, RUKA, CARY, SILA, ZAPIS, LIST, PRIKLADY] = [1, 2, 3, 4, 5, 6, 7, 8, 9];
 const text = async (p, co) => (await p.locator(co).first().innerText()).replace(/\s+/g, ' ').trim();
 const dal = async (p, n) => { for (let i = 0; i < n; i++) await p.keyboard.press('ArrowRight'); await p.waitForTimeout(150); };
@@ -127,8 +128,8 @@ const chovani = {
 
   async list() {
     const { p, konec } = await otevri(1280, 720); await jdi(p, LIST); // odpovědi podle Vojtova řešení listu 1
-    const ma = [['Magnetické pole', 'kružnice'], ['mnoha závitů', 'izolací'], ['značka', 'skutečná cívka'], ['severní pól N', 'jižní pól magnetky'], ['Změním směr proudu', 'prohodit přívody'], ['prsty ukazovaly', 'palec ukazuje severní pól N', 'Palec ukazuje směr proudu, prsty směr indukčních čar'], ['větším proudem, větším počtem závitů, vložením jádra', 'menším proudem, menším počtem závitů, vyjmutím jádra'], ['V a) jde předními závity dolů, v b) nahoru'], ['Myšlené uzavřené čáry', 'od severního pólu N k jižnímu pólu S']];
-    over(await p.locator('#list .otazky button').count() === ma.length, 'počet otázek'); for (const [i, slova] of ma.entries()) { await p.click(`#list .otazky button:nth-child(${i + 1})`); const pred = await text(p, '#list .text'); if (i === 7) { const s = await p.locator('#list .dvojice svg').evaluateAll((e) => e.map((q) => q.outerHTML)); over(s.length === 2 && s.map(zKresby).every((k) => k.otaznik && !k.N && !k.sipky.length), 'úloha 8 prozrazuje póly'); } await p.click('#list .odpoved > button'); const t = await text(p, '#list .text'); over(slova.every((s) => t.includes(s)), `otázka ${i + 1}: chybí ${slova.filter((s) => !t.includes(s))}`); over(!pred.includes(slova[0]), `otázka ${i + 1}: odpověď je vidět předem`); if (i === 7) { const [a, b] = (await p.locator('#list .dvojice svg').evaluateAll((e) => e.map((q) => q.outerHTML))).map(zKresby); over(a.N === 'vpravo' && b.N === 'vlevo' && [a, b].every((k) => k.N === k.sever && k.souvisle && sipkySedi(k)) && a.vpredu === 1 && b.vpredu === -1, `úloha 8: a ${a.N}, b ${b.N}`); } }
+    const ma = ODPOVEDI;
+    over(await p.locator('#list .otazky button').count() === ma.length, 'počet otázek'); for (const [i, slova] of ma.entries()) { await p.click(`#list .otazky button:nth-child(${i + 1})`); const pred = await text(p, '#list .text'); if (i === 7) { const s = await p.locator('#list .dvojice svg').evaluateAll((e) => e.map((q) => q.outerHTML)); over(s.length === 2 && s.map(zKresby).every((k) => k.otaznik && !k.N && !k.sipky.length), 'úloha 8 prozrazuje póly'); } await p.click('#list .odpoved > button'); const t = await text(p, '#list .text'); over(slova.every((s) => t.includes(s)), `otázka ${i + 1}: chybí ${slova.filter((s) => !t.includes(s))}`); over(!pred.includes(slova[0]), `otázka ${i + 1}: odpověď je vidět předem`); if (PRAVE && i === 7) { const [a, b] = (await p.locator('#list .dvojice svg').evaluateAll((e) => e.map((q) => q.outerHTML))).map(zKresby); over([a, b].every((k, j) => k.N === X.poly[j] && k.N === k.sever && k.souvisle && sipkySedi(k)) && a.vpredu === 1 && b.vpredu === -1, `úloha 8: a ${a.N}, b ${b.N}`); } }
     await jdi(p, ZAPIS); await dal(p, 4); const k = zKresby(await p.locator('#obr-zapis svg').evaluate((e) => e.outerHTML)), t = await text(p, '#zapis .zapis'); over(k.N === k.sever && sipkySedi(k) && /prsty ukazují směr proudu v závitech, palec ukazuje severní pól/.test(t) && /Vně cívky vedou od N k S/.test(t), `zápis: ${t}`);
     // procvičování přečtené z obrazovky
     await jdi(p, PRIKLADY); const obr = () => p.locator('#priklady .obrazek svg').evaluate((e) => e.outerHTML); for (let i = 0; i < 16; i++) {
@@ -149,7 +150,7 @@ const chovani = {
 
 async function pruchod(w, h) {
   const { p, konec } = await otevri(w, h);
-  const r = await projdi(p, w, h, { casti: 9, stavy: {
+  const r = await projdi(p, w, h, { casti: 10, stavy: {
     async vodic(kontrola) { for (const i of [1, -1, 0]) { await volba(p, 'proud-dratu', i); await klidne(p); await kontrola(`drát, proud ${i}`); } },
     async civka(kontrola) { for (const i of ['magnet', 'bez', 'civka']) { await volba(p, 'co-je', i); await kontrola(`cívka, ${i}`); } },
     async ruka(kontrola) { await dal(p, 4); await kontrola('ruka'); await p.click('#prohodit'); await klidne(p); await kontrola('ruka po prohození'); await p.click('#prohodit'); await klidne(p); },
@@ -158,7 +159,7 @@ async function pruchod(w, h) {
     async priklady(kontrola) { for (let i = 0; i < 8; i++) { await p.click('.novy'); await kontrola('náhodný příklad'); await dal(p, 3); await kontrola('náhodný příklad s výsledkem'); } await p.click('.cisla button'); },
   } });
   over(r.kroku > 40 && r.kroku < 80, `kroků ${r.kroku}`);
-  await p.click('#kolikata'); over(await p.locator('#obsah button').count() === 9, 'obsah má 9 položek'); const v = (await p.evaluate(zmer)).vady; over(v.length === 0 || v.every((x) => /přes sebe/.test(x)), `otevřený obsah: ${v.slice(0, 2)}`);
+  await p.click('#kolikata'); over(await p.locator('#obsah button').count() === 10, 'obsah má 10 položek'); const v = (await p.evaluate(zmer)).vady; over(v.length === 0 || v.every((x) => /přes sebe/.test(x)), `otevřený obsah: ${v.slice(0, 2)}`);
   r.hotovo(); await konec();
 }
 

@@ -79,3 +79,6 @@ Hranice jsou dohoda a zdroje je kladou různě, na obrazovce to je napsané. Hod
 | Thomas Young popsal skládání světla roku 1801 | [Double-slit experiment](https://en.wikipedia.org/wiki/Double-slit_experiment) | [Americká fyzikální společnost](https://www.aps.org/apsnews/2008/05/this-month-in-physics-history)\* (listopad 1801; pokus v podobě se dvěma štěrbinami vydal až 1807) |
 | Albert Einstein vysvětlil fotoefekt fotony roku 1905 | [Photoelectric effect](https://en.wikipedia.org/wiki/Photoelectric_effect) | [Americká fyzikální společnost](https://physics.aps.org/articles/v18/15)\* |
 | Před sluncem se máme chránit, když je UV index 3 a víc | [WHO](https://www.who.int/news-room/q-a-detail/radiation-protecting-against-skin-cancer)\* | [EPA](https://www.epa.gov/sunsafety/uv-index-scale-1)\* |
+
+## Video
+[Co je to světlo?](https://www.youtube.com/watch?v=jp7nz-JMInM), NEZkreslená věda, Akademie věd ČR. Jen odkaz, nic se nepřebírá. Existenci a autora ověřeno 30. 12. 2026 dotazem na YouTube; video odsud přehrát nejde, zhlédnout ho musí učitel. Seznam dílů: [Otevřená věda](https://www.otevrenaveda.cz/cs/pro-skoly-a-verejnost/nezkreslena-veda/), otázky podle toho, co díl probírá: [metodický list](https://www.otevrenaveda.cz/export/sites/otevrenaveda/.content/files/metodicke-listy/S03E02-Co-je-svetlo.pdf).

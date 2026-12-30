@@ -34,3 +34,6 @@ Roky, prvenství a čísla z obrazovek, druhá kontrola 28. 12. 2026. U hvězdi�
 | Vážil asi 200 g a zvedl asi 4 kg | [Wikipedie](https://en.wikipedia.org/wiki/Electromagnet) | [Grace’s Guide](https://gracesguide.co.uk/William_Sturgeon)* |
 
 Zdroje se liší: část uvádí rok vynálezu 1824 (Wikipedie, Electromagnet). Na obrazovce je proto rok, kdy ho předvedl, na tom se shodnou.
+
+## Video
+[Obří elektromagnet v laboratoři](https://www.youtube.com/watch?v=g0amdIcZt5I), World’s Strongest Magnet!, Veritasium. Jen odkaz, nic se nepřebírá. Existenci a autora ověřeno 30. 12. 2026 dotazem na YouTube; video odsud přehrát nejde, zhlédnout ho musí učitel. Magnet a jeho chlazení: [MagLab](https://nationalmaglab.org/about-the-maglab/facts-figures/by-the-numbers/), [výtah z videa](https://glasp.co/youtube/g0amdIcZt5I).

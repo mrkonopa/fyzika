@@ -2,6 +2,7 @@
 const path = require('path');
 const { KOREN, over, otevri, zmer, chyby, projdi, sestaveno, spust } = require('./pomocnik.cjs');
 const { krat, minus, delka, cosinus, zKresby, sipkySedi } = require('./civka.cjs');
+const { ODPOVEDI, X, PRAVE } = require('./odpovedi.cjs')('elektromagnet');
 const blizko = (a, b, o = 1e-6) => Math.abs(a - b) <= o, vedle = (a, b, o = 0.03) => delka(minus(a, b)) <= o;
 const nacti = (n) => import(path.join(KOREN, `elektromagnet/kod/${n}.js`));
 
@@ -29,7 +30,7 @@ async function vypocty() {
 }
 
 // ---------- pomůcky ----------
-const jdi = async (p, n) => { await p.click('#kolikata'); await p.click(`#obsah button:nth-child(${n})`); await p.waitForTimeout(200); };
+const { jdi } = require('./pomocnik.cjs');
 const [OTAZKA, MODEL, OCEL, ROZDIL, ZVONEK, DEJE, POKUS, VYUZITI, ZAPIS, LIST, PRIKLADY] = Array.from({ length: 11 }, (_, i) => i + 1);
 const text = async (p, co) => (await p.locator(co).first().innerText()).replace(/\s+/g, ' ').trim();
 const dal = async (p, n) => { for (let i = 0; i < n; i++) await p.keyboard.press('ArrowRight'); await p.waitForTimeout(150); };
@@ -130,10 +131,10 @@ const chovani = {
 
   async list() {
     const { p, konec } = await otevri(1280, 720); await jdi(p, VYUZITI); await dal(p, 6); over(await p.locator('.karta:visible svg').count() === 6 && /Drží dveře zavřené, dokud teče proud/.test(await text(p, '.karty')), 'karty využití'); await jdi(p, LIST); // odpovědi podle Vojtova řešení listu 2
-    const ma = [['Cívka s jádrem', 'zapínat a vypínat'], ['po vypnutí proudu magnetické vlastnosti hned ztratí', 'zůstala zmagnetovaná'], ['Na rozdíl od trvalého magnetu lze magnetické pole elektromagnetu zapnout i vypnout. Stane se tak, když bude cívkou elektromagnetu protékat elektrický proud. U trvalého magnetu jsou póly stálé, u elektromagnetu je lze vyměnit tak, že přepólujeme zdroj el. napětí.'], ['Elektromagnet přitáhne kotvu a kladívko udeří do zvonu', 'proud se přeruší', 'Pružná kotva se vrátí zpět', 'dokud držíme tlačítko'], ['zvonek, jistič, relé', 'jeřáby na železný šrot', 'magnetická rezonance', 'maglev'], ['V a) je kladný pól vlevo, v b) vpravo']];
+    const ma = ODPOVEDI;
     over(await p.locator('#list .otazky button').count() === ma.length, 'počet otázek'); const cti = async () => (await p.locator('#list .dvojice svg').evaluateAll((e) => e.map((q) => q.outerHTML))).map(zKresby), popisky = () => p.locator('#list .zvonek .popis').allTextContents();
     for (const [i, slova] of ma.entries()) { await p.click(`#list .otazky button:nth-child(${i + 1})`); const pred = await text(p, '#list .text'); if (i === 3) over((await popisky()).join('') === '???????', 'úloha 4 prozrazuje díly'); if (i === 5) over((await cti()).length === 2 && (await cti()).every((k) => k.otaznik && !k.proud && !k.sipky.length && k.N), 'úloha 6 prozrazuje póly zdroje'); await p.click('#list .odpoved > button'); const t = await text(p, '#list .text'); over(slova.every((s) => t.includes(s)) && !pred.includes(slova[0]), `otázka ${i + 1}: chybí ${slova.filter((s) => !t.includes(s))}, předem ${pred.includes(slova[0])}`);
-      if (i === 3) over((await popisky()).sort().join() === ['elektromagnet', 'kladívko', 'kotva', 'přerušovač', 'tlačítko', 'zdroj', 'zvon'].sort().join(), 'úloha 4: názvy dílů'); if (i === 5) { const [a, b] = await cti(); over(a.N === 'vpravo' && b.N === 'vlevo' && a.proud === 1 && b.proud === -1 && [a, b].every((k) => k.N === k.sever && k.souvisle && k.znaky && sipkySedi(k)) && a.dolu === b.dolu, `úloha 6: a ${a.proud}, b ${b.proud}`); } }
+      if (PRAVE && i === 3) over((await popisky()).sort().join() === X.dily.sort().join(), 'úloha 4: názvy dílů'); if (PRAVE && i === 5) { const [a, b] = await cti(); over(a.N === 'vpravo' && b.N === 'vlevo' && a.proud === 1 && b.proud === -1 && [a, b].every((k) => k.N === k.sever && k.souvisle && k.znaky && sipkySedi(k)) && a.dolu === b.dolu, `úloha 6: a ${a.proud}, b ${b.proud}`); } }
     await jdi(p, ZAPIS); await dal(p, 4); const k = zKresby(await p.locator('#obr-zapis svg').evaluate((e) => e.outerHTML)), t = await text(p, '#zapis .zapis'); over(k.N === k.sever && sipkySedi(k) && /cívka s jádrem z magneticky měkké oceli/.test(t) && /tvrdá zůstane zmagnetovaná/.test(t), `zápis: ${t}`);
     await jdi(p, PRIKLADY); const obr = () => p.locator('#priklady .obrazek svg').evaluate((e) => e.outerHTML); for (let i = 0; i < 12; i++) { if (i < 4) await p.click(`#priklady .cisla button:nth-child(${i + 1})`); else await p.click('.novy'); const zad = zKresby(await obr()); over(zad.otaznik && !zad.sipky.length && zad.N && !zad.proud, 'zadání prozrazuje výsledek'); await dal(p, 2); const pul = zKresby(await obr()); over(pul.otaznik && pul.sipky.length === 9, 'druhý krok má ukázat směr proudu, ne zdroj'); await dal(p, 1); const k = zKresby(await obr()), v = await text(p, '#priklady .vysl'); over(k.N === k.sever && k.N === zad.N && k.dolu === zad.dolu && sipkySedi(k) && k.sipky.every((s, j) => s.dolu === pul.sipky[j].dolu) && v === `Kladný pól je ${k.proud > 0 ? 'vlevo' : 'vpravo'}`, `příklad ${i + 1}: ${v}`); }
     await konec();
@@ -152,7 +153,7 @@ const chovani = {
 
 async function pruchod(w, h) {
   const { p, konec } = await otevri(w, h);
-  const r = await projdi(p, w, h, { casti: 11, stavy: {
+  const r = await projdi(p, w, h, { casti: 12, stavy: {
     async model(kontrola) { for (const [t, j] of [[1, 1], [1, 0], [0, 1]]) { await volba(p, 'm-proud', t); await volba(p, 'm-jadro', j); await klidne(p); await kontrola(`model, proud ${t}, jádro ${j}`); } },
     async rozdil(kontrola) { await p.click('#r-proud'); await kontrola('vypnutý elektromagnet'); await p.click('#r-proud'); },
     async ocel(kontrola) { await dal(p, 2); await klidne(p); await kontrola('dvě jádra po vypnutí'); },
@@ -162,7 +163,7 @@ async function pruchod(w, h) {
     async priklady(kontrola) { for (let i = 0; i < 6; i++) { await p.click('.novy'); await kontrola('náhodný příklad'); await dal(p, 3); await kontrola('náhodný příklad s výsledkem'); } await p.click('.cisla button'); },
   } });
   over(r.kroku > 45 && r.kroku < 95, `kroků ${r.kroku}`);
-  await p.click('#kolikata'); over(await p.locator('#obsah button').count() === 11, 'obsah má 11 položek'); const v = (await p.evaluate(zmer)).vady; over(v.length === 0 || v.every((x) => /přes sebe/.test(x)), `otevřený obsah: ${v.slice(0, 2)}`);
+  await p.click('#kolikata'); over(await p.locator('#obsah button').count() === 12, 'obsah má 12 položek'); const v = (await p.evaluate(zmer)).vady; over(v.length === 0 || v.every((x) => /přes sebe/.test(x)), `otevřený obsah: ${v.slice(0, 2)}`);
   r.hotovo(); await konec();
 }
 

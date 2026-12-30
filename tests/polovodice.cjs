@@ -13,7 +13,7 @@ const KRYSTAL = (() => { let a = []; for (let x = -9; x <= 9; x++) for (let y = 
 // příměs → valenční elektrony, proud, nadpis, slova ve vysvětlení, volné elektrony, díry, popisek
 const PRIMESI = { si: [4, 'téměř žádný', 'Vede jen nepatrně', ['jen málo'], 0, 0, null], fosfor: [5, 'prochází', 'Vodivost typu N', ['pátý zbyl volný', 'hlavně elektrony', 'záporný'], 2, 0, 'atom fosforu'], bor: [3, 'prochází', 'Vodivost typu P', ['chybí', 'hlavně díry', 'kladný'], 0, 2, 'atom boru'] };
 const OTAZKY = ['Kde najdeme polovodičové součástky?', 'Jaký mají polovodičové součástky hlavní úkol?', 'Co můžeme považovat za předchůdce polovodičových součástek?', 'Co jsou to polovodiče?', 'Jakou známe vodivost polovodičů?', 'Uveďte příklad polovodiče.', 'Kolik má atom křemíku valenčních elektronů? V čem jsou významné pro vodivost křemíku?', 'Za jakých podmínek je křemík vodivý?', 'Co jsou „díry“?', 'Jak můžeme zlepšit vodivost polovodiče?', 'Která příměs má za následek vznik vodivosti typu N? Která typu P?'];
-const ODPOVEDI = [['elektronických přístrojích', 'procesory', 'LED'], ['Řídí elektrický proud', 'usměrňují', 'zesilují', 'spínají'], ['Elektronky'], ['mezi vodiči a izolanty', 'teplotě', 'příměsích'], ['vlastní', 'nevlastní', 'typu N', 'typu P'], ['křemík (Si)', 'germanium (Ge)'], ['Čtyři', 'volné elektrony', 'díry'], ['vyšší teplotě', 'osvětlení', 'příměsi', 'téměř izolant'], ['Prázdná místa po elektronech', 'kladný náboj'], ['příměsí', 'teploty', 'osvětlením'], ['5 valenčními elektrony (fosfor', '3 valenčními elektrony (bor']];
+const { ODPOVEDI } = require('./odpovedi.cjs')('polovodice');
 
 // ---------- čtení kreseb ----------
 const kusu = (svg, c) => svg.split(`class="${c}"`).length - 1, castice = (svg, c) => [...svg.matchAll(new RegExp(`class="${c}" data-x="([\\d.]+)" data-y="([\\d.]+)"`, 'g'))].map((m) => [+m[1], +m[2]]);
@@ -55,7 +55,7 @@ async function vypocty() {
 
 // ---------- pomůcky ----------
 const [OTAZKA, ATOMY, VEDENI, DIRA, CIZI, CIDLA, DIODA, USMER, LED, TRANZISTOR, HISTORIE, ZAPIS, LIST, LIST2] = Array.from({ length: 14 }, (_, i) => i + 1);
-const jdi = async (p, n) => { await p.click('#kolikata'); await p.click(`#obsah button:nth-child(${n})`); await p.waitForTimeout(200); };
+const { jdi } = require('./pomocnik.cjs');
 const text = async (p, co) => (await p.locator(co).first().innerText()).replace(/\s+/g, ' ').trim();
 const dal = async (p, n) => { for (let i = 0; i < n; i++) await p.keyboard.press('ArrowRight'); await p.waitForTimeout(120); };
 const zpet = async (p, n) => { for (let i = 0; i < n; i++) await p.keyboard.press('ArrowLeft'); await p.waitForTimeout(120); };
@@ -143,13 +143,13 @@ const chovani = {
 
 async function pruchod(w, h) {
   const { p, konec } = await otevri(w, h);
-  const r = await projdi(p, w, h, { casti: 14, cekat: ['krystal', 'vedeni', 'dira', 'primesi', 'dioda', 'led'], stavy: {
+  const r = await projdi(p, w, h, { casti: 15, cekat: ['krystal', 'vedeni', 'dira', 'primesi', 'dioda', 'led'], stavy: {
     async cidla(kontrola) { for (const [c, l] of [[0, 0], [100, 5]]) { await posun(p, 'cid-c', c); await posun(p, 'cid-l', l); await kontrola(`čidla ${c} °C, ${l}`); } },
     async tranzistor(kontrola) { for (const i of [1, 9, 15]) { await posun(p, 'tra-ib', i); await kontrola(`tranzistor ${i}`); } },
     async usmernovac(kontrola) { for (const h2 of ['jedna', 'ctyri', 'bez']) { await p.click(`#usm-vyber [data-h="${h2}"]`); await kontrola(`usměrňovač ${h2}`); } },
     async list2(kontrola) { for (let i = 1; i <= 5; i++) { await p.click(`#list2 .otazky button:nth-child(${i})`); await p.click('#list2 .odpoved > button'); await kontrola(`otázka ${i + 6}`); await p.click('#list2 .odpoved > button'); } await p.click('#list2 .otazky button:nth-child(1)'); },
   } });
-  over(r.kroku > 65 && r.kroku < 120, `kroků ${r.kroku}`); await p.click('#kolikata'); over(await p.locator('#obsah button').count() === 14, 'obsah má 14 položek'); const o = await p.locator('#obsah').evaluate((e) => { const r = e.getBoundingClientRect(), b = [...e.querySelectorAll('button')]; return { ok: r.left >= 0 && r.bottom <= innerHeight, pres: b.filter((x) => x.scrollWidth > x.clientWidth + 1).length }; }); over(o.ok && !o.pres, `obsah se nevejde ${JSON.stringify(o)}`);
+  over(r.kroku > 65 && r.kroku < 120, `kroků ${r.kroku}`); await p.click('#kolikata'); over(await p.locator('#obsah button').count() === 15, 'obsah má 15 položek'); const o = await p.locator('#obsah').evaluate((e) => { const r = e.getBoundingClientRect(), b = [...e.querySelectorAll('button')]; return { ok: r.left >= 0 && r.bottom <= innerHeight, pres: b.filter((x) => x.scrollWidth > x.clientWidth + 1).length }; }); over(o.ok && !o.pres, `obsah se nevejde ${JSON.stringify(o)}`);
   r.hotovo(); await konec();
 }
 spust({ vypocty, chovani, pruchod });

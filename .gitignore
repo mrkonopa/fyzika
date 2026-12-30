@@ -7,3 +7,5 @@ podklady/
 *.odp
 *.xlsx
 *.pdf
+# Odpovědi k listům a jejich kontroly. Do veřejného repozitáře nepatří, na web jdou jen z databáze po zadání PINu.
+soukrome/

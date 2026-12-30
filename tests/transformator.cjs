@@ -5,12 +5,12 @@ const { KOREN, over, otevri, zmer, chyby, projdi, sestaveno, spust } = require('
 const blizko = (a, b) => Math.abs(a - b) <= 1e-9 * Math.max(1, Math.abs(b));
 
 // ---------- výpočty: výsledky opsané z řešení listu 9, ne z programu ----------
-const LIST9 = ['= 120\u00a0V', '= 27\u00a0z', '≐ 0,026', '= 30\u00a0z', '≐ 0,018', '= 80\u00a0z', '= 1\u00a0500\u00a0z', '= 66\u00a0V', '= 0,44\u00a0V', '= 200\u00a0V', '≐ 333,3\u00a0z ≐ 333\u00a0z', '= 24\u00a0V'];
+const { X, PRAVE } = require('./odpovedi.cjs')('transformator');
 async function vypocty() {
   await sestaveno();
   const p = await import(path.join(KOREN, 'transformator/kod/priklady.js'));
   over(p.LIST.length === 12, 'list 9 má mít 12 příkladů');
-  p.LIST.forEach((z, i) => over(p.reseni(z).text === LIST9[i], `příklad ${i + 1}: vyšlo „${p.reseni(z).text}“, v řešení je „${LIST9[i]}“`));
+  if (PRAVE) p.LIST.forEach((z, i) => over(p.reseni(z).text === X.list9[i], `příklad ${i + 1}: vyšlo „${p.reseni(z).text}“, v řešení je „${X.list9[i]}“`));
   const druhy = new Set();
   for (let i = 0; i < 3000; i++) {
     const z = p.nahodny(), r = p.reseni(z), v = { ...z, [z.co]: r.x };
@@ -28,7 +28,7 @@ async function vypocty() {
 
 async function pruchod(w, h) {
   const { p, konec } = await otevri(w, h);
-  const r = await projdi(p, w, h, { casti: 9, cekat: ['model', 'princip', 'napeti'], stavy: {
+  const r = await projdi(p, w, h, { casti: 10, cekat: ['model', 'princip', 'napeti'], stavy: {
     async model(kontrola) { await p.click('#rozebrat'); await p.waitForFunction(() => window.__hodina.rozlozeno() === 1); await p.waitForTimeout(250); await kontrola('rozebraný model'); await p.click('#rozebrat'); await p.waitForFunction(() => window.__hodina.rozlozeno() === 0); },
     async princip(kontrola) { await p.click('[data-zdroj=ss]'); for (let i = 0; i < 3; i++) await p.keyboard.press('ArrowRight'); await p.waitForTimeout(150); const s = await kontrola('baterie'); over(s.tl === 'Další', `${w}×${h} baterie: po třech krocích má být „Další“, je „${s.tl}“`); await p.click('[data-zdroj=st]'); },
     async napeti(kontrola) { for (const [a, b, c] of [[100, 1200, 230], [1200, 100, 230], [900, 700, 220], [700, 700, 120]]) { await nastav(p, a, b, c); await kontrola(`závity ${a}/${b}/${c}`); } },
@@ -38,7 +38,7 @@ async function pruchod(w, h) {
   over(r.zpet === r.kroku, `tam ${r.kroku} kroků, zpátky ${r.zpet}`);
   over(await p.evaluate(() => document.querySelectorAll('[data-krok].odkryto').length) === 3, 'po návratu má zůstat odkryté jen to z baterie');
   // náhodné příklady a obsah
-  await p.click('#kolikata'); over(await p.locator('#obsah button').count() === 9, 'obsah má 9 položek'); await p.click('#obsah button:nth-child(9)');
+  await p.click('#kolikata'); over(await p.locator('#obsah button').count() === 10, 'obsah má 10 položek'); await p.click('#obsah button:nth-child(10)');
   for (let i = 0; i < 12; i++) { await p.click('.novy'); await r.kontrola('náhodný příklad'); for (let k = 0; k < 3; k++) await p.click(`.kroky li:nth-child(${k + 1}) button`); await r.kontrola('náhodný příklad s výsledkem'); }
   r.hotovo(); await konec();
 }

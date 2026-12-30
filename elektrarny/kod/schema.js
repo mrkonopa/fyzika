@@ -64,13 +64,13 @@ export function graf(den, { cerpani = false, vyroba = false } = {}) {
   const vrchol = Math.max(...den.slunce), hs = den.slunce.indexOf(vrchol);
   return svg(1800, 612, `Graf dne ${den.popis}: spotřeba elektřiny, výroba ze slunce a provoz přečerpávacích elektráren po hodinách`, `
     ${[0, 5000, 10000].map((v) => `${cara(`M${GX} ${y(v)}H${GX + GW}`, 'var(--g-sit)', 3)}${t(GX - 14, y(v) + 9, `${cislo(v, 0)}${v > 5000 ? `${NB}MW` : ''}`, { a: 'end', b: tl })}`).join('')}
-    <path class="slunce" d="M${x(0.5)} ${y(0)}${krivka(den.slunce).replace('M', 'L')}L${x(23.5)} ${y(0)}Z" fill="#ffd24a"/>${t(x(hs + 0.5), y(vrchol) - 14, 'sluneční elektrárny', { b: '#8a6100' })}
+    <path class="slunce" d="M${x(0.5)} ${y(0)}${krivka(den.slunce).replace('M', 'L')}L${x(23.5)} ${y(0)}Z" fill="#ffd24a"/>
     ${cara(krivka(den.spotreba), ink, 7, 'class="spotreba"')}${t(x(23.5), y(Math.max(...den.spotreba.slice(17))) - 18, 'spotřeba v celém Česku', { a: 'end' })}
     ${cara(`M${GX} ${nula}H${GX + GW}`, ink, 4)}${vyroba ? sloupky(den.vyroba, 1, en, 'vyroba') : ''}${cerpani ? sloupky(den.cerpani, -1, voda, 'cerpani') : ''}
     ${t(GX - 14, nula + 9, '0', { a: 'end', b: tl })}${[1, -1].map((s) => t(GX - 14, nula - s * dy(1000) + 9, `${cislo(1000, 0)}${s > 0 ? `${NB}MW` : ''}`, { a: 'end', b: tl })).join('')}
     ${vyroba ? t(GX + GW + 14, nula - 34, 'vyrábějí', { a: 'start', b: en }) : ''}${cerpani ? t(GX + GW + 14, nula + 56, 'čerpají', { a: 'start', b: voda }) : ''}
     ${t(GX, 352, 'Přečerpávací elektrárny', { a: 'start', c: 'nadpis-g' })}
-    ${[0, 6, 12, 18, 24].map((h) => `${cara(`M${x(h)} ${GH[0]}V${GH[1]}M${x(h)} ${GD[0]}V${GD[1]}`, 'var(--g-sit)', h % 24 ? 2 : 3, 'stroke-dasharray="4 10"')}${t(x(h), 604, `${h}${NB}h`, { b: tl })}`).join('')}`, 'graf-dne');
+    ${[0, 6, 12, 18, 24].map((h) => `${cara(`M${x(h)} ${GH[0]}V${GH[1]}M${x(h)} ${GD[0]}V${GD[1]}`, 'var(--g-sit)', h % 24 ? 2 : 3, 'stroke-dasharray="4 10"')}${t(x(h), 604, `${h}${NB}h`, { b: tl })}`).join('')}${t(x(hs + 0.5), y(vrchol) - 14, 'sluneční elektrárny', { b: '#8a6100', c: 'obrys' })}`, 'graf-dne');
 }
 
 // ---------- řez přečerpávací elektrárnou ve stejném tvaru jako 3D model ----------
@@ -84,7 +84,7 @@ export function precerpavaci2d({ smer = 0, naplneni = 0.5, vecer = false, popisy
     <rect x="${sx - 44}" y="${gy - 32}" width="88" height="64" rx="8" fill="${med}" stroke="${ink}" stroke-width="4"/>${cara(cesta(DRAT), ink, 6)}
     ${[[5.75, 0.25], [6.5, 0.25]].map((b) => { const [x, y] = bod(b); return `<path d="M${x - 28} ${y}V${y - 42}L${x} ${y - 72}L${x + 28} ${y - 42}V${y}Z" fill="#f3ead6" stroke="${ink}" stroke-width="4" stroke-linejoin="round"/><rect x="${x - 10}" y="${y - 36}" width="20" height="18" fill="${vecer ? '#ffc21a' : '#51606e'}"/>`; }).join('')}
     ${smer ? poCare(CESTA.map(bod), { smer, faze, b: '#fff', rozestup: 92, c: 'z-voda' }) + poCare(DRAT.map(bod), { smer, faze, b: en, rozestup: 96, v: 1.1, c: 'z-energie' }) : ''}
-    ${popisy ? `${t(...bod([-2.9, 3.68]), 'horní nádrž')}${t(...bod([0.12, 2.78]), 'přivaděč', { a: 'start' })}${cara(`M${bod([0.05, 2.88]).join(' ')}L${bod([-1.55, 1.7]).join(' ')}`, ink, 3)}${t(...bod([3.5, 0.62]), 'dolní nádrž')}${cara(`M${bod([-1.55, -0.42]).join(' ')}L${bod([-0.16, -0.42]).join(' ')}`, '#fff', 3)}${t(...bod([-1.62, -0.56]), 'generátor', { a: 'end', b: '#fff' })}${t(...bod([0.98, -2.0]), 'turbína', { a: 'start', b: '#fff' })}` : ''}`, 'rez');
+    ${popisy ? `${t(...bod([-2.9, 3.68]), 'horní nádrž')}${t(...bod([0.12, 2.78]), 'přivaděč', { a: 'start' })}${cara(`M${bod([0.05, 2.88]).join(' ')}L${bod([-1.55, 1.7]).join(' ')}`, ink, 3)}${t(...bod([3.5, 0.62]), 'dolní nádrž')}${cara(`M${bod([-1.55, -0.42]).join(' ')}L${bod([-0.16, -0.42]).join(' ')}`, ink, 3)}${t(...bod([-1.62, -0.56]), 'generátor', { a: 'end' })}${t(...bod([0.98, -2.0]), 'turbína', { a: 'start' })}` : ''}`, 'rez');
 }
 
 // ---------- voda ve výšce: hora s nádrží a sloupec energie ----------
@@ -93,7 +93,7 @@ export function vodaVeVysce(objem, vyska, kwh, napis) {
   return svg(1040, 790, `Nádrž ve výšce ${vyska} metrů nad dolní nádrží, energie ${napis}`, `
     <path d="M20 ${dole + 30}V${v - 84}H56L82 ${v}H398L424 ${v - 84}H450L${450 + 190} ${dole + 30}Z" fill="#b79a78"/><path class="horni" d="M${82 - (hl * 26) / 84} ${v - hl}H${398 + (hl * 26) / 84}L398 ${v}H82Z" fill="${voda}"/>
     <path d="M610 ${dole}H800V${dole + 30}H610Z" fill="${voda}"/>${cara(`M20 ${dole + 30}H800`, ink, 4)}
-    ${cara(`M690 ${v}V${dole}M668 ${v}H712M668 ${dole}H712`, ink, 5)}${cara(`M430 ${v}H668`, tl, 3, 'stroke-dasharray="6 10"')}${t(712, (v + dole) / 2 + 12, `${vyska}${NB}m`, { a: 'start', c: 'udaj' })}
+    ${cara(`M690 ${v}V${dole}M668 ${v}H712M668 ${dole}H712`, ink, 5)}${cara(`M430 ${v}H668`, tl, 3, 'stroke-dasharray="6 10"')}${t(712, Math.min((v + dole) / 2 + 12, dole - 12), `${vyska}${NB}m`, { a: 'start', c: 'udaj' })}
     <rect x="890" y="60" width="96" height="680" rx="8" fill="var(--draha)"/><rect class="energie" x="890" y="${(740 - e).toFixed(1)}" width="96" height="${e.toFixed(1)}" rx="8" fill="${en}"/>${t(938, 780, 'energie')}`, 'vyska');
 }
 

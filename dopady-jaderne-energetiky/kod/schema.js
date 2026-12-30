@@ -2,7 +2,7 @@ import { f1, rada, INK, JAD, SED, svg, cara, tvar, kruh, text, sipka, trojlist, 
 import { VODA, BETON, KOV, PRIM, SEK } from '../../jaderna-elektrarna/kod/schema.js';
 import { cislo, NB, LATKY, zbyde, HAVARIE, vykonPo, KONEC, DAVKA, OBETI } from './vypocet.js';
 
-const JIL = '#c9a77c', SKALA = '#9aa3ad', TRAVA = '#a9c98f', ZEME = '#b98f63';
+const JIL = '#c9a77c', SKALA = '#76818d', TRAVA = '#a9c98f', ZEME = '#b98f63';
 const rect = (x, y, w, h, b, r = 0, o = INK, s = 6) => `<rect x="${f1(x)}" y="${f1(y)}" width="${f1(w)}" height="${f1(h)}" rx="${r}" fill="${b}" stroke="${o}" stroke-width="${s}"/>`;
 const ohen = (x, y, v = 1) => `<g transform="translate(${x} ${y}) scale(${v})">${tvar('M0 0C-44 -8 -46 -60 -14 -92C-12 -70 0 -66 4 -78C8 -104 -4 -122 -2 -140C40 -112 60 -40 34 -12Q22 0 0 0Z', '#e8662a', INK, 5)}${tvar('M2 -4C-20 -10 -20 -36 -4 -52C2 -38 14 -44 14 -58C32 -36 28 -8 2 -4Z', '#f6c945')}</g>`;
 const clanek = (x, y, h, w = 26, b = JAD) => rect(x - w / 2, y, w, h, b, 5, INK, 4);
@@ -37,7 +37,7 @@ export function uloziste2d(t) {
   const hl = Math.min(1, t / 0.6) * 340, vod = Math.max(0, t - 0.6) / 0.4 * 432, x = 170 + vod, y = 120 + hl;
   return svg(880, 620, `Úložiště hluboko ve skále, kontejner je v hloubce ${Math.round(Math.min(1, t / 0.6) * 500)} metrů`, `<rect y="0" width="880" height="110" fill="#d9e9f7"/><rect y="110" width="880" height="510" fill="${SKALA}"/><rect y="104" width="880" height="40" fill="${TRAVA}"/><rect y="144" width="880" height="50" fill="${ZEME}"/>${rect(110, 40, 120, 68, '#fff')}${dum(420, 108, 0.9)}${strom(560, 108, 0.8)}${strom(640, 108, 0.9)}${strom(760, 108, 0.75)}${rect(146, 108, 48, 390, '#eef1f5', 0, INK, 5)}${rect(146, 440, 640, 58, '#eef1f5', 0, INK, 5)}${rada(8, (i) => `${rect(262 + i * 64, 498, 40, 88, JIL, 4, INK, 4)}${i !== 5 ? rect(273 + i * 64, 512, 18, 62, JAD, 4, INK, 3) : ''}`)}${rect(x - 9, (t >= 0.995 ? 512 : y - 22), 18, 62 * (t >= 0.995 ? 1 : 0.7), JAD, 4, INK, 3)}${cara('M812 112H848M830 112V470M812 470H848', '#fff', 5)}${text(818, 320, '500 m', '#fff', 'end', 'font-weight="700"')}`);
 }
-export const bariery2d = () => svg(880, 620, 'Kontejner v jílu a ve skále, tři ochrany', `<rect width="880" height="620" fill="${SKALA}"/>${cara('M60 90l90 40l50 100M690 520l70 -60l80 20M700 60l40 90', '#7d8791', 5)}${rect(270, 40, 340, 540, JIL, 20)}${rect(350, 110, 180, 400, KOV, 26)}${rada(4, (i) => clanek(395 + i * 30, 150, 320, 20))}${text(150, 330, 'pevná skála', '#fff', 'middle', 'font-weight="700"')}${text(440, 560, 'jíl nepropustí vodu', INK, 'middle', 'font-weight="700"')}${text(640, 300, 'ocelový obal', '#fff', 'start', 'font-weight="700"')}${cara('M632 292H536', '#fff', 4)}`);
+export const bariery2d = () => svg(880, 620, 'Kontejner v jílu a ve skále, tři ochrany', `<rect width="880" height="620" fill="${SKALA}"/>${cara('M60 90l90 40l50 100M690 520l70 -60l80 20M700 60l40 90', '#5b656f', 5)}${rect(270, 40, 340, 540, JIL, 20)}${rect(350, 110, 180, 400, KOV, 26)}${rada(4, (i) => clanek(395 + i * 30, 150, 320, 20))}${text(150, 330, 'pevná skála', '#fff', 'middle', 'font-weight="700"')}${text(440, 560, 'jíl nepropustí vodu', INK, 'middle', 'font-weight="700"')}${text(640, 300, 'ocelový obal', '#fff', 'start', 'font-weight="700"')}${cara('M632 292H536', '#fff', 4)}`);
 
 // ---------- 5 kolik čeho zbude ----------
 const pct = (x) => (x > 99.95 ? `100${NB}%` : x < 0.1 ? 'skoro nic' : `${cislo(x, x < 10 ? 1 : 0)}${NB}%`);

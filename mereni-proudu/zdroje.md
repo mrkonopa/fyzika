@@ -18,7 +18,7 @@ Otázky a základ odpovědí jsou z listu 7 Vojtěcha Konopy a z jeho řešení.
 
 ## Kde se hodina liší od listu
 - List počítá s 0,7 a u zásuvky vychází 230 V : 0,7 ≐ 329 V. S přesnějším √2 je to 325 V. Hodina ukazuje obojí a říká, proč se čísla liší.
-- V řešení příkladu 3 je u výsledku 21 V značka *I*<sub>m</sub>, správně je to *U*.
+- V řešení příkladu 3 je u výsledku značka *I*<sub>m</sub>, správně je to *U*.
 
 ## Co je v hodině zjednodušené
 - Žárovka má stálý odpor 35 Ω (napsáno na obrazovce). Skutečné vlákno má za studena odpor mnohem menší. Na výsledku pokusu to nic nemění, obě žárovky jsou stejné.
@@ -38,3 +38,6 @@ Roky, prvenství a čísla z obrazovek, druhá kontrola 28. 12. 2026. U hvězdi�
 | 50 Hz | [Wikipedie](https://cs.wikipedia.org/wiki/Elektrick%C3%A1_z%C3%A1suvka) | [Swissgrid](https://www.swissgrid.ch/en/home/operation/regulation/frequency.html)* |
 
 Maximum 325 V je vlastní výpočet √2 · 230 V.
+
+## Video
+[Jak nakreslit houby na osciloskop](https://www.youtube.com/watch?v=rtR63-ecUNo), How To Draw Mushrooms On An Oscilloscope With Sound, Jerobeam Fenderson. Jen odkaz, nic se nepřebírá. Existenci a autora ověřeno 30. 12. 2026 dotazem na YouTube; video odsud přehrát nejde, zhlédnout ho musí učitel. Jak se zvukem kreslí: [ScienceAlert](https://www.sciencealert.com/?p=26698), [IEEE Spectrum](https://spectrum.ieee.org/jerobeam-fendersons-trippy-oscilloscope-music).

@@ -9,18 +9,23 @@ li, li a { display: flex; align-items: center; gap: 1.3rem; font-size: 2rem; lin
 li b { align-self: stretch; width: max(4.2rem, 44px); flex: none; display: flex; align-items: center; justify-content: center; font-weight: 600; background: var(--tlac); font-variant-numeric: tabular-nums; }
 li a { flex: 1; color: var(--inkoust); font-weight: 600; text-decoration: none; background: var(--tlac); padding-right: 1.4rem; }
 li a b { background: var(--inkoust); color: #fff; font-weight: 700; }
+.zvlast svg { width: 3rem; }
 li a::after { content: ''; margin-left: auto; border: .75rem solid transparent; border-left: 1.15rem solid currentColor; border-right: 0; }
 li a:hover { background: #d5e0ec; }
-main .pozn { grid-column: 1; align-self: end; }
+body { position: relative; } .spodek { position: absolute; top: 1.9rem; right: 3rem; display: flex; align-items: center; justify-content: space-between; gap: 1.4rem; } .spodek button { flex: none; font-size: 1.5rem; font-weight: 600; }
 @media (max-aspect-ratio: 3/2) { :root { --radek: 4.6rem; } }
+/* Notebook s lištami prohlížeče a iPad v Safari: ať se vejde poslední řádek */
+@media (orientation: landscape) and (min-height: 641px) and (max-height: 760px) { :root { --radek: 3.4rem; } ol { gap: .2rem; } }
+@media (orientation: landscape) and (min-height: 641px) and (max-height: 760px) and (pointer: fine) { ol { gap: .4rem; } li, li a { min-height: var(--radek); } }
+@media (orientation: landscape) and (max-height: 760px) and (pointer: coarse) { html, body { height: auto; overflow: visible; } }
 /* Nízká obrazovka a displej na výšku: stránka se posouvá */
 @media (orientation: portrait), (max-height: 640px) {
   html { font-size: clamp(10px, 1.2vw, 16px); height: auto; } body { display: block; height: auto; overflow: visible; padding-bottom: 2rem; }
-  header { height: 7.2rem; } main .pozn { margin-top: 1.4rem; }
+  header { height: 7.2rem; }
 }
 @media (max-height: 640px) { :root { --radek: 5.6rem; } }
 @media (orientation: portrait) {
   html { font-size: clamp(10px, 1.8vw, 16px); }
-  body { padding: 0 2rem 2rem; } .nadpisy p { font-size: 1.5rem; } main { display: block; } main section + section { margin-top: 1.4rem; }
+  body { padding: 0 2rem 2rem; } .nadpisy p { font-size: 1.5rem; } main { display: block; } main section + section { margin-top: 1.4rem; } .spodek { position: static; margin-top: 1.4rem; }
 }
 @media (max-width: 500px) { :root { --radek: 5.6rem; } .nadpisy p { font-size: 1.3rem; } }

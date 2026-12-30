@@ -22,6 +22,7 @@ Doprovod k hodinám fyziky v 9. třídě: 3D modely, animace, videa a vysvětlen
 - Podklady jsou na Vojtově školním Google Disku, složka Classroomu **„Fyzika 9.A 26/27“** (konektor Google Drive, hledej podle názvu). Názvy souborů jsou v `docs/osnova.md`.
 - **Repozitář i web jsou veřejné.** Nepatří sem soubory z Disku, odkazy ani ID souborů, jména žáků, jejich práce, hodnocení ani výsledky testů. Část souborů k vesmíru jsou žákovské práce a některé mají jméno přímo v názvu.
 - Listy z učebnic, cizí videa a obrázky z internetu nepřebírej. Slouží k tomu, abys věděl, co se v hodině probírá; text, kresby i modely tvoříme vlastní. U cizí věci, kterou chceme použít, musí být ověřená licence a uvedený autor.
+- **Odpovědi k listům a PIN nepatří do veřejného kódu, testů, dokumentace ani zpráv commitů.** Jsou v Supabase a v `soukrome/` (v `.gitignore`), postup je v `docs/odpovedi.md`. Nová hodina: do `kod/list.js` jen znění otázek.
 - Stažené podklady dávej do `podklady/` (je v `.gitignore`), nikam jinam.
 
 ## Fyzika musí být správně
@@ -35,11 +36,12 @@ Doprovod k hodinám fyziky v 9. třídě: 3D modely, animace, videa a vysvětlen
 
 ## Technika
 - **Zařízení:** projektor nebo tabule z počítače s Windows a iPady. Text na projektoru musí jít přečíst ze zadní lavice; na iPadu dotykové plochy aspoň 44 px. Chromium v cloudu chování Safari neukáže, skutečný iPad může vyzkoušet jen Vojta.
-- **Nic z cizích serverů za běhu:** písma, knihovny i videa leží v repozitáři (školní filtr, soukromí žáků, výpadky). Písmo Lexend je ve `fonts/`; **řecká písmena (Ω, λ, α, β, γ) v něm nejsou**, vezmou se ze záložního písma, tak ho vyber vědomě. Fredoku nepoužívej (rozbitá čeština).
+- **Nic z cizích serverů za běhu:** písma, knihovny i videa leží v repozitáři (školní filtr, soukromí žáků, výpadky). Jediná výjimka jsou odpovědi ze Supabase, a to až po zadání PINu. Písmo Lexend je ve `fonts/`; **řecká písmena (Ω, λ, α, β, γ) v něm nejsou**, vezmou se ze záložního písma, tak ho vyber vědomě. Fredoku nepoužívej (rozbitá čeština).
 - **3D:** `three` z npm, do repozitáře vlastní balíček jen s tím, co se používá. Změřeno 27. 12. 2026: verze 0.187.0 s ovládáním kamery má po zabalení esbuildem 143 kB (gzip). WebGL 2 běží i v cloudovém Chromiu, takže snímky modelů jde kontrolovat tady.
 - Modely přednostně skládej v kódu (cívka, jádro, rotor…), ne ze stažených souborů: jsou malé, vlastní a jdou měnit posuvníkem.
 - Bez WebGL a při `prefers-reduced-motion` musí hodina fungovat dál (statický obrázek, žádný samovolný pohyb). Kreslicí smyčka stojí, když model není vidět.
-- **Videa:** mp4 v H.264, 720p, `faststart`, `preload="none"`, s titulkem; před použitím je projdi po snímcích. Vzor velikosti: animace z teorie RPG mají asi 0,5 MB.
+- **Cizí video:** obrazovka `video` před zápisem, jen odkaz do nového okna (vložený přehrávač hned volá reklamní servery). `npm run videa` ověří, že videa ještě existují; vyhledávač nabízí i smazaná.
+- **Vlastní videa:** mp4 v H.264, 720p, `faststart`, `preload="none"`, s titulkem; před použitím je projdi po snímcích. Vzor velikosti: animace z teorie RPG mají asi 0,5 MB.
 - **Limit GitHub Pages je 1 GB na celý web.** Hlídej velikost, git si pamatuje i smazané soubory.
 - **Školní přihlášení jde převzít** z hlavního webu (`/projects/rpg-cloud.js`, Supabase, účty školy). Ověřeno 27. 12. 2026: návratová adresa pod `https://mrkonopa.github.io/fyzika/` projde. Do databáze ale nic nepřidávej bez Vojtova souhlasu.
 - `localStorage` je společný s celým `mrkonopa.github.io`, klíče proto začínej `FYZIKA_`.
@@ -47,6 +49,7 @@ Doprovod k hodinám fyziky v 9. třídě: 3D modely, animace, videa a vysvětlen
 ## Testy
 - Každá nová kontrola se ověří sabotáží: vadu schválně vyrob, zkontroluj, že se opravdu vložila, a že ji test chytí.
 - Test ovládá stránku jako člověk (klepnutí, posuvník), měří i obrazovky okolo a hlásí, kolik toho prošel. „0 nálezů“ z prázdného běhu není úspěch.
+- `node tests/zlo.cjs [hodina] [útok]` je zlomyslný test (náhodné klikání, výpadek grafiky, sítě a písma, rozbité úložiště, okno s lištou prohlížeče, kontrast, čáry přes popisky). Každá nová hodina jím musí projít.
 - Playwright a Chromium jsou v cloudu předinstalované (`require('playwright')`), znovu je neinstaluj.
 
 ## Zápisník

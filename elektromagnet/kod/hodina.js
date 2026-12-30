@@ -172,5 +172,5 @@ const rizeni = spustHodinu({
 });
 for (const k of Object.values(kroky)) k.zmena = rizeni.obnov;
 new ResizeObserver(velikost).observe(scena);
-document.fonts.load('700 20px Lexend', 'A+−0').then(() => { model?.prekresli(); kresli(); });
+document.fonts.load('700 20px Lexend', 'A+−0').catch(() => {}).then(() => { model?.prekresli(); kresli(); });
 window.__hodina = { stav, zv, model, VARIANTY };

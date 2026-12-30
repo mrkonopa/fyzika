@@ -15,11 +15,13 @@ sub { font-size: .66em; line-height: 0; vertical-align: -.28em; font-style: norm
 .prim { color: var(--prim); } .sek { color: var(--sek); }
 .sever { color: var(--sever); } .jih { color: var(--jih); } .proud { color: var(--proud); } .pole { color: var(--pole); }
 .cis { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.obrys { paint-order: stroke; stroke: #fff; stroke-width: 9px; stroke-linejoin: round; }
 :focus-visible { outline: .22rem solid var(--fokus); outline-offset: .2rem; }
 .pozn { font-size: 1.4rem; line-height: 1.32; color: var(--tlum); }
 
 button { font: inherit; font-weight: 600; min-height: max(3.4rem, 44px); min-width: 44px; padding: 0 1.4rem; border: 0; border-radius: .6rem; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: .7rem; white-space: nowrap; background: var(--tlac); color: var(--inkoust); }
 button:hover { background: #d5e0ec; }
+button, a, input { touch-action: manipulation; } button { -webkit-user-select: none; user-select: none; } /* rychlé dvojí klepnutí na iPadu nepřiblíží stránku */
 button svg { width: 1.3rem; height: 1.3rem; fill: currentColor; }
 button:disabled { opacity: .45; cursor: default; }
 button.hlavni { background: var(--inkoust); color: #fff; } button.hlavni:hover { background: #26395a; }
@@ -111,3 +113,24 @@ main { min-height: 0; min-width: 0; }
 .zadani { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem 2rem; font-size: 2.5rem; font-weight: 600; border-block: .14rem solid var(--g-sit); padding: 1.2rem .2rem; } .otaznik { font-weight: 700; }
 .kroky { list-style: none; padding: 0; display: grid; grid-template-rows: auto auto 1fr; gap: 1.2rem; min-height: 0; font-size: 2rem; } .kroky li { border-left: .5rem solid var(--g-sit); padding: .3rem 0 .3rem 1.6rem; min-height: 9.6rem; } .kroky .odkryto { border-color: var(--inkoust); } .kroky h2 { font-size: 1.6rem; color: var(--tlum); font-weight: 600; margin-bottom: .5rem; }
 .kroky .telo { display: none; } .kroky .odkryto .telo { display: block; } .kroky .radek { display: flex; align-items: center; gap: .8rem; font-size: 2.5rem; font-weight: 600; white-space: nowrap; } .kroky .vysl { font-size: 3.2rem; margin-top: 1rem; } .kroky .vysl b { font-weight: 700; } .kroky .radek + span:not(.radek) { display: block; margin-top: .5rem; }
+
+/* zámek odpovědí: okno na PIN */
+.zamek { flex: none; margin: 0 .1rem; }
+dialog.pin { margin: auto; border: 0; border-radius: 1.2rem; padding: 2.4rem 2.8rem; width: max(38rem, 19rem + 220px); max-width: calc(100vw - 2rem); max-height: calc(100dvh - 1rem); background: var(--papir); color: var(--inkoust); outline: none; text-align: center; }
+dialog.pin::backdrop { background: rgba(21, 35, 59, .72); }
+.pin h2 { font-size: 2.8rem; line-height: 1.2; font-weight: 700; } .pin p { font-size: 1.6rem; line-height: 1.35; margin-top: .6rem; color: var(--tlum); } .pin .zprava { min-height: 2.7em; margin: 0; display: grid; place-items: center; font-weight: 600; color: var(--prim); } .ceka .zprava { color: var(--tlum); }
+.tecky { display: flex; justify-content: center; gap: 1.2rem; margin-top: 1.6rem; } .tecky i { width: 1.8rem; height: 1.8rem; border-radius: 50%; border: .25rem solid var(--inkoust); } .tecky .plna { background: var(--inkoust); }
+.klavesy { display: grid; grid-template-columns: repeat(3, 1fr); gap: .8rem; } .klavesy button { min-height: max(5.4rem, 48px); padding: 0; font-size: 2.4rem; } .klavesy .uber, .klavesy .zavri { font-size: 1.7rem; background: none; } .klavesy .uber:hover, .klavesy .zavri:hover { background: var(--tlac); } .ceka .klavesy { opacity: .45; }
+
+/* video: odkaz ven, nic se nenačítá předem */
+#video.je { grid-template-columns: 1.15fr 1fr; gap: 3.4rem; align-items: center; }
+.platno-videa { aspect-ratio: 16 / 10; max-height: 100%; width: 100%; display: grid; align-content: center; justify-items: center; gap: .7rem; padding: 2rem 2.4rem; background: var(--inkoust); color: #fff; text-decoration: none; text-align: center; font-size: 1.8rem; line-height: 1.3; }
+.platno-videa svg { width: 11rem; margin-bottom: 1.4rem; fill: none; stroke: #fff; stroke-width: 4; } .platno-videa path { fill: #fff; stroke-linejoin: round; } .platno-videa:hover circle { fill: var(--sek); }
+.platno-videa b { font-size: 3rem; line-height: 1.2; font-weight: 700; }
+.k-videu { display: grid; gap: 1.8rem; } .k-videu h2 { font-size: 2.3rem; font-weight: 700; } .k-videu ol { margin: 0; padding-left: 2.6rem; display: grid; gap: 1.1rem; font-size: 2.1rem; line-height: 1.35; } .k-videu li::marker { font-weight: 700; } .video-tip { font-size: 1.9rem; line-height: 1.35; background: var(--zluta); padding: 1rem 1.6rem; text-wrap: pretty; }
+
+/* nízké okno na počítači (lišta prohlížeče, zvětšení 125 až 150 %): na myš stačí menší tlačítka, jinak by se obrazovka nevešla */
+@media (max-height: 760px) { .otazky { min-height: 0; overflow-y: auto; } }
+@media (max-height: 760px) and (pointer: fine) { button { min-height: 3.6rem; } .posuv input { height: 2.8rem; } .bok { gap: .8rem; } .otazky button { min-height: 0 !important; padding-block: .2rem !important; } .otazky button > :first-child { font-size: 1.6rem !important; } }
+/* nouzově malé okno: co se nevejde, k tomu se dá dojet */
+@media (max-height: 560px), (max-width: 700px) { .cast.je, .otazky, .odpoved .text { overflow: auto; } .otazky { min-height: 0; } .otazky button { flex-shrink: 0; } }

@@ -1,6 +1,6 @@
 # Zdroje k hodině 3: Opakování elektřiny
 
-Ověřeno 27. 12. 2026. Základem otázek a odpovědí je pracovní list 3 a jeho řešení od Vojtěcha Konopy. Výsledky obou příkladů z listu (36 W a 4 Ω, 336 J) jsou přepočítané a sedí.
+Ověřeno 27. 12. 2026. Základem otázek a odpovědí je pracovní list 3 a jeho řešení od Vojtěcha Konopy. Výsledky obou příkladů z listu jsou přepočítané a sedí.
 
 | Co tvrdíme | Zdroj |
 |---|---|
@@ -40,3 +40,6 @@ Roky, prvenství a čísla z obrazovek, druhá kontrola 28. 12. 2026. U hvězdi�
 | Tužková baterie 1,5 V | [Wikipedie](https://cs.wikipedia.org/wiki/Tu%C5%BEkov%C3%A1_baterie) | [Energizer E91](https://data.energizer.com/pdfs/E91_Max_NA.pdf), pracovní list s řešením od Vojtěcha Konopy |
 | Akumulátor v autě 12 V | [Wikipedie](https://en.wikipedia.org/wiki/Automotive_battery) | pracovní list s řešením od Vojtěcha Konopy |
 | V zásuvce 230 V | [Wikipedie](https://cs.wikipedia.org/wiki/Elektrick%C3%A1_z%C3%A1suvka) | [VUT v Brně](https://dspace.vut.cz/server/api/core/bitstreams/231d04a6-e202-4b4c-b186-0bc24f761dcc/content)*, pracovní list s řešením od Vojtěcha Konopy |
+
+## Video
+[Elektřina](https://www.youtube.com/watch?v=go58LnpIlV0), NEZkreslená věda, Akademie věd ČR. Jen odkaz, nic se nepřebírá. Existenci a autora ověřeno 30. 12. 2026 dotazem na YouTube; video odsud přehrát nejde, zhlédnout ho musí učitel. Seznam dílů: [Otevřená věda](https://www.otevrenaveda.cz/cs/pro-skoly-a-verejnost/nezkreslena-veda/), otázky podle toho, co díl probírá: [metodický list](https://www.otevrenaveda.cz/export/sites/otevrenaveda/.content/files/metodicke-listy/Elektrina-NEZkreslena-veda-X.pdf).

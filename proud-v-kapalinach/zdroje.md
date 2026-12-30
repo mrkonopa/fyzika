@@ -53,3 +53,6 @@ Proudy v pokusu jsou **vlastní výpočet**, nikdo je takhle neměřil.
 | Při 230 V klesne odpor i u suché kůže | [Wikipedie](https://en.wikipedia.org/wiki/Electrical_injury): při 220 V většinou 1 000 až 2 125 Ω | [NIOSH 98-131](https://webarchive.library.unt.edu/eot2008/20090116090514/http:/www.cdc.gov/niosh/docs/98-131/overview.html)*: vysoké napětí kůži rychle prorazí, zbude asi 500 Ω |
 | V zásuvce je 230 V | [Wikipedie](https://cs.wikipedia.org/wiki/Elektrick%C3%A1_z%C3%A1suvka) | [VUT v Brně](https://dspace.vut.cz/server/api/core/bitstreams/231d04a6-e202-4b4c-b186-0bc24f761dcc/content)*, pracovní list s řešením od Vojtěcha Konopy |
 | Atomová hmotnost mědi 63,546, Faradayova konstanta 96 485 C/mol | [Wikipedie](https://cs.wikipedia.org/wiki/M%C4%9B%C4%8F) | [NIST](https://physics.nist.gov/cgi-bin/cuu/Value?f)* (konstanta) |
+
+## Video
+[O bateriích](https://www.youtube.com/watch?v=g6mH4Cpg7Rw), NEZkreslená věda, Akademie věd ČR. Jen odkaz, nic se nepřebírá. Existenci a autora ověřeno 30. 12. 2026 dotazem na YouTube; video odsud přehrát nejde, zhlédnout ho musí učitel. Seznam dílů: [Otevřená věda](https://www.otevrenaveda.cz/cs/pro-skoly-a-verejnost/nezkreslena-veda/), otázky podle toho, co díl probírá: [metodický list](https://www.otevrenaveda.cz/export/sites/otevrenaveda/.content/files/metodicke-listy/S03E03-O-bateriich.pdf).

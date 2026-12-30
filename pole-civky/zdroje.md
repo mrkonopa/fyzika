@@ -27,3 +27,6 @@ Roky, prvenství a čísla z obrazovek, druhá kontrola 28. 12. 2026. U hvězdi�
 | Údaj | Zdroj | Druhý zdroj |
 |---|---|---|
 | Ørsted, Dán, objev zveřejnil roku 1820 | [Wikipedie](https://cs.wikipedia.org/wiki/Hans_Christian_%C3%98rsted) | [APS](https://aps.org/apsnews/2008/07/1820-oersted-electromagnetism)*, [Linda Hall Library](https://www.lindahall.org/about/news/scientist-of-the-day/hans-christian-oersted/)* |
+
+## Video
+[Nejjednodušší elektrický vláček](https://www.youtube.com/watch?v=J9b0J29OzAU), World’s Simplest Electric Train, AmazingScience. Jen odkaz, nic se nepřebírá. Existenci a autora ověřeno 30. 12. 2026 dotazem na YouTube; video odsud přehrát nejde, zhlédnout ho musí učitel. Jak vláček funguje: [Physics Girl, PBS](https://www.pbs.org/video/physics-girl-electric-train), [Skulls in the Stars](https://skullsinthestars.com/2014/12/12/the-mystery-of-the-magnetic-train/).

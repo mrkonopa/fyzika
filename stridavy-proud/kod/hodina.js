@@ -113,6 +113,6 @@ const rizeni = spustHodinu({
 });
 kroky.list.zmena = rizeni.obnov;
 new ResizeObserver(velikost).observe(scena); new ResizeObserver(kresli).observe($('graf'));
-document.fonts.load('700 20px Lexend', 'NSA0ě').then(() => { model?.prekresli(); kresli(); });
+document.fonts.load('700 20px Lexend', 'NSA0ě').catch(() => {}).then(() => { model?.prekresli(); kresli(); });
 // cas: pro kontrolu nastaví čas pokusu
 window.__hodina = { stav, model, cas: (s) => { t = s; tlacitka(); kresli(); }, ted: () => ({ t, jede, rezim, dilky: proud(stav, t), graf: vGrafu }) };

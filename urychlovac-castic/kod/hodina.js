@@ -65,7 +65,7 @@ const TYPY = {
   kruhovy: ['Kruhový urychlovač', '<b>Magnety</b> ohýbají dráhu do kruhu, takže částice projde urychlovací částí mnohokrát. Dva svazky proti sobě se srazí v detektoru.'],
 };
 const DEJ = {
-  elektricke: { proton: 'Proton se rozjede k záporné desce a <b>zrychluje</b>.', elektron: 'Elektron se rozjede opačně, ke kladné desce. I on <b>zrychluje</b>.', neutron: 'Neutron nemá náboj. Pole s ním <b>nic neudělá</b>.' },
+  elektricke: { proton: 'Proton se rozjede k záporné desce a&nbsp;<b>zrychluje</b>.', elektron: 'Elektron se rozjede opačně, ke kladné desce. I on <b>zrychluje</b>.', neutron: 'Neutron nemá náboj. Pole s ním <b>nic neudělá</b>.' },
   magneticke: { proton: 'Protonu pole <b>zatáčí dráhu</b>. Rychlost mu nezmění.', elektron: 'Elektron má opačný náboj, a tak zatáčí <b>na druhou stranu</b>.', neutron: 'Neutron nemá náboj. Letí dál <b>rovně</b>.' },
 };
 const LEGENDA = { typy: { linearni: 'Červené elektrody jsou kladné, modré záporné. Napětí se střídá.', kruhovy: 'Obě barvy kuliček jsou protony. Magnety jsou jen kreslené průhledné a je jich mnohem víc.' }, cyklotron: 'Červený duant je kladný, modrý záporný. Dráha je zjednodušená.', srazka: 'Skutečné detektory jsou mnohem složitější. Tečky jsou částice bez náboje.' };

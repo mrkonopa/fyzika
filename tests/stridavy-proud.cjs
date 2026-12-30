@@ -28,7 +28,7 @@ async function vypocty() {
 const ted = (p) => p.evaluate(() => window.__hodina.ted());
 const klid = (p) => p.waitForFunction(() => !window.__hodina.ted().jede, null, { timeout: 30000 });
 const cas = async (p, t) => { await p.evaluate((x) => window.__hodina.cas(x), t); await p.waitForTimeout(120); };
-const jdi = async (p, n) => { await p.click('#kolikata'); await p.click(`#obsah button:nth-child(${n})`); await p.waitForTimeout(200); };
+const { jdi } = require('./pomocnik.cjs');
 const [MODEL, PRINCIP, PERIODA, SIT, ELEKTRARNA, DRUHY, ZAPIS] = [2, 3, 4, 5, 6, 7, 8];
 const text = async (p, co) => (await p.locator(co).innerText()).replace(/\s+/g, ' ').trim();
 const krat = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], skalar = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
@@ -122,7 +122,7 @@ const chovani = {
 async function pruchod(w, h) {
   const { p, konec } = await otevri(w, h);
   const casy = async (kontrola, kde, ...t) => { for (const x of t) { await cas(p, x); await kontrola(`${kde}, čas ${x} s`); } };
-  const r = await projdi(p, w, h, { casti: 9, cekat: ['princip', 'perioda'], stavy: {
+  const r = await projdi(p, w, h, { casti: 10, cekat: ['princip', 'perioda'], stavy: {
     async model(kontrola) { await casy(kontrola, 'model', 1, 2.5); },
     async princip(kontrola) { await casy(kontrola, 'krok za krokem', 1, 1.6, 3, 9.3); await cas(p, 0); },
     async perioda(kontrola) { await p.focus('#frekvence'); for (let i = 0; i < 4; i++) { await p.keyboard.press('ArrowRight'); await casy(kontrola, `frekvence ${i + 1}`, 12.7); } await p.evaluate(() => document.activeElement.blur()); },
@@ -130,7 +130,7 @@ async function pruchod(w, h) {
     async druhy(kontrola) { await casy(kontrola, 'kroužky', 1); await p.click('#druhy [data-rezim=komutator]'); await casy(kontrola, 'komutátor', 1, 7); },
   } });
   over(r.kroku > 45 && r.kroku < 80, `kroků ${r.kroku}`);
-  await p.click('#kolikata'); over(await p.locator('#obsah button').count() === 9, 'obsah má 9 položek');
+  await p.click('#kolikata'); over(await p.locator('#obsah button').count() === 10, 'obsah má 10 položek');
   r.hotovo(); await konec();
 }
 

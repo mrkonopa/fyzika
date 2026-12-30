@@ -36,3 +36,6 @@ Roky, prvenství a čísla z obrazovek, druhá kontrola 28. 12. 2026. U hvězdi�
 | Přenosová soustava v Česku má nejvýš 400 kV | [ČEPS](https://www.ceps.cz/cs/prenosova-soustava) | [Wikipedie](https://cs.wikipedia.org/wiki/P%C5%99enosov%C3%A1_soustava) |
 | Generátor v Temelíně 24 kV | [ČEZ](https://www.cez.cz/cs/o-cez/vyrobni-zdroje/jaderna-energetika/jaderna-energetika-v-ceske-republice/ete/technologie-a-zabezpeceni-1) | nezávislý druhý zdroj nemáme, ČEZ je původce údaje |
 | USB má základní napětí 5 V | [Wikipedie](https://en.wikipedia.org/wiki/USB_hardware) | nezávislý druhý zdroj nemáme, údaj je i na štítku nabíječky |
+
+## Video
+[Transformátor a tokamak](https://edu.ceskatelevize.cz/video/2271-transformator-a-tokamak), Lovci záhad, Česká televize. Jen odkaz, nic se nepřebírá. Existenci a autora ověřeno 30. 12. 2026 dotazem na ČT edu; video odsud přehrát nejde, zhlédnout ho musí učitel. Obsah a délka podle stránky ČT edu.

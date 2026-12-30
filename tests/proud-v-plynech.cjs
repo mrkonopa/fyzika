@@ -11,7 +11,7 @@ const BOURKA = { 0: ['0 sekund', '0 km'], 1: ['1 sekundu', '0,3 km'], 3: ['3 sek
 // co je mezi deskami → napětí, proud, díl výchylky ručičky, nadpis vysvětlení a slovo, které v něm musí být
 const POKUSY = { nic: ['5 kV', 'neprochází', 0, 'Nevede', 'nemají náboj'], svicka: ['5 kV', 'prochází', 0.42, 'Vede', 'nesamostatný'], zaric: ['5 kV', 'prochází', 0.42, 'Vede', 'nesamostatný'], napeti: ['45 kV', 'prochází', 0.86, 'Přeskočí jiskra', 'samostatný výboj'] };
 const OTAZKY = ['Je vzduch za běžných podmínek vodivý?', 'Napiš podmínky, za kterých se plyn stává vodivým:', 'Koho považujeme za objevitele ionizujícího záření? Co za to dostal?', 'Které částice se účastní vedení elektrického proudu v plynech?', 'Proč je nebezpečné přibližovat se k vodičům, ve kterých je vysoké napětí (přetržené dráty vysokého napětí)?', 'Uveď příklady z praktického života vedení elektrického proudu v plynech.', 'Jak vzniká blesk? O jaký druh vedení el. proudu v plynech se jedná?', 'Co je to elektrický oblouk a k čemu nám je?', 'Co je to elektrický výboj ve zředěných plynech a k čemu nám to je?', 'Na co si musíme kvůli tomuto jevu dávat pozor?'];
-const ODPOVEDI = [['Ne, je to izolant'], ['vysoká teplota', 'ionizující záření', 'silné elektrické pole', 'nízkém tlaku'], ['Wilhelm Conrad Röntgen', '1895', '1901', 'Nobelovu cenu za fyziku'], ['volné elektrony a ionty', 'kladné i záporné'], ['ionizuje', 'i bez dotyku', 'krokové napětí'], ['zářivky', 'svařování', 'blesk', 'zapalovací svíčky'], ['oddělí kladné a záporné náboje', 'ionizuje', 'samostatný výboj', 'jiskrový výboj'], ['samostatný výboj', 'velmi jasné světlo', 'svařování', 'obloukové pece'], ['nízkým tlakem', 'doutnavý výboj', 'zářivky', 'neonové reklamy'], ['Vysoké napětí', 'Rozpojení obvodu', 'Bouřka']];
+const { ODPOVEDI, A, PRAVE } = require('./odpovedi.cjs')('proud-v-plynech');
 const KOTVY = { zdroj: 'zdroj vysokého napětí', ampermetr: 'citlivý ampérmetr', desky: 'kovové desky', svicka: 'svíčka', zaric: 'zdroj záření', plus: 'deska +', minus: 'deska −', molekula: 'molekula vzduchu', prvni: 'volný elektron', kation: 'kladný ion', anion: 'záporný ion', proud: 'proud' };
 
 // ---------- čtení kreseb ----------
@@ -38,7 +38,7 @@ async function vypocty() {
   // krokové napětí: rozdíl potenciálů 1/r mezi chodidly, drát leží v x = 400
   { const b = s.krok2d(), k = [...b.matchAll(/class="z-krok" data-od="(\d+)" data-do="(\d+)"/g)].map((q) => Math.abs(1 / Math.abs(400 - q[1]) - 1 / Math.abs(400 - q[2]))), r = [...b.matchAll(/data-r="(\d+)" cx="400"/g)].map((q) => +q[1]), t = texty(b); over(k.length === 2 && k[0] > 5 * k[1] && r.length === 6 && t['velké napětí'] < 400 && t['malé napětí'] > 400, `krokové napětí ${k}`); }
   { const osa = texty(s.bourka2d(0)); for (const t of [0, 3, 9, 20, 30]) { const km = 0.34 * t, b = s.bourka2d(m.vzdalenost(t)), x = +b.match(/class="z-mrak" transform="translate\(([\d.]+)/)[1], y = +b.match(/class="z-misto" cx="([\d.]+)"/)[1], cil = osa[0] + ((osa[10 + ' km'] - osa[0]) * km) / 10; over(blizko(x, cil, 0.1) && blizko(y, cil, 0.1) && x < 1400, `mrak ${t} s je na ${x}, má být na ${cil}`); } }
-  overNosice(s.nosice2d(), 'zápis'); overNosice(l.OTAZKY[3].a, 'otázka 4');
+  overNosice(s.nosice2d(), 'zápis'); if (PRAVE) overNosice(A[3], 'otázka 4');
   for (const [kotva, jmeno] of Object.entries(KOTVY)) over(cisty(surove.match(new RegExp(`data-kotva="${kotva}"[^>]*>([^<]*)`))?.[1] ?? '') === jmeno, `popisek u dílu ${kotva}`);
   over(html.includes('Nahoře je pak kladný náboj, dole záporný') && html.includes('Povrch se tím nabije kladně') && html.includes('Kladná deska je přitahuje') && html.includes('Zbude z ní kladný ion') && /Ke spadlému drátu nechoď\. Když jsi u něj, odejdi malými krůčky a volej 112/.test(html) && html.includes('Bezpečnou vzdálenost od drátů z toho neurčíš'), 'text výkladu');
   over(l.OTAZKY.length === 10 && l.OTAZKY.every((q, i) => cisty(q.o) === OTAZKY[i]), 'znění otázek');
@@ -48,7 +48,7 @@ async function vypocty() {
 
 // ---------- pomůcky ----------
 const [OTAZKA, POKUS, SRAZKY, JISKRA, BLESK, OBLOUK, TRUB, VYUZITI, POZOR, BOURE, ZAPIS, LIST, LIST2] = Array.from({ length: 13 }, (_, i) => i + 1);
-const jdi = async (p, n) => { await p.click('#kolikata'); await p.click(`#obsah button:nth-child(${n})`); await p.waitForTimeout(200); };
+const { jdi } = require('./pomocnik.cjs');
 const text = async (p, co) => (await p.locator(co).first().innerText()).replace(/\s+/g, ' ').trim();
 const dal = async (p, n) => { for (let i = 0; i < n; i++) await p.keyboard.press('ArrowRight'); await p.waitForTimeout(120); };
 const zpet = async (p, n) => { for (let i = 0; i < n; i++) await p.keyboard.press('ArrowLeft'); await p.waitForTimeout(120); };
@@ -100,7 +100,7 @@ const chovani = {
   },
   async list() {
     const { p, konec } = await otevri(1280, 720); for (const [cast, id, od] of [[LIST, 'list', 0], [LIST2, 'list2', 5]]) {
-      await jdi(p, cast); over(await p.locator(`#${id} .otazky button`).count() === 5, 'počet otázek'); for (let i = 0; i < 5; i++) { const b = `#${id} .otazky button:nth-child(${i + 1})`, q = od + i; await p.click(b); const pred = await text(p, `#${id} .text`), hlava = await text(p, b); over(hlava === `${q + 1} ${OTAZKY[q]}` && await text(p, `#${id} .odpoved h2`) === OTAZKY[q], `znění otázky ${q + 1}`); await p.click(`#${id} .odpoved > button`); const t = await text(p, `#${id} .text`); over(ODPOVEDI[q].every((s) => t.includes(s)) && !ODPOVEDI[q].some((s) => pred.includes(s)), `odpověď ${q + 1}: ${t}`); if (q === 3) overNosice(await kresba(p, `#${id} .text svg`), 'otázka 4 na obrazovce'); }
+      await jdi(p, cast); over(await p.locator(`#${id} .otazky button`).count() === 5, 'počet otázek'); for (let i = 0; i < 5; i++) { const b = `#${id} .otazky button:nth-child(${i + 1})`, q = od + i; await p.click(b); const pred = await text(p, `#${id} .text`), hlava = await text(p, b); over(hlava === `${q + 1} ${OTAZKY[q]}` && await text(p, `#${id} .odpoved h2`) === OTAZKY[q], `znění otázky ${q + 1}`); await p.click(`#${id} .odpoved > button`); const t = await text(p, `#${id} .text`); over(ODPOVEDI[q].every((s) => t.includes(s)) && !ODPOVEDI[q].some((s) => pred.includes(s)), `odpověď ${q + 1}: ${t}`); if (PRAVE && q === 3) overNosice(await kresba(p, `#${id} .text svg`), 'otázka 4 na obrazovce'); }
     } over(await p.isDisabled('#dal'), 'konec hodiny'); await konec();
   },
   async nahrada() {
@@ -118,13 +118,13 @@ const chovani = {
 
 async function pruchod(w, h) {
   const { p, konec } = await otevri(w, h);
-  const r = await projdi(p, w, h, { casti: 13, cekat: ['podminky', 'srazky', 'jiskra', 'oblouk'], stavy: {
+  const r = await projdi(p, w, h, { casti: 14, cekat: ['podminky', 'srazky', 'jiskra', 'oblouk'], stavy: {
     async jiskra(kontrola) { for (const [kv, mm] of [[0, 2], [50, 15]]) { await posun(p, 'jis-kv', kv); await posun(p, 'jis-mm', mm); await kontrola(`jiskra ${kv} kV, ${mm} mm`); } },
     async trubice(kontrola) { for (const i of [1, 6]) { await posun(p, 'tru-p', i); await kontrola(`trubice ${i}`); } },
     async bourka(kontrola) { for (const t of [0, 1, 30]) { await posun(p, 'bou-s', t); await kontrola(`bouřka ${t} s`); } },
     async list2(kontrola) { for (let i = 1; i <= 5; i++) { await p.click(`#list2 .otazky button:nth-child(${i})`); await p.click('#list2 .odpoved > button'); await kontrola(`otázka ${i + 5}`); await p.click('#list2 .odpoved > button'); } await p.click('#list2 .otazky button:nth-child(1)'); },
   } });
-  over(r.kroku > 65 && r.kroku < 120, `kroků ${r.kroku}`); await p.click('#kolikata'); over(await p.locator('#obsah button').count() === 13, 'obsah má 13 položek'); const o = await p.locator('#obsah').evaluate((e) => { const r = e.getBoundingClientRect(), b = [...e.querySelectorAll('button')]; return { ok: r.left >= 0 && r.bottom <= innerHeight, pres: b.filter((x) => x.scrollWidth > x.clientWidth + 1).length }; }); over(o.ok && !o.pres, `obsah se nevejde ${JSON.stringify(o)}`);
+  over(r.kroku > 65 && r.kroku < 120, `kroků ${r.kroku}`); await p.click('#kolikata'); over(await p.locator('#obsah button').count() === 14, 'obsah má 14 položek'); const o = await p.locator('#obsah').evaluate((e) => { const r = e.getBoundingClientRect(), b = [...e.querySelectorAll('button')]; return { ok: r.left >= 0 && r.bottom <= innerHeight, pres: b.filter((x) => x.scrollWidth > x.clientWidth + 1).length }; }); over(o.ok && !o.pres, `obsah se nevejde ${JSON.stringify(o)}`);
   r.hotovo(); await konec();
 }
 spust({ vypocty, chovani, pruchod });

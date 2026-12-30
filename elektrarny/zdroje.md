@@ -57,3 +57,6 @@ Roky, prvenství a čísla z obrazovek, druhá kontrola 28. 12. 2026. U hvězdi�
 | Dukovany od roku 1985 | [ČEZ](https://www.cez.cz/cs/o-cez/vyrobni-zdroje/jaderna-energetika/jaderna-energetika-v-ceske-republice/edu) | [Wikipedie](https://cs.wikipedia.org/wiki/Jadern%C3%A1_elektr%C3%A1rna_Dukovany) |
 
 Když se tepelné elektrárny rozdělí podle paliva, je první jádro (32,1 TWh) a druhé hnědé uhlí (25,2 TWh, obojí ERÚ podle TN.cz). Proto je na obrazovce napsané, co všechno do tepelných patří.
+
+## Video
+[Skladování energie](https://www.youtube.com/watch?v=utAwU1ww_7s), NEZkreslená věda, Akademie věd ČR. Jen odkaz, nic se nepřebírá. Existenci a autora ověřeno 30. 12. 2026 dotazem na YouTube; video odsud přehrát nejde, zhlédnout ho musí učitel. Seznam dílů: [Otevřená věda](https://www.otevrenaveda.cz/cs/pro-skoly-a-verejnost/nezkreslena-veda/), otázky podle toho, co díl probírá: [metodický list](https://www.otevrenaveda.cz/export/sites/otevrenaveda/.content/files/metodicke-listy/S04E08-Skladovani-energie.pdf).

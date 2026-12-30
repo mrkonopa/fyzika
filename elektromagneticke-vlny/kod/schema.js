@@ -27,7 +27,7 @@ const SX = 12, SW = 916, sx = (lam) => SX + SW * mez(misto(lam)), BARVA = { radi
 const NAZVY = { radio: 'rádiové vlny', mikro: 'mikrovlny', infra: 'infračervené', uv: 'UV', rtg: 'rentgenové', gama: 'gama' };
 export function spektrum2d({ lam }) {
   const i = druh(lam), hr = DRUHY.map((d, j) => [d.id, j ? sx(d.od) : SX, j < DRUHY.length - 1 ? sx(DRUHY[j + 1].od) : SX + SW]), xs = (hr[3][1] + hr[3][2]) / 2;
-  return svg(940, 124, `Elektromagnetické spektrum od rádiových vln po záření gama, vybráno: ${DRUHY[i].id}`, `<defs>${duha('spd')}</defs>
+  return svg(940, 124, `Elektromagnetické spektrum od rádiových vln po záření gama, vybráno: ${{ radio: 'rádiové vlny', mikro: 'mikrovlny', infra: 'infračervené záření', svetlo: 'světlo', uv: 'ultrafialové záření', rtg: 'rentgenové záření', gama: 'záření gama' }[DRUHY[i].id]}`, `<defs>${duha('spd')}</defs>
     ${hr.map(([id, a, b], j) => `<g class="z-pas" data-id="${id}" data-od="${f1(a)}" data-do="${f1(b)}" data-vybran="${+(i === j)}"><rect x="${f1(a)}" y="30" width="${f1(b - a)}" height="46" fill="${BARVA[id]}" opacity="${i === j || id === 'svetlo' ? 1 : 0.5}"/>${NAZVY[id] ? text((a + b) / 2, 59, NAZVY[id], { v: 16.5, w: i === j ? 700 : 500 }) : ''}</g>`).join('')}
     ${cara(`M${f1(xs)} 30V24`, ink, 1.6)}${text(xs, 18, 'viditelné světlo', { v: 16.5, w: i === 3 ? 700 : 500 })}
     <rect x="${f1(hr[i][1])}" y="30" width="${f1(hr[i][2] - hr[i][1])}" height="46" fill="none" stroke="${ink}" stroke-width="3"/>
