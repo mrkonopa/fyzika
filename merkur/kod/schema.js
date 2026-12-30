@@ -20,7 +20,7 @@ export function teploty(znam) {
     <image href="data/list-b.webp" x="490" y="60" width="380" height="380"/><g clip-path="url(#mer-k)"><rect x="680" y="50" width="200" height="400" fill="rgb(4 8 18 / .8)"/></g>
     ${text(590, 492, 'den', '#fff', 'middle', vel(34, TUK))}${text(776, 492, 'noc', '#fff', 'middle', vel(34, TUK))}
     ${teplomer(420, 60, 350, TEPLOTA.den, { znacky: zn(-1) })}${teplomer(940, 60, 350, znam ? TEPLOTA.noc : null, { b: '#2f7fd6', znacky: zn(1) })}
-    ${((x, t, b) => `<rect x="${x}" y="196" width="204" height="92" rx="14" fill="#fff"/>${text(x + 102, 258, t, b, 'middle', vel(42, TUK))}`)(1100, znam ? '−180 °C' : '?', '#1b5fa8')}</g>`);
+    ${((x, t, b) => `<rect x="${x}" y="196" width="204" height="92" rx="14" fill="#fff"/>${text(x + 102, 258, t, b, 'middle', vel(42, TUK))}`)(1100, znam ? `${cislo(TEPLOTA.noc)}\u00a0°C` : '?', '#1b5fa8')}</g>`);
 }
 
 // ---------- 3 proč v noci mrzne ----------
@@ -31,7 +31,7 @@ export const MRAZ = {
   dlouha: svg(420, 280, 'Noc na Zemi trvá asi 12 hodin, na Merkuru 88 dní', `<rect width="420" height="280" fill="${TMA}"/>${hvezdy(420, 280, 60, [[20, 20, 400, 262]])}${tvar('M92 52A46 46 0 1 0 128 124A54 54 0 0 1 92 52Z', '#f4e6b0')}${text(260, 74, 'Země', '#9cc6f5', 'middle', TUK)}${text(260, 116, 'asi 12 hodin', '#fff', 'middle', vel(34, TUK))}
     <rect x="22" y="152" width="376" height="106" rx="10" fill="#fff"/>${rada(88, (i) => `<rect x="${32 + (i % 22) * 16.5}" y="${160 + Math.floor(i / 22) * 13}" width="13" height="9.5" fill="#2b3f63"/>`)}${text(210, 246, 'Merkur 88 dní', INK, 'middle', vel(32, TUK))}`),
   rozdil: svg(420, 280, 'Teploměr od minus 180 do 430 stupňů, voda vře při 100 stupních, olovo taje při 327 stupních', `<rect width="420" height="280" fill="#f1ece6"/><defs><linearGradient id="mer-t" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#2f7fd6"/><stop offset=".35" stop-color="#8d7ab8"/><stop offset="1" stop-color="#e8402a"/></linearGradient></defs>
-    <rect x="132" y="16" width="40" height="248" rx="20" fill="url(#mer-t)" stroke="${INK}" stroke-width="5"/>${[[430, 'nejvíc', -1], [-180, 'nejmíň', -1], [327, 'taje olovo', 1], [100, 'vře voda', 1], [0, 'mrzne voda', 1]].map(([t, n, s]) => { const y = 248 - ((t + 180) / 610) * 216; return `${cara(`M${152 + s * 24} ${f1(y)}h${s * 18}`, INK, 4)}${text(152 + s * 50, y + 9, n, INK, s > 0 ? 'start' : 'end')}`; }).join('')}`),
+    <rect x="132" y="16" width="40" height="248" rx="20" fill="url(#mer-t)" stroke="${INK}" stroke-width="5"/>${[[TEPLOTA.den, 'nejvíc', -1], [TEPLOTA.noc, 'nejmíň', -1], [327, 'taje olovo', 1], [100, 'vře voda', 1], [0, 'mrzne voda', 1]].map(([t, n, s]) => { const y = 248 - ((t + 180) / 610) * 216; return `${cara(`M${152 + s * 24} ${f1(y)}h${s * 18}`, INK, 4)}${text(152 + s * 50, y + 9, n, INK, s > 0 ? 'start' : 'end')}`; }).join('')}`),
 };
 
 // ---------- 6 smršťování: řez kůrou, x = 0 až 1 ----------
