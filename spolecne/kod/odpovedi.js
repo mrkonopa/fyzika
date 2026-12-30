@@ -1,7 +1,7 @@
 // Odpovědi k pracovním listům. V kódu nejsou: stránka je dostane z databáze až po zadání PINu a zařízení si je pak pamatuje.
 // Bez PINu se nikam nic neposílá. Popis celé cesty je v docs/odpovedi.md.
 const API = 'https://ovajoalbyofenjbbyhcy.supabase.co/rest/v1/rpc/', VEREJNY = 'sb_publishable_XWQ96Yv5YfvUtJ001hiXsw_HZpxJcAp', ULOZENO = 'FYZIKA_ODPOVEDI';
-export const VERZE = '20261230a'; // po změně odpovědí nebo PINu zvedni, odemčená zařízení si je stáhnou znovu
+export const VERZE = '20261230c'; // po změně odpovědí nebo PINu zvedni, odemčená zařízení si je stáhnou znovu
 export const DELKA = 6;
 
 let stav, sleduje; // stav: { klic, verze, data } nebo null; undefined = ještě se nečetlo

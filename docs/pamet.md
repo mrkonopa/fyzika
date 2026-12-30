@@ -74,3 +74,4 @@
 - **30. 12. 2026, vlastní shader bez mapy.** Po obnovení stránky na glóbu se Země nevykreslila, dokud se nenačetla mapa. Našel to až zlomyslný test. → Vlastní úpravu materiálu uzavřít do `#ifdef USE_MAP` a hodinu zkusit otevřít rovnou na každé obrazovce.
 - **30. 12. 2026, posuvník místo tlačítka.** Když se vrstvy rozložily rukou, kamera neodjela a jádro Merkuru uteklo z obrazu, i na webu. Testy znaly jen tlačítko „Ukázat“. → Každý děj zkoušet oběma cestami, tlačítkem i posuvníkem.
 - **30. 12. 2026, dlouhý nadpis.** Nadpis přes 40 znaků roztáhl celou stránku za okraj, ale jen v širokém okně. → Nadpis do 38 znaků a průchod pustit i v 1920×1080.
+- **30. 12. 2026, odpovědi bez pevných mezer.** Při ručním přepsání do dotazu se z odpovědí ztratily pevné mezery, na pohled to poznat nebylo. → Po nahrání porovnat otisk md5 každé odpovědi se `soukrome/data.json`.
