@@ -1,0 +1,3 @@
+:root { --planeta: #8a4f22; }
+.hodnoty small { display: block; font-size: 1.5rem; font-weight: 400; }
+#sklenik .dily { gap: .7rem; } #sklenik .dily li { font-size: 1.6rem; }

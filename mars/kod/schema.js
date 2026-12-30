@@ -1,15 +1,9 @@
-import { svg, cara, tvar, kruh, text, sipka, hrot, rada, f1, INK } from '../../spolecne/kod/kresby.js';
+import { svg, cara, tvar, kruh, text, sipka, hrot, rada, f1, INK, kosmonaut } from '../../spolecne/kod/kresby.js';
 import { poloha, draha } from '../../spolecne/kod/drahy.js';
 import { cislo, vyskok, vyskaV, dobaLetu, tiha, G, POLOMER, UHEL, JADRO, casPrima, casOdraz, odrazDraha, primaDraha, RYCHLOST } from './vypocet.js';
 
 const ZEME = '#1d5fae', MARS = '#b4481c', PIS = '#d98a52', TUK = 'font-weight="700"', LED = '#eef4f8';
 const vel = (n, dal = '') => `style="font-size:${n}px" ${dal}`;
-
-// Kosmonaut zepředu, (x, y) = paty, k = velikost, ruce: 0 dole, 1 zvednuté
-export const kosmonaut = (x, y, k = 1, ruce = 0, barva = '#f4f6f9') => {
-  const O = '#33475f', kon = (d, w = 26) => `${cara(d, O, w + 7)}${cara(d, barva, w)}`, r = ruce ? ['M-26 -112L-54 -134L-64 -168', 'M26 -112L54 -134L64 -168'] : ['M-28 -112L-46 -84L-44 -54', 'M28 -112L46 -84L44 -54'];
-  return `<g transform="translate(${f1(x)} ${f1(y)}) scale(${k})"><rect x="-38" y="-126" width="76" height="66" rx="12" fill="#aeb8c2" stroke="${O}" stroke-width="4"/>${kon('M-14 -58L-17 -12')}${kon('M14 -58L17 -12')}${cara('M-26 -6H-10M10 -6H26', O, 14)}<rect x="-29" y="-126" width="58" height="76" rx="16" fill="${barva}" stroke="${O}" stroke-width="4"/>${r.map((d) => kon(d, 20)).join('')}<rect x="-15" y="-98" width="30" height="20" rx="4" fill="#c9d3de" stroke="${O}" stroke-width="3"/>${kruh(0, -152, 30, barva, O, 4)}<rect x="-21" y="-167" width="42" height="29" rx="13" fill="#22344f"/>${cara('M-12 -158Q-8 -162 -2 -162', '#8fb0d8', 4)}</g>`;
-};
 
 // ---------- 1 výskok ----------
 // t = čas od odrazu v sekundách, null = oba nahoře v nejvyšším bodě, -1 = stojí
