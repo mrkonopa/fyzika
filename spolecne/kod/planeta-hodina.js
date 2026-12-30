@@ -49,7 +49,7 @@ export function hodinaPlanety({ nazev, vytvorModel, stav: dalsi, VRSTVY, MISTA, 
     ceka = false; const dt = Math.min(Math.max(cas - posledni, 0), 100) / 1000, o = O[cast] || {}; posledni = cas; let dal = !!o.snimek?.(dt);
     if (o.model && model) {
       if (o.toci && stav.toci && (o.bezi?.() ?? true)) { model.otoc(dt); dal = true; }
-      model.ukaz({ ...stav, jede: cast === 'vrstvy' && dal }); model.kresli(); umisti(model, cast, (p) => o.viditelny?.(p) ?? (!p.dataset.typ || p.dataset.typ === pohled()));
+      model.ukaz(stav); model.kresli(); umisti(model, cast, (p) => o.viditelny?.(p) ?? (!p.dataset.typ || p.dataset.typ === pohled()));
     } else if (o.model) napis('nahrada', `<img class="nahradni" src="data/nahled-${pohled()}.webp" alt=""><p>3D model se tady nespustil, místo něj je obrázek.</p>`);
     if (dal && !ceka && !document.hidden) { ceka = true; requestAnimationFrame(snimek); }
   }

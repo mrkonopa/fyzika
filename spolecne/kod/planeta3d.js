@@ -6,7 +6,7 @@ const R = 2, rad = Math.PI / 180, OSA = new Vector3(0, 1, 0);
 export const jemne = (x) => x * x * (3 - 2 * x), usek = (x, a, b) => jemne(Math.max(0, Math.min(1, (x - a) / (b - a))));
 
 // N = { polomer, barva, mapa, svahy, mista: { id: { sirka, delka, vzd } }, celo: [šířka, délka], vrstvy, posuny: { id: x },
-//       srovnani: [{ id, km, x, mapa, barva, naklon, den }], miraSrovnani: [výška, šířka], dalsi: { pohled: { smer, cil, mira, meze, uhly, svetlo } } }
+//       srovnani: [{ id, km, x, mapa, barva, naklon, den }], miraSrovnani: [výška, šířka], dalsi: { pohled: { smer, cil, mira, meze, uhly, svetlo, odkud, okoli } } }
 export function zalozPlanetu(platno, N) {
   const V = zalozVesmir(platno), { latka, obrazek, koule, skupina, ovladani, kamera } = V, v = new Vector3(), w = new Vector3(), S = R / N.polomer;
   const povrch = obrazek(N.mapa, latka(N.barva)); if (N.svahy) obrazek(N.svahy, povrch, 'normalMap', false);
@@ -44,7 +44,7 @@ export function zalozPlanetu(platno, N) {
   const api = {
     V, platno, stav, kamera, ovladani, pohledy, kotvy, glob, povrch, telesa, prekresli: V.prekresli, kresli: V.kresli, jaky: () => pohled, natoceni: () => 0, R,
     velikost(a, b) { V.velikost(a, b); api.vychozi(); },
-    pohled(p) { pohled = p; const q = POHLEDY[p]; for (const [k, g] of Object.entries(pohledy)) g.visible = k === p; if (p === 'glob') glob.rotation.y = 0; V.svetlo = q.svetlo || [-0.75, 0.45]; [ovladani.minPolarAngle, ovladani.maxPolarAngle] = q.uhly || [0.12, Math.PI - 0.12]; api.vychozi(); },
+    pohled(p) { pohled = p; const q = POHLEDY[p]; for (const [k, g] of Object.entries(pohledy)) g.visible = k === p; if (p === 'glob') glob.rotation.y = 0; V.svetlo = q.svetlo || [-0.75, 0.45]; V.odkud = q.odkud || null; V.okoli.intensity = q.okoli ?? 0.55; [ovladani.minPolarAngle, ovladani.maxPolarAngle] = q.uhly || [0.12, Math.PI - 0.12]; api.vychozi(); },
     vychozi() { let_ = null; V.pohled(POHLEDY[pohled].smer, cil(), vzdal(), POHLEDY[pohled].meze || [0.5, 1.25]); },
     // přelet nad místo na glóbu
     let(kam) { const m = N.mista[kam], d = V.odstup(...POHLEDY.glob.mira) + 1; if (!m) return; const a = kamera.position.clone(), b = predni(m).applyAxisAngle(OSA, glob.rotation.y); if (Math.abs(b.y) > 0.97) { const y = 0.97 * Math.sign(b.y), k = Math.sqrt(1 - y * y) / Math.hypot(b.x, b.z); b.set(b.x * k, y, b.z * k); } let_ = { a: a.clone().normalize(), da: a.length(), b, db: Math.max(3.1, d * m.vzd), t: 0 }; ovladani.minDistance = 2.6; },
@@ -59,11 +59,11 @@ export function zalozPlanetu(platno, N) {
       if (pohled === 'srovnani') for (const t of Object.values(telesa)) t.k.rotation.y += (dt * 0.35 * (N.rychlost || 24)) / t.den;
     },
     ukaz(s) {
-      Object.assign(stav, s);
+      const zmena = s.rozlozeno !== stav.rozlozeno; Object.assign(stav, s); // kamera couvá, i když se rozkládá rukou posuvníkem
       if (pohled === 'vrstvy') {
         const x = stav.rozlozeno, a = usek(x, 0, 0.35), b = usek(x, 0.2, 1); cely.visible = !x; viko.visible = x > 0 && a < 0.98; viko.position.set(a * 5.5, a * 0.6, 0); viko.scale.setScalar(1 - 0.25 * a);
         for (const q of N.vrstvy) { const g = vrstvy[q.id]; g.position.x = b * N.posuny[q.id]; g.visible = x > 0; const e = stav.vrstva === q.id ? 0.3 : 0; g.traverse((m) => { if (m.material && m.material !== povrch) m.material.emissive.setHex(e ? q.barva : 0).multiplyScalar(e); }); }
-        const d = vzdal(), ted = kamera.position.distanceTo(ovladani.target); ovladani.maxDistance = d * 1.25; ovladani.minDistance = d * 0.5; if (Math.abs(ted - d) > 0.01 && s.jede) kamera.position.sub(ovladani.target).setLength(d).add(ovladani.target);
+        const d = vzdal(), ted = kamera.position.distanceTo(ovladani.target); ovladani.maxDistance = d * 1.25; ovladani.minDistance = d * 0.5; if (Math.abs(ted - d) > 0.01 && zmena) kamera.position.sub(ovladani.target).setLength(d).add(ovladani.target);
       }
       N.ukaz?.(api, stav); V.scena.updateMatrixWorld();
     },

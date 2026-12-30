@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Vojtěch Konopa">
+<title>Země – Fyzika 9</title>
+<link rel="icon" href="../spolecne/ikona-32.png?v=20261230c" sizes="32x32">
+<link rel="icon" href="../spolecne/ikona.svg?v=20261230c" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="../spolecne/ikona-180.png?v=20261230c">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../spolecne/hodina.css?v=20261230c">
+<link rel="stylesheet" href="../spolecne/jadro.css?v=20261230c">
+<link rel="stylesheet" href="../spolecne/planeta.css?v=20261230c">
+<link rel="stylesheet" href="zeme.css?v=20261230c">
+</head>
+<body>
+<header>
+  <a class="kap" href="../vesmir/" aria-label="Zpátky na vesmír"><b id="kap">6</b><span>Vesmír</span></a>
+  <div class="nadpisy"><p>Země: <span id="nazev-casti"></span></p><h1 id="nadpis"></h1></div>
+  <nav class="listovani" aria-label="Listování hodinou">
+    <button type="button" id="zpet">Zpět</button>
+    <button type="button" id="kolikata" aria-expanded="false" aria-controls="obsah" aria-label="Obsah hodiny"></button>
+    <button type="button" id="dal" class="hlavni"><span id="dal-text"></span><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 0v10L10 5z"/></svg></button>
+    <div id="obsah" hidden><div></div></div>
+  </nav>
+</header>
+<main>
+
+<section class="cast karty" id="otazka" data-nazev="otázka na začátek" data-nadpis="Kdy je Země Slunci nejblíž?">
+<p class="veta">Země neobíhá Slunce po přesné kružnici, někdy je k&nbsp;němu o&nbsp;kousek blíž. <b>Kdy to je?</b></p>
+  <div class="kresba" id="obr-nejbliz"></div>
+  <div class="tipy"><p>v&nbsp;červenci</p><p class="spravne">v&nbsp;lednu</p><p>pořád stejně</p></div>
+  <p class="zlute" data-krok="1">Nejblíž jsme <b>začátkem ledna</b>, když je u&nbsp;nás zima. Vzdálenost tedy léto nedělá. Co ho dělá?</p>
+</section>
+
+<section class="cast dva" id="den" data-nazev="den a noc" data-nadpis="Kde je teď den a kde noc?">
+<div class="misto" id="misto-den"></div>
+  <div class="bok">
+    <div class="posuv" data-jen-3d style="--b:var(--planeta)"><label for="den-h">Hodina u&nbsp;nás</label><output id="den-hv" for="den-h"></output><input type="range" id="den-h" min="0" max="24" step="0.25"></div>
+    <div class="posuv" style="--b:var(--planeta)"><label for="den-d">Datum</label><output id="den-dv" for="den-d"></output><input type="range" id="den-d" min="0" max="364" step="1"></div>
+    <div class="dvetl"><button type="button" id="den-ted">Teď</button><button type="button" id="den-toci"></button></div>
+    <div class="hodnoty"><p>v&nbsp;Česku je <b id="den-je"></b></p><p>den trvá <b id="den-trva"></b></p></div>
+    <ul class="dily">
+      <li data-krok="1"><h2>Otočka = den a&nbsp;noc</h2>Osvětlená je vždycky půlka Země. Proužek v&nbsp;naší šířce: žlutá je den, modrá noc.</li>
+      <li data-krok="2"><h2>Červen</h2>Osa je skloněná o&nbsp;23,4°. Naše půlka se naklání ke Slunci.</li>
+      <li data-krok="3"><h2>Prosinec</h2>Osa míří pořád stejně, ale Země je na druhé straně Slunce.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="cast dva" id="obdobi" data-nazev="roční období" data-nadpis="Proč je v létě teplo?">
+<div class="kresba" id="obr-obdobi"></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--planeta)"><label for="obd-d">Datum</label><output id="obd-dv" for="obd-d"></output><input type="range" id="obd-d" min="0" max="364" step="1"></div>
+    <button type="button" id="obd-start"></button>
+    <div class="hodnoty"><p>den trvá <b id="obd-trva"></b></p><p>od Slunce <b id="obd-daleko"></b></p></div>
+    <ul class="dily">
+      <li data-krok="1"><h2>Léto: Slunce vysoko</h2>Metr široký svazek paprsků ohřívá jen kousek země. A&nbsp;den je dlouhý.</li>
+      <li data-krok="2"><h2>Zima: Slunce nízko</h2>Stejný svazek se rozprostře na trojnásobek. Hřeje slabě a&nbsp;krátce.</li>
+      <li data-krok="3"><h2>Může za to sklon osy</h2>Vzdálenost se mění jen o&nbsp;3&nbsp;%. A&nbsp;když je u&nbsp;nás zima, v&nbsp;Austrálii je léto.</li>
+    </ul>
+    <p class="pozn dole">Dráhu vidíš šikmo shora. Země a&nbsp;Slunce jsou proti ní mnohokrát zvětšené.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="glob" data-nazev="povrch a dno oceánů" data-nadpis="Co se schovává pod oceány?">
+<div class="misto" id="misto-glob"></div>
+  <div class="bok">
+    <div class="posuv" data-jen-3d style="--b:var(--planeta)"><label for="glo-h">Hladina</label><output id="glo-hv" for="glo-h"></output><input type="range" id="glo-h" min="0" max="11000" step="100"></div>
+    <div class="hodnoty jedna" data-jen-3d><p>pod vodou zbývá <b id="glo-voda"></b></p></div>
+    <div class="mista" id="glo-mista"><button type="button" data-h="everest">Mount Everest</button><button type="button" data-h="melciny">mělčiny</button><button type="button" data-h="hrbet">hřbet v&nbsp;oceánu</button><button type="button" data-h="prikop">Mariánský příkop</button></div>
+    <div class="popis"><h2 id="glo-nadpis"></h2><p id="glo-text"></p></div>
+    <i class="nic" data-krok="1"></i><i class="nic" data-krok="2"></i><i class="nic" data-krok="3"></i><i class="nic" data-krok="4"></i>
+    <button type="button" id="glo-toci" class="dole"></button>
+  </div>
+</section>
+
+<section class="cast dva" id="vrstvy" data-nazev="co je uvnitř" data-nadpis="Co máš pod nohama?">
+<div class="misto" id="misto-vrstvy"></div>
+  <div class="bok">
+    <div class="posuv" data-jen-3d style="--b:var(--planeta)"><label for="vrs-r">Rozložit</label><output id="vrs-rv" for="vrs-r"></output><input type="range" id="vrs-r" min="0" max="100" step="1"></div>
+    <div class="vyber-vrstvy" id="vrs-vyber"></div>
+    <div class="popis"><h2 id="vrs-nadpis"></h2><p id="vrs-text"></p><p class="jak" id="vrs-jak"></p></div>
+    <i class="nic" data-krok="1"></i><i class="nic" data-krok="2"></i><i class="nic" data-krok="3"></i><i class="nic" data-krok="4"></i><i class="nic" data-krok="5"></i>
+  </div>
+</section>
+
+<section class="cast dva" id="pole" data-nazev="magnetické pole" data-nadpis="Co nás chrání před slunečním větrem?">
+<div class="kresba" id="obr-pole"></div>
+  <div class="bok">
+    <ul class="dily">
+      <li data-krok="1"><h2>Sluneční vítr</h2>Ze Slunce k&nbsp;nám letí nabité částice, asi 400&nbsp;km za sekundu.</li>
+      <li data-krok="2"><h2>Země je magnet</h2>Pole vytváří proudění tekutého železa ve vnějším jádru. Většinu částic odkloní.</li>
+      <li data-krok="3"><h2>Polární záře</h2>Část částic se dostane do ovzduší u&nbsp;pólů a&nbsp;rozsvítí ho.</li>
+      <li data-krok="4"><h2>A&nbsp;bez pole?</h2>Částice by narážely přímo do ovzduší. Mars pole ztratil a&nbsp;dnes má vzduch velmi řídký.</li>
+    </ul>
+    <button type="button" id="pol-vyp"></button>
+    <button type="button" id="pol-start"></button>
+    <p class="pozn dole">Země i&nbsp;hranice pole jsou ve správném poměru, Slunce ne. Čáry pole jsou zjednodušené.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="ovzdusi" data-nazev="ovzduší" data-nadpis="Co je nad tebou?">
+<div class="kresba" id="obr-ovzdusi"></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--planeta)"><label for="ovz-h">Výška</label><output id="ovz-hv" for="ovz-h"></output><input type="range" id="ovz-h" min="0" max="110" step="1"></div>
+    <div class="hodnoty"><p>teplota asi <b id="ovz-t"></b></p><p>tlak proti zemi <b id="ovz-p"></b></p></div>
+    <ul class="dily">
+      <li data-krok="1"><h2>Do 12&nbsp;km: počasí</h2>Mraky, déšť i&nbsp;letadla. Vzduch je hlavně dusík (78&nbsp;%) a&nbsp;kyslík (21&nbsp;%).</li>
+      <li data-krok="2"><h2>Kolem 25&nbsp;km: ozon</h2>Pohlcuje škodlivé ultrafialové záření ze Slunce.</li>
+      <li data-krok="3"><h2>Kolem 75&nbsp;km: meteory</h2>I&nbsp;tak řídký vzduch stačí, aby malá tělesa shořela.</li>
+      <li data-krok="4"><h2>100&nbsp;km: hranice vesmíru</h2>Na glóbusu širokém 30&nbsp;cm by to byly jen 2&nbsp;mm. Vesmírná stanice létá čtyřikrát výš.</li>
+    </ul>
+    <p class="pozn dole">Výšky sedí, předměty jsou zvětšené.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="rychlost" data-nazev="rychlost otáčení" data-nadpis="Jak rychle teď letíš?">
+<div class="kresba" id="obr-rychlost"></div>
+  <div class="bok">
+    <p class="vzorec-velky"><span class="v">v</span> = <span class="v">s</span> : <span class="v">t</span></p>
+    <div class="posuv" style="--b:var(--planeta)"><label for="ryc-s">Zeměpisná šířka</label><output id="ryc-sv" for="ryc-s"></output><input type="range" id="ryc-s" min="0" max="90" step="1"></div>
+    <div class="hodnoty"><p>dráha za den <b id="ryc-o"></b></p><p>rychlost <b id="ryc-v"></b></p></div>
+    <ul class="dily">
+      <li data-krok="1"><h2>U&nbsp;nás: 50°</h2>Za 24&nbsp;hodin urazíš asi 25&nbsp;700&nbsp;km. To je přes 1&nbsp;000&nbsp;km za hodinu, víc než letadlo.</li>
+      <li data-krok="2"><h2>Na pólu</h2>Tam se za den jen otočíš na místě.</li>
+      <li data-krok="3"><h2>Proč to necítíš?</h2>Zem, vzduch i&nbsp;škola letí stejně jako ty.</li>
+      <li data-krok="4"><h2>A&nbsp;kolem Slunce?</h2>Tam letíme asi 30&nbsp;km za sekundu.</li>
+    </ul>
+    <button type="button" id="ryc-start" class="dole"></button>
+  </div>
+</section>
+
+<section class="cast dva" id="vek" data-nazev="stáří Země" data-nadpis="Historie Země jako jeden den">
+<div class="kresba" id="obr-vek"></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--planeta)"><label for="vek-h">Na hodinách</label><output id="vek-hv" for="vek-h"></output><input type="range" id="vek-h" min="0" max="24" step="0.05"></div>
+    <div class="hodnoty jedna"><p>to je <b id="vek-pred"></b></p></div>
+    <ul class="dily">
+      <li data-krok="1"><h2>5:30 – první život</h2>Nejstarší známé stopy mají asi 3,5&nbsp;miliardy let. O&nbsp;starších se vědci přou.</li>
+      <li data-krok="2"><h2>11:19 – kyslík</h2>Do vzduchu ho dostaly drobné sinice.</li>
+      <li data-krok="3"><h2>22:47 až 23:39 – dinosauři</h2>Žili na Zemi víc než 160&nbsp;milionů let.</li>
+      <li data-krok="4"><h2>23:59:54 – lidé</h2>Celá historie našeho druhu je posledních <b>6&nbsp;sekund</b>.</li>
+    </ul>
+    <p class="pozn dole">Celý kruh je 24&nbsp;hodin a&nbsp;znamená 4,54&nbsp;miliardy let.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="srovnani" data-nazev="kamenné planety" data-nadpis="Jak si Země stojí mezi sousedy?">
+<div class="misto" id="misto-srovnani"></div>
+  <div class="bok">
+    <table class="tabulka"><thead><tr><th></th><th>průměr</th><th>teplota</th></tr></thead><tbody>
+      <tr data-krok="1"><th>Merkur</th><td>4&nbsp;879&nbsp;km</td><td>−180 až 430&nbsp;°C</td></tr>
+      <tr data-krok="2"><th>Mars</th><td>6&nbsp;792&nbsp;km</td><td>průměrně −60&nbsp;°C</td></tr>
+      <tr data-krok="3"><th>Venuše</th><td>12&nbsp;104&nbsp;km</td><td>asi 460&nbsp;°C</td></tr>
+      <tr data-krok="4"><th>Země</th><td>12&nbsp;756&nbsp;km</td><td>průměrně 15&nbsp;°C</td></tr>
+    </tbody></table>
+    <p class="zlute" data-krok="5">Země je z&nbsp;kamenných planet největší. A&nbsp;je <b>nejhustší</b> ze všech planet Sluneční soustavy.</p>
+    <p data-krok="6">Přes póly má o&nbsp;43&nbsp;km míň než přes rovník. Otáčením se trochu zploštila.</p>
+    <button type="button" id="sro-toci" class="dole"></button>
+  </div>
+</section>
+
+<section class="cast karty" id="zivot" data-nazev="život na Zemi" data-nadpis="Proč se žije zrovna tady?">
+<div class="sestice">
+    <div data-krok="1"><div class="kresba" id="z-slunce"></div><h2>Správná vzdálenost</h2><p>Slunce dodává energii, ale nespálí nás.</p></div>
+    <div data-krok="2"><div class="kresba" id="z-teplota"></div><h2>Teplota</h2><p>Průměrně 15&nbsp;°C. Bez skleníkového efektu by mrzlo.</p></div>
+    <div data-krok="3"><div class="kresba" id="z-voda"></div><h2>Kapalná voda</h2><p>Pokrývá asi 71&nbsp;% povrchu.</p></div>
+    <div data-krok="4"><div class="kresba" id="z-vzduch"></div><h2>Kyslík</h2><p>Vyrábějí ho rostliny, řasy a&nbsp;sinice.</p></div>
+    <div data-krok="5"><div class="kresba" id="z-ozon"></div><h2>Ozonová vrstva</h2><p>Pohltí škodlivé záření UV.</p></div>
+    <div data-krok="6"><div class="kresba" id="z-pole"></div><h2>Magnetické pole</h2><p>Odklání sluneční vítr.</p></div>
+  </div>
+</section>
+
+<section class="cast karty tri-karty" id="snimky" data-nazev="slavné snímky" data-nadpis="Které snímky Země zná celý svět?">
+<div class="trojice">
+    <div data-krok="1"><div class="kresba" id="s-vychod"></div><h2>1968: Východ Země</h2><p>Vyfotil ho William Anders z&nbsp;Apolla&nbsp;8, když s&nbsp;posádkou obíhal Měsíc.</p></div>
+    <div data-krok="2"><div class="kresba" id="s-sklenenka"></div><h2>1972: Modrá skleněnka</h2><p>Celou osvětlenou Zemi vyfotili astronauti Apolla&nbsp;17 cestou k&nbsp;Měsíci.</p></div>
+    <div data-krok="3"><div class="kresba" id="s-tecka"></div><h2>1990: Bledě modrá tečka</h2><p>Země z&nbsp;6&nbsp;miliard km, menší než jediný bod snímku. Vyfotila ji sonda Voyager 1.</p></div>
+  </div>
+  <p class="zlute" data-krok="4">Na té tečce žije <b>každý, koho znáš</b>. Skutečné snímky: NASA, tečka NASA/JPL.</p>
+</section>
+
+<section class="cast karty tri-karty" id="nevime" data-nazev="co ještě nevíme" data-nadpis="Co o Zemi ještě nevíme?">
+<div class="trojice">
+    <div data-krok="1"><div class="kresba" id="n-voda"></div><h2>Odkud je voda?</h2><p>Část mohla být v&nbsp;horninách, ze kterých Země vznikla. Část mohly přinést planetky. Kolik čeho, se neví.</p></div>
+    <div data-krok="2"><div class="kresba" id="n-zivot"></div><h2>Jak vznikl život?</h2><p>Možná u&nbsp;horkých pramenů na dně moře, možná v&nbsp;mělkých jezírkách. V&nbsp;laboratoři to zatím nikdo nezopakoval.</p></div>
+    <div data-krok="3"><div class="kresba" id="n-dno"></div><h2>Co je na dně moří?</h2><p>Podrobně zmapovaná byla v&nbsp;dubnu 2026 jen necelá třetina dna. Zbytek známe zhruba z&nbsp;družic.</p></div>
+  </div>
+  <p class="zlute" data-krok="4">Mapu celého Marsu máme <b>podrobnější</b> než mapu dna vlastních oceánů.</p>
+</section>
+
+<section class="cast" id="video" data-nazev="video" data-nadpis="Podívej se na video">
+  <a class="platno-videa" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=ydbFUbDVLEg">
+    <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47"/><path d="M38 27v46l38-23z"/></svg>
+    <b>Jak vzniká zemětřesení</b><span>NEZkreslená věda, Otevřená věda</span><span>7&nbsp;min 53&nbsp;s, česky</span>
+  </a>
+  <div class="k-videu"><h2>Na co se dívat</h2><ol><li>Co se při zemětřesení pohne?</li><li>Jak se otřes šíří?</li><li>Kde na Zemi bývá zemětřesení nejčastěji?</li></ol><p class="video-tip">Právě ze zemětřesných vln víme, co je uvnitř Země.</p><p class="pozn">Video se otevře na YouTube v&nbsp;novém okně. Potřebuje internet.</p></div>
+</section>
+
+<section class="cast" id="zapis" data-nazev="zápis" data-nadpis="Co si zapíšeme do sešitu">
+<div id="obr-zapis"></div>
+  <div class="zapis">
+    <p data-krok="1"><b>Země</b> je třetí planeta od Slunce, vzdálená asi 150&nbsp;milionů km. Vznikla před 4,5&nbsp;miliardy let.</p>
+    <p data-krok="2"><b>Stavba:</b> kůra, plášť, tekuté vnější jádro a&nbsp;pevné vnitřní jádro.</p>
+    <p data-krok="3"><b>Den a&nbsp;noc</b> dělá otáčení. <b>Roční období</b> dělá sklon osy, ne vzdálenost od Slunce.</p>
+    <p data-krok="4"><b>Ozonová vrstva</b> nás chrání před zářením UV, <b>magnetické pole</b> před slunečním větrem.</p>
+    <p data-krok="5"><b>Život:</b> kapalná voda, vhodná teplota a&nbsp;vzduch s&nbsp;kyslíkem.</p>
+  </div>
+</section>
+
+<section class="cast listova" id="list" data-nazev="pracovní list 6" data-nadpis="Otázky z pracovního listu">
+<div class="otazky"></div>
+  <div class="odpoved"><h2></h2><div class="text"></div><button type="button"></button></div>
+</section>
+
+</main>
+
+<div hidden>
+  <div id="obr-model">
+    <div class="scena vesmir" id="scena">
+      <canvas id="platno" tabindex="0" role="img" aria-label="Otáčivý model Země"></canvas>
+      <svg id="vodice" aria-hidden="true"></svg>
+      <div id="nahrada"></div>
+      <div class="stitek" data-v="den" data-kotva="cesko" data-dx="7" data-dy="-5">Česko</div>
+      <div class="stitek" data-v="den" data-kotva="paprsky" data-dx="1" data-dy="-3">světlo ze Slunce</div>
+      <div class="stitek" data-v="den" data-kotva="pol" data-dx="3" data-dy="-5">osa</div>
+      <div class="stitek" data-v="glob" data-kotva="everest" data-dx="8" data-dy="-6">Mount Everest</div>
+      <div class="stitek" data-v="glob" data-kotva="melciny" data-dx="9" data-dy="-5">dno Severního moře</div>
+      <div class="stitek" data-v="glob" data-kotva="hrbet" data-dx="-8" data-dy="-6">Středoatlantský hřbet</div>
+      <div class="stitek" data-v="glob" data-kotva="prikop" data-dx="8" data-dy="-6">Mariánský příkop</div>
+      <div class="stitek" data-v="vrstvy" data-kotva="v-kura" data-dx="-3" data-dy="-5" data-typ="kura">kůra</div>
+      <div class="stitek" data-v="vrstvy" data-kotva="v-plast" data-dx="2" data-dy="-5" data-typ="plast">plášť</div>
+      <div class="stitek" data-v="vrstvy" data-kotva="v-vnejsi" data-dx="1" data-dy="-5" data-typ="vnejsi">vnější jádro</div>
+      <div class="stitek" data-v="vrstvy" data-kotva="v-vnitrni" data-dx="1" data-dy="4.6" data-typ="vnitrni">vnitřní jádro</div>
+      <div class="stitek" data-v="srovnani" data-kotva="merkur" data-dx="0" data-dy="2.4">Merkur</div>
+      <div class="stitek" data-v="srovnani" data-kotva="mars" data-dx="0" data-dy="2.4">Mars</div>
+      <div class="stitek" data-v="srovnani" data-kotva="venuse" data-dx="0" data-dy="2.4">Venuše</div>
+      <div class="stitek" data-v="srovnani" data-kotva="zeme" data-dx="0" data-dy="2.4">Země</div>
+    </div>
+    <div class="lista">
+      <button type="button" id="popisky" aria-pressed="true">Popisky</button>
+      <button type="button" id="narovnat">Narovnat</button>
+      <p class="pozn" id="legenda"></p>
+    </div>
+  </div>
+</div>
+<script src="hodina.js?v=20261230c"></script>
+</body>
+</html>

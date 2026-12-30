@@ -33,12 +33,10 @@ export function zalozVesmir(platno, { hvezd = 900 } = {}) {
   const nahravac = new TextureLoader(), v = new Vector3(), doprava = new Vector3(), nahoru = new Vector3();
   let sirka = 1, vyska = 1;
   const api = {
-    renderer, scena, kamera, ovladani, slunce, okoli, prekresli, svetlo: [-0.75, 0.45], // odkud svítí Slunce: kus doprava a nahoru od kamery
+    renderer, scena, kamera, ovladani, slunce, okoli, prekresli, svetlo: [-0.75, 0.45], odkud: null, // odkud svítí Slunce: kus doprava a nahoru od kamery, nebo pevný směr v modelu
     // obrázek povrchu; dokud se nenačte (nebo když se nenačte), má těleso jen barvu
-    obrazek(url, mat, co = 'map', barevny = true) {
-      nahravac.load(url, (t) => { if (barevny) t.colorSpace = SRGBColorSpace; t.wrapS = RepeatWrapping; t.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy()); mat[co] = t; if (co === 'map') mat.color.set(0xffffff); mat.needsUpdate = true; prekresli(); }, undefined, () => {});
-      return mat;
-    },
+    obrazek(url, mat, co = 'map', barevny = true) { return api.textura(url, barevny, (t) => { mat[co] = t; if (co === 'map') mat.color.set(0xffffff); mat.needsUpdate = true; }) && mat; },
+    textura(url, barevny, hotovo) { nahravac.load(url, (t) => { if (barevny) t.colorSpace = SRGBColorSpace; t.wrapS = RepeatWrapping; t.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy()); hotovo(t); prekresli(); }, undefined, () => {}); return true; },
     latka: (barva, dalsi) => new MeshStandardMaterial({ color: barva, roughness: 1, metalness: 0, ...dalsi }),
     koule(rodic, r, mat, dilku = 96) { const m = new Mesh(new SphereGeometry(r, dilku, dilku / 2), mat); rodic.add(m); return m; },
     skupina(rodic = scena) { const g = new Group(); rodic.add(g); return g; },
@@ -48,7 +46,8 @@ export function zalozVesmir(platno, { hvezd = 900 } = {}) {
     odstup(vys, sir) { const t = Math.tan((kamera.fov * rad) / 2); return Math.max(vys / t, sir / (t * kamera.aspect)); },
     naPlatne(bod) { v.copy(bod).project(kamera); return [(v.x * 0.5 + 0.5) * sirka, (-v.y * 0.5 + 0.5) * vyska]; },
     kresli() {
-      if (slunce.visible) { v.copy(kamera.position).sub(ovladani.target); const d = v.length(); doprava.setFromMatrixColumn(kamera.matrixWorld, 0); nahoru.setFromMatrixColumn(kamera.matrixWorld, 1); slunce.position.copy(ovladani.target).add(v).addScaledVector(doprava, d * api.svetlo[0]).addScaledVector(nahoru, d * api.svetlo[1]); slunce.target.position.copy(ovladani.target); }
+      if (api.odkud) { slunce.position.copy(ovladani.target).addScaledVector(api.odkud, 60); slunce.target.position.copy(ovladani.target); }
+      else if (slunce.visible) { v.copy(kamera.position).sub(ovladani.target); const d = v.length(); doprava.setFromMatrixColumn(kamera.matrixWorld, 0); nahoru.setFromMatrixColumn(kamera.matrixWorld, 1); slunce.position.copy(ovladani.target).add(v).addScaledVector(doprava, d * api.svetlo[0]).addScaledVector(nahoru, d * api.svetlo[1]); slunce.target.position.copy(ovladani.target); }
       renderer.render(scena, kamera);
     },
   };

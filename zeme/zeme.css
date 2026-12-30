@@ -1,0 +1,4 @@
+:root { --planeta: #1d5fae; }
+.obrys-tma { paint-order: stroke; stroke: #0b1222; stroke-width: 9; stroke-linejoin: round; }
+.hodnoty.tri { grid-template-columns: repeat(3, 1fr); }
+.dvetl { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
