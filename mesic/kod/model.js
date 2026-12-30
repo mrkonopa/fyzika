@@ -13,7 +13,7 @@ export function vytvorModel(platno) {
       faze: { smer: new Vector3(0, 0, 1), cil: [0, 0, 0], mira: [2.5, 2.7], pridej: 1, meze: [0.4, 1.2], odkud: svit, okoli: 0.045 },
       krater: { smer: new Vector3(-0.1, 0.42, 1), cil: [0, 0.1, 0], mira: [1.75, 3.2], pridej: 0, meze: [0.4, 1.3], uhly: [0.2, 1.42], svetlo: [-0.95, 0.25] },
     },
-    ukaz(api, s) { if (api.jaky() === 'krater') krater.zvedni(s.zvetseni); if (api.jaky() === 'faze') { const u = (uhelPo(s.dny) * Math.PI) / 180; svit.set(Math.sin(u), 0, -Math.cos(u)); } }, // při novu je Slunce za Měsícem, při úplňku za námi, dorůstající Měsíc svítí zprava
+    ukaz(api, s) { M.V.slunce.intensity = api.jaky() === 'faze' ? 5.5 : 3; if (api.jaky() === 'krater') krater.zvedni(s.zvetseni); if (api.jaky() === 'faze') { const u = (uhelPo(s.dny) * Math.PI) / 180; svit.set(Math.sin(u), 0, -Math.cos(u)); } }, // při novu je Slunce za Měsícem, při úplňku za námi, dorůstající Měsíc svítí zprava
     kontrola: () => ({ svit: [...svit].map((x) => +x.toFixed(3)), krater: { nacteno: krater.nacteno, zvetseno: krater.zvetseno(), snezka: krater.tyce.snezka.scale.y } }),
   });
   // Měsíc, jak ho vidíme ze Země: pořád stejná strana, otáčí se jen směr světla
