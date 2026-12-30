@@ -19,7 +19,8 @@ function umisti() {
   for (const k of poradi) {
     const b = popisky[k], { x, y, r } = model.bod(k), w = b.offsetWidth, h = b.offsetHeight, u = h * 0.22;
     // popisek pod planetou, nad ní, vpravo, nebo vlevo: první místo, kde nikomu nepřekáží
-    const misto = model.videt(k) && [[vlez(x - w / 2, w), y + r - u], [vlez(x - w / 2, w), y - r - h + u], [x + r, y - h / 2], [x - r - w, y - h / 2], [vlez(x - w / 2, w), y + r + h * 0.4]].find(([px, py]) => px >= 0 && py >= 0 && px + w <= W && py + h <= H && !hotove.some((o) => px + okraj < o[2] + 2 && px + w - okraj > o[0] - 2 && py + u < o[3] - 1 && py + h - u > o[1] + 1));
+    // zblízka popisek není potřeba, jméno stojí vpravo a zakrýval by prstence
+    const misto = model.videt(k) && !(model.zblizka() && k === stav.vybrana) && [[vlez(x - w / 2, w), y + r - u], [vlez(x - w / 2, w), y - r - h + u], [x + r, y - h / 2], [x - r - w, y - h / 2], [vlez(x - w / 2, w), y + r + h * 0.4]].find(([px, py]) => px >= 0 && py >= 0 && px + w <= W && py + h <= H && !hotove.some((o) => px + okraj < o[2] + 2 && px + w - okraj > o[0] - 2 && py + u < o[3] - 1 && py + h - u > o[1] + 1));
     b.style.visibility = misto ? '' : 'hidden'; if (misto) { const [px, py] = misto; b.style.transform = `translate(${px.toFixed(1)}px, ${py.toFixed(1)}px)`; hotove.push([px + okraj, py + u, px + w - okraj, py + h - u]); }
   }
 }

@@ -39,16 +39,17 @@ export function vytvorModel(platno) {
       vybrana = k; ovladani.minDistance = 0.3; ovladani.maxDistance = 60; prelet = { p: kamera.position.clone(), c: ovladani.target.clone(), p2: cil.clone().addScaledVector(smer, d), c2: cil, t: hned ? 1 : 0 };
     },
     leti: () => !!prelet,
+    zblizka: () => !!vybrana && (!prelet || prelet.t > 0.6),
     ukaz(cas, q, dt = 0) {
       if (q !== drahQ || Math.abs(cas - drahCas) > 3e10) { for (const k of PLANETY) { const p = drahy[k].geometry.attributes.position; draha(k, cas).forEach((b, i) => { kam(b, q); p.setXYZ(i, v.x, v.y, v.z); }); p.needsUpdate = true; } drahQ = q; drahCas = cas; }
       for (const k of PLANETY) { const g = planety[k].parent; w.copy(g.position); g.position.copy(kam(poloha(k, cas), q)); if (k === vybrana && !prelet) { w.subVectors(g.position, w); kamera.position.add(w); ovladani.target.copy(g.position); } planety[k].rotation.y += dt * 0.25; }
       slunce.scale.setScalar(1 - 0.75 * q);
       if (prelet) { if (vybrana) { const g = planety[vybrana].parent.position; prelet.p2.add(w.subVectors(g, prelet.c2)); prelet.c2.copy(g); } prelet.t = Math.min(1, prelet.t + dt / 1.6); const e = jemne(prelet.t); kamera.position.lerpVectors(prelet.p, prelet.p2, e); ovladani.target.lerpVectors(prelet.c, prelet.c2, e); if (prelet.t === 1) prelet = null; ovladani.update(); }
-      const zblizka = vybrana && (!prelet || prelet.t > 0.6); for (const k of PLANETY) planety[k].parent.visible = !zblizka || k === vybrana; // zblízka by ostatní, zvětšené planety mátly
+      const zblizka = api.zblizka(); for (const k of PLANETY) { planety[k].parent.visible = !zblizka || k === vybrana; drahy[k].visible = !zblizka; } // zblízka by ostatní, zvětšené planety mátly
       V.okoli.intensity = vybrana ? 0.7 : 0.5; V.scena.updateMatrixWorld();
     },
     kresli: V.kresli,
-    kontrola: () => ({ planety: Object.fromEntries(PLANETY.map((k) => [k, { p: planety[k].parent.position.toArray(), videt: planety[k].parent.visible, r: velikostV(k) }])), vybrana, cil: ovladani.target.toArray(), kamera: kamera.position.toArray(), slunce: slunce.scale.x }),
+    kontrola: () => ({ planety: Object.fromEntries(PLANETY.map((k) => [k, { p: planety[k].parent.position.toArray(), videt: planety[k].parent.visible, r: velikostV(k), draha: drahy[k].visible }])), vybrana, cil: ovladani.target.toArray(), kamera: kamera.position.toArray(), slunce: slunce.scale.x }),
     // bod těsně nad planetou a její poloměr na obrazovce
     videt: (k) => k === 'slunce' || planety[k].parent.visible,
     bod(k) { const p = k === 'slunce' ? w.set(0, 0, 0) : w.copy(planety[k].parent.position), r = k === 'slunce' ? SLUNCE * slunce.scale.x : velikostV(k), [x, y] = V.naPlatne(p), d = kamera.position.distanceTo(p); v.setFromMatrixColumn(kamera.matrixWorld, 1).multiplyScalar(r).add(p); const [, y2] = V.naPlatne(v.clone()); return { x, y, r: Math.abs(y2 - y) * (k === 'saturn' ? 1.45 : 1), d }; },
