@@ -29,7 +29,7 @@ export const zamkni = () => nastav(null);
 // vrátí 'ok', 'spatne', 'pockej' nebo 'sit'
 export async function odemkni(pin) {
   try {
-    const r = await volej('fyzika_odemkni', { p_pin: pin }); if (r.stav !== 'ok') return r.stav;
+    const r = await volej('fyzika_odemkni', { p_pin: pin }); if (r?.stav !== 'ok') return ['spatne', 'pockej'].includes(r?.stav) ? r.stav : 'sit'; // třeba stránka školního filtru
     const data = await volej('fyzika_odpovedi_vse', { p_klic: r.klic }); if (!data) return 'sit';
     nastav({ klic: r.klic, verze: VERZE, data }); return 'ok';
   } catch { return 'sit'; }

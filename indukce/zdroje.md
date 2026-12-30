@@ -37,3 +37,6 @@ Roky, prvenství a čísla z obrazovek, druhá kontrola 28. 12. 2026. U hvězdi�
 | Údaj | Zdroj | Druhý zdroj |
 |---|---|---|
 | Indukci objevil Michael Faraday roku 1831 | [Wikipedie](https://en.wikipedia.org/wiki/Electromagnetic_induction) | [APS](https://www.aps.org/apsnews/2001/08/faraday-electromagnetism)*, [článek v PMC](https://pmc.ncbi.nlm.nih.gov/articles/PMC4360079)*, pracovní list s řešením od Vojtěcha Konopy |
+
+## Video
+[Létající gril](https://www.youtube.com/watch?v=txmKr69jGBk), Levitating Barbecue!, Veritasium. Jen odkaz, nic se nepřebírá. Existenci a autora ověřeno 30. 12. 2026 dotazem na YouTube; video odsud přehrát nejde, zhlédnout ho musí učitel. Co je pod deskou: [STEM Learning](https://www.stem.org.uk/resources/elibrary/resource/164353/levitating-barbecue-electromagnetic-induction), [výtah z videa](https://glasp.co/youtube/txmKr69jGBk).

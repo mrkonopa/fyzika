@@ -58,3 +58,6 @@ Ověřeno 28. 12. 2026. Otázky jsou doslova z listu 20 od Vojtěcha Konopy. Ře
 - Růžová barva plazmatu je jen pro rozlišení.
 - Tvrzení „nejstarší fungující tokamak na světě“ o GOLEMu potvrzují jen stránky ČVUT, v hodině proto není.
 - Délka plazmatu není v hodině označená jako rekord. V prosinci 2026 ohlásila čínská firma Energy Singularity plazma dlouhé 5,5 hodiny, zatím jen ve zprávách firmy a tisku.
+
+## Video
+[Jaderná fúze, tokamak](https://www.youtube.com/watch?v=bGZ90HU6U1I), NEZkreslená věda, Akademie věd ČR. Jen odkaz, nic se nepřebírá. Existenci a autora ověřeno 30. 12. 2026 dotazem na YouTube; video odsud přehrát nejde, zhlédnout ho musí učitel. Seznam dílů: [Otevřená věda](https://www.otevrenaveda.cz/cs/pro-skoly-a-verejnost/nezkreslena-veda/), otázky podle toho, co díl probírá: [metodický list](https://www.otevrenaveda.cz/export/sites/otevrenaveda/.content/files/metodicke-listy/Jaderna-fuze-Tokamak-NEZkreslena-veda-X.pdf).

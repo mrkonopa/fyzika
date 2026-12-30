@@ -49,3 +49,6 @@ Ověřeno 28. 12. 2026. Otázky jsou doslova z listu 17 od Vojtěcha Konopy, zá
 - V řetězové reakci vyletí z každého štěpení 3 neutrony a dva z nich vždycky trefí další jádro. Ve skutečnosti jich je průměrně 2,4 až 2,5 a záleží na náhodě.
 - V přehledu států s jadernými zbraněmi jsou všechny, které uvádí SIPRI a FAS. Izrael je oficiálně nepotvrdil.
 - Vojtovo řešení uvádí odhad pro leden 2025 (asi 12 200) a 90 %. Hodina má čísla z ledna 2026: 12 187 a 86 %.
+
+## Video
+[Štěpení s pastičkami na myši](https://www.youtube.com/watch?v=vjqIJW_Qr3c), Mousetrap Fission, Harvardova univerzita. Jen odkaz, nic se nepřebírá. Existenci a autora ověřeno 30. 12. 2026 dotazem na YouTube; video odsud přehrát nejde, zhlédnout ho musí učitel. Co pokus znázorňuje: [Harvard](https://sciencedemonstrations.fas.harvard.edu/presentations/nuclear-fission), námitky k modelu: [FAS](https://fas.org/blogs/security/2010/01/you-dont-have-to-be-a-mouse-to-be-wary-of-mousetraps/).

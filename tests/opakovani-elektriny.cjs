@@ -77,7 +77,7 @@ async function vypocty() {
 
 // ---------- pomůcky ----------
 const [OTAZKA, OBVOD, POKUS, ZNACKY, VELICINY, OHM, MERENI, SPATNE, VZORCE, PRACE, ZAPIS, LIST, PRIKLADY] = Array.from({ length: 13 }, (_, i) => i + 1);
-const jdi = async (p, n) => { await p.click('#kolikata'); await p.click(`#obsah button:nth-child(${n})`); await p.waitForTimeout(200); };
+const { jdi } = require('./pomocnik.cjs');
 const text = async (p, co) => (await p.locator(co).first().innerText()).replace(/\s+/g, ' ').trim();
 const dal = async (p, n) => { for (let i = 0; i < n; i++) await p.keyboard.press('ArrowRight'); await p.waitForTimeout(120); };
 const volba = async (p, id, h) => { await p.click(`#${id} [data-h="${h}"]`); await p.waitForTimeout(100); };

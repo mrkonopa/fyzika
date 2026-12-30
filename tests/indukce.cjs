@@ -25,7 +25,7 @@ async function vypocty() {
 // ---------- pomůcky ----------
 const ted = (p) => p.evaluate(() => window.__hodina.ted());
 const klid = (p) => p.waitForFunction(() => !window.__hodina.ted().jede, null, { timeout: 40000 });
-const jdi = async (p, n) => { await p.click('#kolikata'); await p.click(`#obsah button:nth-child(${n})`); await p.waitForTimeout(200); };
+const { jdi } = require('./pomocnik.cjs');
 const [MODEL, PRINCIP, SMER, VETSI, VYUZITI] = [2, 3, 4, 5, 6];
 // zasune magnet do půlky dráhy a pohyb tam 25krát zpomalí; výchylka zůstane stejná
 const vPohybu = async (p) => {

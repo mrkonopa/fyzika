@@ -55,7 +55,7 @@ async function vypocty() {
 
 // ---------- pomůcky ----------
 const [OTAZKA, ATOMY, VEDENI, DIRA, CIZI, CIDLA, DIODA, USMER, LED, TRANZISTOR, HISTORIE, ZAPIS, LIST, LIST2] = Array.from({ length: 14 }, (_, i) => i + 1);
-const jdi = async (p, n) => { await p.click('#kolikata'); await p.click(`#obsah button:nth-child(${n})`); await p.waitForTimeout(200); };
+const { jdi } = require('./pomocnik.cjs');
 const text = async (p, co) => (await p.locator(co).first().innerText()).replace(/\s+/g, ' ').trim();
 const dal = async (p, n) => { for (let i = 0; i < n; i++) await p.keyboard.press('ArrowRight'); await p.waitForTimeout(120); };
 const zpet = async (p, n) => { for (let i = 0; i < n; i++) await p.keyboard.press('ArrowLeft'); await p.waitForTimeout(120); };

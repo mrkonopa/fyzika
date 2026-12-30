@@ -38,3 +38,6 @@ Roky, prvenství a čísla z obrazovek, druhá kontrola 28. 12. 2026. U hvězdi�
 | 50 Hz | [Wikipedie](https://cs.wikipedia.org/wiki/Elektrick%C3%A1_z%C3%A1suvka) | [Swissgrid](https://www.swissgrid.ch/en/home/operation/regulation/frequency.html)* |
 
 Maximum 325 V je vlastní výpočet √2 · 230 V.
+
+## Video
+[Jak nakreslit houby na osciloskop](https://www.youtube.com/watch?v=rtR63-ecUNo), How To Draw Mushrooms On An Oscilloscope With Sound, Jerobeam Fenderson. Jen odkaz, nic se nepřebírá. Existenci a autora ověřeno 30. 12. 2026 dotazem na YouTube; video odsud přehrát nejde, zhlédnout ho musí učitel. Jak se zvukem kreslí: [ScienceAlert](https://www.sciencealert.com/?p=26698), [IEEE Spectrum](https://spectrum.ieee.org/jerobeam-fendersons-trippy-oscilloscope-music).

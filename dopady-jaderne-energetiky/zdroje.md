@@ -65,3 +65,6 @@ Ověřeno 28. 12. 2026. Otázky jsou doslova z listu 19 od Vojtěcha Konopy (č�
 - V palivu je mnoho dalších látek a při přeměnách vznikají nové (americium 241 třeba vzniká z plutonia 241), graf ukazuje jen čtyři, každou samostatně.
 - V modelu úložiště jsou kontejnery a stavby proti hloubce hodně zvětšené, vrstvy zblízka nejsou ve správném poměru. V modelu kontejneru je vnitřek zjednodušený, víka se ve skutečnosti takhle ve skladu nezvedají.
 - Srovnání stáří paliva s uranovou rudou v hodině není, zdroje se liší o několik řádů.
+
+## Video
+[Katastrofa jménem Černobyl](https://edu.ceskatelevize.cz/video/19060-katastrofa-jmenem-cernobyl), Černobyl: stín atomového věku (2026), Česká televize. Jen odkaz, nic se nepřebírá. Existenci a autora ověřeno 30. 12. 2026 dotazem na ČT edu; video odsud přehrát nejde, zhlédnout ho musí učitel. Obsah a délka podle stránky ČT edu.

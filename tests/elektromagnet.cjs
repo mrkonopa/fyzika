@@ -30,7 +30,7 @@ async function vypocty() {
 }
 
 // ---------- pomůcky ----------
-const jdi = async (p, n) => { await p.click('#kolikata'); await p.click(`#obsah button:nth-child(${n})`); await p.waitForTimeout(200); };
+const { jdi } = require('./pomocnik.cjs');
 const [OTAZKA, MODEL, OCEL, ROZDIL, ZVONEK, DEJE, POKUS, VYUZITI, ZAPIS, LIST, PRIKLADY] = Array.from({ length: 11 }, (_, i) => i + 1);
 const text = async (p, co) => (await p.locator(co).first().innerText()).replace(/\s+/g, ' ').trim();
 const dal = async (p, n) => { for (let i = 0; i < n; i++) await p.keyboard.press('ArrowRight'); await p.waitForTimeout(150); };

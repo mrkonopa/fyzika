@@ -155,5 +155,5 @@ function naOhm(n) { Object.assign(stav.ohm, [{ u: 6, r: 6 }, { u: 6, r: 18 }, { 
 function naPraci(n) { stav.cas.konvice = n > 0 ? STEJNE.konvice : 0; stav.cas.zarovka = n > 1 ? STEJNE.zarovka : n > 0 ? STEJNE.konvice : 0; }
 for (const k of Object.values(kroky)) k.zmena = rizeni.obnov;
 new ResizeObserver(velikost).observe(scena);
-document.fonts.load('700 20px Lexend', 'AV+−0123456789,').then(() => { model?.prekresli(); kresli(); });
+document.fonts.load('700 20px Lexend', 'AV+−0123456789,').catch(() => {}).then(() => { model?.prekresli(); kresli(); });
 window.__hodina = { stav, model, obvod, proModel, POKUSY, SPATNE };

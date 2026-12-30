@@ -31,7 +31,7 @@ const SITUACE = {
 };
 const ULOZISTE = {
   vzduch: { start: 0.12, tam: '<b>Ukládá:</b> elektromotor pohání kompresor a ten tlačí vzduch do podzemí.', zpet: '<b>Vrací:</b> stlačený vzduch proudí ven a roztáčí turbínu s generátorem.', druh: 'Energie je schovaná ve <b>stlačeném vzduchu</b>, třeba ve starém dole.' },
-  setrvacnik: { start: 0, tam: '<b>Ukládá:</b> elektromotor roztočí těžký kotouč.', zpet: '<b>Vrací:</b> kotouč se točí dál a pohání stejný stroj, který teď pracuje jako generátor.', druh: 'Energie je schovaná v <b>pohybu</b> kotouče. Říká se jí pohybová (kinetická).' },
+  setrvacnik: { start: 0, tam: '<b>Ukládá:</b> elektromotor roztočí těžký kotouč.', zpet: '<b>Vrací:</b> kotouč se točí dál a pohání stejný stroj, který teď pracuje jako generátor.', druh: 'Energie je schovaná v&nbsp;<b>pohybu</b> kotouče. Říká se jí pohybová (kinetická).' },
   baterie: { start: 0.12, tam: '<b>Ukládá:</b> proud ze sítě spustí v akumulátoru chemickou změnu.', zpet: '<b>Vrací:</b> chemická změna běží opačně a akumulátor dodává proud.', druh: 'Energie je schovaná jako <b>chemická</b>. Tak to funguje v mobilu i v elektromobilu.' },
 };
 

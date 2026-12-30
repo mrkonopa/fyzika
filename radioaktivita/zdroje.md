@@ -60,3 +60,6 @@ Ověřeno 28. 12. 2026. Otázky jsou doslova z listu 16 od Vojtěcha Konopy, zá
 - U přeměny beta chybí antineutrino, je to napsané pod popisem.
 - Délky pruhů u poločasů jdou po násobcích deseti (logaritmická stupnice).
 - Rentgen je v listu mezi výhodami radioaktivity v medicíně. Hodina říká, že jeho záření vzniká elektřinou, ne přeměnou jader.
+
+## Video
+[Radioaktivita](https://www.youtube.com/watch?v=TD-581sS11w), NEZkreslená věda, Akademie věd ČR. Jen odkaz, nic se nepřebírá. Existenci a autora ověřeno 30. 12. 2026 dotazem na YouTube; video odsud přehrát nejde, zhlédnout ho musí učitel. Seznam dílů: [Otevřená věda](https://www.otevrenaveda.cz/cs/pro-skoly-a-verejnost/nezkreslena-veda/), otázky podle toho, co díl probírá: [metodický list](https://www.otevrenaveda.cz/export/sites/otevrenaveda/.content/files/metodicke-listy/S02E03-Radioaktivita.pdf).

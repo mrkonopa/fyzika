@@ -70,12 +70,12 @@ async function vypocty() {
   for (const co of ['vzduch', 'setrvacnik', 'baterie']) for (const smer of [1, -1, 0]) for (const plno of [0.03, 0.5, 1]) { const k = s.uloziste2d(co, { smer, plno, faze: 0.2 }), e = [...sipky(k, 'z-energie'), ...sipky(k, 'z-latka')], x = texty(k); over(smer ? e.length >= 3 && e.every((q) => Math.abs(q.sx) > 0.5 ? q.sx * smer > 0 : q.sy * smer > 0) : !e.length, `${co} ${smer}: šipky`); over(blizko(atribut(k, 'plno', 'height') / 330, plno, 0.002), `${co}: ukazatel ${plno}`); over(x.includes(co === 'baterie' ? 'měnič' : co === 'vzduch' ? (smer < 0 ? 'turbína a generátor' : 'motor a kompresor') : smer < 0 ? 'generátor' : 'motor'), `${co} ${smer}: ${x}`); if (co === 'vzduch') { const b = [...k.matchAll(/class="vzduch" cx="([\d.]+)" cy="([\d.]+)"/g)].map((q) => [+q[1], +q[2]]); over(b.length === Math.round(12 + 48 * plno) && b.every(([a, c]) => ((a - 960) / 228) ** 2 + ((c - 346) / 61) ** 2 < 1), `vzduch ${plno}: částice mimo prostor`); } }
   // list a doplňovačka
   over(l.OTAZKY.length === 14 && l.DOPLNOVACKA.length === 7 && l.DOPLNOVACKA.map((q) => q.t).join() === TAJENKA_PISMENA.join(), 'otázky a tajenka'); over(l.DOPLNOVACKA.every((q, i) => q.pismen === D.krizovka.slova[i].length && !q.slovo), 'počty písmen v doplňovačce'); if (PRAVE) over(D.krizovka.slova.join() === X.slova && D.krizovka.slova.map((s, i) => s[TAJENKA_PISMENA[i]]).join('') === X.tajenka, 'slova doplňovačky');
-  const odkazy = [...surove.matchAll(/<a ([^>]*href="https?:[^>]*)>/g)].map((q) => q[1]); over(odkazy.length === 4 && odkazy.every((q) => q.includes('target="_blank"') && q.includes('rel="noopener"') && /youtube\.com\/watch\?v=utAwU1ww_7s|www\.otevrenaveda\.cz\/.*S04E08/.test(q)) && (html.match(/Mgr\. Jan Podpěra, metodický list NEZkreslené vědy/g) || []).length === 2, 'odkazy a autor listu');
+  const odkazy = [...surove.matchAll(/<a ([^>]*href="https?:[^>]*)>/g)].map((q) => q[1]); over(odkazy.length === 5 && odkazy.every((q) => q.includes('target="_blank"') && q.includes('rel="noopener"') && /youtube\.com\/watch\?v=utAwU1ww_7s|www\.otevrenaveda\.cz\/.*S04E08/.test(q)) && (html.match(/Mgr\. Jan Podpěra, metodický list NEZkreslené vědy/g) || []).length === 2, 'odkazy a autor listu');
 }
 
 // ---------- pomůcky ----------
 const [OTAZKA, DRUHY, DEN, NADRZE, CHOD, KOLIK, CESKO, ULOZISTE, SETRVACNIK, POROVNANI, ZAPIS, LIST, LIST2, KRIZOVKA] = Array.from({ length: 14 }, (_, i) => i + 1);
-const jdi = async (p, n) => { await p.click('#kolikata'); await p.click(`#obsah button:nth-child(${n})`); await p.waitForTimeout(200); };
+const { jdi } = require('./pomocnik.cjs');
 const text = async (p, co) => (await p.locator(co).first().innerText()).replace(/\s+/g, ' ').trim();
 const dal = async (p, n) => { for (let i = 0; i < n; i++) await p.keyboard.press('ArrowRight'); await p.waitForTimeout(120); };
 const zpet = async (p, n) => { for (let i = 0; i < n; i++) await p.keyboard.press('ArrowLeft'); await p.waitForTimeout(120); };

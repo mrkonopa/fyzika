@@ -15,7 +15,8 @@ export function zalozScenu(platno, barvy, { zem, dosah = 6 }) {
   renderer.shadowMap.type = PCFShadowMap;
 
   const scena = new Scene();
-  scena.environment = new PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+  const okoli = () => { const g = new PMREMGenerator(renderer); scena.environment = g.fromScene(new RoomEnvironment(), 0.04).texture; g.dispose(); };
+  okoli();
   scena.environmentIntensity = barvy.okoli;
   scena.add(new HemisphereLight(0xffffff, barvy.zem, 0.6));
   const slunce = new DirectionalLight(0xffffff, 2.2);
@@ -29,6 +30,8 @@ export function zalozScenu(platno, barvy, { zem, dosah = 6 }) {
   const kamera = new PerspectiveCamera(28, 1, 0.1, 100);
   const ovladani = new OrbitControls(kamera, platno);
   ovladani.enablePan = false;
+  // Grafická karta může model zahodit (iPad po přepnutí aplikace, počítač po uspání). Po návratu se odlesky spočítají znovu a model se překreslí.
+  platno.addEventListener('webglcontextrestored', () => { okoli(); ovladani.dispatchEvent({ type: 'change' }); });
   ovladani.minPolarAngle = 0.5; ovladani.maxPolarAngle = 1.62;
 
   const stin = new Mesh(new PlaneGeometry(40, 40), new ShadowMaterial({ opacity: barvy.stin }));

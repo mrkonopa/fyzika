@@ -138,5 +138,5 @@ const rizeni = spustHodinu({
 kroky.list.zmena = kroky.priklady.zmena = rizeni.obnov;
 if (model) model.ovladani.addEventListener('change', kresli);
 new ResizeObserver(velikost).observe(scena);
-document.fonts.load('700 20px Lexend', 'Uěř0').then(kresli);
+document.fonts.load('700 20px Lexend', 'Uěř0').catch(() => {}).then(kresli);
 window.__hodina = { stav, model, faze: () => faze, rozlozeno: () => rozlozeno };

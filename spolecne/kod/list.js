@@ -13,8 +13,10 @@ export function pracovniList(koren, OTAZKY) {
   });
   function kresli() {
     [...seznam.children].forEach((b, j) => { b.toggleAttribute('aria-current', j === i); b.classList.toggle('hotova', videt(j)); });
+    if (seznam.scrollHeight > seznam.clientHeight + 2) seznam.children[i].scrollIntoView({ block: 'nearest' }); // jen v malém okně
     karta.querySelector('h2').innerHTML = OTAZKY[i].o;
-    karta.querySelector('.text').innerHTML = videt(i) ? odpovedi(koren.id)?.[i] ?? '<p>Odpověď se nenačetla.</p>' : OTAZKY[i].vzdy || '';
+    const a = videt(i) && odpovedi(koren.id)?.[i];
+    karta.querySelector('.text').innerHTML = !videt(i) ? OTAZKY[i].vzdy || '' : typeof a === 'string' && a ? a : '<p>Odpověď se nenačetla.</p>';
     karta.classList.toggle('odkryta', videt(i));
     tl.innerHTML = videt(i) ? 'Skrýt odpověď' : `${odemceno() ? '' : ZAMEK}Ukázat odpověď`;
   }

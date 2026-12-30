@@ -72,3 +72,6 @@ Ověřeno 28. 12. 2026. Otázky jsou doslova z listu 15 od Vojtěcha Konopy, zá
 | Zrnko máku má asi 1 mm | [Poppy seed](https://en.wikipedia.org/wiki/Poppy_seed) (o něco míň než 1 mm) | [Univerzita Groningen, atlas semen](https://p-atlas.app.rug.nl/item/Photo/85033)\* (1,2 × 1 mm) |
 | Tenisový míček má průměr 6,54 až 6,86 cm | [Tennis ball](https://en.wikipedia.org/wiki/Tennis_ball) | [Mezinárodní tenisová federace](https://www.itftennis.com/media/7221/2026-rules-of-tennis-english.pdf)\* |
 | Fotbalové hřiště má 105 × 68 m | [Football pitch](https://en.wikipedia.org/wiki/Football_pitch) | [The FA, pravidlo 1](https://www.thefa.com/football-rules-governance/lawsandrules/laws/football-11-11/law-1---the-field-of-play)\* (mezinárodní zápasy 100 až 110 m × 64 až 75 m) |
+
+## Video
+[Co je atom?](https://www.youtube.com/watch?v=nLUspwYZI98), NEZkreslená věda, Akademie věd ČR. Jen odkaz, nic se nepřebírá. Existenci a autora ověřeno 30. 12. 2026 dotazem na YouTube; video odsud přehrát nejde, zhlédnout ho musí učitel. Seznam dílů: [Otevřená věda](https://www.otevrenaveda.cz/cs/pro-skoly-a-verejnost/nezkreslena-veda/), otázky podle toho, co díl probírá: [metodický list](https://www.otevrenaveda.cz/export/sites/otevrenaveda/.content/files/metodicke-listy/S02E06-Co-je-atom.pdf).

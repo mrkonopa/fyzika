@@ -16,8 +16,8 @@ export const OTAZKA = `<svg class="schema" viewBox="0 0 1240 470" role="img" ari
   <path d="M590 430H330V25H900V170M900 270V430H760" fill="none" stroke="${med}" stroke-width="12" stroke-linejoin="round" stroke-linecap="round"/>
   <g data-krok="1">${hrot(330, 385, -90, 'var(--proud)', 1.7)}${hrot(330, 62, -90, 'var(--proud)', 1.7)}${hrot(640, 25, 0, 'var(--proud)', 1.7)}</g>
   <circle cx="900" cy="170" r="12" fill="${ink}"/><circle cx="900" cy="270" r="12" fill="${ink}"/><path class="paka" style="transform-origin: 900px 270px" d="M900 270V166" stroke="${ink}" stroke-width="10" stroke-linecap="round"/>
-  <rect x="590" y="400" width="18" height="60" fill="#aeb8c2"/><rect x="604" y="386" width="160" height="80" rx="8" fill="#33475f"/><rect x="604" y="386" width="54" height="80" rx="8" fill="#c98a2b"/><text x="631" y="438" text-anchor="middle" fill="#fff" style="font-size:40px">+</text><text x="738" y="438" text-anchor="middle" fill="#fff" style="font-size:40px">−</text>
-  ${text(186, 233, 'kompas', { a: 'end' })}${text(930, 228, 'vypínač', { a: 'start' })}${text(684, 370, 'baterie')}${text(480, 232, 'drát nad kompasem', { a: 'start', b: 'var(--proud)' })}<path d="M470 222H346" stroke="var(--proud)" stroke-width="4"/>${text(1215, 60, 'pohled shora', { a: 'end', b: 'var(--tlum)' })}
+  <rect x="590" y="400" width="18" height="60" fill="#aeb8c2"/><rect x="604" y="386" width="160" height="80" rx="8" fill="#33475f"/><rect x="604" y="386" width="54" height="80" rx="8" fill="#b3741c"/><text x="631" y="438" text-anchor="middle" fill="#fff" style="font-size:40px">+</text><text x="738" y="438" text-anchor="middle" fill="#fff" style="font-size:40px">−</text>
+  ${text(186, 233, 'kompas', { a: 'end' })}${text(976, 228, 'vypínač', { a: 'start' })}${text(684, 370, 'baterie')}${text(480, 232, 'drát nad kompasem', { a: 'start', b: 'var(--proud)' })}<path d="M470 222H346" stroke="var(--proud)" stroke-width="4"/>${text(1215, 60, 'pohled shora', { a: 'end', b: 'var(--tlum)' })}
 </svg>`;
 
 // Cívka s baterií ze strany. vinuti = +1: zleva doprava jde drát v předních závitech dolů, −1: nahoru. plus = −1 kladný pól vlevo, +1 vpravo.

@@ -40,7 +40,8 @@ Doprovod k hodinám fyziky v 9. třídě: 3D modely, animace, videa a vysvětlen
 - **3D:** `three` z npm, do repozitáře vlastní balíček jen s tím, co se používá. Změřeno 27. 12. 2026: verze 0.187.0 s ovládáním kamery má po zabalení esbuildem 143 kB (gzip). WebGL 2 běží i v cloudovém Chromiu, takže snímky modelů jde kontrolovat tady.
 - Modely přednostně skládej v kódu (cívka, jádro, rotor…), ne ze stažených souborů: jsou malé, vlastní a jdou měnit posuvníkem.
 - Bez WebGL a při `prefers-reduced-motion` musí hodina fungovat dál (statický obrázek, žádný samovolný pohyb). Kreslicí smyčka stojí, když model není vidět.
-- **Videa:** mp4 v H.264, 720p, `faststart`, `preload="none"`, s titulkem; před použitím je projdi po snímcích. Vzor velikosti: animace z teorie RPG mají asi 0,5 MB.
+- **Cizí video:** obrazovka `video` před zápisem, jen odkaz do nového okna (vložený přehrávač hned volá reklamní servery). `npm run videa` ověří, že videa ještě existují; vyhledávač nabízí i smazaná.
+- **Vlastní videa:** mp4 v H.264, 720p, `faststart`, `preload="none"`, s titulkem; před použitím je projdi po snímcích. Vzor velikosti: animace z teorie RPG mají asi 0,5 MB.
 - **Limit GitHub Pages je 1 GB na celý web.** Hlídej velikost, git si pamatuje i smazané soubory.
 - **Školní přihlášení jde převzít** z hlavního webu (`/projects/rpg-cloud.js`, Supabase, účty školy). Ověřeno 27. 12. 2026: návratová adresa pod `https://mrkonopa.github.io/fyzika/` projde. Do databáze ale nic nepřidávej bez Vojtova souhlasu.
 - `localStorage` je společný s celým `mrkonopa.github.io`, klíče proto začínej `FYZIKA_`.
@@ -48,6 +49,7 @@ Doprovod k hodinám fyziky v 9. třídě: 3D modely, animace, videa a vysvětlen
 ## Testy
 - Každá nová kontrola se ověří sabotáží: vadu schválně vyrob, zkontroluj, že se opravdu vložila, a že ji test chytí.
 - Test ovládá stránku jako člověk (klepnutí, posuvník), měří i obrazovky okolo a hlásí, kolik toho prošel. „0 nálezů“ z prázdného běhu není úspěch.
+- `node tests/zlo.cjs [hodina] [útok]` je zlomyslný test (náhodné klikání, výpadek grafiky, sítě a písma, rozbité úložiště, okno s lištou prohlížeče, kontrast, čáry přes popisky). Každá nová hodina jím musí projít.
 - Playwright a Chromium jsou v cloudu předinstalované (`require('playwright')`), znovu je neinstaluj.
 
 ## Zápisník

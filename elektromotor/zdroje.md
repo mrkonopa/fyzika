@@ -29,3 +29,6 @@ Roky, prvenství a čísla z obrazovek, druhá kontrola 28. 12. 2026. U hvězdi�
 | Údaj | Zdroj | Druhý zdroj |
 |---|---|---|
 | Faraday roku 1821, drát kroužil kolem magnetu, první elektromotor | [Wikipedie](https://en.wikipedia.org/wiki/Electric_motor) | [IEEE Spectrum](https://spectrum.ieee.org/200-years-ago-faraday-invented-the-electric-motor)*, [APS](https://www.aps.org/apsnews/2001/08/faraday-electromagnetism)*, pracovní list s řešením od Vojtěcha Konopy |
+
+## Video
+[Jak funguje elektromotor](https://www.youtube.com/watch?v=r7vzux7l9y8), NEZkreslená věda, Akademie věd ČR. Jen odkaz, nic se nepřebírá. Existenci a autora ověřeno 30. 12. 2026 dotazem na YouTube; video odsud přehrát nejde, zhlédnout ho musí učitel. Seznam dílů: [Otevřená věda](https://www.otevrenaveda.cz/cs/pro-skoly-a-verejnost/nezkreslena-veda/), otázky podle toho, co díl probírá: [metodický list](https://www.otevrenaveda.cz/export/sites/otevrenaveda/.content/files/metodicke-listy/S03E09-Jak-funguje-elektromotor.pdf).

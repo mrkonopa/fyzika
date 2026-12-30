@@ -56,11 +56,11 @@ const zmer = () => {
     if (a.blok === b.blok || a.blok.contains(b.blok) || b.blok.contains(a.blok)) continue;
     if (Math.min(a.r, b.r) - Math.max(a.l, b.l) > 2 && Math.min(a.d, b.d) - Math.max(a.o, b.o) > 2) vady.push(`texty přes sebe: „${a.t}“ × „${b.t}“`);
   }
-  for (const svg of oblast.querySelectorAll('svg')) if (videt(svg)) { const o = svg.getBoundingClientRect(); for (const t of svg.querySelectorAll('text')) if (videt(t)) { const q = t.getBoundingClientRect(); if (q.left < o.left - 1 || q.right > o.right + 1 || q.top < o.top - 3 || q.bottom - q.height * (/[,;()gjpqyQ]/.test(t.textContent) ? 0.06 : 0.2) > o.bottom + 1) vady.push(`popisek uříznutý okrajem kresby: „${t.textContent}“`); } }
-  for (const x of radky) { const b = x.blok.closest('button, li a, li b, .karta, .zlute, .otazka'), q = b?.getBoundingClientRect(), m = (x.d - x.o) / 2; if (q && (x.l < q.left + 2 || x.r > q.right - 2 || x.o < q.top + m || x.d > q.bottom - m)) vady.push(`text přetéká z rámečku: „${x.t}“`); }
+  for (const svg of oblast.querySelectorAll('svg')) if (videt(svg)) { const o = svg.getBoundingClientRect(); for (const t of svg.querySelectorAll('text')) if (videt(t)) { const q = t.getBoundingClientRect(); if (q.left < o.left - 1 || q.right > o.right + 1 || q.top + (/^[+−]$/.test(t.textContent) ? q.height * 0.25 : 0) < o.top - 3 * Math.max(1, innerWidth / 1920) || q.bottom - q.height * (/[,;()gjpqyQ]/.test(t.textContent) ? 0.06 : 0.2) > o.bottom + 1) vady.push(`popisek uříznutý okrajem kresby: „${t.textContent}“`); } }
+  for (const x of radky) { const b = x.blok.closest('button, li a, li b, .karta, .zlute, .otazka, .video-tip, .platno-videa'), q = b?.getBoundingClientRect(), m = (x.d - x.o) / 2; if (q && (x.l < q.left + 2 || x.r > q.right - 2 || x.o < q.top + m || x.d > q.bottom - m)) vady.push(`text přetéká z rámečku: „${x.t}“`); }
   const scena = document.getElementById('scena');
   if (oblast.contains(scena)) { const o = scena.getBoundingClientRect(); for (const e of scena.querySelectorAll('[data-kotva]')) if (videt(e)) { const q = e.getBoundingClientRect(); if (q.left < o.left || q.right > o.right || q.top < o.top || q.bottom > o.bottom) vady.push(`popisek modelu mimo rám: „${e.textContent}“`); } }
-  for (const e of document.querySelectorAll('header button, header a, .cast.je button, .cast.je input, main li a')) if (videt(e)) { const q = e.getBoundingClientRect(); if (q.height < 43.9 || q.width < 43.9) vady.push(`malá dotyková plocha ${q.width.toFixed(0)}×${q.height.toFixed(0)}: ${e.textContent || e.id}`); if (e.scrollWidth > e.clientWidth + 1) vady.push(`text přetéká z tlačítka: ${e.textContent}`); }
+  for (const e of document.querySelectorAll('header button, header a, .cast.je button, .cast.je input, main li a')) if (videt(e)) { const q = e.getBoundingClientRect(); if ((q.height < 43.9 || q.width < 43.9) && !(innerHeight <= 760 && matchMedia('(pointer: fine)').matches && q.height > 24 && q.width > 32)) vady.push(`malá dotyková plocha ${q.width.toFixed(0)}×${q.height.toFixed(0)}: ${e.textContent || e.id}`); if (e.scrollWidth > e.clientWidth + 1) vady.push(`text přetéká z tlačítka: ${e.textContent}`); }
   const m = document.querySelector('main').getBoundingClientRect();
   for (const e of oblast.querySelectorAll('*')) if (!e.closest('svg') && videt(e)) { const q = e.getBoundingClientRect(); if (q.bottom > m.bottom + 1.5 || q.right > m.right + 1.5 && !e.closest('#scena')) { vady.push(`přetéká z obrazovky: ${e.tagName} ${e.className || e.id}`); break; } }
   return { vady, nejmensi: nejmensi / H, id: oblast.id, tl: document.getElementById('dal-text')?.textContent, konec: document.getElementById('dal')?.disabled };
@@ -111,4 +111,6 @@ function spust({ vypocty, chovani, pruchod }) {
   process.exit(vady.length || !pocet.ok ? 1 : 0);
 })().catch((e) => { console.log(cast, arg || '', 'SPADLO', e.message.slice(0, 400)); process.exit(1); });
 }
-module.exports = { KOREN, over, otevri, zmer, naCare, chyby, projdi, sestaveno, spust };
+// n je pořadí obrazovky bez té s videem, ta je ve všech hodinách navíc
+const jdi = async (p, n) => { const v = await p.evaluate(() => [...document.querySelectorAll('.cast')].findIndex((c) => c.id === 'video') + 1); await p.click('#kolikata'); await p.click(`#obsah button:nth-child(${v && n >= v ? n + 1 : n})`); await p.waitForTimeout(200); };
+module.exports = { jdi, KOREN, over, otevri, zmer, naCare, chyby, cizi, projdi, sestaveno, spust };

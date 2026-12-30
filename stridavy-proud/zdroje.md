@@ -40,3 +40,6 @@ Roky, prvenství a čísla z obrazovek, druhá kontrola 28. 12. 2026. U hvězdi�
 | V české zásuvce 230 V | [Wikipedie](https://cs.wikipedia.org/wiki/Elektrick%C3%A1_z%C3%A1suvka) | [VUT v Brně](https://dspace.vut.cz/server/api/core/bitstreams/231d04a6-e202-4b4c-b186-0bc24f761dcc/content)* |
 | Evropa 50 Hz, USA 60 Hz | [Wikipedie](https://en.wikipedia.org/wiki/Utility_frequency) | [Swissgrid](https://www.swissgrid.ch/en/home/operation/regulation/frequency.html)* |
 | Dvoupólový alternátor: 50 Hz je 3 000 otáček za minutu | [Wikipedie](https://en.wikipedia.org/wiki/Utility_frequency) | [ČEZ](https://www.cez.cz/edee/content/microsites/elektrina/fyz5.htm), vlastní výpočet 50 · 60 |
+
+## Video
+[Žárovka ve zpomaleném záběru](https://www.youtube.com/watch?v=sYSGihnJLjM), VISUALIZE AC Electricity, Math and Science. Jen odkaz, nic se nepřebírá. Existenci a autora ověřeno 30. 12. 2026 dotazem na YouTube; video odsud přehrát nejde, zhlédnout ho musí učitel. Obsah znám jen z popisu u videa.

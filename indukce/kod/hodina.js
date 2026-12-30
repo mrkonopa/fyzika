@@ -177,6 +177,6 @@ const rizeni = spustHodinu({
 });
 kroky.list.zmena = rizeni.obnov;
 new ResizeObserver(velikost).observe(scena);
-document.fonts.load('700 20px Lexend', 'NSA0ě').then(() => { model?.prekresli(); kresli(); });
+document.fonts.load('700 20px Lexend', 'NSA0ě').catch(() => {}).then(() => { model?.prekresli(); kresli(); });
 // skoc: pro kontrolu posune běžící pohyb do dané části dráhy
 window.__hodina = { stav, model, skoc: (k) => { if (ukol) { ukol.t = k * ukol.trva; if (ukol.typ === 'posun') x = draha(ukol.od, ukol.do, k); } }, ted: () => ({ x, uhel, dilky, nejvyssi, cas, jede: !!neco() || dozvuk > 0 }), zaznam: () => zaznam };

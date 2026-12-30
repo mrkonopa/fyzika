@@ -101,7 +101,7 @@ async function vypocty() {
 
 // ---------- prohlížeč ----------
 const [OTAZKA, OBJEVY, POKUS, ROZPTYL, VELIKOSTI, BOHR, STAVBA, SILY, ZNACKA, IZO, MODELY, ORBITALY, ZAPIS, LIST, LIST2] = Array.from({ length: 15 }, (_, i) => i + 1);
-const jdi = async (p, n) => { await p.click('#kolikata'); await p.click(`#obsah button:nth-child(${n})`); await p.waitForTimeout(200); };
+const { jdi } = require('./pomocnik.cjs');
 const text = async (p, co) => cisty(await p.locator(co).first().innerHTML());
 const dal = async (p, n) => { for (let i = 0; i < n; i++) await p.keyboard.press('ArrowRight'); await p.waitForTimeout(120); };
 const model = (p) => p.evaluate(() => window.__hodina.model.kontrola()), vidi = (p, co) => p.locator(co).first().isVisible(), kresba = (p, co) => p.locator(co).first().evaluate((x) => x.outerHTML);

@@ -14,7 +14,7 @@ Vojtovy odpovědi z 27. 12. 2026:
 - **Ukázková hodina:** transformátor (listy 8 a 9).
 - **Pro koho:** jen pro Vojtu u projektoru.
 - **Odpovědi k listům:** smějí být veřejně na webu, v hodině se odkrývají po jedné. Základem jsou jeho PDF s řešením, fakta se ověří ze zdroje a zkrátí pro projektor. Co nesedí, ukázat jemu. Testy a jejich řešení na web nepatří.
-- **Videa:** vlastní; cizí jen jako odkaz, který se otevře v novém okně.
+- **Videa:** vlastní; cizí jen jako odkaz, který se otevře v novém okně. Od 30. 12. 2026 má každá hodina před zápisem jedno cizí video: přednost má NEZkreslená věda, když díl není, tak pokus nebo něco populárně naučného. `npm run videa` se zeptá, jestli všechna ještě existují.
 - **Co je jeho v listech 8 a 9:** texty otázek, schéma v otázce 2 a všech 12 příkladů. 3D kresba a fotky v listu 8 jeho nejsou, na web nesmějí.
 - **Video v hodině Transformátor:** žádné, pohyb ukazuje animace.
 - **Další hodina:** 5 Elektromagnetická indukce.
@@ -45,4 +45,4 @@ Ovládání jako u prezentace: šipky, dálkový ovladač nebo klepnutí, velké
 6. Odpovědi za PINem (Vojta 27. a 29. 12. 2026): nesmí být v kódu stránky, proto leží v Supabase a stránka je stáhne až po zadání PINu. Zadá se jednou a zařízení si odpovědi zapamatuje. Jak to funguje a jak změnit PIN nebo odpověď: `docs/odpovedi.md`. Protože staré odpovědi zůstaly v historii gitu, veřejný repozitář se založí znovu bez historie a dnešní se přepne na soukromý.
 7. ✅ Rozcestník hodin. Zbývá odkaz ze stránky projektů na hlavním webu (jiný repozitář, jen na Vojtův pokyn).
 8. Po hodině 19 ještě listy 20 Jaderná fúze (tokamak) a 21 Urychlovač částic (LHC). Vojta 28. 12. 2026.
-9. ✅ Ikonka na kartě prohlížeče (atom na žluté, vybral Vojta 28. 12. 2026). Předloha je `spolecne/ikona.svg`, obě PNG se kreslí z ní a test hlídá, že se shodují. Nová hodina si tři řádky s ikonkou bere z hlavičky předchozí hodiny.
+9. ✅ Ikonka na kartě prohlížeče (bílý atom na modré, od 30. 12. 2026 místo žluté na Vojtovo přání). Předloha je `spolecne/ikona.svg`, obě PNG se kreslí z ní a test hlídá, že se shodují. Nová hodina si tři řádky s ikonkou bere z hlavičky předchozí hodiny.

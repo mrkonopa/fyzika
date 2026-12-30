@@ -77,7 +77,7 @@ export function sily2d({ co, x }) {
 export function znacka2d({ id, krok }) {
   const [zn, jmeno, p, A] = ATOMY[id], r = Math.min(52, 94 / sirka(A)), X = 212, x0 = zn.length > 1 ? 592 : 580, stred = (c) => x0 - 14 - 26 * String(c).length;
   return svg(880, 730, `Zápis prvku ${jmeno}: nukleonové číslo ${A}, protonové číslo ${p}`, `${jadro2d(X, 350, p, A - p, r)}${text(X, 640, `jádro: ${jmeno} ${A}`, { v: 32 })}
-    <g>${text(x0 - 14, 312, A, { a: 'end', v: 86, w: 700, b: krok > 1 ? ink : '#b3bfcc' })}${text(x0 - 14, 458, p, { a: 'end', v: 86, w: 700, b: krok > 0 ? KLAD : '#b3bfcc' })}${text(x0, zn.length > 1 ? 416 : 422, zn, { a: 'start', v: zn.length > 1 ? 200 : 230, w: 700 })}</g>
+    <g>${text(x0 - 14, 312, A, { a: 'end', v: 86, w: 700, b: krok > 1 ? ink : '#7b8794' })}${text(x0 - 14, 458, p, { a: 'end', v: 86, w: 700, b: krok > 0 ? KLAD : '#7b8794' })}${text(x0, zn.length > 1 ? 416 : 422, zn, { a: 'start', v: zn.length > 1 ? 200 : 230, w: 700 })}</g>
     ${krok > 1 ? `${text(x0 - 60, 160, 'nukleonové číslo', { v: 32, w: 700 })}${cara(`M${stred(A)} 178V222`, ink, 4)}${hrot(stred(A), 226, 90, ink, 0.8)}` : ''}${krok > 0 ? `${text(x0 - 60, 576, 'protonové číslo', { v: 32, w: 700, b: KLAD })}${cara(`M${stred(p)} 538V494`, KLAD, 4)}${hrot(stred(p), 490, -90, KLAD, 0.8)}` : ''}`);
 }
 

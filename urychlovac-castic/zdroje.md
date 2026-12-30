@@ -55,3 +55,6 @@ Ověřeno 28. 12. 2026. Otázky jsou doslova z listu 21 od Vojtěcha Konopy. Ře
 - Cyklotron v modelu má jen 14 průletů mezerou, skutečný jich má mnohem víc. Skok přes mezeru je v modelu zpomalený, magnety jsou bez spojovacího rámu.
 - Detektor v modelu je zjednodušený, stopy jsou náhodně zvolené a je jich málo. Za cívkou kreslíme stopy rovně, ve skutečném detektoru je pole i tam.
 - Barvy jsou jen pro rozlišení. Oba svazky v kruhovém urychlovači jsou protony, liší se barvou, aby se poznaly.
+
+## Video
+[Urychlovač částic](https://www.youtube.com/watch?v=dfyKw9naxak), NEZkreslená věda, Akademie věd ČR. Jen odkaz, nic se nepřebírá. Existenci a autora ověřeno 30. 12. 2026 dotazem na YouTube; video odsud přehrát nejde, zhlédnout ho musí učitel. Seznam dílů: [Otevřená věda](https://www.otevrenaveda.cz/cs/pro-skoly-a-verejnost/nezkreslena-veda/), otázky podle toho, co díl probírá: [metodický list](https://www.otevrenaveda.cz/export/sites/otevrenaveda/.content/files/metodicke-listy/S06E01-Urychlovac-castic.pdf).

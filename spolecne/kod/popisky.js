@@ -15,7 +15,7 @@ export function popiskyModelu(scena, vodice, css) {
       const [x, y] = model.bod(p.dataset.kotva);
       const w = p.offsetWidth / 2, h = p.offsetHeight / 2, k = 0.6 * u;
       let px = x + (p.dataset.dx || 0) * u, py = y + (p.dataset.dy || 0) * u;
-      if (p.cara) { // popisek s čárou zůstane celý v rámu, i když se jeho bod posune ke kraji
+      if (p.cara || (x > 0 && y > 0 && x < scena.clientWidth && y < scena.clientHeight)) { // popisek zůstane celý v rámu, i když se jeho bod posune ke kraji
         px = Math.max(w + k, Math.min(scena.clientWidth - w - k, px)); py = Math.max(h + k, Math.min(scena.clientHeight - h - k, py));
       }
       p.style.transform = `translate(${px.toFixed(1)}px, ${py.toFixed(1)}px) translate(-50%, -50%)`;

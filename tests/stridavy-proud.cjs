@@ -28,7 +28,7 @@ async function vypocty() {
 const ted = (p) => p.evaluate(() => window.__hodina.ted());
 const klid = (p) => p.waitForFunction(() => !window.__hodina.ted().jede, null, { timeout: 30000 });
 const cas = async (p, t) => { await p.evaluate((x) => window.__hodina.cas(x), t); await p.waitForTimeout(120); };
-const jdi = async (p, n) => { await p.click('#kolikata'); await p.click(`#obsah button:nth-child(${n})`); await p.waitForTimeout(200); };
+const { jdi } = require('./pomocnik.cjs');
 const [MODEL, PRINCIP, PERIODA, SIT, ELEKTRARNA, DRUHY, ZAPIS] = [2, 3, 4, 5, 6, 7, 8];
 const text = async (p, co) => (await p.locator(co).innerText()).replace(/\s+/g, ' ').trim();
 const krat = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], skalar = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
