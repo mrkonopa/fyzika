@@ -188,7 +188,7 @@ const chovani = {
 async function pruchod(w, h2) {
   const { p, konec } = await otevri(w, h2);
   const klikni = (co, v) => async (kontrola) => { for (const h of v) { await p.click(`#${co} [data-h="${h}"]`); await p.waitForTimeout(60); await kontrola(`${co} ${h}`); } };
-  const r = await projdi(p, w, h2, { casti: 15, cekat: ['pokus', 'rozptyl', 'bohr', 'orbitaly'], stavy: {
+  const r = await projdi(p, w, h2, { casti: 16, cekat: ['pokus', 'rozptyl', 'bohr', 'orbitaly'], stavy: {
     async otazka(kontrola) { for (const x of [5, 12, 19, 21, 23, 25]) { await posun(p, 'pul-n', x); await kontrola(`půlení ${x}`); } await posun(p, 'pul-n', 0); },
     async rozptyl(kontrola) { await p.click('#roz-vyber [data-h="jadro"]'); for (const x of [0, 0.5, 4.5, 8]) { await posun(p, 'roz-b', x); await kontrola(`rozptyl ${x}`); } },
     velikost: klikni('vel-vyber', ['mak', 'mic', 'hrasek']),
@@ -200,7 +200,7 @@ async function pruchod(w, h2) {
     async list2(kontrola) { for (let i = 1; i <= 5; i++) { await p.click(`#list2 .otazky button:nth-child(${i})`); await p.click('#list2 .odpoved > button'); await kontrola(`otázka ${i + 6}`); await p.click('#list2 .odpoved > button'); } await p.click('#list2 .otazky button:nth-child(1)'); },
   } });
   await jdi(p, ZNACKA); await dal(p, 4); for (const id of Object.keys(ATOMY)) { await p.click(`#zna-vyber [data-h="${id}"]`); await r.kontrola(`zápis ${id}`); }
-  over(r.kroku > 75 && r.kroku < 125, `kroků ${r.kroku}`); await p.click('#kolikata'); over(await p.locator('#obsah button').count() === 15, 'obsah má 15 položek'); const o = await p.locator('#obsah').evaluate((x) => { const q = x.getBoundingClientRect(), b = [...x.querySelectorAll('button')]; return { ok: q.left >= 0 && q.bottom <= innerHeight, pres: b.filter((y) => y.scrollWidth > y.clientWidth + 1).length }; }); over(o.ok && !o.pres, `obsah se nevejde ${JSON.stringify(o)}`);
+  over(r.kroku > 75 && r.kroku < 125, `kroků ${r.kroku}`); await p.click('#kolikata'); over(await p.locator('#obsah button').count() === 16, 'obsah má 16 položek'); const o = await p.locator('#obsah').evaluate((x) => { const q = x.getBoundingClientRect(), b = [...x.querySelectorAll('button')]; return { ok: q.left >= 0 && q.bottom <= innerHeight, pres: b.filter((y) => y.scrollWidth > y.clientWidth + 1).length }; }); over(o.ok && !o.pres, `obsah se nevejde ${JSON.stringify(o)}`);
   r.hotovo(); await konec();
 }
 spust({ vypocty, chovani, pruchod });

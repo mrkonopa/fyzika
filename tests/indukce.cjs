@@ -137,14 +137,14 @@ const chovani = {
 async function pruchod(w, h) {
   const { p, konec } = await otevri(w, h);
   const dej = async (kontrola, kde) => { const vrat = await vPohybu(p); await kontrola(`${kde}, magnet v pohybu`); await vrat(); await dokonci(p); await kontrola(`${kde}, magnet v cívce`); };
-  const r = await projdi(p, w, h, { casti: 8, cekat: ['model', 'princip', 'smer', 'vetsi'], stavy: {
+  const r = await projdi(p, w, h, { casti: 9, cekat: ['model', 'princip', 'smer', 'vetsi'], stavy: {
     async model(kontrola) { await dej(kontrola, 'model'); },
     async princip(kontrola) { await dej(kontrola, 'princip'); await p.click('[data-pokus=stoji]'); await p.keyboard.press('ArrowRight'); await p.keyboard.press('ArrowRight'); const s = await kontrola('stojí v cívce'); over(s.tl === 'Další', `po dvou krocích má být „Další“, je „${s.tl}“`); await p.click('[data-pokus=hybe]'); await p.click('#spust'); await klid(p); },
     async smer(kontrola) { await p.click('#otocit'); await dokonci(p); await dej(kontrola, 'směr'); },
     async vetsi(kontrola) { for (const id of ['zavity', 'sila', 'rychlost']) { await p.focus(`#${id}`); await p.keyboard.press('End'); await p.click('#zasun'); await dokonci(p); } await p.click('#zasun'); await dokonci(p); await p.click('#zasun'); await dokonci(p); await kontrola('čtyři pokusy'); await p.evaluate(() => document.activeElement.blur()); },
   } });
   over(r.kroku > 40 && r.kroku < 80, `kroků ${r.kroku}`);
-  await p.click('#kolikata'); over(await p.locator('#obsah button').count() === 8, 'obsah má 8 položek');
+  await p.click('#kolikata'); over(await p.locator('#obsah button').count() === 9, 'obsah má 9 položek');
   r.hotovo(); await konec();
 }
 

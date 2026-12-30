@@ -113,12 +113,12 @@ const chovani = {
 
 async function pruchod(w, h) {
   const { p, konec } = await otevri(w, h);
-  const r = await projdi(p, w, h, { casti: 12, cekat: ['pokus', 'chod', 'sul'], stavy: {
+  const r = await projdi(p, w, h, { casti: 13, cekat: ['pokus', 'chod', 'sul'], stavy: {
     async sul(kontrola) { for (const g of [1, 10]) { await posun(p, 'sul-g', g); await kontrola(`sůl ${g} g`); } },
     async pokoveni(kontrola) { for (const [i, t] of [[0, 0], [0.1, 5], [1, 60]]) { await posun(p, 'kov-i', i); await posun(p, 'kov-t', t); await kontrola(`pokovení ${i} A, ${t} min`); } },
     async list2(kontrola) { for (let i = 1; i <= 4; i++) { await p.click(`#list2 .otazky button:nth-child(${i})`); await p.click('#list2 .odpoved > button'); await kontrola(`otázka ${i + 5}`); await p.click('#list2 .odpoved > button'); } await p.click('#list2 .otazky button:nth-child(1)'); },
   } });
-  over(r.kroku > 60 && r.kroku < 110, `kroků ${r.kroku}`); await p.click('#kolikata'); over(await p.locator('#obsah button').count() === 12, 'obsah má 12 položek'); const o = await p.locator('#obsah').evaluate((e) => { const r = e.getBoundingClientRect(), b = [...e.querySelectorAll('button')]; return { ok: r.left >= 0 && r.bottom <= innerHeight, pres: b.filter((x) => x.scrollWidth > x.clientWidth + 1).length }; }); over(o.ok && !o.pres, `obsah se nevejde ${JSON.stringify(o)}`);
+  over(r.kroku > 60 && r.kroku < 110, `kroků ${r.kroku}`); await p.click('#kolikata'); over(await p.locator('#obsah button').count() === 13, 'obsah má 13 položek'); const o = await p.locator('#obsah').evaluate((e) => { const r = e.getBoundingClientRect(), b = [...e.querySelectorAll('button')]; return { ok: r.left >= 0 && r.bottom <= innerHeight, pres: b.filter((x) => x.scrollWidth > x.clientWidth + 1).length }; }); over(o.ok && !o.pres, `obsah se nevejde ${JSON.stringify(o)}`);
   r.hotovo(); await konec();
 }
 spust({ vypocty, chovani, pruchod });

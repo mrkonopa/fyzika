@@ -2,7 +2,7 @@
 const fs = require('fs'), path = require('path'), koren = path.join(__dirname, '..');
 const chyby = []; let kontrol = 0;
 const over = (ok, co) => { kontrol++; if (!ok) chyby.push(co); };
-const hodiny = [...new Set([...fs.readFileSync(path.join(koren, 'index.html'), 'utf8').matchAll(/href="([a-z-]+)\/(?:#[a-z0-9-]*)?"/g)].map((m) => m[1]))];
+const hodiny = [...require('../sestav.cjs').HODINY, 'vesmir'];
 const cisla = (d) => [...d.matchAll(/-?[\d.]+/g)].map((q) => +q[0]), poCtyrech = (c) => Array.from({ length: c.length / 4 }, (_, i) => c.slice(i * 4, i * 4 + 4));
 const VEZE = { 'jaderna-elektrarna': 5, 'dopady-jaderne-energetiky': 7, radioaktivita: 1, 'jaderna-reakce': 1, transformator: 2 }, ZNAKY = { 'jaderna-elektrarna': 2, 'dopady-jaderne-energetiky': 3, radioaktivita: 2, 'jaderna-reakce': 1, elektrarny: 1 };
 // všechno, co hodina kreslí: hotové kresby a funkce, které jdou zavolat bez údajů

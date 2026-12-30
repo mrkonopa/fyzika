@@ -15,7 +15,7 @@ function databaze(jak = {}) {
   };
   return { fce, volani, jak };
 }
-const kdeJe = (p, id) => p.evaluate((x) => [...document.querySelectorAll('.cast')].findIndex((c) => c.id === x) + 1, id), jdiNa = async (p, id) => jdi(p, await kdeJe(p, id));
+const kdeJe = (p, id) => p.evaluate((x) => [...document.querySelectorAll('.cast:not(#video)')].findIndex((c) => c.id === x) + 1, id), jdiNa = async (p, id) => jdi(p, await kdeJe(p, id));
 
 async function vypocty() {
   for (const h of HODINY) {
@@ -75,7 +75,7 @@ Object.assign(chovani, {
     await p.click('a.kap'); await p.waitForSelector('main ol'); over(await text(p, '#odpovedi') === 'Zamknout odpovědi' && /odemčené/.test(await text(p, '#stav-odpovedi')), 'rozcestník ví, že je odemčeno'); await p.click('a[href="jaderna-fuze/"]'); await p.waitForSelector('.cast.je'); await jdiNa(p, 'list'); await dal(p); over(await text(p, '#list .text') === cisty(DATA['jaderna-fuze'].list[0]) && d.volani.length === n, 'platí ve všech hodinách a nic se znovu nestahuje');
     // zamčení: rozcestník, další karta i návrat tlačítkem Zpět
     const p2 = await p.context().newPage(); await p2.goto(p.url().split('#')[0].replace('jaderna-fuze', 'radioaktivita')); await jdiNa(p2, 'list'); await dal(p2); over(await text(p2, '#list .text') !== '', 'druhá karta je odemčená');
-    await p.click('a.kap'); await p.waitForSelector('main ol'); await p.click('#odpovedi'); over(await text(p, '#odpovedi') === 'Odemknout odpovědi' && await ulozeno(p) === null && /Vesmír/.test(await text(p, '#stav-odpovedi')), 'zamčení na rozcestníku'); await p2.waitForTimeout(200); over(await text(p2, '#list .text') === '' && await zamek(p2, '#list .odpoved > button'), 'druhá karta se zamkla taky');
+    await p.click('a.kap'); await p.waitForSelector('main ol'); await p.click('#odpovedi'); over(await text(p, '#odpovedi') === 'Odemknout odpovědi' && await ulozeno(p) === null && /zamčené/.test(await text(p, '#stav-odpovedi')), 'zamčení na rozcestníku'); await p2.waitForTimeout(200); over(await text(p2, '#list .text') === '' && await zamek(p2, '#list .odpoved > button'), 'druhá karta se zamkla taky');
     await p.goBack(); await p.waitForSelector('.cast.je'); await jdiNa(p, 'list'); over(await text(p, '#list .text') === '' && await zamek(p, '#list .odpoved > button'), 'po tlačítku Zpět je zamčeno');
     // odemčení rovnou na rozcestníku
     await p.click('a.kap'); await p.waitForSelector('main ol'); await p.click('#odpovedi'); await stisk(PIN); await p.waitForSelector('dialog.pin', { state: 'hidden' }); over(await text(p, '#odpovedi') === 'Zamknout odpovědi' && (await ulozeno(p)).klic === KLIC, 'odemčení na rozcestníku'); await konec();

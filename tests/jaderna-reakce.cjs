@@ -87,7 +87,7 @@ const chovani = {
   },
   async klid() { const { p, konec } = await otevri(1280, 720, { klid: true }); await jdi(p, TYPY); await dal(p); let k = await model(p); over(k.cas === KONCE.stepeni && await naprazdno(p) === 0 && await vidi(p, '[data-kotva="po0"][data-typ="stepeni"]'), 'klid: reakce je hned hotová'); await jdi(p, RETEZ); await dal(p); k = await model(p); over(k.celych === 87 && await naprazdno(p) === 0, `klid: řetěz je hned na konci, ${k.celych}`); await konec(); },
 };
-const pruchod = (w, h) => pruchodHodinou(w, h, { casti: 14, cekat: ['typy', 'retez'], otazek: 7, krokuOd: 60, stavy: (p) => ({
+const pruchod = (w, h) => pruchodHodinou(w, h, { casti: 15, cekat: ['typy', 'retez'], otazek: 7, krokuOd: 60, stavy: (p) => ({
   async typy(kontrola) { for (const h2 of ['stepeni', 'fuze', 'premena']) { await p.click(`#typ-vyber [data-h="${h2}"]`); for (const n of [3, 17, 50]) { await kroky(p, 0.1, n); await p.waitForTimeout(60); await kontrola(`${h2} po ${n}`); } } },
   async retez(kontrola) { for (const h2 of ['rizena', 'volna']) { await p.click(`#ret-vyber [data-h="${h2}"]`); for (const x of [0.5, 3.4, 6.9]) { await posun(p, 'ret-x', x); await kontrola(`řetěz ${h2} ${x}`); } } },
   async rizeni(kontrola) { for (const x of [0.7, 1.25, 1.5]) { await posun(p, 'riz-k', x); await kontrola(`řízení ${x}`); } },

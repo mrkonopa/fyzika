@@ -81,7 +81,7 @@ async function cervenych(p) {
   return p.evaluate(async (d) => { const i = new Image(); i.src = `data:image/png;base64,${d}`; await i.decode(); const c = document.createElement('canvas'); c.width = i.width; c.height = i.height; const g = c.getContext('2d'); g.drawImage(i, 0, 0); const b = g.getImageData(0, 0, c.width, c.height).data; let n = 0; for (let k = 0; k < b.length; k += 4) n += b[k] > 170 && b[k + 1] < 95 && b[k + 2] < 95; return n; }, png);
 }
 
-const pruchod = (w, h) => pruchodHodinou(w, h, { casti: 16, cekat: ['castice', 'typy', 'cyklotron', 'srazka'], otazek: 11, krokuOd: 60, stavy: (p) => ({
+const pruchod = (w, h) => pruchodHodinou(w, h, { casti: 17, cekat: ['castice', 'typy', 'cyklotron', 'srazka'], otazek: 11, krokuOd: 60, stavy: (p) => ({
   async castice(kontrola) { for (const o of ['elektricke', 'magneticke']) for (const c of ['proton', 'elektron', 'neutron']) { await p.click(`#cas-pole [data-h="${o}"]`); await p.click(`#cas-druh [data-h="${c}"]`); await dobehne(p); await kontrola(`${o} ${c}`); } },
   async typy(kontrola) { for (const o of ['linearni', 'kruhovy']) { await p.click(`#typ-vyber [data-h="${o}"]`); await kontrola(o); } },
   async cyklotron(kontrola) { for (const x of [0, 50, 100]) { await posun(p, 'cyk-p', x); await kontrola(`magnet ${x}`); } },

@@ -70,7 +70,7 @@ const chovani = {
   },
   async klid() { const { p, konec } = await otevri(1280, 720, { klid: true }); await jdi(p, ULOZISTE); for (const co of ['kontejner', 'uloziste', 'zblizka']) { await dal(p); const k = await model(p); over(k.pohled === co && k.posun === 1 && await naprazdno(p) === 0, `klid: ${co} rovnou na konci`); } await jdi(p, VODA); await dal(p, 3); over(await vykony(p) === '100 %; přes 1 000 %' && await naprazdno(p) === 0, 'klid: rovnou výsledek'); await konec(); },
 };
-const pruchod = (w, h) => pruchodHodinou(w, h, { casti: 16, cekat: ['uloziste', 'voda'], otazek: 7, krokuOd: 60, stavy: (p) => ({
+const pruchod = (w, h) => pruchodHodinou(w, h, { casti: 17, cekat: ['uloziste', 'voda'], otazek: 7, krokuOd: 60, stavy: (p) => ({
   async uloziste(kontrola) { for (const o of ['kontejner', 'uloziste', 'zblizka']) { await p.click(`#ulo-vyber [data-h="${o}"]`); for (const x of [0, 100]) { await posun(p, 'ulo-p', x); await kontrola(`${o} ${x}`); } } },
   async stari(kontrola) { for (const x of [0, 5, 10]) { await posun(p, 'sta-r', x); await kontrola(`čas ${x}`); } },
 }) });

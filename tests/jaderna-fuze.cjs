@@ -80,7 +80,7 @@ async function barvaU(p, kotva) {
   return p.evaluate(async (d) => { const i = new Image(); i.src = `data:image/png;base64,${d}`; await i.decode(); const c = document.createElement('canvas'); c.width = c.height = 1; const g = c.getContext('2d'); g.drawImage(i, 0, 0); return [...g.getImageData(0, 0, 1, 1).data].slice(0, 3); }, png);
 }
 
-const pruchod = (w, h) => pruchodHodinou(w, h, { casti: 16, cekat: ['odpor', 'tokamak', 'pole'], otazek: 10, krokuOd: 60, stavy: (p) => ({
+const pruchod = (w, h) => pruchodHodinou(w, h, { casti: 17, cekat: ['odpor', 'tokamak', 'pole'], otazek: 10, krokuOd: 60, stavy: (p) => ({
   async odpor(kontrola) { for (const x of [0, 100]) { await posun(p, 'odp-v', x); await p.click('#odp-start'); await dolet(p); await kontrola(`rychlost ${x}`); } },
   async tokamak(kontrola) { for (const o of ['vse', 'plazma', 'komora', 'civky']) { await p.click(`#tok-vyber [data-h="${o}"]`); for (const x of [0, 100]) { await posun(p, 'tok-p', x); await kontrola(`${o} ${x}`); } } },
   async pole(kontrola) { for (const o of ['civky', 'proud', 'spolu']) { await p.click(`#pol-vyber [data-h="${o}"]`); await kontrola(o); } },

@@ -157,12 +157,12 @@ const chovani = {
 
 async function pruchod(w, h) {
   const { p, konec } = await otevri(w, h);
-  const r = await projdi(p, w, h, { casti: 14, cekat: ['chod'], stavy: {
+  const r = await projdi(p, w, h, { casti: 15, cekat: ['chod'], stavy: {
     async kolik(kontrola) { for (const [v, x] of [[0, 0], [0.1, 510], [2.7, 10], [2.7, 510]]) { await posun(p, 'kolik-v', v); await posun(p, 'kolik-h', x); await kontrola(`kolik ${v}, ${x}`); } },
     async setrvacnik(kontrola) { await posun(p, 'set-n', 0); await kontrola('setrvačník stojí'); await posun(p, 'set-n', 2750); await kontrola('setrvačník 2 750'); },
     async chod(kontrola) { await p.click('#chod-zkus'); await p.evaluate(() => window.__hodina.model.posun(0.995)); await p.waitForFunction(() => !window.__hodina.tece(), null, { timeout: 20000 }); await p.waitForTimeout(150); await kontrola('plná nádrž'); await p.click('#chod-zkus'); },
     async den(kontrola) { await volba(p, 'den-vyber', 'leden'); await kontrola('zimní den bez sloupců'); },
   } });
-  over(r.kroku > 70 && r.kroku < 130, `kroků ${r.kroku}`); await p.click('#kolikata'); over(await p.locator('#obsah button').count() === 14, 'obsah má 14 položek'); const v = (await p.evaluate(zmer)).vady; over(v.every((x) => /přes sebe/.test(x)), `otevřený obsah: ${v.slice(0, 2)}`); const o = await p.locator('#obsah').evaluate((e) => { const r = e.getBoundingClientRect(), b = [...e.querySelectorAll('button')].map((x) => x.getBoundingClientRect()); return { ok: r.left >= 0 && r.bottom <= innerHeight && b.every((q) => q.left >= r.left && q.right <= r.right && q.bottom <= r.bottom), pres: [...e.querySelectorAll('button')].filter((x) => x.scrollWidth > x.clientWidth + 1).length }; }); over(o.ok && !o.pres, `obsah se nevejde: ${JSON.stringify(o)}`); r.hotovo(); await konec();
+  over(r.kroku > 70 && r.kroku < 130, `kroků ${r.kroku}`); await p.click('#kolikata'); over(await p.locator('#obsah button').count() === 15, 'obsah má 15 položek'); const v = (await p.evaluate(zmer)).vady; over(v.every((x) => /přes sebe/.test(x)), `otevřený obsah: ${v.slice(0, 2)}`); const o = await p.locator('#obsah').evaluate((e) => { const r = e.getBoundingClientRect(), b = [...e.querySelectorAll('button')].map((x) => x.getBoundingClientRect()); return { ok: r.left >= 0 && r.bottom <= innerHeight && b.every((q) => q.left >= r.left && q.right <= r.right && q.bottom <= r.bottom), pres: [...e.querySelectorAll('button')].filter((x) => x.scrollWidth > x.clientWidth + 1).length }; }); over(o.ok && !o.pres, `obsah se nevejde: ${JSON.stringify(o)}`); r.hotovo(); await konec();
 }
 spust({ vypocty, chovani, pruchod });

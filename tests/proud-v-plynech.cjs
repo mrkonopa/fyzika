@@ -118,13 +118,13 @@ const chovani = {
 
 async function pruchod(w, h) {
   const { p, konec } = await otevri(w, h);
-  const r = await projdi(p, w, h, { casti: 13, cekat: ['podminky', 'srazky', 'jiskra', 'oblouk'], stavy: {
+  const r = await projdi(p, w, h, { casti: 14, cekat: ['podminky', 'srazky', 'jiskra', 'oblouk'], stavy: {
     async jiskra(kontrola) { for (const [kv, mm] of [[0, 2], [50, 15]]) { await posun(p, 'jis-kv', kv); await posun(p, 'jis-mm', mm); await kontrola(`jiskra ${kv} kV, ${mm} mm`); } },
     async trubice(kontrola) { for (const i of [1, 6]) { await posun(p, 'tru-p', i); await kontrola(`trubice ${i}`); } },
     async bourka(kontrola) { for (const t of [0, 1, 30]) { await posun(p, 'bou-s', t); await kontrola(`bouřka ${t} s`); } },
     async list2(kontrola) { for (let i = 1; i <= 5; i++) { await p.click(`#list2 .otazky button:nth-child(${i})`); await p.click('#list2 .odpoved > button'); await kontrola(`otázka ${i + 5}`); await p.click('#list2 .odpoved > button'); } await p.click('#list2 .otazky button:nth-child(1)'); },
   } });
-  over(r.kroku > 65 && r.kroku < 120, `kroků ${r.kroku}`); await p.click('#kolikata'); over(await p.locator('#obsah button').count() === 13, 'obsah má 13 položek'); const o = await p.locator('#obsah').evaluate((e) => { const r = e.getBoundingClientRect(), b = [...e.querySelectorAll('button')]; return { ok: r.left >= 0 && r.bottom <= innerHeight, pres: b.filter((x) => x.scrollWidth > x.clientWidth + 1).length }; }); over(o.ok && !o.pres, `obsah se nevejde ${JSON.stringify(o)}`);
+  over(r.kroku > 65 && r.kroku < 120, `kroků ${r.kroku}`); await p.click('#kolikata'); over(await p.locator('#obsah button').count() === 14, 'obsah má 14 položek'); const o = await p.locator('#obsah').evaluate((e) => { const r = e.getBoundingClientRect(), b = [...e.querySelectorAll('button')]; return { ok: r.left >= 0 && r.bottom <= innerHeight, pres: b.filter((x) => x.scrollWidth > x.clientWidth + 1).length }; }); over(o.ok && !o.pres, `obsah se nevejde ${JSON.stringify(o)}`);
   r.hotovo(); await konec();
 }
 spust({ vypocty, chovani, pruchod });

@@ -143,13 +143,13 @@ const chovani = {
 
 async function pruchod(w, h) {
   const { p, konec } = await otevri(w, h);
-  const r = await projdi(p, w, h, { casti: 14, cekat: ['krystal', 'vedeni', 'dira', 'primesi', 'dioda', 'led'], stavy: {
+  const r = await projdi(p, w, h, { casti: 15, cekat: ['krystal', 'vedeni', 'dira', 'primesi', 'dioda', 'led'], stavy: {
     async cidla(kontrola) { for (const [c, l] of [[0, 0], [100, 5]]) { await posun(p, 'cid-c', c); await posun(p, 'cid-l', l); await kontrola(`čidla ${c} °C, ${l}`); } },
     async tranzistor(kontrola) { for (const i of [1, 9, 15]) { await posun(p, 'tra-ib', i); await kontrola(`tranzistor ${i}`); } },
     async usmernovac(kontrola) { for (const h2 of ['jedna', 'ctyri', 'bez']) { await p.click(`#usm-vyber [data-h="${h2}"]`); await kontrola(`usměrňovač ${h2}`); } },
     async list2(kontrola) { for (let i = 1; i <= 5; i++) { await p.click(`#list2 .otazky button:nth-child(${i})`); await p.click('#list2 .odpoved > button'); await kontrola(`otázka ${i + 6}`); await p.click('#list2 .odpoved > button'); } await p.click('#list2 .otazky button:nth-child(1)'); },
   } });
-  over(r.kroku > 65 && r.kroku < 120, `kroků ${r.kroku}`); await p.click('#kolikata'); over(await p.locator('#obsah button').count() === 14, 'obsah má 14 položek'); const o = await p.locator('#obsah').evaluate((e) => { const r = e.getBoundingClientRect(), b = [...e.querySelectorAll('button')]; return { ok: r.left >= 0 && r.bottom <= innerHeight, pres: b.filter((x) => x.scrollWidth > x.clientWidth + 1).length }; }); over(o.ok && !o.pres, `obsah se nevejde ${JSON.stringify(o)}`);
+  over(r.kroku > 65 && r.kroku < 120, `kroků ${r.kroku}`); await p.click('#kolikata'); over(await p.locator('#obsah button').count() === 15, 'obsah má 15 položek'); const o = await p.locator('#obsah').evaluate((e) => { const r = e.getBoundingClientRect(), b = [...e.querySelectorAll('button')]; return { ok: r.left >= 0 && r.bottom <= innerHeight, pres: b.filter((x) => x.scrollWidth > x.clientWidth + 1).length }; }); over(o.ok && !o.pres, `obsah se nevejde ${JSON.stringify(o)}`);
   r.hotovo(); await konec();
 }
 spust({ vypocty, chovani, pruchod });

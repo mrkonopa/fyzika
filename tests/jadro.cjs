@@ -17,7 +17,7 @@ const odkryvani = async (p, cast, n, co) => { for (let i = 1; i <= n; i++) { awa
 // zápis do sešitu po odstavcích a celý pracovní list: znění otázek doslova, odpověď až po klepnutí
 async function zapisAList(p, { zapis, list, odstavcu, otazky, odpovedi }) {
   await jdi(p, zapis); await odkryvani(p, 'zapis', odstavcu, { '.zapis p': { pocet: odstavcu } }); await jdi(p, list); over(await p.locator('#list .otazky button').count() === otazky.length, 'počet otázek');
-  for (let q = 0; q < otazky.length; q++) { const b = `#list .otazky button:nth-child(${q + 1})`; await p.click(b); const pred = await text(p, '#list .text'), hlava = (await p.locator(b).innerText()).replace(/\s+/g, ' ').trim(); over(hlava === `${q + 1} ${otazky[q]}` && await text(p, '#list .odpoved h2') === otazky[q], `znění otázky ${q + 1}: ${hlava}`); await p.click('#list .odpoved > button'); const t = await text(p, '#list .text'); over(odpovedi[q].every((x) => t.includes(x) && !pred.includes(x)), `odpověď ${q + 1}: ${t}`); }
+  for (let q = 0; q < otazky.length; q++) { const b = `#list .otazky button:nth-child(${q + 1})`; await p.click(b); const pred = await text(p, '#list .text'), hlava = (await p.locator(b).innerText()).replace(/\s+/g, ' ').trim(); over(hlava === `${q + 1} ${otazky[q]}` && (await text(p, '#list .odpoved h2')).replace(/\( /g, '(') === otazky[q], `znění otázky ${q + 1}: ${hlava}`); await p.click('#list .odpoved > button'); const t = await text(p, '#list .text'); over(odpovedi[q].every((x) => t.includes(x) && !pred.includes(x)), `odpověď ${q + 1}: ${t}`); }
   over(await p.isDisabled('#dal'), 'konec hodiny');
 }
 // průchod celou hodinou v jedné velikosti: každý krok, každá otázka, obsah, písmo, prsty na obrazovce

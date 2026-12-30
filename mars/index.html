@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Vojtěch Konopa">
+<title>Mars – Fyzika 9</title>
+<link rel="icon" href="../spolecne/ikona-32.png?v=20261230a" sizes="32x32">
+<link rel="icon" href="../spolecne/ikona.svg?v=20261230a" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="../spolecne/ikona-180.png?v=20261230a">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../spolecne/hodina.css?v=20261230a">
+<link rel="stylesheet" href="../spolecne/jadro.css?v=20261230a">
+<link rel="stylesheet" href="mars.css?v=20261230a">
+</head>
+<body>
+<header>
+  <a class="kap" href="../vesmir/" aria-label="Zpátky na vesmír"><b id="kap">8</b><span>Vesmír</span></a>
+  <div class="nadpisy"><p>Mars: <span id="nazev-casti"></span></p><h1 id="nadpis"></h1></div>
+  <nav class="listovani" aria-label="Listování hodinou">
+    <button type="button" id="zpet">Zpět</button>
+    <button type="button" id="kolikata" aria-expanded="false" aria-controls="obsah" aria-label="Obsah hodiny"></button>
+    <button type="button" id="dal" class="hlavni"><span id="dal-text"></span><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 0v10L10 5z"/></svg></button>
+    <div id="obsah" hidden><div></div></div>
+  </nav>
+</header>
+<main>
+
+<section class="cast karty" id="otazka" data-nazev="otázka na začátek" data-nadpis="Jak vysoko vyskočíš na Marsu?">
+<p class="veta">Na Zemi vyskočíš třeba 40&nbsp;cm. Odrazíš se úplně stejně, ale <b>na Marsu</b>. Jak vysoko doletíš?</p>
+  <div class="kresba" id="obr-skok"></div>
+  <div class="tipy"><p>taky 40&nbsp;cm</p><p class="spravne">asi 1&nbsp;metr</p><p>přes 10&nbsp;metrů</p></div>
+  <p class="zlute" data-krok="1">Mars tě přitahuje <b>víc než dvakrát slaběji</b> než Země. Bez skafandru bys tam ale neskákal.</p>
+</section>
+
+<section class="cast dva" id="glob" data-nazev="povrch Marsu" data-nadpis="Co je na Marsu vidět?">
+<div class="misto" id="misto-glob"></div>
+  <div class="bok">
+    <div class="mista" id="glo-mista"><button type="button" data-h="olympus">Olympus Mons</button><button type="button" data-h="marineris">Valles Marineris</button><button type="button" data-h="cepicka">polární čepička</button><button type="button" data-h="jezero">kráter Jezero</button></div>
+    <div class="popis"><h2 id="glo-nadpis"></h2><p id="glo-text"></p></div>
+    <i class="nic" data-krok="1"></i><i class="nic" data-krok="2"></i><i class="nic" data-krok="3"></i><i class="nic" data-krok="4"></i>
+    <button type="button" id="glo-toci" class="dole"></button>
+  </div>
+</section>
+
+<section class="cast dva" id="hora" data-nazev="největší sopka" data-nadpis="Jak velká je sopka Olympus Mons?">
+<div class="misto" id="misto-hora"></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--mars)"><label for="hor-z">Výška zvětšená</label><output id="hor-zv" for="hor-z"></output><input type="range" id="hor-z" min="1" max="10" step="0.5"></div>
+    <ul class="dily">
+      <li data-krok="1"><h2>Přes 20&nbsp;km vysoká</h2>Mount Everest by se pod ni vešel dvakrát.</li>
+      <li data-krok="2"><h2>Asi 600&nbsp;km široká</h2>Celé Česko by se na ni vešlo. Svah je tak mírný, že bys na něm nepoznal, že stojíš na sopce.</li>
+      <li data-krok="3"><h2>Proč tak vyrostla?</h2>Kůra Marsu se neposouvá jako na Zemi. Láva tekla pořád na stejné místo a&nbsp;sopka rostla dál.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="cast dva" id="vrstvy" data-nazev="co je uvnitř" data-nadpis="Co je uvnitř Marsu?">
+<div class="misto" id="misto-vrstvy"></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--mars)"><label for="vrs-r">Rozložit</label><output id="vrs-rv" for="vrs-r"></output><input type="range" id="vrs-r" min="0" max="100" step="1"></div>
+    <div class="vyber-vrstvy" id="vrs-vyber"></div>
+    <div class="popis"><h2 id="vrs-nadpis"></h2><p id="vrs-text"></p><p class="jak" id="vrs-jak"></p></div>
+    <i class="nic" data-krok="1"></i><i class="nic" data-krok="2"></i><i class="nic" data-krok="3"></i><i class="nic" data-krok="4"></i><i class="nic" data-krok="5"></i><i class="nic" data-krok="6"></i>
+  </div>
+</section>
+
+<section class="cast dva" id="ozvena" data-nazev="jak to víme" data-nadpis="Jak změříš jádro planety?">
+<div class="kresba" id="obr-ozvena"></div>
+  <div class="bok">
+    <p>Na Marsu se občas otřese půda. Vlny se rozběhnou dovnitř a&nbsp;od jádra se <b>odrazí</b>. Sonda InSight je zachytila.</p>
+    <div class="posuv" style="--b:var(--jadro)" data-krok="1"><label for="ozv-r">Poloměr jádra</label><output id="ozv-rv" for="ozv-r"></output><input type="range" id="ozv-r" min="1000" max="2600" step="25"></div>
+    <p id="ozv-text" data-krok="1"></p>
+    <button type="button" id="ozv-start">Pustit otřes</button>
+    <i class="nic" data-krok="2"></i>
+    <p class="pozn dole">Zjednodušeno: vlnám dáváme stálou rychlost 4,5&nbsp;km/s a&nbsp;časy jsou vypočtené, ne naměřené.</p>
+    <div class="zapis" data-krok="3"><p>Čím je jádro větší, tím dřív ozvěna přijde. Dráhu vlny spočítáme z&nbsp;rychlosti a&nbsp;času: <b><span class="v">s</span>&nbsp;=&nbsp;<span class="v">v</span>&nbsp;·&nbsp;<span class="v">t</span></b></p></div>
+  </div>
+</section>
+
+<section class="cast karty" id="cerveny" data-nazev="rudá planeta" data-nadpis="Proč je Mars červený?">
+<div class="trojice">
+    <div data-krok="1"><div class="kresba" id="c-rez"></div><h2>Zrezl</h2><p>V&nbsp;prachu a&nbsp;horninách je železo. Spojilo se s&nbsp;kyslíkem a&nbsp;vznikla rez, oxid železitý.</p></div>
+    <div data-krok="2"><div class="kresba" id="c-vzduch"></div><h2>Vzduch skoro nemá</h2><p>Atmosféra je velmi řídká a&nbsp;tvoří ji hlavně oxid uhličitý. Tlak je asi 160krát menší než na Zemi.</p></div>
+    <div data-krok="3"><div class="kresba" id="c-voda"></div><h2>Voda zmizela</h2><p>Kdysi tu tekly řeky. Zbyla po nich suchá koryta, vodní led je u&nbsp;pólů a&nbsp;pod povrchem.</p></div>
+  </div>
+  <p class="zlute" data-krok="4">Planetu pojmenovali Římané po bohu války. <b>Barva jim připomínala krev.</b></p>
+</section>
+
+<section class="cast dva" id="srovnani" data-nazev="Mars a Země" data-nadpis="V&nbsp;čem je Mars jiný než Země?">
+<div class="misto" id="misto-srovnani"></div>
+  <div class="bok">
+    <table class="tabulka"><thead><tr><th></th><th>Země</th><th>Mars</th></tr></thead><tbody>
+      <tr data-krok="1"><th>průměr</th><td>12&nbsp;756&nbsp;km</td><td>6&nbsp;792&nbsp;km</td></tr>
+      <tr data-krok="2"><th>den</th><td>24&nbsp;h</td><td>24&nbsp;h 40&nbsp;min</td></tr>
+      <tr data-krok="3"><th>rok</th><td>365&nbsp;dní</td><td>687&nbsp;dní</td></tr>
+      <tr data-krok="4"><th>přitahuje</th><td>10&nbsp;N/kg</td><td>3,7&nbsp;N/kg</td></tr>
+      <tr data-krok="5"><th>teplota</th><td>průměr 15&nbsp;°C</td><td>průměr −60&nbsp;°C</td></tr>
+      <tr data-krok="6"><th>měsíce</th><td>1</td><td>2</td></tr>
+      <tr data-krok="7"><th>vzduch</th><td>dusík, kyslík</td><td>oxid uhličitý, velmi řídký</td></tr>
+    </tbody></table>
+    <button type="button" id="sro-toci" class="dole"></button>
+  </div>
+</section>
+
+<section class="cast dva" id="sila" data-nazev="tíhová síla" data-nadpis="Jak silně by mě přitahoval Mars?">
+<div class="kresba" id="obr-sila"></div>
+  <div class="bok">
+    <p class="vzorec-velky"><span class="v">F</span>&nbsp;=&nbsp;<span class="v">m</span>&nbsp;·&nbsp;<span class="v">g</span></p>
+    <div class="posuv" style="--b:var(--mars)"><label for="sil-m">Hmotnost <span class="v">m</span></label><output id="sil-mv" for="sil-m"></output><input type="range" id="sil-m" min="10" max="150" step="5"></div>
+    <p class="radek" data-krok="1"><b class="zeme">Země</b><span id="sil-z"></span></p>
+    <p class="radek" data-krok="2"><b class="mars">Mars</b><span id="sil-r"></span></p>
+    <div class="zapis dole" data-krok="3"><p><b>Hmotnost</b> je všude stejná. Mění se <b>tíhová síla</b>, protože Mars přitahuje slaběji.</p></div>
+  </div>
+</section>
+
+<section class="cast dva" id="signal" data-nazev="spojení se Zemí" data-nadpis="Jak dlouho letí zpráva na Mars?">
+<div class="kresba" id="obr-signal"></div>
+  <div class="bok">
+    <div class="trojtlac" id="sig-kdy"><button type="button" data-h="dnes">dnes</button><button type="button" data-h="nejbliz">nejblíž</button><button type="button" data-h="nejdal">nejdál</button></div>
+    <div class="posuv" style="--b:var(--mars)"><label for="sig-d" id="sig-datum"></label><output id="sig-dv" for="sig-d"></output><input type="range" id="sig-d" min="0" max="780" step="1"></div>
+    <div class="hodnoty jedna"><p>vzdálenost <b id="sig-s"></b></p><p>zpráva letí <b id="sig-t"></b></p></div>
+    <p class="vzorec">rychlostí světla: <span class="v">t</span>&nbsp;=&nbsp;<span class="zl"><span class="v">s</span><span class="v">v</span></span></p>
+    <i class="nic" data-krok="1"></i><i class="nic" data-krok="2"></i>
+    <p class="zlute dole" data-krok="3">Vozítko na Marsu proto nejde řídit ovladačem jako hračka. <b>Musí si poradit samo.</b></p>
+  </div>
+</section>
+
+<section class="cast dva" id="mesice" data-nazev="Phobos a Deimos" data-nadpis="Jaké měsíce má Mars?">
+<div class="misto" id="misto-mesice"></div>
+  <div class="bok">
+    <div class="dvojtlac" id="mes-vyber"><button type="button" data-h="mesice">zblízka</button><button type="button" data-h="drahy">jak obíhají</button></div>
+    <ul class="dily">
+      <li data-krok="1"><h2>Phobos</h2>Dlouhý asi 26&nbsp;km. Mars oběhne za 7&nbsp;h&nbsp;39&nbsp;min, takže za jediný den vyjde i&nbsp;zapadne dvakrát.</li>
+      <li data-krok="2"><h2>Deimos</h2>Dlouhý asi 16&nbsp;km. Oběh mu trvá 30&nbsp;hodin a&nbsp;pomalu se vzdaluje.</li>
+    </ul>
+    <i class="nic" data-krok="3"></i>
+    <button type="button" id="mes-toci"></button>
+    <p class="zlute dole" data-krok="4">Phobos se naopak blíží. Za desítky milionů let <b>se rozpadne, nebo na Mars spadne</b>.</p>
+  </div>
+</section>
+
+<section class="cast karty" id="pruzkum" data-nazev="vozítka" data-nadpis="Kdo už po Marsu jezdil?">
+<div class="kresba" id="obr-pruzkum"></div>
+  <ol class="mise">
+    <li data-krok="1"><b>1997</b><h2>Sojourner</h2>První, které po Marsu jezdilo. Velké jako mikrovlnka.</li>
+    <li data-krok="2"><b>2004</b><h2>Spirit a&nbsp;Opportunity</h2>Dvojčata. Opportunity vydržela přes 14&nbsp;let.</li>
+    <li data-krok="3"><b>2012</b><h2>Curiosity</h2>Velká jako auto. V&nbsp;roce 2026 stále jezdí.</li>
+    <li data-krok="4"><b>2021</b><h2>Perseverance</h2>Hledá stopy života. Přivezla i&nbsp;vrtulník Ingenuity.</li>
+    <li data-krok="5"><b>2021</b><h2>Ču-žung</h2>Čínské vozítko. Jezdilo asi rok.</li>
+  </ol>
+</section>
+
+<section class="cast karty" id="nevime" data-nazev="co ještě nevíme" data-nadpis="Co o&nbsp;Marsu ještě nevíme?">
+<div class="trojice">
+    <div data-krok="1"><div class="kresba" id="n-zivot"></div><h2>Byl tam život?</h2><p>Zatím ho nikdo nenašel. Perseverance sbírá vzorky hornin, ve kterých by po něm mohly být stopy.</p></div>
+    <div data-krok="2"><div class="kresba" id="n-mesice"></div><h2>Kde se vzaly měsíce?</h2><p>Možná jsou to zachycené planetky. Možná trosky po velké srážce.</p></div>
+    <div data-krok="3"><div class="kresba" id="n-stred"></div><h2>Je střed pevný?</h2><p>Jádro je tekuté. Jestli je úplně uprostřed pevné, o&nbsp;tom se vědci ještě přou.</p></div>
+  </div>
+  <p class="zlute" data-krok="4">Na Marsu zatím <b>žádný člověk nebyl</b>. Víme o&nbsp;něm hlavně díky sondám a&nbsp;vozítkům.</p>
+</section>
+
+<section class="cast" id="video" data-nazev="video" data-nadpis="Podívej se na video">
+  <a class="platno-videa" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=4czjS9h4Fpg">
+    <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47"/><path d="M38 27v46l38-23z"/></svg>
+    <b>Přistání Perseverance</b><span>skutečné záběry z&nbsp;18.&nbsp;února 2021, NASA</span><span>anglicky</span>
+  </a>
+  <div class="k-videu"><h2>Na co se dívat</h2><ol><li>Co všechno sondu zbrzdilo?</li><li>Kdy se objeví prach a&nbsp;proč?</li><li>Jak se vozítko dostalo na zem?</li></ol><p class="video-tip">Tohle není animace. Kamery byly přímo na sondě a&nbsp;na vozítku.</p><p class="pozn">Video se otevře na YouTube v&nbsp;novém okně. Potřebuje internet.</p></div>
+</section>
+
+<section class="cast" id="zapis" data-nazev="zápis" data-nadpis="Co si zapíšeme do sešitu">
+<div id="obr-zapis"></div>
+  <div class="zapis">
+    <p data-krok="1"><b>Mars</b> je čtvrtá planeta od Slunce. Je asi o&nbsp;polovinu menší než Země.</p>
+    <p data-krok="2"><b>Červený</b> je od rzi (oxid železitý) v&nbsp;prachu a&nbsp;horninách.</p>
+    <p data-krok="3"><b>Atmosféra</b> je velmi řídká, hlavně oxid uhličitý. Je tam zima, průměrně −60&nbsp;°C.</p>
+    <p data-krok="4"><b>Olympus Mons</b> je největší sopka Sluneční soustavy.</p>
+    <p data-krok="5"><b>Měsíce</b>: Phobos a&nbsp;Deimos. <b>Tíhová síla</b> je asi 38&nbsp;% té na Zemi.</p>
+  </div>
+</section>
+
+<section class="cast listova" id="list" data-nazev="pracovní list 8" data-nadpis="Otázky z&nbsp;pracovního listu">
+<div class="otazky"></div>
+  <div class="odpoved"><h2></h2><div class="text"></div><button type="button"></button></div>
+</section>
+
+</main>
+
+<div hidden>
+  <div id="obr-model">
+    <div class="scena vesmir" id="scena">
+      <canvas id="platno" tabindex="0" role="img" aria-label="Otáčivý model Marsu"></canvas>
+      <svg id="vodice" aria-hidden="true"></svg>
+      <div id="nahrada"></div>
+      <div class="stitek" data-v="glob" data-kotva="olympus" data-dx="-6" data-dy="-5">Olympus Mons</div>
+      <div class="stitek" data-v="glob" data-kotva="marineris" data-dx="7" data-dy="6">Valles Marineris</div>
+      <div class="stitek" data-v="glob" data-kotva="cepicka" data-dx="9" data-dy="-2">polární čepička</div>
+      <div class="stitek" data-v="glob" data-kotva="jezero" data-dx="7" data-dy="-6">kráter Jezero</div>
+      <div class="stitek" data-v="hora" data-kotva="everest" data-dx="-9" data-dy="-2">Everest 8,8&nbsp;km</div>
+      <div class="stitek" data-v="hora" data-kotva="vrchol" data-dx="10" data-dy="-2">Olympus Mons 21&nbsp;km</div>
+      <div class="stitek" data-v="hora" data-kotva="kaldera" data-dx="10" data-dy="-7">kráter na vrcholu</div>
+      <div class="stitek" data-v="vrstvy" data-kotva="v-kura" data-dx="-3" data-dy="-5" data-typ="kura">kůra</div>
+      <div class="stitek" data-v="vrstvy" data-kotva="v-plast" data-dx="2" data-dy="-5" data-typ="plast">plášť</div>
+      <div class="stitek" data-v="vrstvy" data-kotva="v-tavenina" data-dx="-4" data-dy="7.4" data-typ="tavenina">roztavený kámen?</div>
+      <div class="stitek" data-v="vrstvy" data-kotva="v-jadro" data-dx="3" data-dy="-6" data-typ="jadro">tekuté jádro</div>
+      <div class="stitek" data-v="vrstvy" data-kotva="v-vnitrni" data-dx="1" data-dy="4.6" data-typ="vnitrni">pevný střed?</div>
+      <div class="stitek" data-v="srovnani" data-kotva="zeme" data-dx="0" data-dy="2.4">Země</div>
+      <div class="stitek" data-v="srovnani" data-kotva="mars" data-dx="0" data-dy="2.4">Mars</div>
+      <div class="stitek" data-v="mesice" data-kotva="phobos" data-dx="0" data-dy="3" data-typ="mesice">Phobos</div>
+      <div class="stitek" data-v="mesice" data-kotva="deimos" data-dx="0" data-dy="3" data-typ="mesice">Deimos</div>
+      <div class="stitek" data-v="mesice" data-kotva="phobosD" data-dx="0" data-dy="-3" data-typ="drahy">Phobos</div>
+      <div class="stitek" data-v="mesice" data-kotva="deimosD" data-dx="0" data-dy="-3" data-typ="drahy">Deimos</div>
+    </div>
+    <div class="lista">
+      <button type="button" id="popisky" aria-pressed="true">Popisky</button>
+      <button type="button" id="narovnat">Narovnat</button>
+      <p class="pozn" id="legenda"></p>
+    </div>
+  </div>
+</div>
+<script src="hodina.js?v=20261230a"></script>
+</body>
+</html>

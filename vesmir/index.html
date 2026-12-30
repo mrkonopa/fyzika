@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Vojtěch Konopa">
+<title>Vesmír – Fyzika 9</title>
+<link rel="icon" href="../spolecne/ikona-32.png?v=20261230a" sizes="32x32">
+<link rel="icon" href="../spolecne/ikona.svg?v=20261230a" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="../spolecne/ikona-180.png?v=20261230a">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../spolecne/hodina.css?v=20261230a">
+<link rel="stylesheet" href="vesmir.css?v=20261230a">
+</head>
+<body>
+<header>
+  <a class="kap" href="../" aria-label="Výběr témat"><b><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="10.5" fill="#ffd23f"/><ellipse cx="20" cy="20" rx="18.5" ry="5.5" transform="rotate(-20 20 20)" fill="none" stroke="#fff" stroke-width="3"/></svg></b><span>Témata</span></a>
+  <div class="nadpisy"><p>Vesmír: Sluneční soustava</p><h1>Vyber si planetu</h1></div>
+  <nav class="listovani" aria-label="Pohled"><button type="button" id="cela">Celá soustava</button></nav>
+</header>
+<main class="dva">
+  <div class="okno">
+    <div class="scena vesmir" id="scena"><canvas id="platno" tabindex="0" role="img" aria-label="Otáčivý model Sluneční soustavy"></canvas><div id="planety"></div><img id="nahrada" alt="Sluneční soustava" hidden></div>
+    <div class="lista"><button type="button" id="bezi"></button><button type="button" id="dnes">Dnes</button><button type="button" id="vzdalenosti" aria-pressed="false">Skutečné vzdálenosti</button><p class="pozn" id="legenda"></p></div>
+  </div>
+  <div class="bok">
+    <div class="udaj"><p id="datum" class="cis"></p><h2 id="jmeno"></h2><dl id="udaje"></dl><a id="hodina" class="tlacitko"></a></div>
+    <ol id="temata" class="temata"></ol>
+  </div>
+</main>
+<script src="hodina.js?v=20261230a"></script>
+</body>
+</html>

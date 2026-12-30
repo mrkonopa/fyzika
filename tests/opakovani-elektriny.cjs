@@ -167,7 +167,7 @@ const chovani = {
 
 async function pruchod(w, h) {
   const { p, konec } = await otevri(w, h);
-  const r = await projdi(p, w, h, { casti: 13, stavy: {
+  const r = await projdi(p, w, h, { casti: 14, stavy: {
     async spatne(kontrola) { for (const co of ['vedleA', 'oba', 'radaV']) { await volba(p, 'spatne-vyber', co); await dal(p, 2); await kontrola(`chyba ${co}`); } await volba(p, 'spatne-vyber', 'radaV'); },
     async ohm(kontrola) { for (const [u, o] of [[12, 2], [10.5, 23], [0, 24]]) { await posun(p, 'ohm-u', u); await posun(p, 'ohm-r', o); await kontrola(`Ohm ${u} V, ${o} Ω`); } },
     async vzorce(kontrola) { await dal(p, 3); for (let i = 0; i < 9; i += 2) { await p.locator('.tri button').nth(i).click(); await kontrola('zakrytý vzorec'); } },
@@ -175,7 +175,7 @@ async function pruchod(w, h) {
     async priklady(kontrola) { for (let i = 0; i < 14; i++) { await p.click('.novy'); await kontrola('náhodný příklad'); await dal(p, 3); await kontrola('náhodný příklad s výsledkem'); } await p.click('.cisla button'); },
   } });
   over(r.kroku > 70 && r.kroku < 130, `kroků ${r.kroku}`);
-  await p.click('#kolikata'); over(await p.locator('#obsah button').count() === 13, 'obsah má 13 položek'); const v = (await p.evaluate(zmer)).vady; over(v.length === 0 || v.every((x) => /přes sebe/.test(x)), `otevřený obsah: ${v.slice(0, 2)}`);
+  await p.click('#kolikata'); over(await p.locator('#obsah button').count() === 14, 'obsah má 14 položek'); const v = (await p.evaluate(zmer)).vady; over(v.length === 0 || v.every((x) => /přes sebe/.test(x)), `otevřený obsah: ${v.slice(0, 2)}`);
   r.hotovo(); await konec();
 }
 

@@ -28,7 +28,7 @@ async function vypocty() {
 
 async function pruchod(w, h) {
   const { p, konec } = await otevri(w, h);
-  const r = await projdi(p, w, h, { casti: 9, cekat: ['model', 'princip', 'napeti'], stavy: {
+  const r = await projdi(p, w, h, { casti: 10, cekat: ['model', 'princip', 'napeti'], stavy: {
     async model(kontrola) { await p.click('#rozebrat'); await p.waitForFunction(() => window.__hodina.rozlozeno() === 1); await p.waitForTimeout(250); await kontrola('rozebraný model'); await p.click('#rozebrat'); await p.waitForFunction(() => window.__hodina.rozlozeno() === 0); },
     async princip(kontrola) { await p.click('[data-zdroj=ss]'); for (let i = 0; i < 3; i++) await p.keyboard.press('ArrowRight'); await p.waitForTimeout(150); const s = await kontrola('baterie'); over(s.tl === 'Další', `${w}×${h} baterie: po třech krocích má být „Další“, je „${s.tl}“`); await p.click('[data-zdroj=st]'); },
     async napeti(kontrola) { for (const [a, b, c] of [[100, 1200, 230], [1200, 100, 230], [900, 700, 220], [700, 700, 120]]) { await nastav(p, a, b, c); await kontrola(`závity ${a}/${b}/${c}`); } },
@@ -38,7 +38,7 @@ async function pruchod(w, h) {
   over(r.zpet === r.kroku, `tam ${r.kroku} kroků, zpátky ${r.zpet}`);
   over(await p.evaluate(() => document.querySelectorAll('[data-krok].odkryto').length) === 3, 'po návratu má zůstat odkryté jen to z baterie');
   // náhodné příklady a obsah
-  await p.click('#kolikata'); over(await p.locator('#obsah button').count() === 9, 'obsah má 9 položek'); await p.click('#obsah button:nth-child(9)');
+  await p.click('#kolikata'); over(await p.locator('#obsah button').count() === 10, 'obsah má 10 položek'); await p.click('#obsah button:nth-child(10)');
   for (let i = 0; i < 12; i++) { await p.click('.novy'); await r.kontrola('náhodný příklad'); for (let k = 0; k < 3; k++) await p.click(`.kroky li:nth-child(${k + 1}) button`); await r.kontrola('náhodný příklad s výsledkem'); }
   r.hotovo(); await konec();
 }

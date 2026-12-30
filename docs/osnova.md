@@ -38,7 +38,18 @@ Zdroj: školní Disk, složka Classroomu „Fyzika 9.A 26/27“, projité 27. 12
 ## Vesmír
 Témata podle číslování souborů: 1 vznik vesmíru, 2 Slunce, 3 rozdělení planet, 4 Merkur, 5 Venuše, 6 Země, 7 Měsíc, 8 Mars, 9 Jupiter, 10 Saturn, 11 Uran, 12 Neptun, 13 komety, 14 trpasličí planety, 15 souhvězdí, 16 Hubbleův dalekohled, 17 UFO, 18 meteory.
 
-Velká část jsou **práce žáků** (prezentace a pracovní listy ke svým tématům), některé se jménem v názvu. Použít jen jako seznam témat. Nápad: jedna otáčivá sluneční soustava, ze které se do témat vstupuje.
+Velká část souborů ve složkách Classroomu jsou **práce žáků**, některé se jménem v názvu. Neotvírat.
+
+**Vojtovy vlastní listy** jsou na školním Disku ve složce `7_vesmír` / `pracovní listy`: `4_Merkur`, `8_Mars`… (docx), řešení má příponu `_RESENI__obou` (PDF). Mají fakta, tabulku, úlohy i zdroje (hlavně NASA). Hledej podle čísla a názvu tématu, ne celou složku najednou, výpis je obrovský.
+
+**Rozhodnuto s Vojtou 30. 12. 2026:**
+- Vstup je jedna otáčivá sluneční soustava, ale **každé téma jde otevřít i samostatně**. Žák odprezentuje svou planetu a učitel hned pokračuje na ní.
+- 3D modely: Slunce, 8 planet, Měsíc, velké měsíce, Pluto a další trpasličí planety. Povrch ze skutečných map (NASA, USGS), u každého souboru ověřit podmínky a uvést autora.
+- Kde povrch neznáme, zůstane prázdný. Planety zmapované jsou, prázdná místa budou hlavně na měsících a trpasličích planetách. Nejisté nitro odlišit od toho, co je změřené.
+- Každé těleso jde rozložit na vrstvy a u každé je, co o ní víme a jak to víme.
+- Pilot: sluneční soustava a Mars. Další až po Vojtově verdiktu.
+
+**Stav:** vstupní stránka `vesmir/` a hodina `mars/` (list 8) hotové 30. 12. 2026, čekají na verdikt. Nové téma: hodinu přidat do `HODINY` i `VESMIR` v `sestav.cjs` a adresu do `vesmir/kod/temata.js`.
 
 ## Názvy souborů na Disku
 `1_magnetické pole cívky s proudem`, `2_elektromagnet`, `3_opakování elektřina`, `4_elektromotor`, `5_elmag_indukce`, `6_střídavý_proud`, `7_měření_střídavého_proudu`, `8_transformátor`, `9_priklady_transformátor` (PDF, text z něj nejde vytáhnout, čti ho jako obrázek), `10_hodina_PL_test` (PDF), `11_vedeni_proudu_kapaliny`, `12_vedeni_proudu_plyny`, `13_vedeni_proudu_polovodice`, `14_el_mag_vlny_a_zareni`, `15_atom`, `16_radioaktivita`, `17_jaderná_reakce`, `18_jaderná_elektrárna`, `19_dopady jaderné energetiky`, `20_jaderná_fůze_tokamak`, `21_urychlovač_částic`; k tomu `ELEKTROMAGNETICKÉ SPEKTRUM` a `21_radioaktivita` (PDF).

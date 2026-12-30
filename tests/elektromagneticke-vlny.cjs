@@ -140,7 +140,7 @@ const chovani = {
 
 async function pruchod(w, h2) {
   const { p, konec } = await otevri(w, h2);
-  const r = await projdi(p, w, h2, { casti: 15, cekat: ['vlna', 'barvy', 'sterbiny', 'fotoefekt'], stavy: {
+  const r = await projdi(p, w, h2, { casti: 16, cekat: ['vlna', 'barvy', 'sterbiny', 'fotoefekt'], stavy: {
     async vlna(kontrola) { for (const x of [1.5, 4, 3]) { await posun(p, 'vln-l', x); await kontrola(`vlna ${x}`); } },
     async spektrum(kontrola) { for (const x of [0, 47, 93, 140, 181, 215, 228, 262, 301, 340]) { await posun(p, 'spe-l', x); await kontrola(`spektrum ${x}`); } await posun(p, 'spe-l', 70); },
     async zarovka(kontrola) { for (const x of [500, 3500, 5000, 6000]) { await posun(p, 'zar-c', x); await kontrola(`žárovka ${x}`); } },
@@ -148,7 +148,7 @@ async function pruchod(w, h2) {
     async infra(kontrola) { await p.click('#inf-vyber [data-h="kamerou"]'); for (const x of [10, 90]) { await posun(p, 'inf-t', x); await kontrola(`hrnek ${x}`); } await posun(p, 'inf-t', 70); },
     async list2(kontrola) { for (let i = 1; i <= 4; i++) { await p.click(`#list2 .otazky button:nth-child(${i})`); await p.click('#list2 .odpoved > button'); await kontrola(`otázka ${i + 5}`); await p.click('#list2 .odpoved > button'); } await p.click('#list2 .otazky button:nth-child(1)'); },
   } });
-  over(r.kroku > 65 && r.kroku < 110, `kroků ${r.kroku}`); await p.click('#kolikata'); over(await p.locator('#obsah button').count() === 15, 'obsah má 15 položek'); const o = await p.locator('#obsah').evaluate((x) => { const q = x.getBoundingClientRect(), b = [...x.querySelectorAll('button')]; return { ok: q.left >= 0 && q.bottom <= innerHeight, pres: b.filter((y) => y.scrollWidth > y.clientWidth + 1).length }; }); over(o.ok && !o.pres, `obsah se nevejde ${JSON.stringify(o)}`);
+  over(r.kroku > 65 && r.kroku < 110, `kroků ${r.kroku}`); await p.click('#kolikata'); over(await p.locator('#obsah button').count() === 16, 'obsah má 16 položek'); const o = await p.locator('#obsah').evaluate((x) => { const q = x.getBoundingClientRect(), b = [...x.querySelectorAll('button')]; return { ok: q.left >= 0 && q.bottom <= innerHeight, pres: b.filter((y) => y.scrollWidth > y.clientWidth + 1).length }; }); over(o.ok && !o.pres, `obsah se nevejde ${JSON.stringify(o)}`);
   r.hotovo(); await konec();
 }
 spust({ vypocty, chovani, pruchod });

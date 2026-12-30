@@ -153,7 +153,7 @@ const chovani = {
 
 async function pruchod(w, h) {
   const { p, konec } = await otevri(w, h);
-  const r = await projdi(p, w, h, { casti: 11, stavy: {
+  const r = await projdi(p, w, h, { casti: 12, stavy: {
     async model(kontrola) { for (const [t, j] of [[1, 1], [1, 0], [0, 1]]) { await volba(p, 'm-proud', t); await volba(p, 'm-jadro', j); await klidne(p); await kontrola(`model, proud ${t}, jádro ${j}`); } },
     async rozdil(kontrola) { await p.click('#r-proud'); await kontrola('vypnutý elektromagnet'); await p.click('#r-proud'); },
     async ocel(kontrola) { await dal(p, 2); await klidne(p); await kontrola('dvě jádra po vypnutí'); },
@@ -163,7 +163,7 @@ async function pruchod(w, h) {
     async priklady(kontrola) { for (let i = 0; i < 6; i++) { await p.click('.novy'); await kontrola('náhodný příklad'); await dal(p, 3); await kontrola('náhodný příklad s výsledkem'); } await p.click('.cisla button'); },
   } });
   over(r.kroku > 45 && r.kroku < 95, `kroků ${r.kroku}`);
-  await p.click('#kolikata'); over(await p.locator('#obsah button').count() === 11, 'obsah má 11 položek'); const v = (await p.evaluate(zmer)).vady; over(v.length === 0 || v.every((x) => /přes sebe/.test(x)), `otevřený obsah: ${v.slice(0, 2)}`);
+  await p.click('#kolikata'); over(await p.locator('#obsah button').count() === 12, 'obsah má 12 položek'); const v = (await p.evaluate(zmer)).vady; over(v.length === 0 || v.every((x) => /přes sebe/.test(x)), `otevřený obsah: ${v.slice(0, 2)}`);
   r.hotovo(); await konec();
 }
 

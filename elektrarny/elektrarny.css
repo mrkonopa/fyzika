@@ -44,4 +44,4 @@
 #nahrada .nahradni { max-height: 34rem; } #nahrada p { margin-top: .6rem; text-align: center; }
 .bez-modelu :is(#popisky, #narovnat) { display: none; }
 /* 14 položek obsahu se do jednoho sloupce na výšku nevejde */
-#obsah div { grid-auto-flow: column; grid-template: repeat(7, auto) / max-content max-content; column-gap: 1rem; } #obsah button { white-space: nowrap; }
+#obsah div { grid-auto-flow: column; grid-template: repeat(8, auto) / max-content max-content; column-gap: 1rem; } #obsah button { white-space: nowrap; }

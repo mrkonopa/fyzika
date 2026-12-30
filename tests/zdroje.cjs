@@ -4,7 +4,7 @@ const chyby = []; let kontrol = 0;
 const over = (ok, co) => { kontrol++; if (!ok) chyby.push(co); };
 // ČEZ provozuje i Svět energie, všechny jazyky Wikipedie jsou jeden zdroj
 const puvod = (url) => { const h = new URL(url).hostname.replace(/^www\./, ''); return /wikipedia\.org$/.test(h) ? 'wikipedie' : /(^|\.)(cez|svetenergie)\.cz$/.test(h) ? 'čez' : h; };
-const hodiny = [...new Set([...fs.readFileSync(path.join(koren, 'index.html'), 'utf8').matchAll(/href="([a-z-]+)\/(?:#[a-z0-9-]*)?"/g)].map((m) => m[1]))];
+const hodiny = [...require('../sestav.cjs').HODINY, 'vesmir'];
 over(hodiny.length >= 9, `hodin je jen ${hodiny.length}`);
 for (const h of hodiny) {
   const cast = (fs.readFileSync(path.join(koren, h, 'zdroje.md'), 'utf8').split('## Ověřeno dvěma zdroji')[1] || '').split('\n## ')[0];

@@ -122,7 +122,7 @@ const chovani = {
 async function pruchod(w, h) {
   const { p, konec } = await otevri(w, h);
   const casy = async (kontrola, kde, ...t) => { for (const x of t) { await cas(p, x); await kontrola(`${kde}, čas ${x} s`); } };
-  const r = await projdi(p, w, h, { casti: 9, cekat: ['princip', 'perioda'], stavy: {
+  const r = await projdi(p, w, h, { casti: 10, cekat: ['princip', 'perioda'], stavy: {
     async model(kontrola) { await casy(kontrola, 'model', 1, 2.5); },
     async princip(kontrola) { await casy(kontrola, 'krok za krokem', 1, 1.6, 3, 9.3); await cas(p, 0); },
     async perioda(kontrola) { await p.focus('#frekvence'); for (let i = 0; i < 4; i++) { await p.keyboard.press('ArrowRight'); await casy(kontrola, `frekvence ${i + 1}`, 12.7); } await p.evaluate(() => document.activeElement.blur()); },
@@ -130,7 +130,7 @@ async function pruchod(w, h) {
     async druhy(kontrola) { await casy(kontrola, 'kroužky', 1); await p.click('#druhy [data-rezim=komutator]'); await casy(kontrola, 'komutátor', 1, 7); },
   } });
   over(r.kroku > 45 && r.kroku < 80, `kroků ${r.kroku}`);
-  await p.click('#kolikata'); over(await p.locator('#obsah button').count() === 9, 'obsah má 9 položek');
+  await p.click('#kolikata'); over(await p.locator('#obsah button').count() === 10, 'obsah má 10 položek');
   r.hotovo(); await konec();
 }
 
