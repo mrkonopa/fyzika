@@ -17,7 +17,7 @@ export const pevne = (t) => mezery(t).replace(/(\d) (?=[a-zA-Zá-žÁ-Ž°])/g, 
 
 // obrazovka = { model: true, pohled(), toci: 'id tlačítka', stojici: 'Pustit', krok(n), prekresli(), snimek(dt) → běží dál?, legenda(), viditelny(p) }
 export function hodinaPlanety({ nazev, vytvorModel, stav: dalsi, VRSTVY, MISTA, GLOB, VRS, LEGENDA, OTAZKY, OBRAZKY, obrazovky, naGlobu }) {
-  const stav = Object.assign(dalsi, { misto: null, toci: !klid.matches, rozlozeno: 0, vrstva: null }), krokuVidet = (id) => new Set([...document.querySelectorAll(`#${id} [data-krok].odkryto`)].map((e) => +e.dataset.krok)).size;
+  const stav = Object.assign(dalsi, { misto: null, toci: !klid.matches, rozlozeno: 0, vrstva: null, rychle: false }), krokuVidet = (id) => new Set([...document.querySelectorAll(`#${id} [data-krok].odkryto`)].map((e) => +e.dataset.krok)).size;
   let cast = '', odkryto = 0, ceka = false, posledni = 0, jede = null, model = null; // jede: kam posuvník vrstev sám dojede
   try { model = vytvorModel($('platno')); } catch (e) { document.body.classList.add('bez-modelu'); }
   const scena = $('scena'), umisti = popiskyModelu(scena, $('vodice'), css), leti = (h) => { stav.misto = h; model?.let(h); };
@@ -37,7 +37,7 @@ export function hodinaPlanety({ nazev, vytvorModel, stav: dalsi, VRSTVY, MISTA, 
       snimek(dt) { if (jede === null) return false; stav.rozlozeno = posun(stav.rozlozeno, jede, dt / 1.8); const dal = stav.rozlozeno !== jede; if (!dal) jede = null; rozlozeni(); return dal; },
       viditelny: () => stav.rozlozeno > 0.75,
     },
-    srovnani: { model: true, toci: 'sro-toci' },
+    srovnani: { model: true, toci: 'sro-toci', krok(n) { if (!n) stav.rychle = false; }, prekresli() { if ($('sro-rychle')) $('sro-rychle').textContent = stav.rychle ? 'Zpomalit čas' : `Zrychlit čas 250krát`; } },
     ...obrazovky,
   };
   const rozlozeni = () => { dil('vrs-r', Math.round(stav.rozlozeno * 100)); napis('vrs-rv', `${Math.round(stav.rozlozeno * 100)}${NB}%`); };
@@ -59,7 +59,7 @@ export function hodinaPlanety({ nazev, vytvorModel, stav: dalsi, VRSTVY, MISTA, 
   function prekresli() {
     const o = O[cast]; if (!o) return kresli(); o.prekresli?.();
     if (o.toci) { if (cast !== 'glob') $(o.toci).textContent = stav.toci ? 'Zastavit' : o.stojici || 'Otáčet'; $(o.toci).style.visibility = model ? '' : 'hidden'; }
-    if (o.model) { $('legenda').textContent = pevne(LEGENDA[pohled()]); for (const e of document.querySelectorAll(`#${cast} [data-jen-3d]`)) e.style.visibility = model ? '' : 'hidden'; }
+    if (o.model) { const l = LEGENDA[pohled()]; $('legenda').textContent = pevne(typeof l === 'function' ? l(stav) : l); for (const e of document.querySelectorAll(`#${cast} [data-jen-3d]`)) e.style.visibility = model ? '' : 'hidden'; }
     kresli();
   }
   const H = { stav, model, prekresli, kresli, nejbliz: null, cast: () => cast, odkryto: () => odkryto };
@@ -71,6 +71,7 @@ export function hodinaPlanety({ nazev, vytvorModel, stav: dalsi, VRSTVY, MISTA, 
   $('narovnat').addEventListener('click', () => { if (cast === 'glob') stav.misto = null; if (model) { model.vychozi(); prekresli(); } });
   H.klik('glo-mista', (h) => { leti(h); naGlobu?.misto?.(h, H); });
   for (const [k, o] of Object.entries(O)) if (o.toci) $(o.toci).addEventListener('click', () => { if (k === 'glob' && stav.misto) { stav.misto = null; stav.toci = true; model?.vychozi(); } else stav.toci = !stav.toci; prekresli(); });
+  $('sro-rychle')?.addEventListener('click', () => { stav.rychle = !stav.rychle; stav.toci = true; prekresli(); });
   H.posuvnik('vrs-r', (x) => { stav.rozlozeno = x / 100; jede = null; });
   $('vrs-vyber').innerHTML = VRSTVY.map((q) => `<button type="button" data-h="${q.id}" class="${q.jiste ? '' : 'nejiste'}" style="--c:#${q.barva.toString(16).padStart(6, '0')}"><i></i>${q.nazev}</button>`).join('');
   H.klik('vrs-vyber', (h) => { stav.vrstva = stav.vrstva === h && stav.rozlozeno === 1 ? null : h; if (stav.vrstva && stav.rozlozeno < 1) jede = 1; });

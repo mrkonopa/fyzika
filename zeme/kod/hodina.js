@@ -22,7 +22,7 @@ const VRS = {
   vnejsi: ['Vnější jádro', 'Tekuté železo a nikl. Proudí a vytváří magnetické pole Země.', '<b>Jak to víme:</b> jeden druh zemětřesných vln se kapalinou nešíří a tudy opravdu neprojde.'],
   vnitrni: ['Vnitřní jádro', 'Koule z železa a niklu. Má přes 5 000 °C, asi jako povrch Slunce. Pevná je jen díky obrovskému tlaku.', '<b>Jak to víme:</b> ze záznamů zemětřesení ho v roce 1936 objevila Dánka Inge Lehmannová.'],
 };
-const LEGENDA = { den: 'Poloha Země a Slunce je spočítaná. Sklon osy je skutečný, světla měst jsou zesílená.', glob: 'Skutečné výšky dna. Voda tu klesá všude stejně, doopravdy by v prohlubních zůstala.', vrstvy: 'Tloušťky jsou ve správném poměru, barvy jen pro rozlišení.', srovnani: 'Velikosti jsou ve správném poměru, vzdálenosti ne.' };
+const LEGENDA = { den: 'Poloha Země a Slunce je spočítaná. Sklon osy je skutečný, světla měst jsou zesílená.', glob: 'Skutečné výšky dna. Voda tu klesá všude stejně, doopravdy by v prohlubních zůstala.', vrstvy: 'Tloušťky jsou ve správném poměru, barvy jen pro rozlišení.', srovnani: (s) => (s.rychle ? 'Merkur se otočí za 59 dní, Venuše za 243 dní a pozpátku. Země a Mars splynou do pruhů.' : 'Velikosti jsou ve správném poměru. Merkur a Venuše se točí hrozně pomalu, zrychli čas.') };
 
 const vRoce = (d) => ((d % 365) + 365) % 365; // den se při přejíždění dopředu počítá i přes Nový rok
 const cas = () => kdy(ROK, Math.round(stav.den), stav.hodina), dniVRoce = (d) => kdy(ROK, Math.round(d), 12);

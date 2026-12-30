@@ -41,6 +41,7 @@ Ověřeno 30. 12. 2026. Otázky jsou doslova z listu 7 od Vojtěcha Konopy. Text
 | Vzdaluje se o 3,8 cm za rok, měří to laser a zrcadla z letů Apollo | list 7 od Vojtěcha Konopy | [JPL](https://www.jpl.nasa.gov/news/apollo-11-experiment-continues-to-return-valuable-data/)\* |
 | Led na dně kráterů u pólů | [Lunar water](https://en.wikipedia.org/wiki/Lunar_water) (potvrzeno 2018) | [JPL](https://www.jpl.nasa.gov/news/ice-confirmed-at-the-moons-poles)\* |
 | Kladivo a pírko: David Scott, Apollo 15, rok 1971 | [NSSDC](https://nssdc.gsfc.nasa.gov/planetary/lunar/apollo_15_feather_drop.html)\* | [Louisianská univerzita](https://lsu.edu/physics/resources/lecture-demonstrations/mechanics/apollo15.php)\* |
+| Otočka Merkuru 59 dní, Měsíce 27 dní | list 4 a list 7 od Vojtěcha Konopy | [Mercury](https://en.wikipedia.org/wiki/Mercury_(planet)), [Moon](https://en.wikipedia.org/wiki/Moon) |
 
 ## Kde se zdroje liší
 

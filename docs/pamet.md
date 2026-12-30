@@ -75,3 +75,5 @@
 - **30. 12. 2026, posuvník místo tlačítka.** Když se vrstvy rozložily rukou, kamera neodjela a jádro Merkuru uteklo z obrazu, i na webu. Testy znaly jen tlačítko „Ukázat“. → Každý děj zkoušet oběma cestami, tlačítkem i posuvníkem.
 - **30. 12. 2026, dlouhý nadpis.** Nadpis přes 40 znaků roztáhl celou stránku za okraj, ale jen v širokém okně. → Nadpis do 38 znaků a průchod pustit i v 1920×1080.
 - **30. 12. 2026, odpovědi bez pevných mezer.** Při ručním přepsání do dotazu se z odpovědí ztratily pevné mezery, na pohled to poznat nebylo. → Po nahrání porovnat otisk md5 každé odpovědi se `soukrome/data.json`.
+- **30. 12. 2026, pomalý děj ve správném poměru.** Venuše a Merkur se na srovnání točily správně, tedy skoro vůbec. Vypadalo to jako chyba. → Co je pomalé, jde zrychlit tlačítkem a popisek to řekne předem.
+- **30. 12. 2026, jména planet skákala.** Při běhu času si jméno hledalo volnou stranu na každém snímku, za 40 s přeskočilo 143krát. → Popisek pohyblivé věci drží stranu. Když nemá místo, zeslábne, a vrátí se, až mu vydrží. Test měří posun jména proti planetě.
