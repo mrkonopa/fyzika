@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Vojtěch Konopa">
+<title>Měsíc – Fyzika 9</title>
+<link rel="icon" href="../spolecne/ikona-32.png?v=20261230b" sizes="32x32">
+<link rel="icon" href="../spolecne/ikona.svg?v=20261230b" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="../spolecne/ikona-180.png?v=20261230b">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../spolecne/hodina.css?v=20261230b">
+<link rel="stylesheet" href="../spolecne/jadro.css?v=20261230b">
+<link rel="stylesheet" href="../spolecne/planeta.css?v=20261230b">
+<link rel="stylesheet" href="mesic.css?v=20261230b">
+</head>
+<body>
+<header>
+  <a class="kap" href="../vesmir/" aria-label="Zpátky na vesmír"><b id="kap">7</b><span>Vesmír</span></a>
+  <div class="nadpisy"><p>Měsíc: <span id="nazev-casti"></span></p><h1 id="nadpis"></h1></div>
+  <nav class="listovani" aria-label="Listování hodinou">
+    <button type="button" id="zpet">Zpět</button>
+    <button type="button" id="kolikata" aria-expanded="false" aria-controls="obsah" aria-label="Obsah hodiny"></button>
+    <button type="button" id="dal" class="hlavni"><span id="dal-text"></span><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 0v10L10 5z"/></svg></button>
+    <div id="obsah" hidden><div></div></div>
+  </nav>
+</header>
+<main>
+
+<section class="cast karty" id="otazka" data-nazev="otázka na začátek" data-nadpis="Jak daleko je Měsíc?">
+<p class="veta">Země i&nbsp;Měsíc jsou tu správně velké a&nbsp;správně daleko. <b>Kolik Zemí by se vešlo mezi ně?</b></p>
+  <div class="kresba" id="obr-mezera"></div>
+  <div class="tipy"><p>asi 3</p><p>asi 10</p><p class="spravne">asi 30</p></div>
+  <p class="zlute" data-krok="1">Na obrázcích bývá Měsíc hned vedle Země. Ve skutečnosti je mezi nimi <b>skoro 400&nbsp;000&nbsp;km prázdna</b>.</p>
+</section>
+
+<section class="cast dva" id="glob" data-nazev="povrch" data-nadpis="Co na Měsíci vidíš?">
+<div class="misto" id="misto-glob"></div>
+  <div class="bok">
+    <div class="mista" id="glo-mista"><button type="button" data-h="klid">Moře klidu</button><button type="button" data-h="kopernik">Koperník</button><button type="button" data-h="tycho">Tycho</button><button type="button" data-h="odvracena">odvrácená strana</button></div>
+    <div class="popis"><h2 id="glo-nadpis"></h2><p id="glo-text"></p></div>
+    <i class="nic" data-krok="1"></i><i class="nic" data-krok="2"></i><i class="nic" data-krok="3"></i><i class="nic" data-krok="4"></i>
+    <button type="button" id="glo-toci" class="dole"></button>
+  </div>
+</section>
+
+<section class="cast dva" id="faze" data-nazev="fáze Měsíce" data-nadpis="Jak vypadá Měsíc dnes?">
+<div class="misto" id="misto-faze"></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--planeta)"><label for="faz-d">Dní od novu</label><output id="faz-dv" for="faz-d"></output><input type="range" id="faz-d" min="0" max="29.5" step="0.1"></div>
+    <div class="dvetl"><button type="button" id="faz-dnes">Dnes</button><button type="button" id="faz-start"></button></div>
+    <div class="kresba" id="obr-shora"></div>
+    <div class="popis"><h2 id="faz-n"></h2><p id="faz-t"></p></div>
+    <i class="nic" data-krok="1"></i><i class="nic" data-krok="2"></i><i class="nic" data-krok="3"></i><i class="nic" data-krok="4"></i>
+  </div>
+</section>
+
+<section class="cast dva" id="strana" data-nazev="pořád stejná strana" data-nadpis="Otáčí se Měsíc?">
+<div class="kresba" id="obr-strana"></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--planeta)"><label for="str-d">Uplynulo</label><output id="str-dv" for="str-d"></output><input type="range" id="str-d" min="0" max="27.3" step="0.1"></div>
+    <button type="button" id="str-start"></button>
+    <button type="button" id="str-toci"></button>
+    <ul class="dily">
+      <li data-krok="1"><h2>Otáčí, přesně tak rychle</h2>Jednou se otočí za stejnou dobu, za jakou oběhne Zemi. Vlaječka proto míří pořád na nás.</li>
+      <li data-krok="2"><h2>Kdyby se neotáčel</h2>Vlaječka by mířila pořád stejným směrem a&nbsp;my bychom postupně viděli celý Měsíc.</li>
+      <li data-krok="3"><h2>Náhoda to není</h2>Otáčení Měsíce zbrzdila gravitace Země. Podobně to má i&nbsp;většina velkých měsíců jiných planet.</li>
+    </ul>
+    <p class="pozn dole">Velikosti a&nbsp;vzdálenost nejsou ve správném poměru.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="obeh" data-nazev="oběh a úplňky" data-nadpis="Za jak dlouho je další úplněk?">
+<div class="kresba" id="obr-obeh"></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--planeta)"><label for="obe-d">Uplynulo</label><output id="obe-dv" for="obe-d"></output><input type="range" id="obe-d" min="0" max="29.5" step="0.1"></div>
+    <button type="button" id="obe-start"></button>
+    <ul class="dily">
+      <li data-krok="1"><h2>27,3&nbsp;dne: jeden oběh</h2>Měsíc je zase ve směru stejné hvězdy. Úplněk ale ještě není.</li>
+      <li data-krok="2"><h2>29,5&nbsp;dne: zase úplněk</h2>Země se mezitím posunula kolem Slunce. Měsíc ji musí ještě dva dny dohánět.</li>
+      <li data-krok="3"><h2>Odtud máme měsíce</h2>Kalendářní měsíc se jmenuje po tom na obloze a&nbsp;trvá skoro stejně dlouho.</li>
+    </ul>
+    <p class="pozn dole">Pohled shora. Velikosti a&nbsp;vzdálenosti nejsou ve správném poměru, úhly ano.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="vrstvy" data-nazev="co je uvnitř" data-nadpis="Co je uvnitř Měsíce?">
+<div class="misto" id="misto-vrstvy"></div>
+  <div class="bok">
+    <div class="posuv" data-jen-3d style="--b:var(--planeta)"><label for="vrs-r">Rozložit</label><output id="vrs-rv" for="vrs-r"></output><input type="range" id="vrs-r" min="0" max="100" step="1"></div>
+    <div class="vyber-vrstvy" id="vrs-vyber"></div>
+    <div class="popis"><h2 id="vrs-nadpis"></h2><p id="vrs-text"></p><p class="jak" id="vrs-jak"></p></div>
+    <i class="nic" data-krok="1"></i><i class="nic" data-krok="2"></i><i class="nic" data-krok="3"></i><i class="nic" data-krok="4"></i><i class="nic" data-krok="5"></i><i class="nic" data-krok="6"></i>
+  </div>
+</section>
+
+<section class="cast dva" id="krater" data-nazev="kráter Tycho" data-nadpis="Jak vypadá kráter zblízka?">
+<div class="misto" id="misto-krater"></div>
+  <div class="bok">
+    <div class="posuv" data-jen-3d style="--b:var(--planeta)"><label for="kra-z">Výška zvětšená</label><output id="kra-zv" for="kra-z"></output><input type="range" id="kra-z" min="1" max="5" step="0.5"></div>
+    <ul class="dily">
+      <li data-krok="1"><h2>Tycho: 85&nbsp;km široký</h2>To je jako vzdušnou čarou z&nbsp;Prahy do Plzně. A&nbsp;hluboký je skoro 5&nbsp;km.</li>
+      <li data-krok="2"><h2>Hora uprostřed</h2>Po nárazu se dno zhouplo zpátky nahoru a&nbsp;ztuhlo. Hora má asi 2&nbsp;km, víc než Sněžka.</li>
+      <li data-krok="3"><h2>Mladý kráter</h2>Vznikl asi před 110 miliony let, za dinosaurů. Proto má ještě ostré hrany a&nbsp;světlé paprsky.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="cast dva" id="vznik" data-nazev="vznik Měsíce" data-nadpis="Kde se Měsíc vzal?">
+<div class="kresba" id="obr-vznik"></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--planeta)"><label for="vzn-t">Průběh</label><output id="vzn-tv" for="vzn-t"></output><input type="range" id="vzn-t" min="0" max="100" step="1"></div>
+    <button type="button" id="vzn-start"></button>
+    <ul class="dily">
+      <li data-krok="1"><h2>Před 4,5 miliardy let</h2>Do mladé Země narazilo těleso velké asi jako Mars.</li>
+      <li data-krok="2"><h2>Trosky</h2>Srážka vyvrhla roztavenou horninu. Část jí zůstala kroužit kolem Země.</li>
+      <li data-krok="3"><h2>Měsíc</h2>Trosky se gravitací spojily a&nbsp;vychladly.</li>
+      <li data-krok="4"><h2>Jak to víme?</h2>Horniny z&nbsp;Měsíce se velmi podobají zemským. Jisté to ale není, je to nejuznávanější vysvětlení.</li>
+    </ul>
+    <p class="pozn dole">Kresba příběhu, ne výpočet. Velikosti ani časy nesedí.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="skok" data-nazev="výskok na Měsíci" data-nadpis="Jak vysoko bys na Měsíci vyskočil?">
+<div class="kresba" id="obr-skok"></div>
+  <div class="bok">
+    <p class="vzorec-velky"><span class="v">F</span> = <span class="v">m</span> · <span class="v">g</span></p>
+    <div class="posuv" style="--b:var(--planeta)"><label for="sko-m">Hmotnost <span class="v">m</span></label><output id="sko-mv" for="sko-m"></output><input type="range" id="sko-m" min="30" max="100" step="5"></div>
+    <button type="button" id="sko-skoc">Vyskočit</button>
+    <ul class="dily">
+      <li data-krok="1"><h2>Šestkrát výš</h2>Stejný odraz tě na Zemi vynese o&nbsp;40&nbsp;cm, na Měsíci asi o&nbsp;240&nbsp;cm.</li>
+      <li data-krok="2"><h2>Přitahuje šestkrát míň</h2>Na Zemi 10&nbsp;N/kg, na Měsíci jen 1,6&nbsp;N/kg. Hmotnost máš ale pořád stejnou.</li>
+      <li data-krok="3"><h2>A&nbsp;pomaleji dolů</h2>Na Zemi je výskok za půl vteřiny pryč. Na Měsíci trvá přes tři vteřiny.</li>
+    </ul>
+    <p class="pozn dole">Skafandr nepočítáme. V&nbsp;něm bys vyskočil míň.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="priliv" data-nazev="příliv a odliv" data-nadpis="Co dělá Měsíc s mořem?">
+<div class="kresba" id="obr-priliv"></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--planeta)"><label for="pri-h">Uplynulo</label><output id="pri-hv" for="pri-h"></output><input type="range" id="pri-h" min="0" max="24.8" step="0.1"></div>
+    <button type="button" id="pri-start"></button>
+    <div class="hodnoty jedna"><p>hladina <b id="pri-n"></b></p></div>
+    <ul class="dily">
+      <li data-krok="1"><h2>Voda pod Měsícem</h2>Bližší stranu přitahuje Měsíc nejsilněji. Voda se tam vzedme: příliv.</li>
+      <li data-krok="2"><h2>A&nbsp;na druhé straně?</h2>Tam přitahuje nejslaběji, voda zůstává pozadu a&nbsp;vzedme se taky.</li>
+      <li data-krok="3"><h2>Dvakrát za den</h2>Země se pod vodou otáčí, příliv proto přijde asi každých 12 a&nbsp;půl hodiny.</li>
+    </ul>
+    <p class="pozn dole">Zjednodušeno, vlna je mnohokrát zvětšená. Pomáhá i&nbsp;Slunce, asi napůl.</p>
+  </div>
+</section>
+
+<section class="cast karty tri-karty" id="povrch" data-nazev="bez vzduchu" data-nadpis="Co se stane, když chybí vzduch?">
+<div class="ctverice">
+    <div data-krok="1"><div class="kresba" id="p-stopa"></div><h2>Stopy</h2><p>Nefouká tu vítr a&nbsp;neprší. Vydrží miliony let.</p></div>
+    <div data-krok="2"><div class="kresba" id="p-kratery"></div><h2>Krátery</h2><p>Kameny z&nbsp;vesmíru neshoří a&nbsp;dopadnou.</p></div>
+    <div data-krok="3"><div class="kresba" id="p-nebe"></div><h2>Černá obloha</h2><p>I&nbsp;ve dne. A&nbsp;je tu úplné ticho.</p></div>
+    <div data-krok="4"><div class="kresba" id="p-teplota"></div><h2>Horko a&nbsp;mráz</h2><p>Teplo hned uteče. Den i&nbsp;noc tu trvají asi dva týdny.</p></div>
+  </div>
+  <p class="zlute" data-krok="5">Povrch kryje <b>regolit</b>, jemný prach z&nbsp;rozdrcených hornin. Fotky: NASA.</p>
+</section>
+
+<section class="cast karty" id="lety" data-nazev="lety na Měsíc" data-nadpis="Kdo už na Měsíci byl?">
+<div class="sestice">
+    <div data-krok="1"><div class="kresba" id="l-luna3"></div><h2>1959: Luna 3</h2><p>První snímky odvrácené strany.</p></div>
+    <div data-krok="2"><div class="kresba" id="l-apollo11"></div><h2>1969: Apollo 11</h2><p>První lidé na Měsíci: Armstrong a&nbsp;Aldrin.</p></div>
+    <div data-krok="3"><div class="kresba" id="l-apollo17"></div><h2>1972: Apollo 17</h2><p>Zatím poslední přistání lidí. Celkem jich tu bylo 12.</p></div>
+    <div data-krok="4"><div class="kresba" id="l-change4"></div><h2>2019: Čchang-e 4</h2><p>První přistání na odvrácené straně.</p></div>
+    <div data-krok="5"><div class="kresba" id="l-change6"></div><h2>2024: Čchang-e 6</h2><p>První horniny z&nbsp;odvrácené strany.</p></div>
+    <div data-krok="6"><div class="kresba" id="l-artemis2"></div><h2>2026: Artemis II</h2><p>Čtyři lidé Měsíc obletěli. Dál od Země ještě nikdo nebyl.</p></div>
+  </div>
+  <p class="pozn">Apollo 11 a&nbsp;17: fotky NASA. Ostatní jsou kresby.</p>
+</section>
+
+<section class="cast dva" id="srovnani" data-nazev="Země a Měsíc" data-nadpis="Jak velký je Měsíc?">
+<div class="misto" id="misto-srovnani"></div>
+  <div class="bok">
+    <table class="tabulka"><thead><tr><th></th><th>Země</th><th>Měsíc</th></tr></thead><tbody>
+      <tr data-krok="1"><th>průměr</th><td>12&nbsp;756&nbsp;km</td><td>3&nbsp;475&nbsp;km</td></tr>
+      <tr data-krok="2"><th>přitahuje</th><td>10&nbsp;N/kg</td><td>1,6&nbsp;N/kg</td></tr>
+      <tr data-krok="3"><th>vzduch</th><td>dusík, kyslík</td><td>skoro žádný</td></tr>
+      <tr data-krok="4"><th>otočka</th><td>asi 24&nbsp;hodin</td><td>27,3&nbsp;dne</td></tr>
+      <tr data-krok="5"><th>voda</th><td>71&nbsp;% povrchu</td><td>led u&nbsp;pólů</td></tr>
+    </tbody></table>
+    <p class="zlute" data-krok="6">Měsíc je široký jen jako <b>čtvrtina Země</b>. Na měsíc je to ale hodně, má skoro tři čtvrtiny průměru Merkuru.</p>
+    <button type="button" id="sro-toci" class="dole"></button>
+  </div>
+</section>
+
+<section class="cast karty tri-karty" id="nevime" data-nazev="co ještě nevíme" data-nadpis="Co o Měsíci ještě nevíme?">
+<div class="trojice">
+    <div data-krok="1"><div class="kresba" id="n-strany"></div><h2>Proč jsou strany jiné?</h2><p>Na přivrácené straně je spousta moří, na odvrácené skoro žádné. Proč, se přesně neví.</p></div>
+    <div data-krok="2"><div class="kresba" id="n-led"></div><h2>Kolik je tam ledu?</h2><p>Na dně kráterů u&nbsp;pólů, kam nikdy nesvítí Slunce, je led. Kolik ho je, se teprve zjišťuje.</p></div>
+    <div data-krok="3"><div class="kresba" id="n-voda"></div><h2>Jak rychle utíkal dřív?</h2><p>Dnes se od nás vzdaluje o&nbsp;3,8&nbsp;cm za rok. Dřív to bylo jinak rychle a&nbsp;jak přesně, se dohaduje.</p></div>
+  </div>
+  <p class="zlute" data-krok="4">Těch 3,8&nbsp;cm změřil laser. <b>Paprsek se odráží od zrcadel, která na Měsíci nechali astronauti.</b></p>
+</section>
+
+<section class="cast" id="video" data-nazev="video" data-nadpis="Podívej se na video">
+  <a class="platno-videa" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=oYEgdZ3iEKA">
+    <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47"/><path d="M38 27v46l38-23z"/></svg>
+    <b>Kladivo a&nbsp;pírko na Měsíci</b><span>pokus z&nbsp;Apolla 15, NASA</span><span>1&nbsp;min 23&nbsp;s, anglicky</span>
+  </a>
+  <div class="k-videu"><h2>Na co se dívat</h2><ol><li>Co dopadne dřív, kladivo, nebo pírko?</li><li>Jak by to dopadlo ve třídě a&nbsp;proč?</li><li>Padají rychleji, nebo pomaleji než na Zemi?</li></ol><p class="video-tip">Pokus předvedl velitel Apolla 15 David Scott v&nbsp;roce 1971.</p><p class="pozn">Video se otevře na YouTube v&nbsp;novém okně. Potřebuje internet.</p></div>
+</section>
+
+<section class="cast" id="zapis" data-nazev="zápis" data-nadpis="Co si zapíšeme do sešitu">
+<div id="obr-zapis"></div>
+  <div class="zapis">
+    <p data-krok="1"><b>Měsíc</b> je jediná přirozená družice Země. Je od ní asi 384&nbsp;400&nbsp;km daleko.</p>
+    <p data-krok="2"><b>Fáze:</b> nov, první čtvrť, úplněk, poslední čtvrť. Od úplňku do úplňku uplyne 29,5&nbsp;dne.</p>
+    <p data-krok="3"><b>Vidíme pořád stejnou stranu</b>, protože se otočí za stejnou dobu, za jakou oběhne Zemi.</p>
+    <p data-krok="4"><b>Přitahuje šestkrát míň</b> než Země: <span class="v">g</span> = 1,6&nbsp;N/kg. Nemá vzduch.</p>
+    <p data-krok="5"><b>Příliv a&nbsp;odliv</b> způsobuje hlavně gravitace Měsíce.</p>
+  </div>
+</section>
+
+<section class="cast listova" id="list" data-nazev="pracovní list 7" data-nadpis="Otázky z pracovního listu">
+<div class="otazky"></div>
+  <div class="odpoved"><h2></h2><div class="text"></div><button type="button"></button></div>
+</section>
+
+</main>
+
+<div hidden>
+  <div id="obr-model">
+    <div class="scena vesmir" id="scena">
+      <canvas id="platno" tabindex="0" role="img" aria-label="Otáčivý model Měsíce"></canvas>
+      <svg id="vodice" aria-hidden="true"></svg>
+      <div id="nahrada"></div>
+      <div class="stitek" data-v="glob" data-kotva="klid" data-dx="8" data-dy="-6">Moře klidu, Apollo 11</div>
+      <div class="stitek" data-v="glob" data-kotva="kopernik" data-dx="-8" data-dy="-6">Koperník</div>
+      <div class="stitek" data-v="glob" data-kotva="tycho" data-dx="-8" data-dy="4">Tycho</div>
+      <div class="stitek" data-v="krater" data-kotva="snezka" data-dx="-5" data-dy="-5">Sněžka 1,6 km</div>
+      <div class="stitek" data-v="krater" data-kotva="hora" data-dx="3" data-dy="-8">hora uprostřed</div>
+      <div class="stitek" data-v="krater" data-kotva="okraj" data-dx="6" data-dy="-5">okraj kráteru</div>
+      <div class="stitek" data-v="vrstvy" data-kotva="v-kura" data-dx="-3" data-dy="-5" data-typ="kura">kůra</div>
+      <div class="stitek" data-v="vrstvy" data-kotva="v-plast" data-dx="2" data-dy="-5" data-typ="plast">plášť</div>
+      <div class="stitek" data-v="vrstvy" data-kotva="v-tavena" data-dx="-1" data-dy="9" data-typ="tavena">zčásti roztavená vrstva</div>
+      <div class="stitek" data-v="vrstvy" data-kotva="v-vnejsi" data-dx="0" data-dy="-5" data-typ="vnejsi">vnější jádro</div>
+      <div class="stitek" data-v="vrstvy" data-kotva="v-vnitrni" data-dx="1" data-dy="4.6" data-typ="vnitrni">vnitřní jádro</div>
+      <div class="stitek" data-v="srovnani" data-kotva="zeme" data-dx="0" data-dy="2.4">Země</div>
+      <div class="stitek" data-v="srovnani" data-kotva="merkur" data-dx="0" data-dy="2.4">Merkur</div>
+      <div class="stitek" data-v="srovnani" data-kotva="mesic" data-dx="0" data-dy="2.4">Měsíc</div>
+    </div>
+    <div class="lista">
+      <button type="button" id="popisky" aria-pressed="true">Popisky</button>
+      <button type="button" id="narovnat">Narovnat</button>
+      <p class="pozn" id="legenda"></p>
+    </div>
+  </div>
+</div>
+<script src="hodina.js?v=20261230b"></script>
+</body>
+</html>

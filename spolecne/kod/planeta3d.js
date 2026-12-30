@@ -6,7 +6,7 @@ const R = 2, rad = Math.PI / 180, OSA = new Vector3(0, 1, 0);
 export const jemne = (x) => x * x * (3 - 2 * x), usek = (x, a, b) => jemne(Math.max(0, Math.min(1, (x - a) / (b - a))));
 
 // N = { polomer, barva, mapa, svahy, mista: { id: { sirka, delka, vzd } }, celo: [šířka, délka], vrstvy, posuny: { id: x },
-//       srovnani: [{ id, km, x, mapa, barva, naklon, den }], miraSrovnani: [výška, šířka], dalsi: { pohled: { smer, cil, mira, meze, uhly, svetlo } } }
+//       srovnani: [{ id, km, x, mapa, barva, naklon, den }], miraSrovnani: [výška, šířka], dalsi: { pohled: { smer, cil, mira, meze, uhly, svetlo, odkud, okoli } } }
 export function zalozPlanetu(platno, N) {
   const V = zalozVesmir(platno), { latka, obrazek, koule, skupina, ovladani, kamera } = V, v = new Vector3(), w = new Vector3(), S = R / N.polomer;
   const povrch = obrazek(N.mapa, latka(N.barva)); if (N.svahy) obrazek(N.svahy, povrch, 'normalMap', false);
@@ -44,7 +44,7 @@ export function zalozPlanetu(platno, N) {
   const api = {
     V, platno, stav, kamera, ovladani, pohledy, kotvy, glob, povrch, telesa, prekresli: V.prekresli, kresli: V.kresli, jaky: () => pohled, natoceni: () => 0, R,
     velikost(a, b) { V.velikost(a, b); api.vychozi(); },
-    pohled(p) { pohled = p; const q = POHLEDY[p]; for (const [k, g] of Object.entries(pohledy)) g.visible = k === p; if (p === 'glob') glob.rotation.y = 0; V.svetlo = q.svetlo || [-0.75, 0.45]; [ovladani.minPolarAngle, ovladani.maxPolarAngle] = q.uhly || [0.12, Math.PI - 0.12]; api.vychozi(); },
+    pohled(p) { pohled = p; const q = POHLEDY[p]; for (const [k, g] of Object.entries(pohledy)) g.visible = k === p; if (p === 'glob') glob.rotation.y = 0; V.svetlo = q.svetlo || [-0.75, 0.45]; V.odkud = q.odkud || null; V.okoli.intensity = q.okoli ?? 0.55; [ovladani.minPolarAngle, ovladani.maxPolarAngle] = q.uhly || [0.12, Math.PI - 0.12]; api.vychozi(); },
     vychozi() { let_ = null; V.pohled(POHLEDY[pohled].smer, cil(), vzdal(), POHLEDY[pohled].meze || [0.5, 1.25]); },
     // přelet nad místo na glóbu
     let(kam) { const m = N.mista[kam], d = V.odstup(...POHLEDY.glob.mira) + 1; if (!m) return; const a = kamera.position.clone(), b = predni(m).applyAxisAngle(OSA, glob.rotation.y); if (Math.abs(b.y) > 0.97) { const y = 0.97 * Math.sign(b.y), k = Math.sqrt(1 - y * y) / Math.hypot(b.x, b.z); b.set(b.x * k, y, b.z * k); } let_ = { a: a.clone().normalize(), da: a.length(), b, db: Math.max(3.1, d * m.vzd), t: 0 }; ovladani.minDistance = 2.6; },

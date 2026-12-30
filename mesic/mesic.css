@@ -1,0 +1,4 @@
+:root { --planeta: #5a5f6b; }
+.obrys-tma { paint-order: stroke; stroke: #0b1222; stroke-width: 9; stroke-linejoin: round; }
+.dvetl { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
+#faze .bok .kresba { flex: 0 1 auto; min-height: 0; } #faze .popis p { min-height: 4.2em; }
