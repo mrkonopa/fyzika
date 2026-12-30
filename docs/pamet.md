@@ -77,3 +77,4 @@
 - **30. 12. 2026, odpovědi bez pevných mezer.** Při ručním přepsání do dotazu se z odpovědí ztratily pevné mezery, na pohled to poznat nebylo. → Po nahrání porovnat otisk md5 každé odpovědi se `soukrome/data.json`.
 - **30. 12. 2026, pomalý děj ve správném poměru.** Venuše a Merkur se na srovnání točily správně, tedy skoro vůbec. Vypadalo to jako chyba. → Co je pomalé, jde zrychlit tlačítkem a popisek to řekne předem.
 - **30. 12. 2026, jména planet skákala.** Při běhu času si jméno hledalo volnou stranu na každém snímku, za 40 s přeskočilo 143krát. → Popisek pohyblivé věci drží stranu. Když nemá místo, zeslábne, a vrátí se, až mu vydrží. Test měří posun jména proti planetě.
+- **30. 12. 2026, který pól Uranu je severní.** Podle astronomů ten nad rovinou drah (sklon 82°, otáčení pozpátku), ale známých 98° měří ten druhý. Model a text by si odporovaly. → U osy otáčení psát, co šipka znamená, slovo „severní“ jen tam, kde platí pravidlo astronomů.
