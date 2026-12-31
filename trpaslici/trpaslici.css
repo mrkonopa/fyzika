@@ -1,0 +1,7 @@
+:root { --planeta: #8a4a2c; }
+.obrys-tma { paint-order: stroke; stroke: #0b1222; stroke-width: 9; stroke-linejoin: round; }
+#pod-vyber, #cer-vyber { grid-template-columns: 1fr 1fr; }
+#pod-vyber [aria-pressed=true], #cer-vyber [aria-pressed=true], #ukl-vyber [aria-pressed=true], #hle-vyber [aria-pressed=true] { background: var(--inkoust); color: #fff; }
+.dvetl { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
+#obsah div { grid-template-rows: repeat(11, auto); }
+.text .stavba { display: block; height: min(20rem, 40vh); margin: 0 auto .6rem; }
