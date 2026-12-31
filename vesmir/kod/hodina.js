@@ -13,16 +13,31 @@ try { model = vytvorModel($('platno')); } catch (e) { $('nahrada').src = 'data/n
 
 // ---------- popisky planet jsou tlačítka ----------
 const popisky = Object.fromEntries(VSE.map((k) => { const b = document.createElement('button'); b.type = 'button'; b.dataset.k = k; b.textContent = nazev(k); b.addEventListener('click', () => vyber(k)); $('planety').append(b); return [k, b]; }));
-const scena = $('scena'); let okraj = 8;
-function umisti() {
-  const W = scena.clientWidth, H = scena.clientHeight, vlez = (px, w) => (px > -w && px < W ? Math.max(4, Math.min(W - w - 4, px)) : px), hotove = VSE.filter((k) => model.videt(k)).map((k) => { const { x, y, r } = model.bod(k); return [x - r, y - r, x + r, y + r]; }), poradi = [...VSE].sort((a, b) => (b === stav.vybrana) - (a === stav.vybrana) || !!TEMATA[PLANETA[b] - 1]?.[1] - !!TEMATA[PLANETA[a] - 1]?.[1]);
+const scena = $('scena'), jmena = Object.fromEntries(VSE.map((k) => [k, { s: 0, videt: false, pauza: 0 }])), PAUZA = klid.matches ? 0 : 0.35; // s = na které straně planety jméno stojí
+let okraj = 8, minulyDen = null;
+// Jméno drží na jedné straně své planety a nikdy nepřeskočí: když by se s jiným překrylo, zeslábne a vrátí se, až je místo.
+// Za běhu času stojí všechna pod planetou a Slunce jméno nemá (planety by přes něj pořád chodily). Ve stoje se hledá strana, kde nic nezakrývá.
+function umisti(dt) {
+  const W = scena.clientWidth, H = scena.clientHeight, leti = model.leti(), pohyb = stav.bezi || stav.q !== stav.chceQ || leti, znovu = minulyDen === null || Math.abs(stav.den - minulyDen) > 3, vidim = VSE.filter((k) => model.videt(k)), bod = Object.fromEntries(vidim.map((k) => [k, model.bod(k)])); minulyDen = stav.den;
+  const vlez = (px, w) => (px > -w && px < W ? Math.max(4, Math.min(W - w - 4, px)) : px), miry = Object.fromEntries(vidim.map((k) => [k, [popisky[k].offsetWidth, popisky[k].offsetHeight]]));
+  const mista = (k, { x, y, r }) => { const [w, h] = miry[k], u = h * 0.22, X = vlez(x - w / 2, w); return [[X, y + r - u], [X, y - r - h + u], [x + r, y - h / 2], [x - r - w, y - h / 2], [X, y + r + h * 0.4], [x + r * 0.7, y + r * 0.7 - u], [x - r * 0.7 - w, y + r * 0.7 - u], [x + r * 0.7, y - r * 0.7 - h + u], [x - r * 0.7 - w, y - r * 0.7 - h + u]]; };
+  const ram = (k, s, b) => { const [px, py] = mista(k, b)[s], [w, h] = miry[k], u = h * 0.22; return px >= 0 && py + u >= 2 && px + w <= W && py + h - u <= H - 2 ? [px + okraj, py + u, px + w - okraj, py + h - u] : null; }, kryje = (a, o) => a[0] < o[2] + 2 && a[2] > o[0] - 2 && a[1] < o[3] + 1 && a[3] > o[1] - 1;
+  const hotova = [], volno = (k, s, B = bod) => { const a = ram(k, s, B[k]); return !!a && !hotova.some((o) => { const q = ram(o, jmena[o].s, B[o]); return q && kryje(a, q); }) && (pohyb || !vidim.some((o) => { const { x, y, r } = B[o]; return a[0] < x + r + 2 && a[2] > x - r - 2 && a[1] < y + r - 1 && a[3] > y - r + 1; })); };
+  // za běhu se jméno vrátí, jen když mu místo vydrží aspoň tři sekundy
+  const vydrzi = (k) => { for (let t = 0; t <= 3; t += 0.5) { const cas = DNES + (stav.den + t * RYCHLOST) * DEN, B = {}; for (const o of [k, ...hotova]) B[o] = t ? model.bod(o, cas, stav.q) : bod[o]; if (!volno(k, 0, B)) return false; } return true; };
+  let ceka = false; if (znovu) for (const q of Object.values(jmena)) { q.videt = false; q.pauza = 0; }
+  const poradi = [...VSE].sort((a, b) => (b === stav.vybrana) - (a === stav.vybrana) || jmena[b].videt - jmena[a].videt || !!TEMATA[PLANETA[b] - 1]?.[1] - !!TEMATA[PLANETA[a] - 1]?.[1] || (stav.bezi ? VSE.indexOf(b) - VSE.indexOf(a) : 0));
   for (const k of poradi) {
-    const b = popisky[k], { x, y, r } = model.bod(k), w = b.offsetWidth, h = b.offsetHeight, u = h * 0.22;
-    // popisek pod planetou, nad ní, vpravo, vlevo, nebo šikmo: první místo, kde nikomu nepřekáží
+    const b = popisky[k], q = jmena[k];
     // zblízka popisek není potřeba, jméno stojí vpravo a zakrýval by prstence
-    const misto = model.videt(k) && !(model.zblizka() && k === stav.vybrana) && [[vlez(x - w / 2, w), y + r - u], [vlez(x - w / 2, w), y - r - h + u], [x + r, y - h / 2], [x - r - w, y - h / 2], [vlez(x - w / 2, w), y + r + h * 0.4], [x + r * 0.7, y + r * 0.7 - u], [x - r * 0.7 - w, y + r * 0.7 - u], [x + r * 0.7, y - r * 0.7 - h + u], [x - r * 0.7 - w, y - r * 0.7 - h + u]].find(([px, py]) => px >= 0 && py >= 0 && px + w <= W && py + h <= H && !hotove.some((o) => px + okraj < o[2] + 2 && px + w - okraj > o[0] - 2 && py + u < o[3] - 1 && py + h - u > o[1] + 1));
-    b.style.visibility = misto ? '' : 'hidden'; if (misto) { const [px, py] = misto; b.style.transform = `translate(${px.toFixed(1)}px, ${py.toFixed(1)}px)`; hotove.push([px + okraj, py + u, px + w - okraj, py + h - u]); }
+    if (!bod[k] || (model.zblizka() && k === stav.vybrana) || (stav.bezi && k === 'slunce')) q.videt = false;
+    else if (q.videt) { if ((stav.bezi && q.s) || !volno(k, q.s)) { q.videt = false; q.pauza = PAUZA; ceka = true; } }
+    else if ((q.pauza -= dt) > 0 || (leti && !znovu)) ceka = true;
+    else { const s = stav.bezi ? (vydrzi(k) ? 0 : -1) : Array.from({ length: 9 }, (_, i) => i).find((i) => volno(k, i)) ?? -1; if (s >= 0) { q.s = s; q.videt = true; } }
+    if (q.videt) hotova.push(k); b.style.visibility = q.videt ? '' : 'hidden'; b.style.opacity = q.videt ? 1 : 0;
+    if (bod[k]) { const [px, py] = mista(k, bod[k])[q.s]; b.style.transform = `translate(${px.toFixed(1)}px, ${py.toFixed(1)}px)`; }
   }
+  return ceka;
 }
 
 // ---------- kreslení ----------
@@ -31,11 +46,13 @@ function snimek(cas) {
   ceka = false; const dt = Math.min(Math.max(cas - posledni, 0), 100) / 1000; posledni = cas; let dal = false;
   if (stav.bezi) { stav.den += dt * (stav.vybrana ? RYCHLOST / 12 : RYCHLOST); if (stav.den > MEZ) stav.den = 0; dal = true; texty(); }
   if (stav.q !== stav.chceQ) { const k = dt / 1.6, d = stav.chceQ - stav.q; stav.q = klid.matches || Math.abs(d) <= k ? stav.chceQ : stav.q + Math.sign(d) * k; dal = true; }
-  if (model) { model.ukaz(DNES + stav.den * DEN, stav.q * stav.q * (3 - 2 * stav.q), dt); model.kresli(); umisti(); dal = dal || model.leti(); }
+  if (model) { model.ukaz(DNES + stav.den * DEN, stav.q * stav.q * (3 - 2 * stav.q), dt); model.kresli(); dal = umisti(dt) || dal || model.leti(); }
   if (dal && !ceka && !document.hidden) { ceka = true; requestAnimationFrame(snimek); }
 }
 document.addEventListener('visibilitychange', () => { if (!document.hidden) kresli(); });
 model?.ovladani.addEventListener('change', kresli);
+// klepnout jde i přímo na planetu, tažením se jen otáčí
+{ let od = null; const platno = $('platno'); platno.addEventListener('pointerdown', (e) => { od = [e.clientX, e.clientY, e.timeStamp]; }); platno.addEventListener('pointerup', (e) => { if (!od || !model || Math.hypot(e.clientX - od[0], e.clientY - od[1]) > 8 || e.timeStamp - od[2] > 600) return; const o = platno.getBoundingClientRect(), x = e.clientX - o.left, y = e.clientY - o.top, [k] = VSE.filter((k) => model.videt(k)).map((k) => { const b = model.bod(k), d = Math.hypot(b.x - x, b.y - y); return [k, d, Math.max(b.r, 24)]; }).filter(([, d, r]) => d <= r).sort((a, b) => a[1] - b[1])[0] || []; if (k && k !== stav.vybrana) vyber(k); }); }
 
 // ---------- texty ----------
 const napis = (id, t) => { if ($(id).innerHTML !== t) $(id).innerHTML = t; }, mil = (x) => `${cislo(x)}${NB}mil.${NB}km`;
@@ -58,9 +75,10 @@ $('cela').addEventListener('click', () => vyber(null));
 $('bezi').addEventListener('click', () => { stav.bezi = !stav.bezi; prekresli(); });
 $('dnes').addEventListener('click', () => { stav.den = 0; stav.bezi = false; prekresli(); });
 $('vzdalenosti').addEventListener('click', () => { stav.chceQ = 1 - stav.chceQ; prekresli(); });
-$('temata').innerHTML = TEMATA.map(([n, a], i) => `<li>${a ? `<a href="${a}">` : '<span>'}<b>${i + 1}</b>${n}${a ? '</a>' : '</span>'}</li>`).join('');
+$('temata').style.setProperty('--radku', Math.ceil(TEMATA.length / 4));
+$('temata').innerHTML = TEMATA.map(([n, a, c], i) => `<li>${a ? `<a href="${a}">` : '<span>'}<b>${c || i + 1}</b>${n}${a ? '</a>' : '</span>'}</li>`).join('');
 
-function velikost() { if (!model) return; okraj = parseFloat(getComputedStyle(popisky.mars).paddingLeft); model.velikost(scena.clientWidth, scena.clientHeight); if (stav.vybrana && stav.vybrana !== 'slunce') { model.ukaz(DNES + stav.den * DEN, stav.q); model.vyber(stav.vybrana, true); } kresli(); }
+function velikost() { if (!model) return; minulyDen = null; okraj = parseFloat(getComputedStyle(popisky.mars).paddingLeft); model.velikost(scena.clientWidth, scena.clientHeight); if (stav.vybrana && stav.vybrana !== 'slunce') { model.ukaz(DNES + stav.den * DEN, stav.q); model.vyber(stav.vybrana, true); } kresli(); }
 new ResizeObserver(velikost).observe(scena);
-document.fonts.ready.then(kresli); prekresli();
+document.fonts.ready.then(() => { minulyDen = null; kresli(); }); prekresli();
 window.__vesmir = { stav, model, vyber, DNES };

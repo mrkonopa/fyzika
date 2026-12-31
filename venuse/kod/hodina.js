@@ -20,7 +20,7 @@ const VRS = {
   plast: ['Plášť', 'Horká hornina, podobně jako v plášti Země. Z ní se taví láva, která vytékala ze sopek.', '<b>Jak to víme:</b> z velikosti a hmotnosti planety a z hornin, které zkoumaly sondy Veněra.'],
   jadro: ['Jádro', 'Hlavně železo. Poloměr má nejspíš kolem 3 200 km. Jestli je tekuté, nebo pevné, se neví.', '<b>Velikost není jistá:</b> na Venuši ještě nikdo neměřil otřesy.'],
 };
-const LEGENDA = { glob: 'Mapa je z radaru, barvy povrchu jsou odhad. Mraky jsou nakreslené.', vrstvy: 'Tloušťky jsou ve správném poměru, barvy jen pro rozlišení.', sopka: 'Skutečné výšky a radarový snímek sondy Magellan, barvy jsou odhad.', srovnani: 'Velikosti jsou ve správném poměru. Venuše se točí tak pomalu, že to nepoznáš.' };
+const LEGENDA = { glob: 'Mapa je z radaru, barvy povrchu jsou odhad. Mraky jsou nakreslené.', vrstvy: 'Tloušťky jsou ve správném poměru, barvy jen pro rozlišení.', sopka: 'Skutečné výšky a radarový snímek sondy Magellan, barvy jsou odhad.', srovnani: (s) => (s.rychle ? 'Venuše se otočí za 243 dní, a to pozpátku. Země je teď tak rychlá, že splyne do pruhů.' : 'Velikosti jsou ve správném poměru. Venuše se točí hrozně pomalu, zrychli čas.') };
 
 const dilMraky = () => { dil('glo-m', stav.mraky); napis('glo-mv', `${Math.round(stav.mraky)}${NB}%`); };
 const kresbaVyska = () => { const { teplota, tlak } = vzduch(stav.vyska); dil('ovz-h', stav.vyska); napis('ovz-hv', `${Math.round(stav.vyska)}${NB}km`); napis('ovz-t', `${cislo(Math.round(teplota / 5) * 5, 0)}${NB}°C`); napis('ovz-p', tlak < 0.01 ? 'skoro nic' : `${cislo(tlak, tlak < 0.1 ? 2 : tlak < 10 ? 1 : 0)}krát`); napis('obr-sestup', sestup(stav.vyska)); };

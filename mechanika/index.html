@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Vojtěch Konopa">
+<title>Vesmírná mechanika – Fyzika 9</title>
+<link rel="icon" href="../spolecne/ikona-32.png?v=20261230c" sizes="32x32">
+<link rel="icon" href="../spolecne/ikona.svg?v=20261230c" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="../spolecne/ikona-180.png?v=20261230c">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../spolecne/hodina.css?v=20261230c">
+<link rel="stylesheet" href="../spolecne/jadro.css?v=20261230c">
+<link rel="stylesheet" href="../spolecne/planeta.css?v=20261230c">
+<link rel="stylesheet" href="mechanika.css?v=20261230d">
+</head>
+<body>
+<header>
+  <a class="kap" href="../vesmir/" aria-label="Zpátky na vesmír"><b id="kap">28</b><span>Vesmír</span></a>
+  <div class="nadpisy"><p>Vesmírná mechanika: <span id="nazev-casti"></span></p><h1 id="nadpis"></h1></div>
+  <nav class="listovani" aria-label="Listování hodinou">
+    <button type="button" id="zpet">Zpět</button>
+    <button type="button" id="kolikata" aria-expanded="false" aria-controls="obsah" aria-label="Obsah hodiny"></button>
+    <button type="button" id="dal" class="hlavni"><span id="dal-text"></span><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 0v10L10 5z"/></svg></button>
+    <div id="obsah" hidden><div></div></div>
+  </nav>
+</header>
+<main>
+
+<section class="cast karty" id="otazka" data-nazev="otázka na začátek" data-nadpis="Proč Měsíc nespadne na Zemi?">
+<p class="veta">Jablko spadne, jakmile se utrhne. Země ale přitahuje i&nbsp;Měsíc. Proč tedy zůstává nahoře?</p>
+  <div class="kresba" id="obr-otazka"></div>
+  <div class="tipy"><p>tak daleko gravitace nesahá</p><p>drží ho Slunce</p><p class="spravne">padá, ale Zemi míjí</p></div>
+  <p class="zlute" data-krok="1">Měsíc opravdu <b>padá</b>. Zároveň ale letí do strany, a&nbsp;to tak rychle, že se do Země nikdy netrefí.</p>
+  <p class="pozn">Velikosti ani vzdálenosti nejsou ve správném poměru.</p>
+</section>
+
+<section class="cast dva" id="delo" data-nazev="Newtonovo dělo" data-nadpis="Jak vystřelit kouli kolem Země?">
+<div class="misto" id="misto-delo"></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--planeta)"><label for="del-v">Rychlost</label><output id="del-vv" for="del-v"></output><input type="range" id="del-v" min="0" max="9" step="1"></div>
+    <ul class="dily">
+      <li data-krok="1"><h2>4&nbsp;km/s: spadne</h2>Koule letí do strany a&nbsp;přitom padá. Tenhle pokus vymyslel Isaac Newton.</li>
+      <li data-krok="2"><h2>7&nbsp;km/s: spadne dál</h2>Země je kulatá a&nbsp;pod koulí se zakřivuje. Ta proto padá déle.</li>
+      <li data-krok="3"><h2>7,9&nbsp;km/s: obletí Zemi</h2>Padá pořád, jenže zem pod ní ustupuje stejně rychle. Krouží dokola.</li>
+      <li data-krok="4"><h2>11,2&nbsp;km/s: nevrátí se</h2>Země ji nestihne zastavit. Tak odlétají sondy k&nbsp;planetám.</li>
+    </ul>
+    <div class="mista"><button type="button" id="del-pal">Vystřelit</button></div>
+  </div>
+</section>
+
+<section class="cast dva" id="rychlosti" data-nazev="kosmické rychlosti" data-nadpis="Jak moc je 8 km za sekundu?">
+<div class="kresba" id="obr-rychlosti"></div>
+  <div class="bok">
+    <ul class="dily">
+      <li data-krok="1"><h2>Letadlo</h2>Letí asi 900&nbsp;km/h. Kolem celé Země by bez zastávky letělo skoro dva dny.</li>
+      <li data-krok="2"><h2>Kulka z&nbsp;pušky</h2>Skoro kilometr za sekundu. Na oběžnou dráhu je to pořád málo.</li>
+      <li data-krok="3"><h2>1. kosmická rychlost</h2>Stačí na kroužení těsně kolem Země. Z&nbsp;Prahy do Brna by to trvalo 23&nbsp;sekund.</li>
+      <li data-krok="4"><h2>2. kosmická rychlost</h2>Kdo ji má, ten Zemi uteče nadobro. Raketa ji nabírá postupně.</li>
+    </ul>
+    <p class="pozn dole">Obě kosmické rychlosti platí u&nbsp;povrchu Země a&nbsp;bez odporu vzduchu.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="padani" data-nazev="jak padá Měsíc" data-nadpis="O kolik Měsíc spadne za sekundu?">
+<div class="kresba" id="obr-padani"></div>
+  <div class="bok">
+    <ul class="dily">
+      <li data-krok="1"><h2>Jablko</h2>Za první sekundu spadne o&nbsp;4,9 metru.</li>
+      <li data-krok="2"><h2>Měsíc za sekundu</h2>Popoletí o&nbsp;kilometr a&nbsp;k&nbsp;Zemi přitom spadne jen o&nbsp;1,4 milimetru.</li>
+      <li data-krok="3"><h2>Měsíc za minutu</h2>Spadne o&nbsp;4,9 metru, stejně jako jablko za sekundu. Je 60krát dál od středu Země a&nbsp;gravitace je tam 60&nbsp;·&nbsp;60krát slabší.</li>
+      <li data-krok="4"><h2>A&nbsp;tak pořád dokola</h2>Spadne vždycky přesně tolik, aby zůstal na své dráze. Oběhne za 27,3&nbsp;dne.</li>
+    </ul>
+    <div class="posuv" id="pad-posuv" style="--b:var(--planeta)"><label for="pad-t">Uplynulo</label><output id="pad-tv" for="pad-t"></output><input type="range" id="pad-t" min="0" max="4" step="1"></div>
+    <p class="pozn dole">Vpravo je pohyb hodně přehnaný.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="vaha" data-nazev="beztíže" data-nadpis="Je na vesmírné stanici gravitace?">
+<div class="kresba" id="obr-vaha"></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--planeta)"><label for="vah-h">Výška</label><output id="vah-hv" for="vah-h"></output><input type="range" id="vah-h" min="0" max="5" step="1"></div>
+    <ul class="dily">
+      <li data-krok="1"><h2>Věž vysoká 400&nbsp;km</h2>Kdyby existovala, ukázala by na ní váha 44&nbsp;kg místo 50. Gravitace je tam jen o&nbsp;kousek slabší.</li>
+      <li data-krok="2"><h2>Stanice ve stejné výšce</h2>A&nbsp;přece v&nbsp;ní váha ukáže nulu. Výškou to tedy není.</li>
+      <li data-krok="3"><h2>Všechno padá spolu</h2>Člověk, váha i&nbsp;podlaha padají stejně rychle. Nic na nic netlačí a&nbsp;tomu říkáme beztíže.</li>
+      <li data-krok="4"><h2>Zkus to hned</h2>Vyskoč s&nbsp;batohem. Dokud jsi ve vzduchu, batoh tě netíží.</li>
+    </ul>
+    <p class="pozn dole">Výšky nejsou ve správném poměru.</p>
+  </div>
+</section>
+
+<section class="cast karty tri-karty" id="foto" data-nazev="fotky z beztíže" data-nadpis="Jak vypadá beztíže doopravdy?">
+<div class="trojice">
+    <div data-krok="1"><div class="kresba"><img class="foto" src="data/foto-vlasy.webp" alt="Kosmonautka, vlasy jí stojí všemi směry, před obličejem se vznáší kulatá kapka vody" width="960" height="640"></div><h2>Voda je kulička</h2>Karen Nybergová na stanici v&nbsp;roce 2013. Vlasy nemá co stáhnout dolů.</div>
+    <div data-krok="2"><div class="kresba"><img class="foto" src="data/foto-svicka.webp" alt="Dvě svíčky: vlevo vysoký žlutý plamen, vpravo malý kulatý modrý plamen" width="960" height="640"></div><h2>Plamen je kulatý</h2>Vlevo svíčka na Zemi, vpravo v&nbsp;beztíži. Horký vzduch tam nemá kam stoupat.</div>
+    <div data-krok="3"><div class="kresba"><img class="foto" src="data/foto-stanice.webp" alt="Mezinárodní vesmírná stanice nad Zemí" width="960" height="640"></div><h2>Tady žijí lidé</h2>Stanice ISS padá kolem Země už od roku 1998 a&nbsp;pořád ji míjí.</div>
+  </div>
+  <p class="pozn">Snímky: NASA (volné dílo), svíčka je výřez.</p>
+</section>
+
+<section class="cast dva" id="drahy" data-nazev="výš znamená pomaleji" data-nadpis="Kdo obíhá Zemi nejrychleji?">
+<div class="misto" id="misto-drahy"></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--planeta)"><label for="dra-h">Uplynulo</label><output id="dra-hv" for="dra-h"></output><input type="range" id="dra-h" min="0" max="240" step="1"></div>
+    <ul class="dily">
+      <li data-krok="1"><h2>Stanice ISS: hodina a&nbsp;půl</h2>Létá jen 400&nbsp;km vysoko, zato rychlostí 7,7&nbsp;km/s.</li>
+      <li data-krok="2"><h2>Navigace GPS: 12&nbsp;hodin</h2>Výška 20&nbsp;200&nbsp;km, rychlost 3,9&nbsp;km/s.</li>
+      <li data-krok="3"><h2>Televizní družice: 24&nbsp;hodin</h2>Ve výšce 36&nbsp;000&nbsp;km obíhá stejně rychle, jako se točí Země. Visí nad jedním místem.</li>
+      <li data-krok="4"><h2>Měsíc: 27,3&nbsp;dne</h2>Stačí mu 1&nbsp;km/s. Čím dál, tím je gravitace slabší a&nbsp;tím pomaleji se obíhá.</li>
+    </ul>
+    <div class="mista"><button type="button" id="dra-toci"></button></div>
+  </div>
+</section>
+
+<section class="cast dva" id="kepler" data-nazev="Keplerovy zákony" data-nadpis="Obíhají planety po kružnici?">
+<div class="kresba" id="obr-kepler"></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--planeta)"><label for="kep-e">Protažení</label><output id="kep-ev" for="kep-e"></output><input type="range" id="kep-e" min="0" max="4" step="1"></div>
+    <ul class="dily">
+      <li data-krok="1"><h2>Po elipse</h2>To je protáhlý kruh. Slunce není uprostřed, ale kousek stranou.</li>
+      <li data-krok="2"><h2>Blízko letí rychleji</h2>Tečky jsou vždycky po stejné době. U&nbsp;Slunce jsou dál od sebe.</li>
+      <li data-krok="3"><h2>Stejná plocha</h2>Žlutý i&nbsp;modrý díl jsou stejně velké a&nbsp;planeta je přeletí za stejný čas.</li>
+      <li data-krok="4"><h2>I&nbsp;naše Země</h2>V&nbsp;lednu jsme Slunci nejblíž a&nbsp;letíme 30,3&nbsp;km/s, v&nbsp;červenci 29,3&nbsp;km/s. Zimu dělá sklon osy, ne vzdálenost.</li>
+    </ul>
+    <div class="mista"><button type="button" id="kep-toci"></button></div>
+  </div>
+</section>
+
+<section class="cast dva" id="setkani" data-nazev="jak dohonit stanici" data-nadpis="Jak dohonit stanici před tebou?">
+<div class="kresba" id="obr-setkani"></div>
+  <div class="bok">
+    <ul class="dily">
+      <li data-krok="1"><h2>Přidat, nebo zpomalit?</h2>Stanice letí před tvou lodí po stejné dráze. Hlasujte!</li>
+      <li data-krok="2"><h2>Když přidáš</h2>Vyletíš výš, máš to dokola delší a&nbsp;stanice ti uteče.</li>
+      <li data-krok="3"><h2>Když přibrzdíš</h2>Klesneš níž, kde se obíhá rychleji. Za jedno kolo jsi u&nbsp;ní.</li>
+      <li data-krok="4"><h2>Spletli se i&nbsp;v&nbsp;NASA</h2>V&nbsp;červnu 1965 se Gemini 4 snažila dohnat kus své rakety. Přidávala a&nbsp;on jí utíkal.</li>
+    </ul>
+    <div class="mista" id="set-vyber"><button type="button" data-h="plyn">Přidat</button><button type="button" data-h="brzda">Přibrzdit</button></div>
+    <p class="pozn dole">Rozdíl drah je zvětšený, aby byl vidět.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="akce" data-nazev="jak letí raketa" data-nadpis="O co se raketa ve vesmíru opírá?">
+<div class="kresba" id="obr-akce"></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--planeta)"><label for="akc-p">Kolik je v&nbsp;ní paliva</label><output id="akc-pv" for="akc-p"></output><input type="range" id="akc-p" min="10" max="90" step="5"></div>
+    <ul class="dily">
+      <li data-krok="1"><h2>Plyny letí dozadu</h2>Motor je vyfukuje obrovskou rychlostí, třeba 3&nbsp;km/s.</li>
+      <li data-krok="2"><h2>Raketa letí dopředu</h2>Raketa tlačí na plyny a&nbsp;plyny stejnou silou na raketu.</li>
+      <li data-krok="3"><h2>Vzduch nepotřebuje</h2>O&nbsp;nic venku se neopírá. Ve vakuu letí dokonce líp, protože ji nic nebrzdí.</li>
+      <li data-krok="4"><h2>Ani 90&nbsp;% nestačí</h2>Víc paliva se do rakety skoro nevejde, a&nbsp;na oběžnou dráhu je to málo. Co s&nbsp;tím?</li>
+    </ul>
+    <p class="pozn dole">Počítáme plyny s&nbsp;rychlostí 3&nbsp;km/s, bez vzduchu a&nbsp;bez gravitace.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="raketa" data-nazev="raketa na Měsíc" data-nadpis="Proč se raketa cestou rozpadá?">
+<div class="misto" id="misto-raketa"></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--planeta)"><label for="rak-r">Rozložit</label><output id="rak-rv" for="rak-r"></output><input type="range" id="rak-r" min="0" max="100" step="1"></div>
+    <ul class="dily">
+      <li data-krok="1"><h2>1. stupeň: vzhůru</h2>Hoří dvě a&nbsp;půl minuty. Vynese raketu přes 60&nbsp;km vysoko a&nbsp;odpadne.</li>
+      <li data-krok="2"><h2>2. stupeň: rozběh</h2>Hoří asi 6&nbsp;minut a&nbsp;odpadne taky. Prázdné nádrže by raketu jen brzdily.</li>
+      <li data-krok="3"><h2>3. stupeň: k&nbsp;Měsíci</h2>Zapálí se dvakrát. Poprvé na dráhu kolem Země, podruhé směrem k&nbsp;Měsíci.</li>
+      <li data-krok="4"><h2>Vrátí se jen kapsle</h2>Raketa měřila 111 metrů. Do moře přistála jen oranžová špička se třemi lidmi.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="cast dva" id="kmesici" data-nazev="let k Měsíci" data-nadpis="Kudy se létá k Měsíci a zpátky?">
+<div class="misto" id="misto-kmesici"></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--planeta)"><label for="mes-d">Let trvá</label><output id="mes-dv" for="mes-d"></output><input type="range" id="mes-d" min="0" max="157" step="1"></div>
+    <ul class="dily">
+      <li data-krok="1"><h2>Míří na prázdné místo</h2>Při odletu tam Měsíc ještě není. Doletí tam za čtyři dny, zároveň s&nbsp;lodí.</li>
+      <li data-krok="2"><h2>Motor běží jen 6&nbsp;minut</h2>Pak už loď letí sama a&nbsp;gravitace Země ji celou cestu zpomaluje.</li>
+      <li data-krok="3"><h2>Měsíc ji otočí</h2>Jeho gravitace ohne dráhu tak, že loď spadne zpátky k&nbsp;Zemi. Bez motoru.</li>
+      <li data-krok="4"><h2>Artemis II, duben 2026</h2>Takhle letěli čtyři lidé. Dostali se 406&nbsp;771&nbsp;km od Země, nejdál v&nbsp;dějinách.</li>
+    </ul>
+    <div class="mista"><button type="button" id="mes-otoc">Otáčet se s&nbsp;Měsícem</button></div>
+  </div>
+</section>
+
+<section class="cast dva" id="prak" data-nazev="gravitační prak" data-nadpis="Jak zrychlit bez paliva?">
+<div class="kresba" id="obr-prak"></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--planeta)"><label for="pra-s">Průlet</label><output id="pra-sv" for="pra-s"></output><input type="range" id="pra-s" min="0" max="100" step="1"></div>
+    <ul class="dily">
+      <li data-krok="1"><h2>Díváme se z&nbsp;Jupiteru</h2>Sonda přiletí, zatočí a&nbsp;odletí stejně rychle, jako přiletěla.</li>
+      <li data-krok="2"><h2>Díváme se od Slunce</h2>Jupiter sám letí 13&nbsp;km/s a&nbsp;sondu kus vezme s&nbsp;sebou.</li>
+      <li data-krok="3"><h2>Zrychlení zadarmo</h2>Voyager 1 tu v&nbsp;březnu 1979 zrychlil asi ze 13 na 24&nbsp;km/s a&nbsp;pokračoval k&nbsp;Saturnu.</li>
+      <li data-krok="4"><h2>Kdo to zaplatil?</h2>Jupiter. Zpomalil, ale tak nepatrně, že to nejde změřit.</li>
+    </ul>
+    <div class="mista"><button type="button" id="pra-ram"></button></div>
+  </div>
+</section>
+
+<section class="cast karty" id="zajimave" data-nazev="zajímavosti" data-nadpis="Co dalšího gravitace umí?">
+<div class="ctverice">
+    <div data-krok="1"><div class="kresba" id="z-mars"></div><h2>Na Mars jen občas</h2>Planety k&nbsp;tomu stojí správně jen jednou za 26 měsíců.</div>
+    <div data-krok="2"><div class="kresba" id="z-klesa"></div><h2>Stanice klesá</h2>Asi o&nbsp;2&nbsp;km za měsíc. Brzdí ji zbytky vzduchu, motory ji zase zvednou.</div>
+    <div data-krok="3"><div class="kresba" id="z-kepler"></div><h2>Vyšlo to v&nbsp;Praze</h2>Johannes Kepler tu z&nbsp;měření Marsu zjistil, že jeho dráha je elipsa.</div>
+    <div data-krok="4"><div class="kresba"><img class="foto" src="data/foto-zeme.webp" alt="Země zapadá za okraj Měsíce" width="960" height="640"></div><h2>Země zapadá</h2>Vyfotila to posádka Artemis II, když v&nbsp;dubnu 2026 mizela za Měsícem.</div>
+  </div>
+  <p class="pozn">Foto: NASA (volné dílo), výřez.</p>
+</section>
+
+<section class="cast karty" id="nevime" data-nazev="co nevíme" data-nadpis="Co o gravitaci ještě nevíme?">
+<div class="ctverice">
+    <div data-krok="1"><div class="kresba" id="n-tri"></div><h2>Tři tělesa</h2>Pro dvě máme přesný vzorec. Pro tři ne, zkouší to počítač.</div>
+    <div data-krok="2"><div class="kresba" id="n-soustava"></div><h2>Vydrží to navždy?</h2>Asi 1&nbsp;% výpočtů říká, že za miliardy let zkříží Merkur dráhu Venuše.</div>
+    <div data-krok="3"><div class="kresba" id="n-slaba"></div><h2>Proč je tak slabá?</h2>Malý magnet přetáhne sponku celé Zemi. Proč, to nikdo neví.</div>
+    <div data-krok="4"><div class="kresba" id="n-cim"></div><h2>Čím se přenáší?</h2>Světlo má své částice. Částici gravitace zatím nikdo nenašel.</div>
+  </div>
+</section>
+
+<section class="cast" id="video" data-nazev="video" data-nadpis="Podívej se na video">
+  <a class="platno-videa" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=Uz7YPef8T3A">
+    <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47"/><path d="M38 27v46l38-23z"/></svg>
+    <b>Gravitace</b><span>NEZkreslená věda, Akademie věd ČR</span><span>8&nbsp;min, česky</span>
+  </a>
+  <div class="k-videu"><h2>Na co se dívat</h2><ol><li>Co všechno se navzájem přitahuje?</li><li>Na čem závisí, jak silně?</li><li>Co na gravitaci změnil Einstein?</li></ol><p class="video-tip">Ještě jedno: <a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=E43-CfukEgs">pírko a&nbsp;bowlingová koule padají ve vakuu</a>, BBC, 5&nbsp;min, anglicky.</p><p class="pozn">Video se otevře na YouTube v&nbsp;novém okně. Potřebuje internet.</p></div>
+</section>
+
+<section class="cast" id="zapis" data-nazev="zápis" data-nadpis="Co si zapíšeme do sešitu">
+<div id="obr-zapis"></div>
+  <div class="zapis">
+    <p data-krok="1"><b>Gravitace</b> přitahuje všechna tělesa k&nbsp;sobě. Čím jsou hmotnější a&nbsp;blíž, tím víc.</p>
+    <p data-krok="2"><b>Měsíc a&nbsp;družice</b> pořád padají, ale letí tak rychle, že Zemi míjejí.</p>
+    <p data-krok="3"><b>1.&nbsp;kosmická rychlost</b> (7,9&nbsp;km/s) stačí na oběžnou dráhu, <b>2.&nbsp;kosmická</b> (11,2&nbsp;km/s) na odlet od Země.</p>
+    <p data-krok="4"><b>Beztíže</b> vzniká volným pádem. Gravitace ve stanici je, asi 90&nbsp;% té naší.</p>
+    <p data-krok="5"><b>Planety</b> létají po elipsách. Blíž ke Slunci rychleji, dál od něj pomaleji.</p>
+    <p data-krok="6"><b>Raketa</b> vyfukuje plyny dozadu a&nbsp;ty ji tlačí dopředu. Funguje i&nbsp;ve vakuu.</p>
+  </div>
+</section>
+
+<section class="cast listova" id="list" data-nazev="pracovní list 28" data-nadpis="Otázky z pracovního listu">
+<div class="otazky"></div>
+  <div class="odpoved"><h2></h2><div class="text"></div><button type="button"></button></div>
+</section>
+
+</main>
+
+<div hidden>
+  <div id="obr-model">
+    <div class="scena vesmir" id="scena">
+      <canvas id="platno" tabindex="0" role="img" aria-label="Otáčivý model: dělo na Zemi, dráhy družic, raketa a let k Měsíci"></canvas>
+      <svg id="vodice" aria-hidden="true"></svg>
+      <div id="nahrada"></div>
+      <div class="stitek" data-v="delo" data-kotva="d-hora" data-dx="-7" data-dy="-4">dělo na hoře</div>
+      <div class="stitek" data-v="delo" data-kotva="d-koule" data-dx="7" data-dy="-3" id="stitek-koule">koule</div>
+      <div class="stitek" data-v="drahy" data-kotva="o-iss" data-dx="7" data-dy="-6">stanice&nbsp;ISS</div>
+      <div class="stitek" data-v="drahy" data-kotva="o-gps" data-dx="6" data-dy="6">GPS</div>
+      <div class="stitek" data-v="drahy" data-kotva="o-geo" data-dx="-3" data-dy="-8">televizní&nbsp;družice</div>
+      <div class="stitek" data-v="drahy" data-kotva="o-mesic" data-dx="0" data-dy="7">Měsíc</div>
+      <div class="stitek" data-v="raketa" data-kotva="r-s1" data-dx="0" data-dy="-12">1.&nbsp;stupeň</div>
+      <div class="stitek" data-v="raketa" data-kotva="r-s2" data-dx="0" data-dy="12">2.&nbsp;stupeň</div>
+      <div class="stitek" data-v="raketa" data-kotva="r-s3" data-dx="0" data-dy="-12">3.&nbsp;stupeň</div>
+      <div class="stitek" data-v="raketa" data-kotva="r-kapsle" data-dx="0" data-dy="12">kapsle</div>
+      <div class="stitek" data-v="raketa" data-kotva="r-clovek" data-dx="6" data-dy="4">člověk</div>
+      <div class="stitek" data-v="kmesici" data-kotva="m-zeme" data-dx="0" data-dy="-8">Země</div>
+      <div class="stitek" data-v="kmesici" data-kotva="m-mesic" data-dx="7" data-dy="4">Měsíc</div>
+      <div class="stitek" data-v="kmesici" data-kotva="m-lod" data-dx="-2" data-dy="9" id="stitek-lod">loď</div>
+    </div>
+    <div class="lista">
+      <button type="button" id="popisky" aria-pressed="true">Popisky</button>
+      <button type="button" id="narovnat">Narovnat</button>
+      <p class="pozn" id="legenda"></p>
+    </div>
+  </div>
+</div>
+<script src="hodina.js?v=20261230d"></script>
+</body>
+</html>

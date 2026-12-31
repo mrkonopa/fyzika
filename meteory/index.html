@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Vojtěch Konopa">
+<title>Meteory – Fyzika 9</title>
+<link rel="icon" href="../spolecne/ikona-32.png?v=20261230c" sizes="32x32">
+<link rel="icon" href="../spolecne/ikona.svg?v=20261230c" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="../spolecne/ikona-180.png?v=20261230c">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../spolecne/hodina.css?v=20261230c">
+<link rel="stylesheet" href="../spolecne/jadro.css?v=20261230c">
+<link rel="stylesheet" href="../spolecne/planeta.css?v=20261230c">
+<link rel="stylesheet" href="meteory.css?v=20261230d">
+</head>
+<body>
+<header>
+  <a class="kap" href="../vesmir/" aria-label="Zpátky na vesmír"><b id="kap">18</b><span>Vesmír</span></a>
+  <div class="nadpisy"><p>Meteory: <span id="nazev-casti"></span></p><h1 id="nadpis"></h1></div>
+  <nav class="listovani" aria-label="Listování hodinou">
+    <button type="button" id="zpet">Zpět</button>
+    <button type="button" id="kolikata" aria-expanded="false" aria-controls="obsah" aria-label="Obsah hodiny"></button>
+    <button type="button" id="dal" class="hlavni"><span id="dal-text"></span><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 0v10L10 5z"/></svg></button>
+    <div id="obsah" hidden><div></div></div>
+  </nav>
+</header>
+<main>
+
+<section class="cast karty" id="otazka" data-nazev="otázka na začátek" data-nadpis="Spadla tady hvězda?">
+<p class="veta">Tuhle čáru na obloze vyfotili v&nbsp;noci 11. srpna 2021. Říká se jí <b>padající hvězda</b>. Co to ale je?</p>
+  <div class="kresba" id="obr-otazka"></div>
+  <div class="tipy"><p>hvězda, která spadla</p><p>letadlo</p><p class="spravne">zrnko prachu</p></div>
+  <p class="zlute" data-krok="1">Hvězdy jsou obrovské a&nbsp;žádná nespadla, na fotce jsou pořád všechny. Tohle je <b>zrnko prachu z&nbsp;vesmíru</b>. Vletělo do vzduchu tak rychle, že zazářilo.</p>
+</section>
+
+<section class="cast dva" id="jmena" data-nazev="tři jména" data-nadpis="Jak se to správně jmenuje?">
+<div class="kresba" id="obr-jmena"></div>
+  <div class="bok">
+    <ul class="dily">
+      <li data-krok="1"><h2>Meteoroid</h2>Dokud letí vesmírem kolem Slunce. Může být jako zrnko písku i&nbsp;jako balvan.</li>
+      <li data-krok="2"><h2>Meteor</h2>Světlo na obloze, když vletí do vzduchu. Tomu říkáme padající hvězda.</li>
+      <li data-krok="3"><h2>Meteorit</h2>Kámen, který cestu přežil a&nbsp;leží na zemi. Ten si můžeš vzít do ruky.</li>
+    </ul>
+    <p class="pozn dole">Velikosti ani vzdálenosti nesedí. Většina meteorů svítí 80 až 120&nbsp;km vysoko.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="zar" data-nazev="proč svítí" data-nadpis="Proč kámen ve vzduchu svítí?">
+<div class="kresba" id="obr-zar"></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--planeta)"><label for="zar-v">Výška</label><output id="zar-vv" for="zar-v"></output><input type="range" id="zar-v" min="-140" max="-76" step="0.5"></div>
+    <button type="button" id="zar-start"></button>
+    <ul class="dily">
+      <li data-krok="1"><h2>Nahoře vzduch skoro není</h2>Kámen letí desítky kilometrů za sekundu a&nbsp;nic ho nebrzdí.</li>
+      <li data-krok="2"><h2>Pak vzduch nestačí uhnout</h2>Kámen ho před sebou stlačí, a&nbsp;tím ho rozpálí. Znáš to z&nbsp;hustilky, při pumpování se taky zahřeje.</li>
+      <li data-krok="3"><h2>Zrnko se vypaří</h2>Od žhavého vzduchu se rozžhaví i&nbsp;kámen. Z&nbsp;malého nezbyde nic.</li>
+    </ul>
+    <p class="pozn dole">Může za to hlavně stlačení vzduchu, ne tření. Tečky jsou vzduch, velikosti nesedí.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="teleso" data-nazev="jak velký kámen" data-nadpis="Co udělá jak velký kámen?">
+<div class="kresba" id="obr-teleso"></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--planeta)"><label for="tel-i">Velikost</label><output id="tel-iv" for="tel-i"></output><input type="range" id="tel-i" min="0" max="6" step="1"></div>
+    <ul class="dily">
+      <li data-krok="1"><h2>Písek a&nbsp;oblázky</h2>To jsou skoro všechny padající hvězdy. Na zem z&nbsp;nich nedopadne nic.</li>
+      <li data-krok="2"><h2>Kámen jako auto</h2>Přiletí asi jednou za rok a&nbsp;obvykle se rozpadne ve vzduchu.</li>
+      <li data-krok="3"><h2>Desítky metrů a&nbsp;víc</h2>To už je nebezpečné, ale vzácné. Kámen velký 50&nbsp;m přiletí asi jednou za tisíc let.</li>
+    </ul>
+    <p class="pozn dole">Záleží i&nbsp;na rychlosti a&nbsp;na tom, jestli je z&nbsp;kamene, nebo ze železa.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="smer" data-nazev="večer a ráno" data-nadpis="Kdy je padajících hvězd nejvíc?">
+<div class="kresba" id="obr-smer"></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--planeta)"><label for="sme-h">Kolik je hodin</label><output id="sme-hv" for="sme-h"></output><input type="range" id="sme-h" min="-6" max="6" step="0.25"></div>
+    <button type="button" id="sme-start"></button>
+    <ul class="dily">
+      <li data-krok="1"><h2>Večer nás musí dohonit</h2>Stojíš na zadní straně Země. Zrnek je tu málo a&nbsp;jsou pomalejší.</li>
+      <li data-krok="2"><h2>Po půlnoci jedeš vpředu</h2>Země se s&nbsp;tebou natočí tam, kam letí.</li>
+      <li data-krok="3"><h2>Ráno letí přímo proti nám</h2>Je to jako déšť na předním skle auta. Proto se na padající hvězdy vyplatí vstávat.</li>
+    </ul>
+    <p class="pozn dole">Díváme se na severní pól. Rychlost je spočítaná pro zrnko z&nbsp;komety, které letí přímo na tebe. Velikosti nesedí.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="roj" data-nazev="roj" data-nadpis="Proč roj vylétá z jednoho místa?">
+<div class="misto" id="misto-roj"></div>
+  <div class="bok">
+    <div class="mista" id="roj-vyber" data-jen-3d><button type="button" data-h="strana">ze strany</button><button type="button" data-h="oci">tvýma očima</button></div>
+    <button type="button" id="roj-start" data-jen-3d></button>
+    <ul class="dily">
+      <li data-krok="1"><h2>Zrnka letí vedle sebe</h2>Všechna mají stejný směr, jako auta v&nbsp;pruzích na dálnici.</li>
+      <li data-krok="2"><h2>Ze země to vypadá jinak</h2>Stopy se rozbíhají z&nbsp;jednoho bodu. Stejně se do dálky sbíhají koleje.</li>
+      <li data-krok="3"><h2>Podle toho má roj jméno</h2>Perseidy vylétají ze souhvězdí Persea, Leonidy ze Lva, Geminidy z&nbsp;Blíženců.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="cast karty tri-karty" id="roje" data-nazev="tři roje" data-nadpis="Na které roje se podívat?">
+<div class="trojice">
+    <div data-krok="1"><div class="kresba" id="r-perseidy"></div><h2>Perseidy</h2><p>Kolem 12. srpna, až 100 za hodinu. Prach nechala kometa <span class="cele">Swift-Tuttle</span>.</p></div>
+    <div data-krok="2"><div class="kresba" id="r-leonidy"></div><h2>Leonidy</h2><p>V&nbsp;polovině listopadu, z&nbsp;komety <span class="cele">Tempel-Tuttle</span>. V&nbsp;roce 1966 jich chvíli padalo přes tisíc za minutu.</p></div>
+    <div data-krok="3"><div class="kresba" id="r-geminidy"></div><h2>Geminidy</h2><p>Kolem 14. prosince, až 150 za hodinu. Nejsou z&nbsp;komety, ale z&nbsp;planetky Phaethon.</p></div>
+  </div>
+  <p class="zlute" data-krok="4">Jdi <b>daleko od světel</b>, lehni si a&nbsp;nech oči zvyknout na tmu. Dalekohled nepotřebuješ.</p>
+</section>
+
+<section class="cast dva" id="glob" data-nazev="kam to spadlo" data-nadpis="Kam už něco spadlo?">
+<div class="misto" id="misto-glob"></div>
+  <div class="bok">
+    <div class="mista" id="glo-mista"><button type="button" data-h="celjabinsk">Čeljabinsk</button><button type="button" data-h="tunguska">Tunguska</button><button type="button" data-h="barringer">Kráter v&nbsp;Arizoně</button><button type="button" data-h="chicxulub">Konec dinosaurů</button><button type="button" data-h="hoba">Největší meteorit</button><button type="button" data-h="pribram">Příbram</button></div>
+    <div class="popis"><h2 id="glo-nadpis"></h2><p id="glo-text"></p></div>
+    <i class="nic" data-krok="1"></i><i class="nic" data-krok="2"></i><i class="nic" data-krok="3"></i><i class="nic" data-krok="4"></i><i class="nic" data-krok="5"></i><i class="nic" data-krok="6"></i>
+    <button type="button" id="glo-toci" class="dole"></button>
+  </div>
+</section>
+
+<section class="cast dva" id="celjabinsk" data-nazev="Čeljabinsk" data-nadpis="Proč v Čeljabinsku praskala okna?">
+<div class="kresba" id="obr-celjabinsk"></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--planeta)"><label for="cel-t">Čas od záblesku</label><output id="cel-tv" for="cel-t"></output><input type="range" id="cel-t" min="0" max="150" step="1"></div>
+    <button type="button" id="cel-start"></button>
+    <ul class="dily">
+      <li data-krok="1"><h2>15. února 2013 ráno</h2>Asi 30&nbsp;km nad zemí vybuchl kámen velký jako dům. Nikdo o&nbsp;něm předem nevěděl.</li>
+      <li data-krok="2"><h2>Nejdřív byl jen záblesk</h2>Lidé se šli podívat k&nbsp;oknům. Zvuku ale kilometr trvá asi 3 sekundy, rána dorazila až za 2 minuty.</li>
+      <li data-krok="3"><h2>Pak se vysypala okna</h2>Zraněných bylo přes tisíc, nejvíc od skla. Když uvidíš oslnivý záblesk, jdi od okna.</li>
+    </ul>
+    <p class="pozn dole">Vzdálenost města jsme dopočítali z&nbsp;času, kdy přišla rána.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="krater" data-nazev="jak vznikne kráter" data-nadpis="Jak velkou díru udělá kámen?">
+<div class="kresba" id="obr-krater"></div>
+  <div class="bok">
+    <ul class="dily">
+      <li data-krok="1"><h2>Arizona před 50&nbsp;000 lety</h2>Obrovskou rychlostí sem letí železný kámen široký asi 50&nbsp;m.</li>
+      <li data-krok="2"><h2>Náraz je jako výbuch</h2>Kámen se zastaví a&nbsp;všechna energie se uvolní naráz. Většina kamene se roztaví nebo vypaří.</li>
+      <li data-krok="3"><h2>Díra je 24krát širší</h2>Barringerův kráter měří napříč asi 1&nbsp;200&nbsp;m a&nbsp;je hluboký kolem 170&nbsp;m.</li>
+    </ul>
+    <p class="pozn dole">Kráter i&nbsp;kámen jsou ve stejném měřítku. Kresba výbuchu je zjednodušená.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="dino" data-nazev="konec dinosaurů" data-nadpis="Co když dopadne planetka?">
+<div class="kresba" id="obr-dino"></div>
+  <div class="bok">
+    <ul class="dily">
+      <li data-krok="1"><h2>Byla veliká asi 10&nbsp;km</h2>Před 66&nbsp;miliony let dopadla do dnešního Mexika. Tady ji pro srovnání vidíš u&nbsp;Prahy.</li>
+      <li data-krok="2"><h2>Kráter by zabral půlku Čech</h2>Měří asi 180&nbsp;km. Některé odhady jsou ještě větší, kolem 200&nbsp;km.</li>
+      <li data-krok="3"><h2>Zmizely tři čtvrtiny druhů</h2>Prach zastínil Slunce a&nbsp;ochladilo se. Dinosauři vyhynuli, přežili jen předci dnešních ptáků.</li>
+    </ul>
+    <p class="pozn dole">Planetka i&nbsp;kráter jsou ve stejném měřítku jako mapa. Obrys Česka: Natural Earth.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="vltaviny" data-nazev="vltavíny" data-nadpis="Kde se vzaly vltavíny?">
+<div class="kresba" id="obr-vltaviny"></div>
+  <div class="bok">
+    <ul class="dily">
+      <li data-krok="1"><h2>Dopad v&nbsp;Německu</h2>Skoro před 15&nbsp;miliony let vznikl u&nbsp;dnešního města Nördlingen kráter široký 24&nbsp;km.</li>
+      <li data-krok="2"><h2>Písek se roztavil a&nbsp;vyletěl</h2>Kapky letěly skoro 300&nbsp;km až k&nbsp;nám.</li>
+      <li data-krok="3"><h2>Ve vzduchu ztuhly na sklo</h2>Zelený vltavín není meteorit. Je to roztavená pozemská hornina.</li>
+    </ul>
+    <p class="pozn dole">Oblouky jsou jen naznačené. Vzdálenost jsme spočítali ze zeměpisných souřadnic. Obrys Česka: Natural Earth.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="vrstvy" data-nazev="z čeho meteority jsou" data-nadpis="Proč jsou meteority různé?">
+<div class="misto" id="misto-vrstvy"></div>
+  <div class="bok">
+    <div class="posuv" data-jen-3d style="--b:var(--planeta)"><label for="vrs-r">Rozložit</label><output id="vrs-rv" for="vrs-r"></output><input type="range" id="vrs-r" min="0" max="100" step="1"></div>
+    <div class="vyber-vrstvy" id="vrs-vyber"></div>
+    <div class="popis"><h2 id="vrs-nadpis"></h2><p id="vrs-text"></p><p class="jak" id="vrs-jak"></p></div>
+    <i class="nic" data-krok="1"></i><i class="nic" data-krok="2"></i><i class="nic" data-krok="3"></i><i class="nic" data-krok="4"></i>
+  </div>
+</section>
+
+<section class="cast karty tri-karty" id="poznej" data-nazev="jak ho poznat" data-nadpis="Jak poznáš meteorit?">
+<div class="trojice">
+    <div data-krok="1"><div class="kresba" id="p-kurka"></div><h2>Má černou kůrku</h2><p>Povrch se za letu roztavil a&nbsp;ztuhl. Uvnitř bývá kámen světlejší.</p></div>
+    <div data-krok="2"><div class="kresba" id="p-magnet"></div><h2>Přitahuje magnet</h2><p>Skoro každý má v&nbsp;sobě aspoň trochu železa s&nbsp;niklem.</p></div>
+    <div data-krok="3"><div class="kresba" id="p-tiha"></div><h2>Je těžký</h2><p>Hlavně železný. Obyčejný kámen stejné velikosti váží mnohem míň.</p></div>
+  </div>
+  <p class="zlute" data-krok="4">Pozor, magnet přitahuje i&nbsp;jiné kameny a&nbsp;strusku z&nbsp;hutí. <b>Jistotu dá až rozbor</b>, zeptej se v&nbsp;muzeu.</p>
+</section>
+
+<section class="cast dva" id="pribram" data-nazev="Příbram 1959" data-nadpis="Jak zjistit, kudy meteor letěl?">
+<div class="kresba" id="obr-pribram"></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--planeta)"><label for="pri-u">Výška</label><output id="pri-uv" for="pri-u"></output><input type="range" id="pri-u" min="0" max="1" step="0.005"></div>
+    <button type="button" id="pri-start"></button>
+    <ul class="dily">
+      <li data-krok="1"><h2>7. dubna 1959 večer</h2>Nad Čechami přeletěla ohnivá koule. Vyfotily ji kamery v&nbsp;Ondřejově a&nbsp;v&nbsp;Prčici.</li>
+      <li data-krok="2"><h2>Dvě fotky prozradí místo</h2>Z&nbsp;jedné fotky znáš jen směr. Kde se oba směry protnou, tam meteor letěl.</li>
+      <li data-krok="3"><h2>Poprvé na světě</h2>Zdeněk Ceplecha spočítal, kam kámen dopadl i&nbsp;odkud přiletěl. Našly se čtyři kusy, největší má přes 4&nbsp;kg.</li>
+    </ul>
+    <p class="pozn dole">Kresba je zjednodušená do roviny. Výšku počítáme z&nbsp;obou úhlů.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="draha" data-nazev="odkud přiletěl" data-nadpis="Odkud přiletěl meteorit Příbram?">
+<div class="misto" id="misto-draha"></div>
+  <div class="bok">
+    <div class="posuv" data-jen-3d style="--b:var(--planeta)"><label for="dra-d">Čas</label><output id="dra-dv" for="dra-d"></output><input type="range" id="dra-d" min="-1358" max="0" step="1"></div>
+    <button type="button" id="dra-start" data-jen-3d></button>
+    <div class="hodnoty jedna"><p>od Slunce <b id="dra-r"></b></p></div>
+    <ul class="dily">
+      <li data-krok="1"><h2>Z&nbsp;pásu planetek</h2>Kámen létal protáhlou dráhou. Nejdál byl od Slunce 4krát dál než Země.</li>
+      <li data-krok="2"><h2>Jeden oběh trval 3,7 roku</h2>K&nbsp;dráze Země se při něm vracel. Země ale byla pokaždé jinde.</li>
+      <li data-krok="3"><h2>Až jednou byla na místě</h2>7. dubna 1959 dorazili oba ve stejnou chvíli.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="cast dva" id="stari" data-nazev="jak jsou staré" data-nadpis="Co nejstaršího si můžeš osahat?">
+<div class="kresba" id="obr-stari"></div>
+  <div class="bok">
+    <ul class="dily">
+      <li data-krok="1"><h2>Meteorit</h2>Většina vznikla zároveň se Sluneční soustavou, před 4,6&nbsp;miliardy let.</li>
+      <li data-krok="2"><h2>Kameny ze Země jsou mladší</h2>Povrch Země se pořád předělává. Nejstarší horniny mají asi 4&nbsp;miliardy let.</li>
+      <li data-krok="3"><h2>Dinosauři byli skoro včera</h2>Od jejich konce uplynulo jen 66&nbsp;milionů let.</li>
+    </ul>
+    <p class="pozn dole">V&nbsp;Austrálii se našla i&nbsp;zrnka minerálu stará 4,4&nbsp;miliardy let. Celá hornina kolem nich je ale mladší.</p>
+  </div>
+</section>
+
+<section class="cast karty tri-karty" id="odkud" data-nazev="odkud ještě" data-nadpis="Odkud ještě k nám padají?">
+<div class="trojice">
+    <div data-krok="1"><div class="kresba" id="o-mars"></div><h2>Z&nbsp;Marsu</h2><p>Vyrazil je odtud velký náraz. V&nbsp;některých jsou bublinky plynu a&nbsp;ten je stejný jako vzduch na Marsu.</p></div>
+    <div data-krok="2"><div class="kresba" id="o-mesic"></div><h2>Z&nbsp;Měsíce</h2><p>Poznali jsme je podle kamenů, které přivezli astronauti z&nbsp;Apolla.</p></div>
+    <div data-krok="3"><div class="kresba" id="o-okap"></div><h2>A&nbsp;máš je i&nbsp;na střeše</h2><p>Každý den dopadnou na Zemi desítky tun prachu z&nbsp;vesmíru. Zrnka se našla i&nbsp;v&nbsp;prachu ze střech.</p></div>
+  </div>
+  <p class="zlute" data-krok="4">Na Mars zatím nikdo nedoletěl a&nbsp;zpátky nic nepřivezl. <b>Kousky Marsu přesto v&nbsp;muzeích máme.</b></p>
+</section>
+
+<section class="cast dva" id="dart" data-nazev="dá se bránit?" data-nadpis="Dá se planetka odstrčit?">
+<div class="kresba" id="obr-dart"></div>
+  <div class="bok">
+    <ul class="dily">
+      <li data-krok="1"><h2>Zkouška 26. září 2022</h2>Sonda DART míří na Dimorphos, měsíček planetky Didymos. Měří asi 150&nbsp;m a&nbsp;Zemi neohrožuje.</li>
+      <li data-krok="2"><h2>Náraz přes 6&nbsp;km za sekundu</h2>Sonda se rozbila. Vyletěl oblak kamení, a&nbsp;tím do měsíčku strčil ještě víc.</li>
+      <li data-krok="3"><h2>Povedlo se</h2>Jeden oběh je asi o&nbsp;33&nbsp;minut kratší. Kdybychom o&nbsp;planetce věděli včas, mohli bychom ji takhle odklonit.</li>
+    </ul>
+    <p class="pozn dole">Velikosti, vzdálenosti ani zkrácení dráhy nejsou ve správném poměru.</p>
+  </div>
+</section>
+
+<section class="cast karty tri-karty" id="nevime" data-nazev="co ještě nevíme" data-nadpis="Co ještě nevíme?">
+<div class="trojice">
+    <div data-krok="1"><div class="kresba" id="n-tunguska"></div><h2>Co přesně byla Tunguska?</h2><p>V&nbsp;roce 1908 lehl na Sibiři les. Kráter ani velký kus se nenašel. Planetka, nebo kometa?</p></div>
+    <div data-krok="2"><div class="kresba" id="n-dalsi"></div><h2>Kdy přiletí další?</h2><p>Planetky větší než kilometr známe skoro všechny. Většinu těch menších jsme ještě nenašli.</p></div>
+    <div data-krok="3"><div class="kresba" id="n-zivot"></div><h2>Začal díky nim život?</h2><p>V&nbsp;meteoritech jsou aminokyseliny, ze kterých se skládá i&nbsp;tvoje tělo. Jestli pomohly na začátku, nevíme.</p></div>
+  </div>
+  <p class="zlute" data-krok="4">Každý meteorit je <b>vzorek z&nbsp;vesmíru, který přiletěl sám</b> a&nbsp;zadarmo.</p>
+</section>
+
+<section class="cast" id="video" data-nazev="video" data-nadpis="Podívej se na video">
+  <a class="platno-videa" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=GLQ7shLNnsI">
+    <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47"/><path d="M38 27v46l38-23z"/></svg>
+    <b>Srážky kosmických těles se Zemí</b><span>NEZkreslená věda</span><span>9&nbsp;min, česky</span>
+  </a>
+  <div class="k-videu"><h2>Na co se dívat</h2><ol><li>Jaký je rozdíl mezi meteorem a&nbsp;meteoritem?</li><li>Která srážka byla pro Zemi nejhorší?</li><li>Jak bychom se mohli bránit?</li></ol><p class="video-tip">Sondu DART ve videu nehledej, natočili ho dřív, než odstartovala.</p><p class="pozn">Video se otevře na YouTube v&nbsp;novém okně. Potřebuje internet.</p></div>
+</section>
+
+<section class="cast" id="zapis" data-nazev="zápis" data-nadpis="Co si zapíšeme do sešitu">
+<div id="obr-zapis"></div>
+  <div class="zapis">
+    <p data-krok="1"><b>Meteoroid</b> letí vesmírem, <b>meteor</b> svítí ve vzduchu, <b>meteorit</b> leží na zemi.</p>
+    <p data-krok="2"><b>Meteor svítí</b>, protože se před ním stlačí a&nbsp;rozpálí vzduch. Většinou 80 až 120&nbsp;km vysoko.</p>
+    <p data-krok="3"><b>Roj</b> přijde, když Země proletí prachem z&nbsp;komety nebo planetky. Perseidy bývají v&nbsp;srpnu.</p>
+    <p data-krok="4"><b>Meteority</b> jsou kamenné, železné nebo smíšené. Většina je stará 4,6&nbsp;miliardy let.</p>
+    <p data-krok="5"><b>Příbram 1959</b> je první meteorit, u&nbsp;kterého se spočítalo, odkud přiletěl.</p>
+  </div>
+</section>
+
+<section class="cast listova" id="list" data-nazev="pracovní list 18" data-nadpis="Otázky z pracovního listu">
+<div class="otazky"></div>
+  <div class="odpoved"><h2></h2><div class="text"></div><button type="button"></button></div>
+</section>
+
+</main>
+
+<div hidden>
+  <div id="obr-model">
+    <div class="scena vesmir" id="scena">
+      <canvas id="platno" tabindex="0" role="img" aria-label="Otáčivý model k hodině o meteorech"></canvas>
+      <svg id="vodice" aria-hidden="true"></svg>
+      <div id="nahrada"></div>
+      <div class="stitek" data-v="roj" data-kotva="r-ty" data-dx="4" data-dy="-6">ty</div>
+      <div class="stitek" data-v="roj" data-kotva="r-bod" data-dx="0" data-dy="-9">odtud&nbsp;vylétají</div>
+      <div class="stitek" data-v="glob" data-kotva="celjabinsk" data-dx="7" data-dy="-6">Čeljabinsk</div>
+      <div class="stitek" data-v="glob" data-kotva="tunguska" data-dx="7" data-dy="-6">Tunguska</div>
+      <div class="stitek" data-v="glob" data-kotva="barringer" data-dx="-7" data-dy="-6">Kráter&nbsp;v&nbsp;Arizoně</div>
+      <div class="stitek" data-v="glob" data-kotva="chicxulub" data-dx="7" data-dy="6">Konec&nbsp;dinosaurů</div>
+      <div class="stitek" data-v="glob" data-kotva="hoba" data-dx="-7" data-dy="7">Největší&nbsp;meteorit</div>
+      <div class="stitek" data-v="glob" data-kotva="pribram" data-dx="-7" data-dy="-6">Příbram</div>
+      <div class="stitek" data-v="vrstvy" data-kotva="v-kura" data-dx="-2" data-dy="-6" data-typ="kura">kamenná&nbsp;kůra</div>
+      <div class="stitek" data-v="vrstvy" data-kotva="v-plast" data-dx="1" data-dy="-7" data-typ="plast">kamenný&nbsp;plášť</div>
+      <div class="stitek" data-v="vrstvy" data-kotva="v-jadro" data-dx="1" data-dy="6" data-typ="jadro">železné&nbsp;jádro</div>
+      <div class="stitek" data-v="draha" data-kotva="d-slunce" data-dx="3" data-dy="-6">Slunce</div>
+      <div class="stitek" data-v="draha" data-kotva="d-kamen" data-dx="0" data-dy="-8">kámen</div><div class="stitek" data-v="draha" data-kotva="d-kamen2" data-dx="7" data-dy="7">kámen</div>
+      <div class="stitek" data-v="draha" data-kotva="d-zeme" data-dx="6" data-dy="4">Země</div>
+      <div class="stitek" data-v="draha" data-kotva="d-jupiter" data-dx="4" data-dy="-5">Jupiter</div>
+      <div class="stitek" data-v="draha" data-kotva="d-pas" data-dx="6" data-dy="-6">pás&nbsp;planetek</div>
+    </div>
+    <div class="lista">
+      <button type="button" id="popisky" aria-pressed="true">Popisky</button>
+      <button type="button" id="narovnat">Narovnat</button>
+      <p class="pozn" id="legenda"></p>
+    </div>
+  </div>
+</div>
+<script src="hodina.js?v=20261230d"></script>
+</body>
+</html>

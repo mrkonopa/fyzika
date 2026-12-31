@@ -20,6 +20,7 @@
 /* zápis do sešitu a pracovní list */
 #zapis .zapis { font-size: 1.9rem; gap: 1.1rem; padding: 1.6rem 2.2rem; } #zapis.je { grid-template-columns: 38rem minmax(0, 1fr); column-gap: 3rem; } #obr-zapis { height: 32rem; }
 .listova.je { grid-template-columns: 35rem minmax(0, 1fr); column-gap: 3rem; } .listova .otazky button { font-size: 1.6rem; } .odpoved .text .male { font-size: 1.9rem; margin-top: 1.8rem; } .odpoved .text p + ul, .odpoved .text ul + p:not(.male) { margin-top: 1.3rem; } .hustsi ul, .hustsi p { font-size: 2rem; } .hustsi ul { gap: .7rem; }
+.sobrazkem { display: grid; grid-template-columns: minmax(0, 1fr); row-gap: 1.6rem; } .sobrazkem > div:first-child svg { display: block; width: auto; max-width: 100%; height: auto; max-height: 21rem; margin: 0; } .sobrazkem .stavba { margin: 0; } .sobrazkem ul { grid-template-columns: repeat(2, minmax(0, max-content)); column-gap: 4.5rem; }
 .sobr { display: grid; grid-template-columns: minmax(0, 1fr) 22rem; column-gap: 2rem; align-items: center; }
 #nahrada .nahradni { max-height: 34rem; } #nahrada p { margin-top: .6rem; text-align: center; } .bez-modelu :is(#popisky, #narovnat) { display: none; }
 #obsah div { grid-auto-flow: column; grid-template: repeat(9, auto) / max-content max-content; column-gap: 1rem; } #obsah button { white-space: nowrap; }

@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Vojtěch Konopa">
+<title>Černá díra – Fyzika 9</title>
+<link rel="icon" href="../spolecne/ikona-32.png?v=20261230c" sizes="32x32">
+<link rel="icon" href="../spolecne/ikona.svg?v=20261230c" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="../spolecne/ikona-180.png?v=20261230c">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../spolecne/hodina.css?v=20261230c">
+<link rel="stylesheet" href="../spolecne/jadro.css?v=20261230c">
+<link rel="stylesheet" href="../spolecne/planeta.css?v=20261230c">
+<link rel="stylesheet" href="dira.css?v=20261230d">
+</head>
+<body>
+<header>
+  <a class="kap" href="../vesmir/" aria-label="Zpátky na vesmír"><b id="kap">27</b><span>Vesmír</span></a>
+  <div class="nadpisy"><p>Černá díra: <span id="nazev-casti"></span></p><h1 id="nadpis"></h1></div>
+  <nav class="listovani" aria-label="Listování hodinou">
+    <button type="button" id="zpet">Zpět</button>
+    <button type="button" id="kolikata" aria-expanded="false" aria-controls="obsah" aria-label="Obsah hodiny"></button>
+    <button type="button" id="dal" class="hlavni"><span id="dal-text"></span><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 0v10L10 5z"/></svg></button>
+    <div id="obsah" hidden><div></div></div>
+  </nav>
+</header>
+<main>
+
+<section class="cast karty" id="otazka" data-nazev="otázka na začátek" data-nadpis="Co je na téhle fotce?">
+<p class="veta">Tohle není počítačová hra. Je to <b>skutečný snímek</b> ze středu naší Galaxie. Co je to tmavé uprostřed?</p>
+  <div class="kresba" id="obr-otazka"></div>
+  <div class="tipy"><p>zhaslá hvězda</p><p class="spravne">černá díra</p><p>chyba na fotce</p></div>
+  <p class="zlute" data-krok="1">Je to obrovské množství hmoty stlačené na malé místo. Má tak silnou gravitaci, že z&nbsp;něj <b>neuteče ani světlo</b>.</p>
+  <p class="pozn">Snímek: EHT Collaboration, ESO, licence CC&nbsp;BY&nbsp;4.0, zmenšeno, okraje ztmavené. Popisky jsou naše.</p>
+</section>
+
+<section class="cast dva" id="vzhled" data-nazev="jak vypadá" data-nadpis="Jak černá díra vypadá?">
+<div class="misto" id="misto-vzhled"></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--planeta)"><label for="vzh-o">Ohyb světla</label><output id="vzh-ov" for="vzh-o"></output><input type="range" id="vzh-o" min="0" max="100" step="1"></div>
+    <ul class="dily">
+      <li data-krok="1"><h2>Stín</h2>Uprostřed je díra. Stín kolem ní je 2,6× širší, protože i&nbsp;světlo, které letí kousek vedle, spadne dovnitř.</li>
+      <li data-krok="2"><h2>Disk plynu</h2>Plyn krouží, tře se o&nbsp;sebe a&nbsp;žhne. Svítí on, ne díra.</li>
+      <li data-krok="3"><h2>Oblouk nahoře</h2>To je zadní část disku. Světlo z&nbsp;ní se přes díru ohne až k&nbsp;nám.</li>
+      <li data-krok="4"><h2>Jedna strana je jasnější</h2>Tam plyn letí k&nbsp;nám, a&nbsp;to až polovinou rychlosti světla.</li>
+    </ul>
+    <div class="mista"><button type="button" id="vzh-toci"></button></div>
+  </div>
+</section>
+
+<section class="cast dva" id="unik" data-nazev="proč je černá" data-nadpis="Proč neuteče ani světlo?">
+<div class="kresba" id="obr-unik"></div>
+  <div class="bok">
+    <div class="mista" id="uni-co"><button type="button" data-h="zeme">Země</button><button type="button" data-h="slunce">Slunce</button></div>
+    <div class="posuv" style="--b:var(--planeta)"><label for="uni-s">Stlačit na</label><output id="uni-sv" for="uni-s"></output><input type="range" id="uni-s" min="0" max="100" step="1"></div>
+    <ul class="dily">
+      <li data-krok="1"><h2>Ze Země: 11&nbsp;km za sekundu</h2>Tak rychle musí letět raketa, aby se už nevrátila.</li>
+      <li data-krok="2"><h2>Stlač ji</h2>Hmoty je pořád stejně, ale povrch je blíž ke středu. Gravitace na něm sílí.</li>
+      <li data-krok="3"><h2>Země jako třešeň</h2>Při průměru 1,8&nbsp;cm už nestačí ani rychlost světla. Je z&nbsp;ní černá díra.</li>
+      <li data-krok="4"><h2>Slunce jako město</h2>Muselo by se vejít do 6&nbsp;km. Samo to neudělá, je na to moc lehké.</li>
+    </ul>
+    <p class="pozn dole">Velikost koule na obrázku je jen naznačená.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="paprsky" data-nazev="kudy letí světlo" data-nadpis="Kudy kolem ní letí světlo?">
+<div class="kresba" id="obr-paprsky"></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--planeta)"><label for="pap-b">Míří vedle o</label><output id="pap-bv" for="pap-b"></output><input type="range" id="pap-b" min="10" max="80" step="1"></div>
+    <ul class="dily">
+      <li data-krok="1"><h2>Daleko se jen ohne</h2>Umí to i&nbsp;Slunce. V&nbsp;roce 1919 to vědci změřili při zatmění a&nbsp;Einstein měl pravdu.</li>
+      <li data-krok="2"><h2>Blíž se skoro otočí</h2>Na čárkované kružnici i&nbsp;obíhá. Viděl bys tam svoje záda.</li>
+      <li data-krok="3"><h2>Horizont událostí</h2>Hranice bez návratu. Co ji překročí, ven se nedostane, ani světlo.</li>
+      <li data-krok="4"><h2>Všechno najednou</h2>Červené paprsky spadly dovnitř. Proto vidíme kolem díry široký stín.</li>
+    </ul>
+    <p class="pozn dole">Vlastní výpočet podle Einsteinovy teorie. Vzdálenost je v&nbsp;poloměrech díry.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="vysavac" data-nazev="vysaje nás?" data-nadpis="Vysaje nás černá díra?">
+<div class="misto" id="misto-vysavac"></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--planeta)"><label for="vys-z">Slunce → černá díra</label><output id="vys-zv" for="vys-z"></output><input type="range" id="vys-z" min="0" max="100" step="1"></div>
+    <div class="hodnoty"><p>gravitace u&nbsp;Země <b>stejná</b></p><p>světlo <b id="vys-s"></b></p></div>
+    <ul class="dily">
+      <li data-krok="1"><h2>Vyměníme Slunce</h2>Místo něj dáme černou díru se stejnou hmotností.</li>
+      <li data-krok="2"><h2>Země krouží dál</h2>Tah závisí na hmotnosti a&nbsp;vzdálenosti. Ani jedno se nezměnilo.</li>
+      <li data-krok="3"><h2>Jen by byla tma a&nbsp;mráz</h2>Bez světla ze Slunce bychom nepřežili.</li>
+      <li data-krok="4"><h2>Nebezpečná je zblízka</h2>U&nbsp;téhle díry až asi 9&nbsp;km od středu. Tam už žádný oběh nedrží.</li>
+    </ul>
+    <div class="mista"><button type="button" id="vys-toci"></button></div>
+  </div>
+</section>
+
+<section class="cast dva" id="velikosti" data-nazev="malé a obří" data-nadpis="Jak velké černé díry jsou?">
+<div class="kresba" id="obr-velikosti"></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--planeta)"><label for="vel-m">Hmotnost</label><output id="vel-mv" for="vel-m"></output><input type="range" id="vel-m" min="0" max="100" step="1"></div>
+    <div class="hodnoty"><p>průměr <b id="vel-d"></b></p></div>
+    <ul class="dily">
+      <li data-krok="1"><h2>Gaia BH27: 9 Sluncí</h2>Nejbližší, o&nbsp;které víme (prosinec 2026). Po dálnici bys přes ni jel 25&nbsp;minut.</li>
+      <li data-krok="2"><h2>62 Sluncí</h2>Vznikla srážkou dvou menších. Na šířku by se vešla do Česka.</li>
+      <li data-krok="3"><h2>Sagittarius A*</h2>Střed naší Galaxie. Vedle sebe by se do ní vešlo 18 Sluncí.</li>
+      <li data-krok="4"><h2>M87*</h2>Je 4× širší než dráha Neptunu.</li>
+    </ul>
+    <p class="pozn dole">Spočítáno pro díru, která se neotáčí. Velikosti jsou ve správném poměru.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="stred" data-nazev="střed Galaxie" data-nadpis="Jak víme, že ve středu Galaxie je?">
+<div class="misto" id="misto-stred"></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--planeta)"><label for="str-r">Rok</label><output id="str-rv" for="str-r"></output><input type="range" id="str-r" min="1995" max="2035" step="0.1"></div>
+    <div class="hodnoty"><p>S2 letí <b id="str-v"></b></p></div>
+    <ul class="dily">
+      <li data-krok="1"><h2>Hvězdy krouží kolem ničeho</h2>Takhle se opravdu pohybují. Uprostřed ale dalekohled nic jasného nevidí.</li>
+      <li data-krok="2"><h2>Hvězda S2</h2>Oběh trvá 16&nbsp;let. V&nbsp;květnu 2018 letěla až 7&nbsp;700&nbsp;km za sekundu.</li>
+      <li data-krok="3"><h2>Z&nbsp;oběhu ji zvážíme</h2>Aby hvězdy udržela, musí mít díra asi 4&nbsp;miliony Sluncí.</li>
+      <li data-krok="4"><h2>Nobelova cena 2020</h2>Andrea Ghezová a&nbsp;Reinhard Genzel sledovali tyhle hvězdy od 90. let.</li>
+    </ul>
+    <div class="mista"><button type="button" id="str-toci"></button></div>
+  </div>
+</section>
+
+<section class="cast dva" id="fotka" data-nazev="první fotka" data-nadpis="Jak vyfotit černou díru?">
+<div class="kresba par-obrazu" id="fot-obr"><div id="obr-sit"></div><div class="ram"><img id="fot-img" src="data/foto-m87.webp" alt="Snímek černé díry v galaxii M87: oranžový prstenec s tmavým středem"></div></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--planeta)"><label for="fot-d">Dalekohled velký</label><output id="fot-dv" for="fot-d"></output><input type="range" id="fot-d" min="500" max="10700" step="100"></div>
+    <ul class="dily">
+      <li data-krok="1"><h2>Z&nbsp;dálky je maličká</h2>Na obloze je velká jako pomeranč na Měsíci.</li>
+      <li data-krok="2"><h2>Dalekohled jako Země</h2>V&nbsp;dubnu 2017 na ni mířilo 8 radioteleskopů. Čím dál od sebe, tím ostřejší.</li>
+      <li data-krok="3"><h2>Data letěla letadlem</h2>Bylo to asi 5&nbsp;milionů GB na discích.</li>
+      <li data-krok="4"><h2>10. dubna 2019</h2>První snímek stínu černé díry. Je to M87*, 55&nbsp;milionů světelných let daleko.</li>
+    </ul>
+    <p class="pozn dole">Snímek: EHT Collaboration, ESO, CC&nbsp;BY&nbsp;4.0, oříznuto. Rozmazání je naše.</p>
+  </div>
+</section>
+
+<section class="cast karty tri-karty" id="vznik" data-nazev="jak vznikají" data-nadpis="Kde se černé díry berou?">
+<div class="trojice">
+    <div data-krok="1"><div class="kresba" id="v-hvezda"></div><h2>Zhroutí se hvězda</h2><p>Velmi hmotné hvězdě dojde palivo. Vybuchne jako supernova a&nbsp;její střed se zhroutí.</p></div>
+    <div data-krok="2"><div class="kresba" id="v-dve"></div><h2>Díra poroste</h2><p>Spojí se s&nbsp;jinou, nebo pohltí plyn a&nbsp;hvězdy, které se dostanou moc blízko.</p></div>
+    <div data-krok="3"><div class="kresba"><img class="foto" src="data/foto-galaxie.webp" alt="Galaxie M87, ve výřezu světélkující výtrysky z jejího středu"></div><h2>Obři v&nbsp;galaxiích</h2><p>Sedí uprostřed skoro každé velké galaxie. Z&nbsp;M87 stříká plyn tisíce světelných let daleko.</p></div>
+  </div>
+  <p class="pozn">Fotka galaxie M87: NASA, JPL-Caltech, IPAC, Spitzerův dalekohled. Kresby nejsou ve správném poměru.</p>
+</section>
+
+<section class="cast dva" id="cas" data-nazev="čas u díry" data-nadpis="Proč u ní plyne čas pomaleji?">
+<div class="kresba" id="obr-cas"></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--planeta)"><label for="cas-r">Nad horizontem</label><output id="cas-rv" for="cas-r"></output><input type="range" id="cas-r" min="0" max="100" step="1"></div>
+    <ul class="dily">
+      <li data-krok="1"><h2>Gravitace zpomaluje čas</h2>Čím je silnější, tím pomaleji jdou hodiny. Nejsou rozbité, pomaleji plyne všechno.</li>
+      <li data-krok="2"><h2>Těsně u&nbsp;hranice</h2>Tobě uběhne hodina, doma mezitím celý den. Na svých hodinkách bys nic divného nepoznal.</li>
+      <li data-krok="3"><h2>Měříme to i&nbsp;u&nbsp;Země</h2>Hodiny v&nbsp;družicích GPS se předbíhají asi o&nbsp;38&nbsp;miliontin sekundy za den. Bez opravy by navigace ukazovala kilometry vedle.</li>
+    </ul>
+    <div class="mista" id="cas-beh"><button type="button" id="cas-toci"></button></div>
+    <p class="pozn dole">Platí pro hodiny, které nad dírou stojí na místě. Vzdálenost je v&nbsp;poloměrech díry.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="spageta" data-nazev="pád do díry" data-nadpis="Co by se stalo, kdybys do ní spadl?">
+<div class="kresba" id="obr-spageta"></div>
+  <div class="bok">
+    <div class="mista" id="spa-co"><button type="button" data-h="mala">10 Sluncí</button><button type="button" data-h="velka">střed Galaxie</button></div>
+    <div class="posuv" style="--b:var(--planeta)"><label for="spa-s">Pád</label><output id="spa-sv" for="spa-s"></output><input type="range" id="spa-s" min="0" max="100" step="1"></div>
+    <ul class="dily">
+      <li data-krok="1"><h2>Nohy to táhne víc</h2>Jsou blíž k&nbsp;díře než hlava. Rozdíl tě natahuje.</li>
+      <li data-krok="2"><h2>Špagetizace</h2>Vědci tomu tak opravdu říkají. Malá díra by tě roztrhala dávno před horizontem.</li>
+      <li data-krok="3"><h2>U&nbsp;obří díry nic nepoznáš</h2>Horizont je tak daleko od středu, že jím proletíš celý. Zpátky už ale nemůžeš.</li>
+    </ul>
+    <p class="pozn dole">Vlastní výpočet pro člověka vysokého 2&nbsp;m. Natažení na obrázku je jen naznačené.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="vlny" data-nazev="gravitační vlny" data-nadpis="Jak zní srážka černých děr?">
+<div class="misto" id="misto-vlny"></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--planeta)"><label for="vln-t">Do srážky zbývá</label><output id="vln-tv" for="vln-t"></output><input type="range" id="vln-t" min="0" max="200" step="1"></div>
+    <div class="hodnoty"><p>oběhů za sekundu <b id="vln-f"></b></p></div>
+    <ul class="dily">
+      <li data-krok="1"><h2>Krouží a&nbsp;padají k&nbsp;sobě</h2>Mají 36 a&nbsp;29 Sluncí. Čím jsou blíž, tím rychleji krouží.</li>
+      <li data-krok="2"><h2>Rozvlní samotný prostor</h2>Gravitační vlny letí rychlostí světla. Předpověděl je Einstein.</li>
+      <li data-krok="3"><h2>14. září 2015</h2>Poprvé je zachytil detektor LIGO. Letěly k&nbsp;nám asi 1,3&nbsp;miliardy let.</li>
+      <li data-krok="4"><h2>Míň než atom</h2>Čtyři kilometry dlouhé rameno detektoru se změnilo jen o&nbsp;kousek šířky protonu.</li>
+    </ul>
+    <div class="mista" id="vln-zvuk"><button type="button" id="vln-toci"></button><button type="button" data-h="hraj">Poslechnout</button></div>
+  </div>
+</section>
+
+<section class="cast karty" id="zajimave" data-nazev="co se plete" data-nadpis="Čemu u černých děr nevěřit?">
+<div class="ctverice">
+    <div data-krok="1"><div class="kresba" id="z-hmota"></div><h2>Není to díra</h2><p>Je to hmota, jen stlačená na nepatrné místo.</p></div>
+    <div data-krok="2"><div class="kresba" id="z-jas"></div><h2>Není kolem ní tma</h2><p>Plyn kolem té nejžravější svítí jako 500 bilionů Sluncí.</p></div>
+    <div data-krok="3"><div class="kresba" id="z-kolik"></div><h2>Není jich pár</h2><p>V&nbsp;naší Galaxii jich je asi 100&nbsp;milionů. Zatím jsme jich našli jen zlomek.</p></div>
+    <div data-krok="4"><div class="kresba" id="z-daleko"></div><h2>Nehrozí nám</h2><p>Nejbližší známá je 100× dál než nejbližší hvězda po Slunci.</p></div>
+  </div>
+  <p class="zlute" data-krok="5">Vyplývají z&nbsp;Einsteinovy teorie z&nbsp;roku <b>1915</b>. Einstein sám ale nevěřil, že opravdu existují.</p>
+</section>
+
+<section class="cast karty tri-karty" id="nevime" data-nazev="co ještě nevíme" data-nadpis="Co o nich ještě nevíme?">
+<div class="trojice">
+    <div data-krok="1"><div class="kresba" id="n-uvnitr"></div><h2>Co je uvnitř?</h2><p>Hmota tam padá do středu, ale naše rovnice tam přestávají platit.</p></div>
+    <div data-krok="2"><div class="kresba" id="n-vypar"></div><h2>Vypařují se?</h2><p>Spočítal to Stephen Hawking v&nbsp;roce 1974. Jejich záření ještě nikdo nezachytil, je moc slabé.</p></div>
+    <div data-krok="3"><div class="kresba" id="n-obri"></div><h2>Odkud jsou ti obři?</h2><p>Webbův dalekohled je vidí už v&nbsp;mladém vesmíru. Jak stihli tak rychle vyrůst, nevíme.</p></div>
+  </div>
+  <p class="zlute" data-krok="4">Do černé díry se nikdo nepodívá. Víme jen to, co dělá <b>se svým okolím</b>.</p>
+</section>
+
+<section class="cast" id="video" data-nazev="video" data-nadpis="Podívej se na video">
+  <a class="platno-videa" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=4KI7oK7MNw4">
+    <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47"/><path d="M38 27v46l38-23z"/></svg>
+    <b>Černé díry</b><span>NEZkreslená věda VI, Otevřená věda</span><span>9&nbsp;min, česky</span>
+  </a>
+  <div class="k-videu"><h2>Na co se dívat</h2><ol><li>Jak černá díra vznikne?</li><li>Co je horizont událostí?</li><li>Co se stane s&nbsp;tím, kdo spadne dovnitř?</li></ol><p class="video-tip">Ještě jedno: <a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=chhcwk4-esM">let do černé díry ze superpočítače NASA</a>, 4&nbsp;min, anglicky.</p><p class="pozn">Video se otevře na YouTube v&nbsp;novém okně. Potřebuje internet.</p></div>
+</section>
+
+<section class="cast" id="zapis" data-nazev="zápis" data-nadpis="Co si zapíšeme do sešitu">
+<div id="obr-zapis"></div>
+  <div class="zapis">
+    <p data-krok="1"><b>Černá díra</b> je obrovské množství hmoty na velmi malém místě. Neuteče z&nbsp;ní ani světlo.</p>
+    <p data-krok="2"><b>Horizont událostí</b> je hranice, za kterou už není návrat.</p>
+    <p data-krok="3"><b>Hvězdná</b> vznikne po výbuchu velmi hmotné hvězdy. <b>Obří</b> jsou ve středech galaxií.</p>
+    <p data-krok="4"><b>Není to vysavač:</b> zdálky přitahuje jako každé jiné těleso se stejnou hmotností.</p>
+    <p data-krok="5">Čas u&nbsp;ní plyne pomaleji. První snímek je z&nbsp;roku 2019.</p>
+  </div>
+</section>
+
+<section class="cast listova" id="list" data-nazev="pracovní list 27" data-nadpis="Otázky z pracovního listu">
+<div class="otazky"></div>
+  <div class="odpoved"><h2></h2><div class="text"></div><button type="button"></button></div>
+</section>
+
+</main>
+
+<div hidden>
+  <div id="obr-model">
+    <div class="scena vesmir" id="scena">
+      <canvas id="platno" tabindex="0" role="img" aria-label="Otáčivý model černé díry"></canvas>
+      <svg id="vodice" aria-hidden="true"></svg>
+      <div id="nahrada"></div>
+      <div class="stitek" data-v="vzhled" data-kotva="d-stin" data-dx="6" data-dy="-6">stín</div>
+      <div class="stitek" data-v="vzhled" data-kotva="d-disk" data-dx="0" data-dy="5">disk&nbsp;plynu</div>
+      <div class="stitek" data-v="vzhled" data-kotva="d-zadni" data-dx="-7" data-dy="-3">zadní&nbsp;část&nbsp;disku</div>
+      <div class="stitek" data-v="vzhled" data-kotva="d-letik" data-dx="-2" data-dy="6">letí&nbsp;k&nbsp;nám</div>
+      <div class="stitek" data-v="vysavac" data-kotva="y-stred" data-dx="0" data-dy="3.4" id="vys-st">Slunce</div>
+      <div class="stitek" data-v="vysavac" data-kotva="y-zeme" data-dx="0" data-dy="3">Země</div>
+      <div class="stitek" data-v="stred" data-kotva="s-dira" data-dx="6" data-dy="4">černá&nbsp;díra</div>
+      <div class="stitek" data-v="stred" data-kotva="s-s2" data-dx="4" data-dy="-3">S2</div>
+      <div class="stitek" data-v="vlny" data-kotva="w-diry" data-dx="0" data-dy="-3" id="vln-st">dvě&nbsp;černé&nbsp;díry</div>
+    </div>
+    <div class="lista">
+      <button type="button" id="popisky" aria-pressed="true">Popisky</button>
+      <button type="button" id="narovnat">Narovnat</button>
+      <p class="pozn" id="legenda"></p>
+    </div>
+  </div>
+</div>
+<script src="hodina.js?v=20261230d"></script>
+</body>
+</html>

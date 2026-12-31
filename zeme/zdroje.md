@@ -51,6 +51,7 @@ Ověřeno 30. 12. 2026. Otázky jsou doslova z listu 6 od Vojtěcha Konopy. Text
 | 1968 Východ Země (William Anders, Apollo 8), 1972 Modrá skleněnka (Apollo 17), 1990 Bledě modrá tečka (Voyager 1, 6 miliard km, menší než bod snímku) | [NASA](https://www.nasa.gov/history/90-years-of-our-changing-views-of-earth)\*, popisy v archivu NASA k snímkům AS08-14-2383, AS17-148-22727, PIA00452 a PIA23645 | [Earthrise](https://en.wikipedia.org/wiki/Earthrise)\*, [The Blue Marble](https://en.wikipedia.org/wiki/The_Blue_Marble)\*, [Pale Blue Dot](https://en.wikipedia.org/wiki/Pale_Blue_Dot)\* |
 | V dubnu 2026 byla podrobně zmapovaná necelá třetina dna (28,7 %) | [IHO](https://iho.int/en/global-seabed-mapping-reaches-new-milestone-as-five-million-square-kilometres-added-in-a-year)\* | [Ocean News](https://oceannews.com/news/milestones/global-seabed-mapping-reaches-new-milestone-as-five-million-square-kilometers-added-in-a-year/)\* |
 | Mapa celého Marsu je podrobnější než mapa dna oceánů | [Scientific American](https://www.scientificamerican.com/article/just-how-little-do-we-know-about-the-ocean-floor/)\* (dno asi 5 km, Mars asi 100 m) | [WEF](https://weforum.org/agenda/2020/11/which-countries-are-mapping-ocean-floor)\* |
+| Otočka Merkuru 59 dní, Venuše 243 dní pozpátku | list 4 a list 5 od Vojtěcha Konopy | [Mercury](https://en.wikipedia.org/wiki/Mercury_(planet)), [Venus](https://en.wikipedia.org/wiki/Venus) |
 
 ## Kde se zdroje liší
 

@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Vojtěch Konopa">
+<title>Trpasličí planety – Fyzika 9</title>
+<link rel="icon" href="../spolecne/ikona-32.png?v=20261230c" sizes="32x32">
+<link rel="icon" href="../spolecne/ikona.svg?v=20261230c" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="../spolecne/ikona-180.png?v=20261230c">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../spolecne/hodina.css?v=20261230c">
+<link rel="stylesheet" href="../spolecne/jadro.css?v=20261230c">
+<link rel="stylesheet" href="../spolecne/planeta.css?v=20261230c">
+<link rel="stylesheet" href="trpaslici.css?v=20261230d">
+</head>
+<body>
+<header>
+  <a class="kap" href="../vesmir/" aria-label="Zpátky na vesmír"><b id="kap">14</b><span>Vesmír</span></a>
+  <div class="nadpisy"><p>Trpasličí planety: <span id="nazev-casti"></span></p><h1 id="nadpis"></h1></div>
+  <nav class="listovani" aria-label="Listování hodinou">
+    <button type="button" id="zpet">Zpět</button>
+    <button type="button" id="kolikata" aria-expanded="false" aria-controls="obsah" aria-label="Obsah hodiny"></button>
+    <button type="button" id="dal" class="hlavni"><span id="dal-text"></span><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 0v10L10 5z"/></svg></button>
+    <div id="obsah" hidden><div></div></div>
+  </nav>
+</header>
+<main>
+
+<section class="cast karty" id="otazka" data-nazev="otázka na začátek" data-nadpis="Kam zmizela devátá planeta?">
+<p class="veta">Když tvoji rodiče chodili do školy, učili se <b>devět planet</b>. Ty se učíš jen osm. Co se stalo s&nbsp;Plutem?</p>
+  <div class="kresba" id="obr-otazka"></div>
+  <div class="tipy"><p>odletělo pryč</p><p>spadlo do Slunce</p><p class="spravne">přeřadili ho</p></div>
+  <p class="zlute" data-krok="1">Pluto je pořád na svém místě. V&nbsp;srpnu 2006 ale astronomové <b>v&nbsp;Praze</b> odhlasovali, co je planeta, a&nbsp;Pluto neprošlo.</p>
+</section>
+
+<section class="cast dva" id="glob" data-nazev="Pluto zblízka" data-nadpis="Jak vypadá Pluto zblízka?">
+<div class="misto" id="misto-glob"></div>
+  <div class="bok">
+    <div class="mista" id="glo-mista"><button type="button" data-h="srdce">srdce</button><button type="button" data-h="velryba">velryba</button><button type="button" data-h="hory">ledové hory</button><button type="button" data-h="prazdno">prázdné místo</button></div>
+    <div class="popis"><h2 id="glo-nadpis"></h2><p id="glo-text"></p></div>
+    <i class="nic" data-krok="1"></i><i class="nic" data-krok="2"></i><i class="nic" data-krok="3"></i><i class="nic" data-krok="4"></i>
+    <button type="button" id="glo-toci" class="dole"></button>
+  </div>
+</section>
+
+<section class="cast dva" id="podminky" data-nazev="tři podmínky" data-nadpis="Co musí planeta splnit?">
+<div class="kresba" id="obr-podminky"></div>
+  <div class="bok">
+    <div class="mista" id="pod-vyber"><button type="button" data-h="zeme">Země</button><button type="button" data-h="mesic">Měsíc</button><button type="button" data-h="planetka">planetka</button><button type="button" data-h="pluto">Pluto</button></div>
+    <ul class="dily">
+      <li data-krok="1"><h2>Měsíc je kulatý, ale nestačí to</h2>Obíhá Zemi, ne Slunce. Proto to není planeta, i&nbsp;když je větší než Pluto.</li>
+      <li data-krok="2"><h2>Planetka vypadá jako brambora</h2>Je moc malá na to, aby ji gravitace stáhla do koule.</li>
+      <li data-krok="3"><h2>Pluto propadlo u&nbsp;třetí</h2>Kolem jeho dráhy obíhá spousta dalších ledových těles.</li>
+    </ul>
+    <p class="pozn dole">Takhle to v&nbsp;roce 2006 schválila Mezinárodní astronomická unie. Část astronomů s&nbsp;tím dodnes nesouhlasí.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="kulata" data-nazev="kdy je těleso kulaté" data-nadpis="Proč jsou velká tělesa kulatá?">
+<div class="kresba" id="obr-kulata"></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--planeta)"><label for="kul-d">Průměr</label><output id="kul-dv" for="kul-d"></output><input type="range" id="kul-d" min="10" max="1000" step="10"></div>
+    <button type="button" id="kul-start"></button>
+    <ul class="dily">
+      <li data-krok="1"><h2>Malé drží tvar</h2>Gravitace je slabá a&nbsp;led nebo kámen vydrží. Těleso zůstane hrbolaté.</li>
+      <li data-krok="2"><h2>Kolem 400&nbsp;km se poddá</h2>Vlastní gravitace stáhne hory dolů ze všech stran stejně. A&nbsp;co je ze všech stran stejně daleko od středu? Koule.</li>
+      <li data-krok="3"><h2>Kámen je tvrdší</h2>Kamenné těleso potřebuje být větší než ledové.</li>
+    </ul>
+    <p class="pozn dole">Hranice je přibližná, odhady pro ledová tělesa jsou od 200 do 500&nbsp;km. Tvar je vymyšlený, kresba neroste ve správném poměru.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="uklid" data-nazev="uklizená dráha" data-nadpis="Kdo má kolem sebe uklizeno?">
+<div class="kresba" id="obr-uklid"></div>
+  <div class="bok">
+    <div class="mista" id="ukl-vyber"><button type="button" data-h="zeme">Země</button><button type="button" data-h="pluto">Pluto</button></div>
+    <ul class="dily">
+      <li data-krok="1"><h2>Země je na své dráze šéf</h2>Co jí přišlo do cesty, to pohltila nebo odhodila. Zbyly jen drobné planetky. Měsíc se nepočítá, ten obíhá ji.</li>
+      <li data-krok="2"><h2>Pluto je jen jeden z&nbsp;davu</h2>Obíhá v&nbsp;Kuiperově pásu. Ostatní tělesa pásu dohromady váží asi 8krát víc než ono, možná ještě víc.</li>
+    </ul>
+    <p class="pozn dole">„8krát“ je vlastní výpočet z&nbsp;odhadu hmotnosti pásu z&nbsp;roku 2018. Velikosti na vahách nejsou ve správném poměru.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="bydleni" data-nazev="kde je najdeš" data-nadpis="Kde trpasličí planety bydlí?">
+<div class="kresba" id="obr-bydleni"></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--planeta)"><label for="byd-z">Pohled</label><output id="byd-zv" for="byd-z"></output><input type="range" id="byd-z" min="0" max="1" step="0.01"></div>
+    <button type="button" id="byd-start"></button>
+    <ul class="dily">
+      <li data-krok="1"><h2>Ceres je nejblíž</h2>Obíhá v&nbsp;pásu planetek mezi Marsem a&nbsp;Jupiterem.</li>
+      <li data-krok="2"><h2>Tři jsou za Neptunem</h2>Pluto, Haumea a&nbsp;Makemake patří do Kuiperova pásu, plného ledových těles.</li>
+      <li data-krok="3"><h2>Eris je ještě dál</h2>Teď je skoro 96krát dál od Slunce než Země. Jeden její rok trvá asi 560 našich.</li>
+    </ul>
+    <p class="pozn dole">Poloha k&nbsp;1. lednu 2027. Tečky pásů jsou jen naznačené. „Skoro 96krát“ je vlastní výpočet z&nbsp;dráhy.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="hledani" data-nazev="jak našli Pluto" data-nadpis="Najdeš tečku, která se pohnula?">
+<div class="kresba" id="obr-hledani"></div>
+  <div class="bok">
+    <p class="uvod">Dvě fotky stejného místa na obloze, 6&nbsp;dní po sobě. Jedna tečka není hvězda.</p>
+    <div class="mista" id="hle-vyber"><button type="button" data-h="0">23. ledna</button><button type="button" data-h="1">29. ledna</button></div>
+    <button type="button" id="hle-start"></button>
+    <ul class="dily">
+      <li data-krok="1"><h2>Hvězdy stojí, Pluto se hýbe</h2>Přesně takhle ho v&nbsp;únoru 1930 našel Clyde Tombaugh. Měl na to přístroj, který obě fotky rychle střídal.</li>
+      <li data-krok="2"><h2>Jméno vymyslela holka</h2>Venetii Burneyové bylo 11&nbsp;let. Pluto byl u&nbsp;Římanů bůh podsvětí, kde je tma a&nbsp;zima.</li>
+    </ul>
+    <p class="pozn dole">Hvězdy na kresbě jsou vymyšlené, data fotek jsou skutečná.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="let" data-nazev="let k Plutu" data-nadpis="Jak dlouho se letí k Plutu?">
+<div class="kresba" id="obr-let"></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--planeta)"><label for="let-r">Rok</label><output id="let-rv" for="let-r"></output><input type="range" id="let-r" min="0" max="1" step="0.002"></div>
+    <button type="button" id="let-start"></button>
+    <ul class="dily">
+      <li data-krok="1"><h2>Kolem Měsíce za 9&nbsp;hodin</h2>Sonda New Horizons byla při startu nejrychlejší ze všech. Lidem z&nbsp;Apolla to trvalo 3&nbsp;dny.</li>
+      <li data-krok="2"><h2>K&nbsp;Plutu 9 a&nbsp;půl roku</h2>Autem po dálnici, 130&nbsp;km/h bez přestávky, bys jel asi 4&nbsp;200&nbsp;let.</li>
+      <li data-krok="3"><h2>Fotky šly domů přes rok</h2>Signál je z&nbsp;takové dálky slabý, a&nbsp;tak chodily po kouskách. Poslední dorazila v&nbsp;říjnu 2016.</li>
+    </ul>
+    <p class="pozn dole">Cesta je zjednodušená na dvě rovné čáry. Jízda autem je vlastní výpočet.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="srdce" data-nazev="z čeho je srdce" data-nadpis="Proč je srdce Pluta tak hladké?">
+<div class="kresba" id="obr-srdce"></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--planeta)"><label for="srd-t">Uběhlo</label><output id="srd-tv" for="srd-t"></output><input type="range" id="srd-t" min="0" max="1000000" step="10000"></div>
+    <button type="button" id="srd-start"></button>
+    <ul class="dily">
+      <li data-krok="1"><h2>Je to zmrzlý dusík</h2>Ten, který dýcháš. Tady je asi −230&nbsp;°C, a&nbsp;tak z&nbsp;něj je led.</li>
+      <li data-krok="2"><h2>Pomalu se převaluje</h2>Teplejší led stoupá prostředkem a&nbsp;u&nbsp;kraje klesá. Znáš to z&nbsp;hrnce s&nbsp;polévkou, tady to trvá statisíce let.</li>
+      <li data-krok="3"><h2>Proto tu nejsou krátery</h2>Povrch se obnoví asi za půl milionu let. Každá díra časem zmizí.</li>
+    </ul>
+    <p class="pozn dole">Fotka: NASA, New Horizons. Řez je naše kresba, hloubka není ve správném poměru.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="vrstvy" data-nazev="co je uvnitř" data-nadpis="Co má Pluto pod ledem?">
+<div class="misto" id="misto-vrstvy"></div>
+  <div class="bok">
+    <div class="posuv" data-jen-3d style="--b:var(--planeta)"><label for="vrs-r">Rozložit</label><output id="vrs-rv" for="vrs-r"></output><input type="range" id="vrs-r" min="0" max="100" step="1"></div>
+    <div class="vyber-vrstvy" id="vrs-vyber"></div>
+    <div class="popis"><h2 id="vrs-nadpis"></h2><p id="vrs-text"></p><p class="jak" id="vrs-jak"></p></div>
+    <i class="nic" data-krok="1"></i><i class="nic" data-krok="2"></i><i class="nic" data-krok="3"></i><i class="nic" data-krok="4"></i>
+  </div>
+</section>
+
+<section class="cast dva" id="opar" data-nazev="vzduch na Plutu" data-nadpis="Má Pluto vzduch?">
+<div class="kresba" id="obr-opar"></div>
+  <div class="bok">
+    <ul class="dily">
+      <li data-krok="1"><h2>Má, ale hrozně řídký</h2>Asi stotisíckrát řidší než náš. Je hlavně z&nbsp;dusíku, který se vypařuje z&nbsp;ledu.</li>
+      <li data-krok="2"><h2>A&nbsp;je modrý</h2>Drobounká zrnka v&nbsp;oparu rozptylují nejvíc modré světlo. Stejná barva jako obloha u&nbsp;nás.</li>
+      <li data-krok="3"><h2>Může zmrznout</h2>Když se Pluto vzdaluje od Slunce, chladne a&nbsp;část vzduchu padá na zem jako jinovatka.</li>
+    </ul>
+    <p class="pozn dole">Foto: NASA, New Horizons, 14. července 2015. Sonda se ohlédla zpátky ke Slunci.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="dvojice" data-nazev="Pluto a Charon" data-nadpis="Kdo koho obíhá?">
+<div class="misto" id="misto-dvojice"></div>
+  <div class="bok">
+    <div class="posuv" data-jen-3d style="--b:var(--planeta)"><label for="dvo-d">Uběhlo</label><output id="dvo-dv" for="dvo-d"></output><input type="range" id="dvo-d" min="0" max="12.8" step="0.1"></div>
+    <button type="button" id="dvo-start" data-jen-3d></button>
+    <ul class="dily">
+      <li data-krok="1"><h2>Točí se kolem sebe navzájem</h2>Charon je skoro poloviční, takže Plutem pořádně cloumá. Společný střed leží mimo Pluto.</li>
+      <li data-krok="2"><h2>Pořád na sebe koukají</h2>Jedno oběhnutí i&nbsp;jedna otočka trvají 6,4&nbsp;dne. Z&nbsp;Pluta bys viděl Charon viset stále na jednom místě.</li>
+      <li data-krok="3"><h2>Zkus si to ve dvojici</h2>Chyťte se za ruce a&nbsp;zatočte se. Vy jste Pluto a&nbsp;Charon.</li>
+    </ul>
+    <p class="pozn dole">Pluto má ještě 4 malé měsíčky, ty tu nejsou.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="ceres" data-nazev="Ceres" data-nadpis="Co je na Ceres divného?">
+<div class="misto" id="misto-ceres"></div>
+  <div class="bok">
+    <div class="mista" id="cer-vyber"><button type="button" data-h="occator">bílé skvrny</button><button type="button" data-h="ahuna">osamělá hora</button><button type="button" data-h="kerwan">velký kráter</button></div>
+    <div class="popis"><h2 id="cer-nadpis"></h2><p id="cer-text"></p></div>
+    <i class="nic" data-krok="1"></i><i class="nic" data-krok="2"></i><i class="nic" data-krok="3"></i>
+  </div>
+</section>
+
+<section class="cast dva" id="sul" data-nazev="bílé skvrny" data-nadpis="Co na Ceres tak svítí?">
+<div class="kresba" id="obr-sul"></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--planeta)"><label for="sul-t">Děj</label><output id="sul-tv" for="sul-t"></output><input type="range" id="sul-t" min="0" max="1" step="0.01"></div>
+    <button type="button" id="sul-start"></button>
+    <ul class="dily">
+      <li data-krok="1"><h2>Voda zmizí, sůl zůstane</h2>Zkus to doma: nech na talířku odpařit slanou vodu. Zbude bílý povlak.</li>
+      <li data-krok="2"><h2>Je to soda</h2>Tahle sůl je hlavně uhličitan sodný. Prodává se jako prací soda.</li>
+      <li data-krok="3"><h2>Pod povrchem je slaná voda</h2>Asi 40&nbsp;km hluboko. Je to nejbližší trpasličí planeta a&nbsp;má vodu!</li>
+    </ul>
+    <p class="pozn dole">Foto: NASA, sonda Dawn, kráter Occator je široký 92&nbsp;km. Řez je naše kresba a&nbsp;není ve správném poměru.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="haumea" data-nazev="Haumea" data-nadpis="Proč Haumea vypadá jako vejce?">
+<div class="misto" id="misto-haumea"></div>
+  <div class="bok">
+    <div class="posuv" data-jen-3d style="--b:var(--planeta)"><label for="hau-h">Uběhlo</label><output id="hau-hv" for="hau-h"></output><input type="range" id="hau-h" min="0" max="24" step="0.1"></div>
+    <button type="button" id="hau-start" data-jen-3d></button>
+    <div class="hodnoty jedna"><p>otočila se <b id="hau-o"></b></p></div>
+    <ul class="dily">
+      <li data-krok="1"><h2>Točí se jako splašená</h2>Jednou dokola za necelé 4 hodiny. Než uběhne náš den, stihne to šestkrát.</li>
+      <li data-krok="2"><h2>Proto se protáhla</h2>Při rychlém otáčení se všechno snaží letět od osy pryč. Na délku má asi 2&nbsp;300&nbsp;km, na výšku jen 1&nbsp;000&nbsp;km.</li>
+      <li data-krok="3"><h2>A&nbsp;má prstenec</h2>Objevili ho v&nbsp;roce 2017, když Haumea zakryla hvězdu.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="cast dva" id="eris" data-nazev="Eris a Pluto" data-nadpis="Kdo za to může, že Pluto vypadlo?">
+<div class="kresba" id="obr-eris"></div>
+  <div class="bok">
+    <ul class="dily">
+      <li data-krok="1"><h2>Eris je o&nbsp;čtvrtinu těžší</h2>Našli ji v&nbsp;roce 2005. Je skoro stejně velká jako Pluto a&nbsp;váží ještě o&nbsp;27&nbsp;% víc.</li>
+      <li data-krok="2"><h2>Tak co s&nbsp;ní?</h2>Buď bude planet deset a&nbsp;brzy třeba dvacet, nebo musí Pluto pryč. Vyhrálo to druhé.</li>
+      <li data-krok="3"><h2>Jméno sedí</h2>Eris byla řecká bohyně hádek a&nbsp;sváru.</li>
+    </ul>
+    <p class="pozn dole">Povrch Eris nikdo neviděl, proto je prázdný. Velikosti jsou ve správném poměru.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="srovnani" data-nazev="všichni vedle sebe" data-nadpis="Jak jsou trpasličí planety velké?">
+<div class="misto" id="misto-srovnani"></div>
+  <div class="bok">
+    <table class="tabulka"><thead><tr><th></th><th>průměr</th><th>otočka</th></tr></thead><tbody>
+      <tr data-krok="1"><th>Pluto</th><td>2&nbsp;377&nbsp;km</td><td>6,4&nbsp;dne</td></tr>
+      <tr data-krok="2"><th>Eris</th><td>2&nbsp;326&nbsp;km</td><td>15,8&nbsp;dne</td></tr>
+      <tr data-krok="3"><th>Haumea</th><td>až 2&nbsp;300&nbsp;km</td><td>3,9 hodiny</td></tr>
+      <tr data-krok="4"><th>Makemake</th><td>1&nbsp;430&nbsp;km</td><td>není jistá</td></tr>
+      <tr data-krok="5"><th>Ceres</th><td>939&nbsp;km</td><td>9,1 hodiny</td></tr>
+    </tbody></table>
+    <p class="zlute" data-krok="6">Všech pět je <b>menších než náš Měsíc</b>.</p>
+    <div class="dvetl dole"><button type="button" id="sro-toci"></button><button type="button" id="sro-rychle" data-jen-3d></button></div>
+  </div>
+</section>
+
+<section class="cast karty" id="sondy" data-nazev="kdo je našel" data-nadpis="Kdo je našel a kdo tam byl?">
+<div class="sestice">
+    <div data-krok="1"><div class="kresba" id="s-ceres"></div><h2>1801: Ceres</h2><p>Našel ji Giuseppe Piazzi na Nový rok. Nejdřív ji brali jako planetu.</p></div>
+    <div data-krok="2"><div class="kresba" id="s-pluto"></div><h2>1930: Pluto</h2><p>Clyde Tombaugh porovnával fotky oblohy.</p></div>
+    <div data-krok="3"><div class="kresba" id="s-charon"></div><h2>1978: Charon</h2><p>James Christy si všiml, že Pluto má na fotce bouli.</p></div>
+    <div data-krok="4"><div class="kresba" id="s-eris"></div><h2>2005: Eris</h2><p>Tým Mikea Browna ji našel na dva roky starých snímcích.</p></div>
+    <div data-krok="5"><div class="kresba" id="s-dawn"></div><h2>2015: Dawn u&nbsp;Ceres</h2><p>První sonda, která obíhala trpasličí planetu.</p></div>
+    <div data-krok="6"><div class="kresba" id="s-horizons"></div><h2>2015: New Horizons</h2><p>Jen prolétla kolem Pluta. Veze trochu popela jeho objevitele.</p></div>
+  </div>
+  <p class="pozn">Naše kresby. Tělesa podle map NASA, prázdné jsou tam, kde povrch nikdo neviděl.</p>
+</section>
+
+<section class="cast karty tri-karty" id="nevime" data-nazev="co ještě nevíme" data-nadpis="Co o trpaslících ještě nevíme?">
+<div class="trojice">
+    <div data-krok="1"><div class="kresba" id="n-ocean"></div><h2>Má Pluto oceán?</h2><p>Pod ledem možná zůstala tekutá voda. Přímo to nikdo nezměřil.</p></div>
+    <div data-krok="2"><div class="kresba" id="n-povrch"></div><h2>Jak vypadají ty další?</h2><p>U&nbsp;Eris, Haumey ani Makemake žádná sonda nebyla. V&nbsp;dalekohledu jsou to jen tečky.</p></div>
+    <div data-krok="3"><div class="kresba" id="n-kolik"></div><h2>Kolik jich je?</h2><p>Uznaných je pět. Čekají další, třeba Gonggong, Quaoar, Sedna a&nbsp;Orcus.</p></div>
+  </div>
+  <p class="zlute" data-krok="4">Jméno se změnilo, <b>Pluto ne</b>. Věda si slova upravuje, když toho zjistí víc.</p>
+</section>
+
+<section class="cast" id="video" data-nazev="video" data-nadpis="Podívej se na video">
+  <a class="platno-videa" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=u4fGfNrBPIA">
+    <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47"/><path d="M38 27v46l38-23z"/></svg>
+    <b>Je Pluto planeta?</b><span>Hvězdárna a&nbsp;planetárium Brno</span><span>5&nbsp;min, česky</span>
+  </a>
+  <div class="k-videu"><h2>Na co se dívat</h2><ol><li>Kterou podmínku Pluto nesplnilo?</li><li>Co se našlo za Neptunem?</li><li>Dal bys Plutu titul zpátky? Proč?</li></ol><p class="video-tip">Vypráví astronom Petr Scheirich. NEZkreslená věda díl o&nbsp;Plutu nemá.</p><p class="pozn">Video se otevře na YouTube v&nbsp;novém okně. Potřebuje internet.</p></div>
+</section>
+
+<section class="cast" id="zapis" data-nazev="zápis" data-nadpis="Co si zapíšeme do sešitu">
+<div id="obr-zapis"></div>
+  <div class="zapis">
+    <p data-krok="1"><b>Planeta</b> obíhá Slunce, je kulatá a&nbsp;má uklizenou dráhu. <b>Trpasličí planeta</b> splní jen první dvě podmínky.</p>
+    <p data-krok="2"><b>Je jich pět:</b> Pluto, Ceres, Eris, Haumea a&nbsp;Makemake. Všechny jsou menší než Měsíc.</p>
+    <p data-krok="3"><b>Pluto</b> objevil v&nbsp;roce 1930 Clyde Tombaugh. Jeden oběh mu trvá 248&nbsp;let. Má 5 měsíců.</p>
+    <p data-krok="4"><b>Srdce Pluta</b> je ze zmrzlého dusíku. Fotky poslala v&nbsp;roce 2015 sonda, která k&nbsp;němu letěla 9 a&nbsp;půl roku.</p>
+    <p data-krok="5"><b>Ceres</b> obíhá mezi Marsem a&nbsp;Jupiterem. Bílé skvrny na ní jsou sůl ze slané vody.</p>
+  </div>
+</section>
+
+<section class="cast listova" id="list" data-nazev="pracovní list 14" data-nadpis="Otázky z pracovního listu">
+<div class="otazky"></div>
+  <div class="odpoved"><h2></h2><div class="text"></div><button type="button"></button></div>
+</section>
+
+</main>
+
+<div hidden>
+  <div id="obr-model">
+    <div class="scena vesmir" id="scena">
+      <canvas id="platno" tabindex="0" role="img" aria-label="Otáčivý model trpasličí planety"></canvas>
+      <svg id="vodice" aria-hidden="true"></svg>
+      <div id="nahrada"></div>
+      <div class="stitek" data-v="glob" data-kotva="srdce" data-dx="7" data-dy="-8">srdce</div>
+      <div class="stitek" data-v="glob" data-kotva="velryba" data-dx="-8" data-dy="-5">velryba</div>
+      <div class="stitek" data-v="glob" data-kotva="hory" data-dx="9" data-dy="4">ledové hory</div>
+      <div class="stitek" data-v="glob" data-kotva="prazdno" data-dx="-7" data-dy="8">prázdné místo</div>
+      <div class="stitek" data-v="vrstvy" data-kotva="v-led" data-dx="-2" data-dy="-5" data-typ="led">ledová kůra</div>
+      <div class="stitek" data-v="vrstvy" data-kotva="v-ocean" data-dx="1" data-dy="-7" data-typ="ocean">možná oceán</div>
+      <div class="stitek" data-v="vrstvy" data-kotva="v-jadro" data-dx="1" data-dy="6" data-typ="jadro">kamenné jádro</div>
+      <div class="stitek" data-v="dvojice" data-kotva="d-pluto" data-dx="2" data-dy="-9">Pluto</div>
+      <div class="stitek" data-v="dvojice" data-kotva="d-charon" data-dx="2" data-dy="-7">Charon</div>
+      <div class="stitek" data-v="dvojice" data-kotva="d-stred" data-dx="3" data-dy="9">společný střed</div>
+      <div class="stitek" data-v="ceres" data-kotva="c-occator" data-dx="7" data-dy="-8">bílé skvrny</div>
+      <div class="stitek" data-v="ceres" data-kotva="c-ahuna" data-dx="8" data-dy="6">osamělá hora</div>
+      <div class="stitek" data-v="ceres" data-kotva="c-kerwan" data-dx="-8" data-dy="6">velký kráter</div>
+      <div class="stitek" data-v="haumea" data-kotva="h-osa" data-dx="5" data-dy="-4">osa otáčení</div>
+      <div class="stitek" data-v="haumea" data-kotva="h-prsten" data-dx="-3" data-dy="7">prstenec</div>
+      <div class="stitek" data-v="srovnani" data-kotva="mesic" data-dx="0" data-dy="2">Měsíc</div>
+      <div class="stitek" data-v="srovnani" data-kotva="pluto" data-dx="0" data-dy="3">Pluto</div>
+      <div class="stitek" data-v="srovnani" data-kotva="eris" data-dx="0" data-dy="3">Eris</div>
+      <div class="stitek" data-v="srovnani" data-kotva="haumea" data-dx="0" data-dy="3">Haumea</div>
+      <div class="stitek" data-v="srovnani" data-kotva="makemake" data-dx="0" data-dy="10">Makemake</div>
+      <div class="stitek" data-v="srovnani" data-kotva="ceres" data-dx="0" data-dy="3">Ceres</div>
+    </div>
+    <div class="lista">
+      <button type="button" id="popisky" aria-pressed="true">Popisky</button>
+      <button type="button" id="narovnat">Narovnat</button>
+      <p class="pozn" id="legenda"></p>
+    </div>
+  </div>
+</div>
+<script src="hodina.js?v=20261230d"></script>
+</body>
+</html>

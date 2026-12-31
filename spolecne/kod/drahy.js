@@ -11,6 +11,8 @@ const PRVKY = {
   neptun: [[30.06992276, 0.00859048, 1.77004347, -55.12002969, 44.96476227, 131.78422574], [0.00026291, 0.00005105, 0.00035372, 218.45945325, -0.32241464, -0.00508664]],
 };
 export const PLANETY = Object.keys(PRVKY);
+// Pluto není planeta, ale jeho dráhu počítáme stejně (tatáž tabulka)
+PRVKY.pluto = [[39.48211675, 0.2488273, 17.14001206, 238.92903833, 224.06891629, 110.30393684], [-0.00031596, 0.0000517, 0.00004818, 145.20780515, -0.04062942, -0.01183482]];
 export const AU = 149.5978707; // miliony km
 export const SVETLO = 0.299792458; // miliony km za sekundu
 const DEN = 86400000, rad = Math.PI / 180;

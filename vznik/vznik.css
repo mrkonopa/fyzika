@@ -1,0 +1,8 @@
+:root { --planeta: #5b3fa0; }
+.obrys-tma { paint-order: stroke; stroke: #0b1222; stroke-width: 9; stroke-linejoin: round; }
+#roz-vyber [aria-pressed=true] { background: var(--inkoust); color: #fff; }
+#roz-vyber { grid-template-columns: 1fr 1fr; }
+#obsah div { grid-template-rows: repeat(9, auto); }
+.text .stavba { display: block; width: min(100%, 60rem); margin: 0 auto .6rem; }
+.cele { white-space: nowrap; }
+#obr-zapis .pozn { margin-top: .6rem; text-align: center; }

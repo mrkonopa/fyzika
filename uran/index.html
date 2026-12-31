@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Vojtěch Konopa">
+<title>Uran – Fyzika 9</title>
+<link rel="icon" href="../spolecne/ikona-32.png?v=20261230c" sizes="32x32">
+<link rel="icon" href="../spolecne/ikona.svg?v=20261230c" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="../spolecne/ikona-180.png?v=20261230c">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../spolecne/hodina.css?v=20261230c">
+<link rel="stylesheet" href="../spolecne/jadro.css?v=20261230c">
+<link rel="stylesheet" href="../spolecne/planeta.css?v=20261230c">
+<link rel="stylesheet" href="uran.css?v=20261230d">
+</head>
+<body>
+<header>
+  <a class="kap" href="../vesmir/" aria-label="Zpátky na vesmír"><b id="kap">11</b><span>Vesmír</span></a>
+  <div class="nadpisy"><p>Uran: <span id="nazev-casti"></span></p><h1 id="nadpis"></h1></div>
+  <nav class="listovani" aria-label="Listování hodinou">
+    <button type="button" id="zpet">Zpět</button>
+    <button type="button" id="kolikata" aria-expanded="false" aria-controls="obsah" aria-label="Obsah hodiny"></button>
+    <button type="button" id="dal" class="hlavni"><span id="dal-text"></span><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 0v10L10 5z"/></svg></button>
+    <div id="obsah" hidden><div></div></div>
+  </nav>
+</header>
+<main>
+
+<section class="cast karty" id="otazka" data-nazev="otázka na začátek" data-nadpis="Která planeta leží na boku?">
+<p class="veta">Každá planeta se točí kolem své osy. Skoro všechny u&nbsp;toho stojí. <b>Jedna se po své dráze válí.</b></p>
+  <div class="kresba" id="obr-otazka"></div>
+  <div class="tipy"><p>Země</p><p>Saturn</p><p class="spravne">Uran</p></div>
+  <p class="zlute" data-krok="1">Osa Uranu je skloněná o <b>98°</b>. Kolem Slunce obíhá skoro vleže.</p>
+</section>
+
+<section class="cast dva" id="glob" data-nazev="planeta na boku" data-nadpis="Co na Uranu vidíš?">
+<div class="misto" id="misto-glob"></div>
+  <div class="bok">
+    <div class="mista" id="glo-mista"><button type="button" data-h="prstence">prstence</button><button type="button" data-h="cepicka">polární čepička</button><button type="button" data-h="mraky">mraky</button></div>
+    <div class="popis"><h2 id="glo-nadpis"></h2><p id="glo-text"></p></div>
+    <i class="nic" data-krok="1"></i><i class="nic" data-krok="2"></i><i class="nic" data-krok="3"></i>
+    <button type="button" id="glo-toci" class="dole"></button>
+  </div>
+</section>
+
+<section class="cast dva" id="barva" data-nazev="proč má tuhle barvu" data-nadpis="Kam se ztratila červená?">
+<div class="kresba" id="obr-barva"></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--planeta)"><label for="bar-m">Metan v&nbsp;cestě</label><output id="bar-mv" for="bar-m"></output><input type="range" id="bar-m" min="0" max="1" step="0.01"></div>
+    <div class="hodnoty"><p>zbude červené <b id="bar-c"></b></p><p>zbude modré <b id="bar-b"></b></p></div>
+    <ul class="dily">
+      <li data-krok="1"><h2>Metan pohltí červenou</h2>Sluneční světlo má všechny barvy. Metan si nechá hlavně červenou, modrá a&nbsp;zelená se vrátí k&nbsp;nám.</li>
+      <li data-krok="2"><h2>Stačí ho trocha</h2>Ve vzduchu Uranu jsou jen asi 2&nbsp;% metanu. Zbytek je vodík a&nbsp;helium, ty barvu nemají.</li>
+    </ul>
+    <p class="pozn dole">Síla pohlcování je zjednodušená, pořadí barev odpovídá skutečnosti.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="osy" data-nazev="osa Země a Uranu" data-nadpis="Jak moc je Uran nakloněný?">
+<div class="misto" id="misto-osy"></div>
+  <div class="bok">
+    <div class="posuv" data-jen-3d style="--b:var(--planeta)"><label for="osy-s">Sklon osy Uranu</label><output id="osy-sv" for="osy-s"></output><input type="range" id="osy-s" min="0" max="98" step="0.2"></div>
+    <ul class="dily">
+      <li data-krok="1"><h2>Země: 23,4°</h2>Díky tomuhle malému sklonu máme jaro, léto, podzim a&nbsp;zimu.</li>
+      <li data-krok="2"><h2>Uran: 98°</h2>To je přes pravý úhel. Osa Uranu míří kousek dolů, planeta tedy leží.</li>
+      <li data-krok="3"><h2>Proto se točí pozpátku</h2>Kdo se překlopí přes 90°, tomu se otáčení obrátí. Otočka trvá 17,2 hodiny.</li>
+    </ul>
+    <button type="button" id="osy-toci" class="dole" data-jen-3d></button>
+  </div>
+</section>
+
+<section class="cast dva" id="obdobi" data-nazev="den dlouhý 42 let" data-nadpis="Jak dlouho svítí na pólu Slunce?">
+<div class="kresba" id="obr-obdobi"></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--planeta)"><label for="obd-r">Rok</label><output id="obd-rv" for="obd-r"></output><input type="range" id="obd-r" min="1986" max="2070" step="0.05"></div>
+    <button type="button" id="obd-start"></button>
+    <div class="hodnoty"><p>severní pól <b id="obd-p"></b></p><p>změna za <b id="obd-z"></b></p></div>
+    <ul class="dily">
+      <li data-krok="1"><h2>2007: na severu svítá</h2>Slunce tu vyšlo poprvé po 42 letech tmy.</li>
+      <li data-krok="2"><h2>2030: pól míří ke Slunci</h2>Na severu je léto. Na jižním pólu je uprostřed dlouhé noci.</li>
+      <li data-krok="3"><h2>2050: Slunce zapadá</h2>Osa míří pořád stejným směrem. Mění se jen místo, kde Uran zrovna je.</li>
+    </ul>
+    <p class="pozn dole">Vlastní výpočet ze směru osy a&nbsp;z&nbsp;dráhy Uranu. Velikosti nejsou ve správném poměru.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="srazka" data-nazev="co Uran povalilo" data-nadpis="Kdo Uran převrátil?">
+<div class="kresba" id="obr-srazka"></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--planeta)"><label for="sra-t">Průběh</label><output id="sra-tv" for="sra-t"></output><input type="range" id="sra-t" min="0" max="1" step="0.01"></div>
+    <button type="button" id="sra-start"></button>
+    <ul class="dily">
+      <li data-krok="1"><h2>Nejspíš obří srážka</h2>Asi před 4&nbsp;miliardami let do Uranu narazilo těleso aspoň dvakrát větší než Země.</li>
+      <li data-krok="2"><h2>Měsíce leží s&nbsp;ním</h2>Obíhají kolem převráceného rovníku. Mohly vzniknout z&nbsp;trosek po srážce.</li>
+      <li data-krok="3"><h2>Není to jisté</h2>Nikdo u&nbsp;toho nebyl. Srážka vyšla v&nbsp;počítačových modelech, zkoumají se i&nbsp;jiná vysvětlení.</li>
+    </ul>
+    <p class="pozn dole">Zrychlená představa, ne záznam.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="vrstvy" data-nazev="co je uvnitř" data-nadpis="Co je pod mraky?">
+<div class="misto" id="misto-vrstvy"></div>
+  <div class="bok">
+    <div class="posuv" data-jen-3d style="--b:var(--planeta)"><label for="vrs-r">Rozložit</label><output id="vrs-rv" for="vrs-r"></output><input type="range" id="vrs-r" min="0" max="100" step="1"></div>
+    <div class="vyber-vrstvy" id="vrs-vyber"></div>
+    <div class="popis"><h2 id="vrs-nadpis"></h2><p id="vrs-text"></p><p class="jak" id="vrs-jak"></p></div>
+    <i class="nic" data-krok="1"></i><i class="nic" data-krok="2"></i><i class="nic" data-krok="3"></i><i class="nic" data-krok="4"></i>
+  </div>
+</section>
+
+<section class="cast dva" id="diamanty" data-nazev="diamantový déšť" data-nadpis="Prší na Uranu diamanty?">
+<div class="kresba" id="obr-diamanty"></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--planeta)"><label for="dia-t">Tlak</label><output id="dia-tv" for="dia-t"></output><input type="range" id="dia-t" min="0" max="1" step="0.01"></div>
+    <ul class="dily">
+      <li data-krok="1"><h2>Metan se rozpadne</h2>Hluboko v&nbsp;Uranu je obrovský tlak a&nbsp;horko. Uhlík se tam z&nbsp;metanu uvolní.</li>
+      <li data-krok="2"><h2>Uhlík se stlačí na diamant</h2>Diamant je těžší než okolí, tak klesá ke středu planety.</li>
+      <li data-krok="3"><h2>Pokus vyšel, jistota není</h2>V&nbsp;roce 2017 vědci stlačili plast s&nbsp;uhlíkem a&nbsp;vodíkem lasery. Vznikly drobounké diamanty. V&nbsp;Uranu je nikdo neviděl.</li>
+    </ul>
+    <p class="pozn dole">Atomy jsou obrovsky zvětšené a&nbsp;barvy jen pro rozlišení.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="teplo" data-nazev="nejchladnější planeta" data-nadpis="Proč je Uran studenější než Neptun?">
+<div class="kresba" id="obr-teplo"></div>
+  <div class="bok">
+    <p class="uvod">Neptun je od Slunce dál, a&nbsp;přesto rekord v&nbsp;mrazu drží Uran: <b>−224&nbsp;°C</b>.</p>
+    <ul class="dily">
+      <li data-krok="1"><h2>Uran skoro netopí</h2>Vydá jen o&nbsp;trochu víc tepla, než od Slunce dostane.</li>
+      <li data-krok="2"><h2>Neptun topí zevnitř</h2>Vydá víc než dvakrát tolik, co dostane. Teplo mu zbylo od jeho vzniku.</li>
+      <li data-krok="3"><h2>Kam se teplo Uranu ztratilo?</h2>To se neví. Možná uniklo při velké srážce, možná ho něco drží uvnitř.</li>
+    </ul>
+    <p class="pozn dole">Uran 10 : 11, Neptun 10 : 26. Neptun dostává od Slunce méně než Uran, dílky ukazují jen poměr.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="zakryt" data-nazev="jak našli prstence" data-nadpis="Proč hvězda pětkrát zablikala?">
+<div class="kresba" id="obr-zakryt"></div>
+  <div class="bok">
+    <p class="uvod">Rok 1977: astronomové v&nbsp;letadle čekají, až Uran zakryje hvězdu.</p>
+    <div class="posuv" style="--b:var(--planeta)"><label for="zak-h">Hvězda</label><output id="zak-hv" for="zak-h"></output><input type="range" id="zak-h" min="-56000" max="56000" step="200"></div>
+    <button type="button" id="zak-start"></button>
+    <div class="hodnoty jedna"><p>hvězda pohasla <b id="zak-n"></b></p></div>
+    <ul class="dily">
+      <li data-krok="1"><h2>Pětkrát před a&nbsp;pětkrát po</h2>Hvězda pohasla, i&nbsp;když Uran ještě byl daleko. A&nbsp;na druhé straně znovu.</li>
+      <li data-krok="2"><h2>Kolem Uranu jsou prstence</h2>Nikdo je neviděl, prozradil je stín. Dnes jich známe 13.</li>
+    </ul>
+    <p class="pozn dole">Díváme se kolmo na pět z&nbsp;prstenců. Jejich vzdálenosti jsou skutečné, šířka je zvětšená.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="mesice" data-nazev="pět velkých měsíců" data-nadpis="Proč jsou měsíce jen z půlky?">
+<div class="misto" id="misto-mesice"></div>
+  <div class="bok">
+    <div class="mista" id="mes-vyber"><button type="button" data-h="miranda">Miranda</button><button type="button" data-h="ariel">Ariel</button><button type="button" data-h="umbriel">Umbriel</button><button type="button" data-h="titania">Titania</button><button type="button" data-h="oberon">Oberon</button></div>
+    <div class="popis"><h2 id="mes-nadpis"></h2><p id="mes-text"></p></div>
+    <i class="nic" data-krok="1"></i><i class="nic" data-krok="2"></i>
+    <p class="zlute" data-krok="3">Když letěl Voyager 2 kolem, byla na severu <b>42&nbsp;let dlouhá noc</b>. Vyfotil jen osvětlenou jižní půlku.</p>
+    <button type="button" id="mes-toci" class="dole" data-jen-3d></button>
+  </div>
+</section>
+
+<section class="cast dva" id="utes" data-nazev="skok z útesu" data-nadpis="Jak dlouho bys padal?">
+<div class="kresba" id="obr-utes"></div>
+  <div class="bok">
+    <p class="uvod">Na Mirandě je nejspíš nejvyšší známý útes ve Sluneční soustavě.</p>
+    <div class="posuv" style="--b:var(--planeta)"><label for="ute-v">Výška útesu</label><output id="ute-vv" for="ute-v"></output><input type="range" id="ute-v" min="5" max="20" step="1"></div>
+    <button type="button" id="ute-start"></button>
+    <div class="hodnoty"><p>padáš <b id="ute-c"></b></p><p>rychlost <b id="ute-r"></b></p></div>
+    <ul class="dily">
+      <li data-krok="1"><h2>Pád na 12&nbsp;minut</h2>Miranda je malá a&nbsp;přitahuje asi 130krát slaběji než Země.</li>
+      <li data-krok="2"><h2>Jak je doopravdy vysoký?</h2>Odhady jsou od 5 do 20&nbsp;km. Zkus si je posuvníkem.</li>
+    </ul>
+    <p class="pozn dole">Bez vzduchu: <i>t</i> = √(2<i>h</i> : <i>g</i>), <i>g</i> = 0,074&nbsp;m/s².</p>
+  </div>
+</section>
+
+<section class="cast dva" id="obehy" data-nazev="kolik oběhů stihl" data-nadpis="Kolikrát oběhl Slunce od objevu?">
+<div class="kresba" id="obr-obehy"></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--planeta)"><label for="obe-r">Rok</label><output id="obe-rv" for="obe-r"></output><input type="range" id="obe-r" min="1781" max="2033" step="1"></div>
+    <button type="button" id="obe-start"></button>
+    <div class="hodnoty"><p>od objevu <b id="obe-l"></b></p><p>oběhů <b id="obe-n"></b></p></div>
+    <ul class="dily">
+      <li data-krok="1"><h2>Jeden oběh trvá 84&nbsp;let</h2>Uran je od Slunce 19krát dál než Země. Kdo by tam slavil první narozeniny, měl by u&nbsp;nás 84.</li>
+      <li data-krok="2"><h2>Třetí oběh dokončí v&nbsp;roce 2033</h2>Pak bude zase tam, kde ho v&nbsp;roce 1781 poprvé uviděli.</li>
+    </ul>
+    <p class="pozn dole">Dráha je nakreslená jako kružnice.</p>
+  </div>
+</section>
+
+<section class="cast karty" id="sondy" data-nazev="kdo Uran zkoumal" data-nadpis="Kdo Uran zkoumal?">
+<div class="sestice">
+    <div data-krok="1"><div class="kresba" id="s-herschel"></div><h2>1781: William Herschel</h2><p>Myslel, že našel kometu. Byla to nová planeta.</p></div>
+    <div data-krok="2"><div class="kresba" id="s-mesice"></div><h2>1787: první dva měsíce</h2><p>Titanii a&nbsp;Oberon našel také Herschel.</p></div>
+    <div data-krok="3"><div class="kresba" id="s-letadlo"></div><h2>1977: prstence</h2><p>Objevilo je letadlo s&nbsp;dalekohledem na palubě.</p></div>
+    <div data-krok="4"><div class="kresba" id="s-voyager"></div><h2>1986: Voyager 2</h2><p>Proletěl kolem. Od té doby tam žádná sonda nebyla.</p></div>
+    <div data-krok="5"><div class="kresba" id="s-webb"></div><h2>2023: Webbův dalekohled</h2><p>V&nbsp;infračerveném světle ukázal jasné prstence.</p></div>
+    <div data-krok="6"><div class="kresba" id="s-dalsi"></div><h2>Další sonda?</h2><p>Vědci ji navrhli, schválená zatím není. Doletěla by po roce 2040.</p></div>
+  </div>
+  <p class="pozn">Uran: Voyager 2, NASA/JPL-Caltech. Ostatní jsou naše kresby.</p>
+</section>
+
+<section class="cast dva" id="srovnani" data-nazev="Země a Uran" data-nadpis="V čem se Uran liší od Země?">
+<div class="misto" id="misto-srovnani"></div>
+  <div class="bok">
+    <table class="tabulka"><thead><tr><th></th><th>Země</th><th>Uran</th></tr></thead><tbody>
+      <tr data-krok="1"><th>průměr</th><td>12&nbsp;756&nbsp;km</td><td>51&nbsp;118&nbsp;km</td></tr>
+      <tr data-krok="2"><th>hmotnost</th><td>1 Země</td><td>14,5 Země</td></tr>
+      <tr data-krok="3"><th>den</th><td>asi 24&nbsp;h</td><td>17,2&nbsp;h pozpátku</td></tr>
+      <tr data-krok="4"><th>rok</th><td>365&nbsp;dní</td><td>84&nbsp;let</td></tr>
+      <tr data-krok="5"><th>sklon osy</th><td>23,4°</td><td>98°</td></tr>
+      <tr data-krok="6"><th>od Slunce</th><td>150 mil. km</td><td>2&nbsp;867 mil. km</td></tr>
+    </tbody></table>
+    <p class="zlute" data-krok="7">Na šířku by se do Uranu vešly <b>4 Země</b>. Sluneční světlo k&nbsp;němu letí 2 hodiny a&nbsp;40&nbsp;minut.</p>
+    <button type="button" id="sro-toci" class="dole"></button>
+  </div>
+</section>
+
+<section class="cast karty tri-karty" id="nevime" data-nazev="co ještě nevíme" data-nadpis="Co o Uranu ještě nevíme?">
+<div class="trojice">
+    <div data-krok="1"><div class="kresba" id="n-bok"></div><h2>Co ho povalilo?</h2><p>Jedna velká srážka, víc menších, nebo něco jiného? Zatím vede velká srážka.</p></div>
+    <div data-krok="2"><div class="kresba" id="n-teplo"></div><h2>Proč tak málo topí?</h2><p>Ostatní obři mají uvnitř teplo od svého vzniku. Kam zmizelo z&nbsp;Uranu, nikdo neví.</p></div>
+    <div data-krok="3"><div class="kresba" id="n-pulka"></div><h2>Co je na druhé půlce?</h2><p>Severní polovinu velkých měsíců ještě nikdo neviděl zblízka. Na mapě je prázdná.</p></div>
+  </div>
+  <p class="zlute" data-krok="4">Všechno, co víme zblízka, je z <b>jediného průletu</b> v&nbsp;lednu 1986.</p>
+</section>
+
+<section class="cast" id="video" data-nazev="video" data-nadpis="Podívej se na video">
+  <a class="platno-videa" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=6dcfxVydbQY">
+    <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47"/><path d="M38 27v46l38-23z"/></svg>
+    <b>Exploring Planet Uranus</b><span>NASA Goddard</span><span>3&nbsp;min, anglicky</span>
+  </a>
+  <div class="k-videu"><h2>Na co se dívat</h2><ol><li>Čím je Uran jiný než ostatní planety?</li><li>Co zvláštního je na jeho měsících?</li><li>Kdo a&nbsp;čím ho zkoumal po Voyageru 2?</li></ol><p class="video-tip">Film je anglicky, titulky zapneš tlačítkem CC. NEZkreslená věda díl o&nbsp;Uranu nemá.</p><p class="pozn">Video se otevře na YouTube v&nbsp;novém okně. Potřebuje internet.</p></div>
+</section>
+
+<section class="cast" id="zapis" data-nazev="zápis" data-nadpis="Co si zapíšeme do sešitu">
+<div id="obr-zapis"></div>
+  <div class="zapis">
+    <p data-krok="1"><b>Uran</b> je sedmá planeta od Slunce. Je to ledový obr a&nbsp;nemá pevný povrch.</p>
+    <p data-krok="2"><b>Osa</b> je skloněná o&nbsp;98°. Uran obíhá Slunce skoro vleže a&nbsp;točí se pozpátku.</p>
+    <p data-krok="3"><b>Rok</b> trvá 84&nbsp;let. Na každém pólu je 42&nbsp;let světlo a&nbsp;42&nbsp;let tma.</p>
+    <p data-krok="4"><b>Barvu</b> dělá metan, který pohlcuje červené světlo.</p>
+    <p data-krok="5"><b>Objev:</b> William Herschel v&nbsp;roce 1781. Zblízka ho viděla jen sonda Voyager 2 v&nbsp;roce 1986.</p>
+  </div>
+</section>
+
+<section class="cast listova" id="list" data-nazev="pracovní list 11" data-nadpis="Otázky z pracovního listu">
+<div class="otazky"></div>
+  <div class="odpoved"><h2></h2><div class="text"></div><button type="button"></button></div>
+</section>
+
+</main>
+
+<div hidden>
+  <div id="obr-model">
+    <div class="scena vesmir" id="scena">
+      <canvas id="platno" tabindex="0" role="img" aria-label="Otáčivý model Uranu"></canvas>
+      <svg id="vodice" aria-hidden="true"></svg>
+      <div id="nahrada"></div>
+      <div class="stitek" data-v="glob" data-kotva="prstence" data-dx="7" data-dy="7">prstence</div>
+      <div class="stitek" data-v="glob" data-kotva="cepicka" data-dx="9" data-dy="6">polární čepička</div>
+      <div class="stitek" data-v="glob" data-kotva="mraky" data-dx="-9" data-dy="-8">mraky</div>
+      <div class="stitek" data-v="glob" data-kotva="osa" data-dx="6" data-dy="-6">osa otáčení</div>
+      <div class="stitek" data-v="osy" data-kotva="s-zeme" data-dx="0" data-dy="3.4">Země</div>
+      <div class="stitek" data-v="osy" data-kotva="s-uran" data-dx="0" data-dy="3.4">Uran</div>
+      <div class="stitek" data-v="vrstvy" data-kotva="v-plyn" data-dx="-6" data-dy="-5" data-typ="plyn">mraky a&nbsp;plyn</div>
+      <div class="stitek" data-v="vrstvy" data-kotva="v-plast" data-dx="1" data-dy="-9" data-typ="plast">horký „led“</div>
+      <div class="stitek" data-v="vrstvy" data-kotva="v-jadro" data-dx="2" data-dy="6" data-typ="jadro">kamenné jádro</div>
+      <div class="stitek" data-v="mesice" data-kotva="m-miranda" data-dx="0" data-dy="3">Miranda</div>
+      <div class="stitek" data-v="mesice" data-kotva="m-ariel" data-dx="0" data-dy="3">Ariel</div>
+      <div class="stitek" data-v="mesice" data-kotva="m-umbriel" data-dx="0" data-dy="3">Umbriel</div>
+      <div class="stitek" data-v="mesice" data-kotva="m-titania" data-dx="0" data-dy="3">Titania</div>
+      <div class="stitek" data-v="mesice" data-kotva="m-oberon" data-dx="0" data-dy="3">Oberon</div>
+      <div class="stitek" data-v="srovnani" data-kotva="zeme" data-dx="0" data-dy="2.4">Země</div>
+      <div class="stitek" data-v="srovnani" data-kotva="uran" data-dx="0" data-dy="2.4">Uran</div>
+    </div>
+    <div class="lista">
+      <button type="button" id="popisky" aria-pressed="true">Popisky</button>
+      <button type="button" id="narovnat">Narovnat</button>
+      <p class="pozn" id="legenda"></p>
+    </div>
+  </div>
+</div>
+<script src="hodina.js?v=20261230d"></script>
+</body>
+</html>

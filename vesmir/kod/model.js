@@ -50,9 +50,9 @@ export function vytvorModel(platno) {
     },
     kresli: V.kresli,
     kontrola: () => ({ planety: Object.fromEntries(PLANETY.map((k) => [k, { p: planety[k].parent.position.toArray(), videt: planety[k].parent.visible, r: velikostV(k), draha: drahy[k].visible }])), vybrana, cil: ovladani.target.toArray(), kamera: kamera.position.toArray(), slunce: slunce.scale.x }),
-    // bod těsně nad planetou a její poloměr na obrazovce
+    // střed planety a její poloměr na obrazovce, teď nebo v zadaném čase
     videt: (k) => k === 'slunce' || planety[k].parent.visible,
-    bod(k) { const p = k === 'slunce' ? w.set(0, 0, 0) : w.copy(planety[k].parent.position), r = k === 'slunce' ? SLUNCE * slunce.scale.x : velikostV(k), [x, y] = V.naPlatne(p), d = kamera.position.distanceTo(p); v.setFromMatrixColumn(kamera.matrixWorld, 1).multiplyScalar(r).add(p); const [, y2] = V.naPlatne(v.clone()); return { x, y, r: Math.abs(y2 - y) * (k === 'saturn' ? 1.45 : 1), d }; },
+    bod(k, cas, q) { const p = k === 'slunce' ? w.set(0, 0, 0) : w.copy(cas ? kam(poloha(k, cas), q) : planety[k].parent.position), r = k === 'slunce' ? SLUNCE * slunce.scale.x : velikostV(k), [x, y] = V.naPlatne(p), d = kamera.position.distanceTo(p); v.setFromMatrixColumn(kamera.matrixWorld, 1).multiplyScalar(r).add(p); const [, y2] = V.naPlatne(v.clone()); return { x, y, r: Math.abs(y2 - y) * (k === 'saturn' ? 1.45 : 1), d }; },
   };
   return api;
 }

@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Vojtěch Konopa">
+<title>Slunce – Fyzika 9</title>
+<link rel="icon" href="../spolecne/ikona-32.png?v=20261230c" sizes="32x32">
+<link rel="icon" href="../spolecne/ikona.svg?v=20261230c" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="../spolecne/ikona-180.png?v=20261230c">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../spolecne/hodina.css?v=20261230c">
+<link rel="stylesheet" href="../spolecne/jadro.css?v=20261230c">
+<link rel="stylesheet" href="../spolecne/planeta.css?v=20261230c">
+<link rel="stylesheet" href="slunce.css?v=20261230d">
+</head>
+<body>
+<header>
+  <a class="kap" href="../vesmir/" aria-label="Zpátky na vesmír"><b id="kap">2</b><span>Vesmír</span></a>
+  <div class="nadpisy"><p>Slunce: <span id="nazev-casti"></span></p><h1 id="nadpis"></h1></div>
+  <nav class="listovani" aria-label="Listování hodinou">
+    <button type="button" id="zpet">Zpět</button>
+    <button type="button" id="kolikata" aria-expanded="false" aria-controls="obsah" aria-label="Obsah hodiny"></button>
+    <button type="button" id="dal" class="hlavni"><span id="dal-text"></span><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 0v10L10 5z"/></svg></button>
+    <div id="obsah" hidden><div></div></div>
+  </nav>
+</header>
+<main>
+
+<section class="cast karty" id="otazka" data-nazev="otázka na začátek" data-nadpis="Jak velký díl soustavy je Slunce?">
+<p class="veta">Na jednu misku vah dej Slunce, na druhou <b>všechny planety, měsíce, planetky a&nbsp;komety dohromady</b>. Jaký díl z&nbsp;celku je Slunce?</p>
+  <div class="kresba" id="obr-otazka"></div>
+  <div class="tipy"><p>polovina</p><p>90&nbsp;%</p><p class="spravne">99,8&nbsp;%</p></div>
+  <p class="zlute" data-krok="1">Slunce je skoro všechno. <b>Všechny planety dohromady</b> jsou jen drobek, který zbyl.</p>
+</section>
+
+<section class="cast dva" id="glob" data-nazev="Slunce zblízka" data-nadpis="Co na Slunci vidíš?">
+<div class="misto" id="misto-glob"></div>
+  <div class="bok">
+    <div class="mista" id="glo-mista"><button type="button" data-h="obri">obří skvrna</button><button type="button" data-h="mala">malá skvrna</button><button type="button" data-h="zrnka">zrnka</button></div>
+    <div class="popis"><h2 id="glo-nadpis"></h2><p id="glo-text"></p></div>
+    <i class="nic" data-krok="1"></i><i class="nic" data-krok="2"></i><i class="nic" data-krok="3"></i>
+    <button type="button" id="glo-toci" class="dole"></button>
+  </div>
+</section>
+
+<section class="cast dva" id="bezpecne" data-nazev="jak se smíš podívat" data-nadpis="Jak se smíš na Slunce podívat?">
+<div class="kresba" id="obr-bezpecne"></div>
+  <div class="bok">
+    <p class="uvod">Které způsoby jsou bezpečné? Tipni si dřív, než je odkryjeme.</p>
+    <ul class="dily">
+      <li data-krok="1"><h2>Takhle nikdy</h2>Čočka v&nbsp;oku soustředí světlo na sítnici a&nbsp;spálí ji. Nebolí to a&nbsp;už se to nespraví. Dalekohled to udělá za okamžik.</li>
+      <li data-krok="2"><h2>Takhle ano</h2>Brýle na zatmění jsou asi tisíckrát tmavší než sluneční. Musí být celé, bez škrábanců.</li>
+      <li data-krok="3"><h2>Filtr patří dopředu</h2>Na dalekohled se dává před objektiv, ne k&nbsp;oku. U&nbsp;oka by prasklo teplem.</li>
+    </ul>
+    <p class="pozn dole">Brýle na zatmění mají značku ISO 12312-2. K&nbsp;dalekohledu je nedávej.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="dirka" data-nazev="změř Slunce papírem" data-nadpis="Změříš Slunce kusem papíru?">
+<div class="kresba" id="obr-dirka"></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--planeta)"><label for="dir-m">Papír je daleko</label><output id="dir-mv" for="dir-m"></output><input type="range" id="dir-m" min="0.5" max="3" step="0.1"></div>
+    <div class="hodnoty jedna"><p>obrázek Slunce měří <b id="dir-o"></b></p></div>
+    <ul class="dily">
+      <li data-krok="1"><h2>Na 1 metr vyjde 9&nbsp;mm</h2>Píchni dírku do kartonu a&nbsp;nech přes ni Slunce svítit na papír. Kulatá skvrnka je jeho obrázek.</li>
+      <li data-krok="2"><h2>Dvakrát dál, dvakrát větší</h2>Obrázek je vždy asi 107krát menší než vzdálenost od dírky.</li>
+      <li data-krok="3"><h2>A&nbsp;Slunce taky</h2>Je od nás 150&nbsp;milionů km. Vyděl to 107 a&nbsp;máš průměr: <b>1,4&nbsp;milionu km</b>.</li>
+    </ul>
+    <p class="pozn dole">Zády ke Slunci, dívej se jen na papír! Trojúhelníky na kresbě mají větší úhel než doopravdy.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="mic" data-nazev="Slunce jako míč" data-nadpis="Kde je Země, když je Slunce míč?">
+<div class="kresba" id="obr-mic"></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--planeta)"><label for="mic-x">Ušel jsi</label><output id="mic-xv" for="mic-x"></output><input type="range" id="mic-x" min="0" max="720" step="1"></div>
+    <button type="button" id="mic-start"></button>
+    <ul class="dily">
+      <li data-krok="1"><h2>Země je zrnko pepře</h2>Měří 2&nbsp;mm a&nbsp;leží 24 metrů od míče. To je 24 dlouhých kroků.</li>
+      <li data-krok="2"><h2>Jupiter je velká skleněnka</h2>Najdeš ho až za 123 metrů, dál než přes fotbalové hřiště.</li>
+      <li data-krok="3"><h2>Neptun za 711 metrů</h2>A&nbsp;nejbližší další hvězda? Taky míč, ale přes 6&nbsp;000&nbsp;km daleko. Třeba v&nbsp;New Yorku.</li>
+    </ul>
+    <p class="pozn dole">Vlastní výpočet: všechno je zmenšené 6,3miliardkrát. Míč má průměr 22&nbsp;cm.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="fuze" data-nazev="odkud bere energii" data-nadpis="Co ve Slunci hoří?">
+<div class="kresba" id="obr-fuze"></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--planeta)"><label for="fuz-p">Srážka</label><output id="fuz-pv" for="fuz-p"></output><input type="range" id="fuz-p" min="0" max="1" step="0.01"></div>
+    <button type="button" id="fuz-start"></button>
+    <ul class="dily">
+      <li data-krok="1"><h2>Nic tam nehoří</h2>V&nbsp;jádru se slučuje vodík na helium. Říká se tomu jaderná fúze.</li>
+      <li data-krok="2"><h2>Slunce přitom hubne</h2>Helium je o&nbsp;kousek lehčí než vodík, ze kterého vzniklo. Ten kousek se změnil na energii.</li>
+      <li data-krok="3"><h2>4&nbsp;miliony tun za sekundu</h2>A&nbsp;přesto mu to vydrží. Za celý život takhle ztratí ani ne tisícinu hmotnosti.</li>
+    </ul>
+    <div class="hodnoty jedna dole" data-krok="2"><p>od chvíle, co se díváš, zhublo o <b id="fuz-t"></b></p></div>
+    <p class="pozn">Kresba je zjednodušená: doopravdy to jde na víc kroků. Zmizí 0,7&nbsp;% hmotnosti.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="cesta" data-nazev="jak dlouho letí světlo" data-nadpis="Jak staré je sluneční světlo?">
+<div class="kresba" id="obr-cesta"></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--planeta)"><label for="ces-p">Cesta</label><output id="ces-pv" for="ces-p"></output><input type="range" id="ces-p" min="0" max="2" step="0.01"></div>
+    <button type="button" id="ces-start"></button>
+    <div class="hodnoty"><p>uvnitř Slunce <b id="ces-u"></b></p><p>k&nbsp;Zemi <b id="ces-l"></b></p></div>
+    <ul class="dily">
+      <li data-krok="1"><h2>Ven asi 170&nbsp;000&nbsp;let</h2>Uvnitř je tak hustě, že světlo pořád naráží a&nbsp;mění směr. Kdyby letělo rovně, je venku za 2 sekundy.</li>
+      <li data-krok="2"><h2>K&nbsp;Zemi 8&nbsp;minut</h2>Energie, která tě dnes hřeje, vznikla v&nbsp;době, kdy tu žili neandertálci.</li>
+    </ul>
+    <p class="pozn dole">Odhady cesty ven se hodně liší, od 10&nbsp;000&nbsp;let až po milion. Nakreslené kroky jsou mnohem delší než skutečné.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="vrstvy" data-nazev="co je uvnitř" data-nadpis="Z čeho je Slunce složené?">
+<div class="misto" id="misto-vrstvy"></div>
+  <div class="bok">
+    <div class="posuv" data-jen-3d style="--b:var(--planeta)"><label for="vrs-r">Rozložit</label><output id="vrs-rv" for="vrs-r"></output><input type="range" id="vrs-r" min="0" max="100" step="1"></div>
+    <div class="vyber-vrstvy" id="vrs-vyber"></div>
+    <div class="popis"><h2 id="vrs-nadpis"></h2><p id="vrs-text"></p><p class="jak" id="vrs-jak"></p></div>
+    <i class="nic" data-krok="1"></i><i class="nic" data-krok="2"></i><i class="nic" data-krok="3"></i><i class="nic" data-krok="4"></i><i class="nic" data-krok="5"></i>
+  </div>
+</section>
+
+<section class="cast dva" id="var" data-nazev="povrch bublá" data-nadpis="Proč je Slunce zrnité?">
+<div class="kresba" id="obr-var"></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--planeta)"><label for="var-t">Čas</label><output id="var-tv" for="var-t"></output><input type="range" id="var-t" min="0" max="20" step="0.2"></div>
+    <button type="button" id="var-start"></button>
+    <ul class="dily">
+      <li data-krok="1"><h2>Vaří se</h2>Horký plyn stoupá prostředkem, nahoře vyzáří teplo, ztmavne a&nbsp;po krajích klesá.</li>
+      <li data-krok="2"><h2>Zrnko je větší než Česko</h2>Je široké asi 1&nbsp;000 až 1&nbsp;500&nbsp;km. Na Slunci jich jsou najednou miliony.</li>
+      <li data-krok="3"><h2>Za chvíli je pryč</h2>Vydrží asi 10 až 20&nbsp;minut a&nbsp;na jeho místě vybublá nové.</li>
+    </ul>
+    <p class="pozn dole">Znáš to z&nbsp;hrnce s&nbsp;polévkou: horké jde nahoru, studené dolů. Říká se tomu proudění.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="skvrna" data-nazev="je skvrna černá" data-nadpis="Je sluneční skvrna černá?">
+<div class="kresba" id="obr-skvrna"></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--planeta)"><label for="skv-z">Zakrýt okolí</label><output id="skv-zv" for="skv-z"></output><input type="range" id="skv-z" min="0" max="1" step="0.01"></div>
+    <ul class="dily">
+      <li data-krok="1"><h2>Je jen chladnější</h2>Má kolem 3&nbsp;600&nbsp;°C, okolí 5&nbsp;500&nbsp;°C. Proto svítí asi pětkrát slaběji.</li>
+      <li data-krok="2"><h2>Sama by zářila</h2>Kdybys okolí zakryl, svítila by oranžově. Černá vypadá jen vedle ještě jasnějšího povrchu.</li>
+      <li data-krok="3"><h2>Drží ji magnet</h2>Silné magnetické pole tu brání horkému plynu, aby vystoupal nahoru. A&nbsp;tak místo vychladne.</li>
+    </ul>
+    <p class="pozn dole">„Pětkrát slaběji“ je vlastní výpočet z&nbsp;teplot. Naše kresba, Země je ve správném poměru k&nbsp;velké skvrně.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="uv" data-nazev="v ultrafialovém světle" data-nadpis="Co na Slunci okem nevidíme?">
+<div class="kresba" id="obr-uv"></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--planeta)"><label for="uv-u">Díváme se na</label><output id="uv-uv" for="uv-u"></output><input type="range" id="uv-u" min="0" max="1" step="0.01"></div>
+    <ul class="dily">
+      <li data-krok="1"><h2>Tmavá skvrna najednou září</h2>Družice umí vyfotit ultrafialové světlo. Nad skvrnou je v&nbsp;něm nejjasnější místo celého Slunce.</li>
+      <li data-krok="2"><h2>Svítí tam smyčky</h2>Nad skvrnou drží magnetické pole plyn horký stovky tisíc až miliony stupňů.</li>
+      <li data-krok="3"><h2>Odtud přicházejí výbuchy</h2>Tahle skvrna jich v&nbsp;říjnu 2014 udělala šest z&nbsp;nejsilnější třídy X.</li>
+    </ul>
+    <p class="pozn dole">Snímky: NASA/SDO. Druhý je o&nbsp;den mladší, skvrna se mezitím posunula, protože se Slunce točí. Barva je přidaná.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="cyklus" data-nazev="jedenáct let" data-nadpis="Má Slunce pořád stejně skvrn?">
+<div class="kresba" id="obr-cyklus"></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--planeta)"><label for="cyk-r">Rok</label><output id="cyk-rv" for="cyk-r"></output><input type="range" id="cyk-r" min="1950" max="2026" step="1"></div>
+    <button type="button" id="cyk-start"></button>
+    <div class="hodnoty jedna"><p>číslo skvrn <b id="cyk-s"></b></p></div>
+    <ul class="dily">
+      <li data-krok="1"><h2>Přibývají a&nbsp;ubývají</h2>V&nbsp;roce 2019 nebyly skoro žádné, v&nbsp;roce 2024 bylo Slunce plné.</li>
+      <li data-krok="2"><h2>Zhruba každých 11&nbsp;let</h2>Najdi v&nbsp;grafu vrcholky a&nbsp;spočítej roky mezi nimi. Vždycky to nevyjde přesně.</li>
+      <li data-krok="3"><h2>Když jich je hodně, zlobí</h2>Přijde víc výbuchů a&nbsp;polární záře je vidět i&nbsp;u&nbsp;nás.</li>
+    </ul>
+    <p class="pozn dole">Data: NOAA, roční průměr je vlastní výpočet, rok 2026 do listopadu. Skvrny na kresbě jsou zvětšené a&nbsp;rozmístěné náhodně.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="otocka" data-nazev="jak se točí" data-nadpis="Točí se Slunce všude stejně?">
+<div class="misto" id="misto-otocka"></div>
+  <div class="bok">
+    <div class="posuv" data-jen-3d style="--b:var(--planeta)"><label for="oto-d">Uběhlo</label><output id="oto-dv" for="oto-d"></output><input type="range" id="oto-d" min="0" max="36" step="0.5"></div>
+    <button type="button" id="oto-start" data-jen-3d></button>
+    <ul class="dily">
+      <li data-krok="1"><h2>Rovník předběhne póly</h2>Za 25&nbsp;dní je rovník kolem dokola. Místa blíž k&nbsp;pólům zůstala pozadu.</li>
+      <li data-krok="2"><h2>U&nbsp;pólů to trvá asi 36&nbsp;dní</h2>Zemi by to roztrhalo. Slunce je z&nbsp;plynu, tak mu to nevadí.</li>
+      <li data-krok="3"><h2>Poznali to podle skvrn</h2>Už před 400 lety si lidé všimli, že skvrny putují po kotouči. Slunce se tedy točí.</li>
+    </ul>
+    <p class="pozn dole">Pro póly udávají zdroje 33 až 36&nbsp;dní, protože se tam rychlost měří těžko.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="oblouk" data-nazev="výron a Země" data-nadpis="Kolik Zemí je tenhle oblouk?">
+<div class="kresba" id="obr-oblouk"></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--planeta)"><label for="obl-n">Přilož Země</label><output id="obl-nv" for="obl-n"></output><input type="range" id="obl-n" min="0" max="50" step="1"></div>
+    <ul class="dily">
+      <li data-krok="1"><h2>Tahle tečka je Země</h2>Je nakreslená ve stejném měřítku jako oblouk na fotce.</li>
+      <li data-krok="2"><h2>Vejde se jich tam asi 50</h2>Oblouku plynu nad povrchem se říká <b>protuberance</b>. Ve vzduchu ho drží magnetické pole.</li>
+      <li data-krok="3"><h2>Pak to prasklo</h2>Plyn vyletěl do vesmíru rychlostí přes 1&nbsp;000&nbsp;km za sekundu. Z&nbsp;Prahy do Brna za necelou pětinu sekundy.</li>
+    </ul>
+    <p class="pozn dole">Snímek: NASA/SDO, ultrafialové světlo, přidaná barva. Počet Zemí je vlastní měření na snímku.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="korona" data-nazev="koróna" data-nadpis="Co Slunce celý rok schovává?">
+<div class="kresba" id="obr-korona"></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--planeta)"><label for="kor-m">Měsíc zakryl</label><output id="kor-mv" for="kor-m"></output><input type="range" id="kor-m" min="0" max="1" step="0.01"></div>
+    <button type="button" id="kor-start"></button>
+    <ul class="dily">
+      <li data-krok="1"><h2>Bílá záře kolem</h2>Je to <b>koróna</b>, nejvyšší vrstva Slunce. Jindy ji přezáří jasný kotouč, uvidíš ji jen při úplném zatmění.</li>
+      <li data-krok="2"><h2>Je žhavější než povrch</h2>Povrch má 5&nbsp;500&nbsp;°C, koróna přes milion. Jako kdyby byl vzduch nad kamny teplejší než kamna.</li>
+      <li data-krok="3"><h2>U&nbsp;nás až v&nbsp;roce 2135</h2>Tehdy bude úplné zatmění vidět podél hranice s&nbsp;Polskem. Dřív za ním musíš jet.</li>
+    </ul>
+    <p class="pozn dole">Koróna: skutečná fotka z&nbsp;21. srpna 2017, NASA/Aubrey Gemignani. Zbytek je naše kresba.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="vitr" data-nazev="závod k Zemi" data-nadpis="Co k nám ze Slunce letí?">
+<div class="kresba" id="obr-vitr"></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--planeta)"><label for="vit-h">Uběhlo</label><output id="vit-hv" for="vit-h"></output><input type="range" id="vit-h" min="0" max="108" step="1"></div>
+    <button type="button" id="vit-start"></button>
+    <ul class="dily">
+      <li data-krok="1"><h2>První je světlo</h2>Za 8&nbsp;minut víme, že na Slunci něco bouchlo.</li>
+      <li data-krok="2"><h2>Pak dorazí mrak plynu</h2>Většinou letí 1 až 5&nbsp;dní. V&nbsp;roce 1859 to zvládl za necelých 18&nbsp;hodin a&nbsp;telegrafům lítaly jiskry.</li>
+      <li data-krok="3"><h2>Sluneční vítr fouká pořád</h2>Magnetické pole Země ho odkloní. Co pronikne u&nbsp;pólů, rozsvítí polární záři.</li>
+    </ul>
+    <p class="pozn dole">Vítr počítáme 400&nbsp;km/s, doopravdy má asi 250 až 750&nbsp;km/s. Velikosti ani vzdálenost nejsou ve správném poměru.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="barva" data-nazev="jakou má barvu" data-nadpis="Je Slunce opravdu žluté?">
+<div class="kresba" id="obr-barva"></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--planeta)"><label for="bar-v">Výška nad obzorem</label><output id="bar-vv" for="bar-v"></output><input type="range" id="bar-v" min="0" max="60" step="1"></div>
+    <button type="button" id="bar-kosmos"></button>
+    <div class="hodnoty jedna"><p>cesta vzduchem <b id="bar-k"></b></p></div>
+    <ul class="dily">
+      <li data-krok="1"><h2>Z&nbsp;vesmíru je bílé</h2>Svítí všemi barvami najednou a&nbsp;ty dají dohromady bílou.</li>
+      <li data-krok="2"><h2>U&nbsp;obzoru zčervená</h2>Světlo jde skoro 40krát delší cestou vzduchem. Modrá se cestou rozptýlí do stran, červená projde.</li>
+      <li data-krok="3"><h2>Ta modrá se neztratí</h2>Je to modrá obloha nad námi.</li>
+    </ul>
+    <p class="pozn dole">Barva kotouče je vlastní výpočet pro čistý vzduch, délku cesty porovnáváme se Sluncem přímo nad hlavou. Žlutě ho hlavně malujeme.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="zivot" data-nazev="jak skončí" data-nadpis="Jak to se Sluncem skončí?">
+<div class="kresba" id="obr-zivot"></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--planeta)"><label for="ziv-t">Podíváme se</label><output id="ziv-tv" for="ziv-t"></output><input type="range" id="ziv-t" min="0" max="8" step="0.02"></div>
+    <button type="button" id="ziv-start"></button>
+    <div class="hodnoty jedna"><p>Slunce je <b id="ziv-r"></b></p></div>
+    <ul class="dily">
+      <li data-krok="1"><h2>Je v&nbsp;půlce života</h2>Svítí 4,6&nbsp;miliardy let. Ještě asi 5&nbsp;miliard let mu bude stačit vodík v&nbsp;jádru.</li>
+      <li data-krok="2"><h2>Pak se nafoukne</h2>Bude z&nbsp;něj <b>červený obr</b>. Pohltí Merkur, Venuši a&nbsp;možná i&nbsp;Zemi.</li>
+      <li data-krok="3"><h2>Nakonec zbyde bílý trpaslík</h2>Vnější vrstvy odfoukne do vesmíru. Zůstane žhavé jádro velké asi jako Země.</li>
+    </ul>
+    <p class="pozn dole">Největší bude za 7,6&nbsp;miliardy let podle výpočtu z&nbsp;roku 2008, průběh mezi tím je přibližný.</p>
+  </div>
+</section>
+
+<section class="cast karty" id="sondy" data-nazev="kdo Slunce zkoumal" data-nadpis="Kdo Slunce zkoumal?">
+<div class="sestice">
+    <div data-krok="1"><div class="kresba" id="s-galileo"></div><h2>1610: první dalekohledy</h2><p>Skvrny kreslili Harriot, Fabricius a&nbsp;Galileo.</p></div>
+    <div data-krok="2"><div class="kresba" id="s-soho"></div><h2>1995: SOHO</h2><p>Zakrývá si Slunce kotoučem. Našla přes 5&nbsp;000 komet.</p></div>
+    <div data-krok="3"><div class="kresba" id="s-sdo"></div><h2>2010: SDO</h2><p>Fotí Slunce ve dne v&nbsp;noci. Z&nbsp;ní je náš model.</p></div>
+    <div data-krok="4"><div class="kresba" id="s-inouye"></div><h2>2020: Inouyeův dalekohled</h2><p>Největší sluneční dalekohled, zrcadlo má 4 metry.</p></div>
+    <div data-krok="5"><div class="kresba" id="s-parker"></div><h2>2024: Parkerova sonda</h2><p>Nejblíž v&nbsp;dějinách, 6,2&nbsp;milionu km nad povrchem.</p></div>
+    <div data-krok="6"><div class="kresba" id="s-orbiter"></div><h2>2025: Solar Orbiter</h2><p>Poslal první snímky jižního pólu Slunce.</p></div>
+  </div>
+  <p class="pozn">Snímek SDO: NASA. Ostatní jsou naše kresby.</p>
+</section>
+
+<section class="cast dva" id="srovnani" data-nazev="Slunce a planety" data-nadpis="Jak velká je proti němu Země?">
+<div class="misto" id="misto-srovnani"></div>
+  <div class="bok">
+    <table class="tabulka"><thead><tr><th></th><th>Slunce</th><th>Země</th></tr></thead><tbody>
+      <tr data-krok="1"><th>průměr</th><td>1,39 mil. km</td><td>12&nbsp;756&nbsp;km</td></tr>
+      <tr data-krok="2"><th>hmotnost</th><td>333&nbsp;000 Zemí</td><td>1 Země</td></tr>
+      <tr data-krok="3"><th>povrch</th><td>5&nbsp;500&nbsp;°C</td><td>15&nbsp;°C</td></tr>
+      <tr data-krok="4"><th>střed</th><td>15 mil. °C</td><td>asi 5&nbsp;200&nbsp;°C</td></tr>
+      <tr data-krok="5"><th>otočka</th><td>25 až 36&nbsp;dní</td><td>1 den</td></tr>
+      <tr data-krok="6"><th>z&nbsp;čeho je</th><td>vodík a&nbsp;helium</td><td>kámen a&nbsp;železo</td></tr>
+    </tbody></table>
+    <p class="zlute" data-krok="7">Na šířku by se do Slunce vešlo <b>109 Zemí</b>, dovnitř asi 1,3&nbsp;milionu.</p>
+    <div class="dvetl dole"><button type="button" id="sro-toci"></button><button type="button" id="sro-rychle" data-jen-3d></button></div>
+  </div>
+</section>
+
+<section class="cast karty tri-karty" id="nevime" data-nazev="co ještě nevíme" data-nadpis="Co o Slunci ještě nevíme?">
+<div class="trojice">
+    <div data-krok="1"><div class="kresba" id="n-korona"></div><h2>Čím se hřeje koróna?</h2><p>Je dál od jádra, a&nbsp;přesto mnohem žhavější než povrch. Souvisí to s&nbsp;magnetickým polem.</p></div>
+    <div data-krok="2"><div class="kresba" id="n-boure"></div><h2>Kdy přijde velký výbuch?</h2><p>Dnes by poškodil družice i&nbsp;elektrickou síť. Přesně předpovědět ho neumíme.</p></div>
+    <div data-krok="3"><div class="kresba" id="n-cyklus"></div><h2>Proč zrovna 11&nbsp;let?</h2><p>Magnetické pole se vždy přepóluje. Jak přesně to uvnitř funguje, se pořád zkoumá.</p></div>
+  </div>
+  <p class="zlute" data-krok="4">Je to naše <b>nejbližší hvězda</b>. Co zjistíme tady, platí i&nbsp;pro miliardy dalších.</p>
+</section>
+
+<section class="cast" id="video" data-nazev="video" data-nadpis="Podívej se na video">
+  <a class="platno-videa" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=mvPH_gDMarw">
+    <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47"/><path d="M38 27v46l38-23z"/></svg>
+    <b>Highlights From SDO’s 10 Years of Solar Observation</b><span>NASA Goddard</span><span>5&nbsp;min, anglicky</span>
+  </a>
+  <div class="k-videu"><h2>Na co se dívat</h2><ol><li>Najdeš tmavé skvrny a&nbsp;nad nimi zářivé smyčky?</li><li>Co se stane s&nbsp;plynem, když vyletí do vesmíru?</li><li>Proč má Slunce pokaždé jinou barvu?</li></ol><p class="video-tip">Film je anglicky, ale hlavně se na něj kouká. NEZkreslená věda díl jen o&nbsp;Slunci nemá.</p><p class="pozn">Video se otevře na YouTube v&nbsp;novém okně. Potřebuje internet.</p></div>
+</section>
+
+<section class="cast" id="zapis" data-nazev="zápis" data-nadpis="Co si zapíšeme do sešitu">
+<div id="obr-zapis"></div>
+  <div class="zapis">
+    <p data-krok="1"><b>Slunce</b> je hvězda, koule žhavého plynu, hlavně vodíku a&nbsp;helia. Má v&nbsp;sobě 99,8&nbsp;% hmotnosti celé Sluneční soustavy.</p>
+    <p data-krok="2"><b>Energie</b> vzniká v&nbsp;jádru: vodík se slučuje na helium (jaderná fúze). Je tam asi 15&nbsp;milionů °C.</p>
+    <p data-krok="3"><b>Vrstvy</b> od středu: jádro, vrstva v&nbsp;zářivé rovnováze, konvektivní vrstva, fotosféra (5&nbsp;500&nbsp;°C). Kolem je koróna.</p>
+    <p data-krok="4"><b>Skvrny</b> jsou chladnější místa. Nejvíc jich bývá zhruba každých 11&nbsp;let.</p>
+    <p data-krok="5"><b>Světlo</b> k&nbsp;nám letí 8&nbsp;minut a&nbsp;20&nbsp;sekund. Do Slunce se nikdy nedívej bez ochrany.</p>
+  </div>
+</section>
+
+<section class="cast listova" id="list" data-nazev="pracovní list 2" data-nadpis="Otázky z pracovního listu">
+<div class="otazky"></div>
+  <div class="odpoved"><h2></h2><div class="text"></div><button type="button"></button></div>
+</section>
+
+</main>
+
+<div hidden>
+  <div id="obr-model">
+    <div class="scena vesmir" id="scena">
+      <canvas id="platno" tabindex="0" role="img" aria-label="Otáčivý model Slunce"></canvas>
+      <svg id="vodice" aria-hidden="true"></svg>
+      <div id="nahrada"></div>
+      <div class="stitek" data-v="glob" data-kotva="obri" data-dx="-8" data-dy="8">obří skvrna</div>
+      <div class="stitek" data-v="glob" data-kotva="mala" data-dx="7" data-dy="-8">malá skvrna</div>
+      <div class="stitek" data-v="glob" data-kotva="zrnka" data-dx="-8" data-dy="-7">zrnka</div>
+      <div class="stitek" data-v="vrstvy" data-kotva="v-fotosfera" data-dx="-2" data-dy="-5" data-typ="fotosfera">fotosféra</div>
+      <div class="stitek" data-v="vrstvy" data-kotva="v-konvektivni" data-dx="0" data-dy="6" data-typ="konvektivni">konvektivní vrstva</div>
+      <div class="stitek" data-v="vrstvy" data-kotva="v-zariva" data-dx="1" data-dy="-7" data-typ="zariva">vrstva v&nbsp;zářivé rovnováze</div>
+      <div class="stitek" data-v="vrstvy" data-kotva="v-jadro" data-dx="1" data-dy="6" data-typ="jadro">jádro</div>
+      <div class="stitek" data-v="otocka" data-kotva="r-rovnik" data-dx="9" data-dy="6">rovník</div>
+      <div class="stitek" data-v="otocka" data-kotva="r-pol" data-dx="9" data-dy="-3">u&nbsp;pólu</div>
+      <div class="stitek" data-v="srovnani" data-kotva="slunce" data-dx="0" data-dy="1.8">Slunce</div>
+      <div class="stitek" data-v="srovnani" data-kotva="jupiter" data-dx="0" data-dy="4">Jupiter</div>
+      <div class="stitek" data-v="srovnani" data-kotva="zeme" data-dx="0" data-dy="4">Země</div>
+    </div>
+    <div class="lista">
+      <button type="button" id="popisky" aria-pressed="true">Popisky</button>
+      <button type="button" id="narovnat">Narovnat</button>
+      <p class="pozn" id="legenda"></p>
+    </div>
+  </div>
+</div>
+<script src="hodina.js?v=20261230d"></script>
+</body>
+</html>

@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Vojtěch Konopa">
+<title>Saturn – Fyzika 9</title>
+<link rel="icon" href="../spolecne/ikona-32.png?v=20261230c" sizes="32x32">
+<link rel="icon" href="../spolecne/ikona.svg?v=20261230c" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="../spolecne/ikona-180.png?v=20261230c">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../spolecne/hodina.css?v=20261230c">
+<link rel="stylesheet" href="../spolecne/jadro.css?v=20261230c">
+<link rel="stylesheet" href="../spolecne/planeta.css?v=20261230c">
+<link rel="stylesheet" href="saturn.css?v=20261230c">
+</head>
+<body>
+<header>
+  <a class="kap" href="../vesmir/" aria-label="Zpátky na vesmír"><b id="kap">10</b><span>Vesmír</span></a>
+  <div class="nadpisy"><p>Saturn: <span id="nazev-casti"></span></p><h1 id="nadpis"></h1></div>
+  <nav class="listovani" aria-label="Listování hodinou">
+    <button type="button" id="zpet">Zpět</button>
+    <button type="button" id="kolikata" aria-expanded="false" aria-controls="obsah" aria-label="Obsah hodiny"></button>
+    <button type="button" id="dal" class="hlavni"><span id="dal-text"></span><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 0v10L10 5z"/></svg></button>
+    <div id="obsah" hidden><div></div></div>
+  </nav>
+</header>
+<main>
+
+<section class="cast karty" id="otazka" data-nazev="otázka na začátek" data-nadpis="Která planeta by plavala?">
+<p class="veta">Představ si moře tak velké, že do něj hodíš celou planetu. <b>Která by se nepotopila?</b></p>
+  <div class="kresba" id="obr-otazka"></div>
+  <div class="tipy"><p>Země</p><p>Jupiter</p><p class="spravne">Saturn</p></div>
+  <p class="zlute" data-krok="1">Saturn je jediná planeta, která má <b>menší hustotu než voda</b>. Za chvíli to zkusíme.</p>
+</section>
+
+<section class="cast dva" id="glob" data-nazev="planeta s prstenci" data-nadpis="Co na Saturnu vidíš?">
+<div class="misto" id="misto-glob"></div>
+  <div class="bok">
+    <div class="mista" id="glo-mista"><button type="button" data-h="prstence">prstence</button><button type="button" data-h="mezera">Cassiniho mezera</button><button type="button" data-h="mraky">mraky</button><button type="button" data-h="pol">severní pól</button></div>
+    <div class="popis"><h2 id="glo-nadpis"></h2><p id="glo-text"></p></div>
+    <i class="nic" data-krok="1"></i><i class="nic" data-krok="2"></i><i class="nic" data-krok="3"></i><i class="nic" data-krok="4"></i>
+    <button type="button" id="glo-toci" class="dole"></button>
+  </div>
+</section>
+
+<section class="cast dva" id="kusy" data-nazev="prstence zblízka" data-nadpis="Z čeho jsou prstence?">
+<div class="misto" id="misto-kusy"></div>
+  <div class="bok">
+    <ul class="dily">
+      <li data-krok="1"><h2>Led a&nbsp;trocha kamení</h2>Prstence jsou skoro celé z&nbsp;vodního ledu. Proto se tak lesknou.</li>
+      <li data-krok="2"><h2>Od zrnka po dům</h2>Většina kusů je menší než dům. Pár jich je velkých jako hora.</li>
+      <li data-krok="3"><h2>Každý letí sám</h2>Každý kus obíhá Saturn jako malý měsíc. Pevný kotouč by se roztrhal.</li>
+    </ul>
+    <button type="button" id="kus-toci" class="dole" data-jen-3d></button>
+  </div>
+</section>
+
+<section class="cast dva" id="tloustka" data-nazev="tloušťka prstenců" data-nadpis="Jak tenké jsou prstence?">
+<div class="kresba" id="obr-tloustka"></div>
+  <div class="bok">
+    <p class="uvod">Na šířku mají asi 270&nbsp;000&nbsp;km, na tloušťku asi 10 metrů. <b>Zkus je zmenšit.</b></p>
+    <div class="posuv" style="--b:var(--planeta)"><label for="tlo-m">Šířka modelu</label><output id="tlo-mv" for="tlo-m"></output><input type="range" id="tlo-m" min="0" max="100" step="0.5"></div>
+    <div class="hodnoty jedna"><p>tloušťka modelu <b id="tlo-t"></b></p></div>
+    <ul class="dily">
+      <li data-krok="1"><h2>Model jako hřiště</h2>I&nbsp;takhle velké prstence by byly skoro dvacetkrát tenčí než vlas.</li>
+      <li data-krok="2"><h2>Prstence z&nbsp;papíru</h2>Kdybys je vystřihl z&nbsp;papíru, musely by být široké 2,7&nbsp;km.</li>
+      <li data-krok="3"><h2>Někde trčí vlny</h2>U&nbsp;okrajů mezer je led nahrnutý i&nbsp;přes 2&nbsp;km vysoko. Prozradily ho stíny.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="cast dva" id="obih" data-nazev="jak prstence obíhají" data-nadpis="Točí se prstence jako kolo?">
+<div class="kresba" id="obr-obih"></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--planeta)"><label for="obi-h">Uplynulo</label><output id="obi-hv" for="obi-h"></output><input type="range" id="obi-h" min="0" max="24" step="0.1"></div>
+    <button type="button" id="obi-start"></button>
+    <div class="hodnoty tri"><p>vnitřní <b id="obi-vnitrni"></b></p><p>prostřední <b id="obi-stred"></b></p><p>vnější <b id="obi-vnejsi"></b></p></div>
+    <ul class="dily">
+      <li data-krok="1"><h2>Ne, vnitřní předbíhá</h2>Čím blíž k&nbsp;Saturnu, tím silněji ho přitahuje a&nbsp;tím rychleji kus letí.</li>
+      <li data-krok="2"><h2>Kdo udělal mezeru?</h2>Měsíc Mimas. Kusy na jejím kraji pravidelně popotahuje, a&nbsp;tak odtud mizí.</li>
+    </ul>
+    <p class="pozn dole">Rychlosti jsou spočítané z&nbsp;hmotnosti Saturnu a&nbsp;vzdálenosti od středu. Kusy jsou zvětšené.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="naklon" data-nazev="když prstence zmizí" data-nadpis="Kam prstence někdy zmizí?">
+<div class="misto" id="misto-naklon"></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--planeta)"><label for="nak-r">Datum</label><output id="nak-rv" for="nak-r"></output><input type="range" id="nak-r" min="2003" max="2040" step="0.05"></div>
+    <button type="button" id="nak-start"></button>
+    <div class="hodnoty"><p>naklonění <b id="nak-u"></b></p><p>díváme se <b id="nak-s"></b></p></div>
+    <ul class="dily">
+      <li data-krok="1"><h2>Březen 2025: jsou pryč</h2>Díváme se přesně z&nbsp;boku a&nbsp;na to jsou moc tenké.</li>
+      <li data-krok="2"><h2>2032: zase naplno</h2>Osa Saturnu je nakloněná, tentokrát uvidíme prstence zdola.</li>
+      <li data-krok="3"><h2>Znovu zmizí v&nbsp;roce 2038</h2>Saturn oběhne Slunce za 29,4 roku, tak se to opakuje asi po 15 letech.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="cast dva" id="vrstvy" data-nazev="co je uvnitř" data-nadpis="Co je pod mraky?">
+<div class="misto" id="misto-vrstvy"></div>
+  <div class="bok">
+    <div class="posuv" data-jen-3d style="--b:var(--planeta)"><label for="vrs-r">Rozložit</label><output id="vrs-rv" for="vrs-r"></output><input type="range" id="vrs-r" min="0" max="100" step="1"></div>
+    <div class="vyber-vrstvy" id="vrs-vyber"></div>
+    <div class="popis"><h2 id="vrs-nadpis"></h2><p id="vrs-text"></p><p class="jak" id="vrs-jak"></p></div>
+    <i class="nic" data-krok="1"></i><i class="nic" data-krok="2"></i><i class="nic" data-krok="3"></i><i class="nic" data-krok="4"></i>
+  </div>
+</section>
+
+<section class="cast dva" id="plav" data-nazev="plaval by ve vodě" data-nadpis="Proč by Saturn plaval?">
+<div class="kresba" id="obr-plav"></div>
+  <div class="bok">
+    <div class="dvetl" id="pla-co"><button type="button" data-h="saturn">Saturn</button><button type="button" data-h="led">led</button><button type="button" data-h="jupiter">Jupiter</button><button type="button" data-h="zeme">Země</button></div>
+    <button type="button" id="pla-start"></button>
+    <ul class="dily">
+      <li data-krok="1"><h2>Rozhoduje hustota</h2>Co má menší hustotu než voda, to plave. Saturn má jen 0,69&nbsp;g/cm³.</li>
+      <li data-krok="2"><h2>Kolik je pod vodou?</h2>Saturn by se ponořil z&nbsp;69&nbsp;%. Led z&nbsp;92&nbsp;%, proto z&nbsp;ledovce kouká jen špička.</li>
+      <li data-krok="3"><h2>Je to jen představa</h2>Saturn je z&nbsp;plynu a&nbsp;kapaliny. Doopravdy by se s&nbsp;vodou smíchal.</li>
+    </ul>
+    <p class="pozn dole">Tělesa jsou tu stejně velká, prstence jsme sundali.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="sest" data-nazev="šestiúhelník" data-nadpis="Co je to na severním pólu?">
+<div class="misto" id="misto-sest"></div>
+  <div class="bok">
+    <ul class="dily">
+      <li data-krok="1"><h2>Vítr dokola</h2>Kolem pólu fouká silný vítr. Místo kruhu tvoří obrys se šesti stranami.</li>
+      <li data-krok="2"><h2>Širší než dvě Země</h2>Šestiúhelník měří napříč asi 30&nbsp;000&nbsp;km.</li>
+      <li data-krok="3"><h2>Drží desítky let</h2>Poprvé ho vyfotily sondy Voyager v&nbsp;letech 1980 a&nbsp;1981. Je tam pořád.</li>
+      <li data-krok="4"><h2>Jde to i&nbsp;v&nbsp;nádobě</h2>Ve vodě v&nbsp;točící se nádobě vznikaly podobné mnohoúhelníky, nejčastěji šestiúhelník.</li>
+    </ul>
+    <button type="button" id="ses-toci" class="dole" data-jen-3d></button>
+  </div>
+</section>
+
+<section class="cast dva" id="mesice" data-nazev="Titan a Enceladus" data-nadpis="Jak velké má Saturn měsíce?">
+<div class="misto" id="misto-mesice"></div>
+  <div class="bok">
+    <div class="mista" id="mesi-vyber"><button type="button" data-h="titan">Titan</button><button type="button" data-h="merkur">planeta Merkur</button><button type="button" data-h="mesic">náš Měsíc</button><button type="button" data-h="enceladus">Enceladus</button></div>
+    <div class="popis"><h2 id="mesi-nadpis"></h2><p id="mesi-text"></p></div>
+    <i class="nic" data-krok="1"></i><i class="nic" data-krok="2"></i>
+    <p class="zlute" data-krok="3">Saturn má <b>293 známých měsíců</b> (konec roku 2026), nejvíc ze všech planet. Většina měří jen pár kilometrů.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="titan" data-nazev="jezera na Titanu" data-nadpis="Kde prší metan?">
+<div class="kresba" id="obr-titan"></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--planeta)"><label for="tit-t">Teplota</label><output id="tit-tv" for="tit-t"></output><input type="range" id="tit-t" min="-200" max="-150" step="1"></div>
+    <ul class="dily">
+      <li data-krok="1"><h2>Na Titanu je −179&nbsp;°C</h2>Metan, hlavní část zemního plynu, je při takovém mrazu kapalný.</li>
+      <li data-krok="2"><h2>Déšť, řeky a&nbsp;jezera</h2>Kromě Země je to jediné známé místo s&nbsp;jezery na povrchu. Místo vody v&nbsp;nich je metan.</li>
+      <li data-krok="3"><h2>Přistáli jsme tam</h2>Sonda Huygens v&nbsp;roce 2005. Kameny na fotce jsou z&nbsp;vodního ledu.</li>
+    </ul>
+    <p class="pozn dole">Teploty tání a&nbsp;varu platí pro tlak jako u&nbsp;nás. Na Titanu je tlak o&nbsp;polovinu větší, var tam proto nastane o&nbsp;pár stupňů výš.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="gejzir" data-nazev="gejzíry na Enceladu" data-nadpis="Odkud stříká voda do vesmíru?">
+<div class="kresba" id="obr-gejzir"></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--planeta)"><label for="gej-h">Uplynulo</label><output id="gej-hv" for="gej-h"></output><input type="range" id="gej-h" min="0" max="3" step="0.05"></div>
+    <button type="button" id="gej-start"></button>
+    <ul class="dily">
+      <li data-krok="1"><h2>300 litrů za sekundu</h2>Asi za dvě a&nbsp;půl hodiny by gejzíry naplnily olympijský bazén.</li>
+      <li data-krok="2"><h2>Z&nbsp;oceánu pod ledem</h2>U&nbsp;jižního pólu jsou v&nbsp;ledu praskliny. Tryská z&nbsp;nich pára a&nbsp;zrnka ledu.</li>
+      <li data-krok="3"><h2>Sonda jimi proletěla</h2>Cassini v&nbsp;nich našla vodu, sůl a&nbsp;vodík. Z&nbsp;ledu vzniká jeden z&nbsp;prstenců.</li>
+    </ul>
+    <p class="pozn dole">Led, oceán a&nbsp;jádro jsou ve správném poměru, gejzíry ne. Tloušťky jsou odhady z&nbsp;měření.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="fotka" data-nazev="Země od Saturnu" data-nadpis="Najdeš na fotce Zemi?">
+<div class="kresba" id="obr-fotka"></div>
+  <div class="bok">
+    <p class="uvod">Sonda Cassini se 19. července 2013 schovala do stínu Saturnu a&nbsp;vyfotila prstence proti Slunci.</p>
+    <ul class="dily">
+      <li data-krok="1"><h2>Ta modrá tečka</h2>Na snímku je celá Země, vzdálená 1,44&nbsp;miliardy km.</li>
+      <li data-krok="2"><h2>A&nbsp;vedle ní Měsíc</h2>Druhá kamera Cassini ho zachytila zvlášť.</li>
+      <li data-krok="3"><h2>Lidé to věděli předem</h2>Bylo to poprvé, kdy se vědělo, že nás někdo fotí z&nbsp;takové dálky.</li>
+      <li data-krok="4"><h2>Světlo letělo 80&nbsp;minut</h2>Tečka na fotce je tedy Země o&nbsp;80&nbsp;minut mladší.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="cast karty" id="sondy" data-nazev="kdo Saturn zkoumal" data-nadpis="Kdo Saturn zkoumal?">
+<div class="sestice">
+    <div data-krok="1"><div class="kresba" id="s-galilei"></div><h2>1610: Galileo Galilei</h2><p>Viděl po stranách „uši“ a&nbsp;nevěděl, co to je.</p></div>
+    <div data-krok="2"><div class="kresba" id="s-huygens"></div><h2>1659: Christiaan Huygens</h2><p>Vysvětlil, že je to prstenec. Objevil i&nbsp;Titan.</p></div>
+    <div data-krok="3"><div class="kresba" id="s-voyager"></div><h2>1980: Voyager 1</h2><p>Proletěl kolem Saturnu a&nbsp;zblízka kolem Titanu.</p></div>
+    <div data-krok="4"><div class="kresba" id="s-cassini"></div><h2>2004: Cassini</h2><p>Obíhala Saturn 13&nbsp;let. V&nbsp;roce 2017 v&nbsp;něm shořela.</p></div>
+    <div data-krok="5"><div class="kresba" id="s-pristani"></div><h2>2005: Huygens</h2><p>Přistál na Titanu, nejdál od Země ze všech sond.</p></div>
+    <div data-krok="6"><div class="kresba" id="s-dragonfly"></div><h2>2034: Dragonfly</h2><p>Vrtulník pro Titan. Start je plánovaný na rok 2028.</p></div>
+  </div>
+  <p class="pozn">Saturn: Cassini, NASA. Kameny na Titanu: Huygens, NASA a&nbsp;ESA. Ostatní jsou naše kresby.</p>
+</section>
+
+<section class="cast dva" id="roky" data-nazev="saturnské roky" data-nadpis="Jak dlouhý je na Saturnu rok?">
+<div class="kresba" id="obr-roky"></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--planeta)"><label for="rok-v">Kolik ti je?</label><output id="rok-vv" for="rok-v"></output><input type="range" id="rok-v" min="0" max="90" step="1"></div>
+    <button type="button" id="rok-start"></button>
+    <div class="hodnoty jedna"><p>saturnských let <b id="rok-s"></b></p></div>
+    <ul class="dily">
+      <li data-krok="1"><h2>29,4 našeho roku</h2>Tak dlouho Saturn obíhá Slunce. Je od něj skoro desetkrát dál než Země.</li>
+      <li data-krok="2"><h2>Jak se to spočítá</h2>Svůj věk vyděl délkou saturnského roku.</li>
+      <li data-krok="3"><h2>Zato den je krátký</h2>Saturn se otočí asi za 10 a&nbsp;půl hodiny.</li>
+    </ul>
+    <p class="pozn dole">Vzdálenosti od Slunce jsou ve správném poměru, velikosti ne.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="srovnani" data-nazev="Země a Saturn" data-nadpis="V čem se Saturn liší od Země?">
+<div class="misto" id="misto-srovnani"></div>
+  <div class="bok">
+    <table class="tabulka"><thead><tr><th></th><th>Země</th><th>Saturn</th></tr></thead><tbody>
+      <tr data-krok="1"><th>průměr</th><td>12&nbsp;756&nbsp;km</td><td>120&nbsp;536&nbsp;km</td></tr>
+      <tr data-krok="2"><th>hmotnost</th><td>1 Země</td><td>95 Zemí</td></tr>
+      <tr data-krok="3"><th>hustota</th><td>5,51&nbsp;g/cm³</td><td>0,69&nbsp;g/cm³</td></tr>
+      <tr data-krok="4"><th>den</th><td>asi 24&nbsp;h</td><td>10&nbsp;h 33&nbsp;min</td></tr>
+      <tr data-krok="5"><th>rok</th><td>365&nbsp;dní</td><td>29,4 roku</td></tr>
+      <tr data-krok="6"><th>od Slunce</th><td>150 mil. km</td><td>1&nbsp;432 mil. km</td></tr>
+    </tbody></table>
+    <p class="zlute" data-krok="7">Saturn je druhá největší planeta. Na šířku by se do něj vešlo <b>9 Zemí</b>.</p>
+    <button type="button" id="sro-toci" class="dole"></button>
+  </div>
+</section>
+
+<section class="cast karty tri-karty" id="nevime" data-nazev="co ještě nevíme" data-nadpis="Co o Saturnu ještě nevíme?">
+<div class="trojice">
+    <div data-krok="1"><div class="kresba" id="n-stari"></div><h2>Jak staré jsou prstence?</h2><p>Podle některých měření pár set milionů let, podle jiných miliardy. Vědci se o&nbsp;to přou.</p></div>
+    <div data-krok="2"><div class="kresba" id="n-sest"></div><h2>Proč šestiúhelník drží?</h2><p>V&nbsp;nádobě s&nbsp;vodou ho umíme vyrobit. Proč na Saturnu vydrží desítky let, se neví.</p></div>
+    <div data-krok="3"><div class="kresba" id="n-zivot"></div><h2>Žije něco v&nbsp;Enceladu?</h2><p>Je tam voda, teplo i&nbsp;látky, které život potřebuje. Jestli tam žije, zatím nevíme.</p></div>
+  </div>
+  <p class="zlute" data-krok="4">Prstence pomalu mizí: <b>led z&nbsp;nich prší do Saturnu.</b> Za 100 až 300&nbsp;milionů let mohou zmizet.</p>
+</section>
+
+<section class="cast" id="video" data-nazev="video" data-nadpis="Podívej se na video">
+  <a class="platno-videa" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=svmGxFaGILY">
+    <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47"/><path d="M38 27v46l38-23z"/></svg>
+    <b>Přistání na Titanu</b><span>pohled sondy Huygens, ESA a&nbsp;NASA</span><span>5&nbsp;min, anglické popisky</span>
+  </a>
+  <div class="k-videu"><h2>Na co se dívat</h2><ol><li>Co je první, co se pod mlhou objeví?</li><li>Poznáš na povrchu koryta, kterými něco teklo?</li><li>Jak vypadá místo, kde sonda přistála?</li></ol><p class="video-tip">Sonda klesala na padáku dvě a&nbsp;půl hodiny. Video je složené z&nbsp;jejích skutečných snímků a&nbsp;měření.</p><p class="pozn">Video se otevře na YouTube v&nbsp;novém okně. Potřebuje internet.</p></div>
+</section>
+
+<section class="cast" id="zapis" data-nazev="zápis" data-nadpis="Co si zapíšeme do sešitu">
+<div id="obr-zapis"></div>
+  <div class="zapis">
+    <p data-krok="1"><b>Saturn</b> je druhá největší planeta. Je z&nbsp;vodíku a&nbsp;helia a&nbsp;nemá pevný povrch.</p>
+    <p data-krok="2"><b>Prstence</b> jsou z&nbsp;kousků ledu a&nbsp;kamení. Jsou široké asi 270&nbsp;000&nbsp;km, ale jen asi 10&nbsp;m tlusté.</p>
+    <p data-krok="3"><b>Hustota</b> Saturnu je 0,69&nbsp;g/cm³, menší než hustota vody. Ve vodě by plaval.</p>
+    <p data-krok="4"><b>Titan</b> je největší měsíc Saturnu, větší než Merkur. Má jezera z&nbsp;kapalného metanu.</p>
+    <p data-krok="5"><b>Sonda Cassini</b> obíhala Saturn 13&nbsp;let, od roku 2004 do roku 2017.</p>
+  </div>
+</section>
+
+<section class="cast listova" id="list" data-nazev="pracovní list 10" data-nadpis="Otázky z pracovního listu">
+<div class="otazky"></div>
+  <div class="odpoved"><h2></h2><div class="text"></div><button type="button"></button></div>
+</section>
+
+</main>
+
+<div hidden>
+  <div id="obr-model">
+    <div class="scena vesmir" id="scena">
+      <canvas id="platno" tabindex="0" role="img" aria-label="Otáčivý model Saturnu"></canvas>
+      <svg id="vodice" aria-hidden="true"></svg>
+      <div id="nahrada"></div>
+      <div class="stitek" data-v="glob" data-kotva="prstence" data-dx="7" data-dy="7">prstence</div>
+      <div class="stitek" data-v="glob" data-kotva="mezera" data-dx="-6" data-dy="8">Cassiniho mezera</div>
+      <div class="stitek" data-v="glob" data-kotva="mraky" data-dx="-10" data-dy="-9">mraky</div>
+      <div class="stitek" data-v="glob" data-kotva="pol" data-dx="9" data-dy="-5">severní pól</div>
+      <div class="stitek" data-v="kusy" data-kotva="dum" data-dx="0" data-dy="-6">dům pro srovnání</div>
+      <div class="stitek" data-v="vrstvy" data-kotva="v-plyn" data-dx="-6" data-dy="-5" data-typ="plyn">mraky a&nbsp;plyn</div>
+      <div class="stitek" data-v="vrstvy" data-kotva="v-kapalny" data-dx="1" data-dy="-9" data-typ="kapalny">kapalný vodík</div>
+      <div class="stitek" data-v="vrstvy" data-kotva="v-jadro" data-dx="2" data-dy="6" data-typ="jadro">rozmazané jádro</div>
+      <div class="stitek" data-v="sest" data-kotva="sest-zeme" data-dx="8" data-dy="-7">dvě Země</div>
+      <div class="stitek" data-v="sest" data-kotva="sest-kraj" data-dx="7" data-dy="8">hranice šestiúhelníku</div>
+      <div class="stitek" data-v="mesice" data-kotva="m-titan" data-dx="0" data-dy="3">Titan</div>
+      <div class="stitek" data-v="mesice" data-kotva="m-merkur" data-dx="0" data-dy="3">Merkur</div>
+      <div class="stitek" data-v="mesice" data-kotva="m-mesic" data-dx="0" data-dy="3">Měsíc</div>
+      <div class="stitek" data-v="mesice" data-kotva="m-enceladus" data-dx="0" data-dy="3">Enceladus</div>
+      <div class="stitek" data-v="srovnani" data-kotva="zeme" data-dx="0" data-dy="2.4">Země</div>
+      <div class="stitek" data-v="srovnani" data-kotva="saturn" data-dx="0" data-dy="2.4">Saturn</div>
+    </div>
+    <div class="lista">
+      <button type="button" id="popisky" aria-pressed="true">Popisky</button>
+      <button type="button" id="narovnat">Narovnat</button>
+      <p class="pozn" id="legenda"></p>
+    </div>
+  </div>
+</div>
+<script src="hodina.js?v=20261230c"></script>
+</body>
+</html>

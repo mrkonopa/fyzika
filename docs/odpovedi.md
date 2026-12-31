@@ -43,3 +43,5 @@ V databázi nahradit `fyzika_pin.otisk` novým otiskem (`extensions.crypt(PIN, e
 ## Kontroly
 
 `node tests/pin.cjs` zkouší zámek ve všech hodinách s napodobenou databází. Když je po ruce `soukrome/`, kontrolují se i pravé odpovědi a to, že žádná nezůstala ve veřejném kódu. Bez ní běží testy se zkušebními odpověďmi (vynutit jde `ZKUSEBNI=1`).
+
+Když odpověď odkazuje na písmena v obrázku (A, B, C), patří k otázce v `kod/list.js` ještě `nech: true`, jinak obrázek po ukázání odpovědi zmizí. Hlídá to `node tests/pin.cjs chovani obrazky1366a` (a další tři části).

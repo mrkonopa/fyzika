@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Vojtěch Konopa">
+<title>Hvězdárny a planetária – Fyzika 9</title>
+<link rel="icon" href="../spolecne/ikona-32.png?v=20261230c" sizes="32x32">
+<link rel="icon" href="../spolecne/ikona.svg?v=20261230c" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="../spolecne/ikona-180.png?v=20261230c">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../spolecne/hodina.css?v=20261230c">
+<link rel="stylesheet" href="../spolecne/jadro.css?v=20261230d">
+<link rel="stylesheet" href="../spolecne/planeta.css?v=20261230c">
+<link rel="stylesheet" href="hvezdarny.css?v=20261230d">
+</head>
+<body>
+<header>
+  <a class="kap" href="../vesmir/" aria-label="Zpátky na vesmír"><b id="kap">26</b><span>Vesmír</span></a>
+  <div class="nadpisy"><p>Hvězdárny a planetária: <span id="nazev-casti"></span></p><h1 id="nadpis"></h1></div>
+  <nav class="listovani" aria-label="Listování hodinou">
+    <button type="button" id="zpet">Zpět</button>
+    <button type="button" id="kolikata" aria-expanded="false" aria-controls="obsah" aria-label="Obsah hodiny"></button>
+    <button type="button" id="dal" class="hlavni"><span id="dal-text"></span><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 0v10L10 5z"/></svg></button>
+    <div id="obsah" hidden><div></div></div>
+  </nav>
+</header>
+<main>
+
+<section class="cast karty" id="otazka" data-nazev="otázka na začátek" data-nadpis="Kde uvidíš hvězdy i v poledne?">
+<p class="veta">Jsou dvě místa s&nbsp;velkou kopulí, kam se chodí za hvězdami. Každé ale funguje úplně jinak.</p>
+  <div class="kresba" id="obr-otazka"></div>
+  <div class="tipy"><p>na hvězdárně</p><p class="spravne">v&nbsp;planetáriu</p><p>v&nbsp;obojím</p></div>
+  <p class="zlute" data-krok="1">Na <b>hvězdárně</b> míří dalekohled na skutečné nebe, takže potřebuje jasnou noc. V <b>planetáriu</b> je obloha jen promítnutá, tak nevadí den ani déšť.</p>
+</section>
+
+<section class="cast dva" id="hvezdarna" data-nazev="hvězdárna v 3D" data-nadpis="Proč se střecha hvězdárny otáčí?">
+<div class="misto" id="misto-hvezdarna"></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--planeta)"><label for="hve-c">Čas</label><output id="hve-cv" for="hve-c"></output><input type="range" id="hve-c" min="-20" max="20" step="1"></div>
+    <ul class="dily">
+      <li data-krok="1"><h2>Otevřít štěrbinu</h2>Kopule chrání dalekohled před deštěm a&nbsp;větrem. V&nbsp;noci se v&nbsp;ní rozjede úzká štěrbina.</li>
+      <li data-krok="2"><h2>Natočit kopuli</h2>Štěrbina musí být přesně tam, kam se dalekohled dívá.</li>
+      <li data-krok="3"><h2>Hvězda ujíždí</h2>Země se otáčí, a&nbsp;tak se obloha posune o&nbsp;15 stupňů za hodinu. Dalekohled jede za ní.</li>
+      <li data-krok="4"><h2>Kopule jede taky</h2>Když stojí, hvězda se za chvíli schová za střechu. Proto se otáčí s&nbsp;dalekohledem.</li>
+    </ul>
+    <div class="mista"><button type="button" id="hve-sleduj">Zastavit kopuli</button><button type="button" id="hve-skrz">Průhledná střecha</button></div>
+  </div>
+</section>
+
+<section class="cast dva" id="dalekohledy" data-nazev="dva druhy dalekohledů" data-nadpis="Jak dalekohled sbírá světlo?">
+<div class="kresba" id="obr-dalekohledy"></div>
+  <div class="bok">
+    <ul class="dily">
+      <li data-krok="1"><h2>Čočkový: světlo se láme</h2>Velká čočka vpředu svede paprsky do jednoho bodu, do ohniska.</li>
+      <li data-krok="2"><h2>K&nbsp;oku přes malou čočku</h2>Funguje jako lupa a&nbsp;obraz zvětší. Čočkovým dalekohledem se na oblohu díval Galileo v&nbsp;roce 1609.</li>
+      <li data-krok="3"><h2>Zrcadlový: světlo se odráží</h2>Paprsky doletí až dozadu a&nbsp;velké duté zrcadlo je pošle zpátky do ohniska.</li>
+      <li data-krok="4"><h2>A&nbsp;šikmé zrcátko do strany</h2>Bez něj by tvoje hlava světlu překážela. Takový dalekohled postavil v&nbsp;roce 1668 Isaac Newton.</li>
+    </ul>
+    <div class="mista" id="dal-druh"><button type="button" data-h="cocka">čočkový</button><button type="button" data-h="zrcadlo">zrcadlový</button></div>
+    <p class="pozn dole">Paprsky jsou spočítané, tvar trubek je zjednodušený.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="svetlo" data-nazev="kolik světla zachytí" data-nadpis="K čemu je velký dalekohled?">
+<div class="kresba" id="obr-svetlo"></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--planeta)"><label for="sve-d">Průměr</label><output id="sve-dv" for="sve-d"></output><input type="range" id="sve-d" min="0" max="7" step="1"></div>
+    <ul class="dily">
+      <li data-krok="1"><h2>Dalekohled je kbelík na světlo</h2>Čím je širší, tím víc světla nachytá a&nbsp;tím slabší hvězdy ukáže.</li>
+      <li data-krok="2"><h2>Dvakrát širší, čtyřikrát víc</h2>Rozhoduje plocha a&nbsp;ta roste s&nbsp;druhou mocninou průměru.</li>
+      <li data-krok="3"><h2>Dva metry</h2>Tak velké zrcadlo máme v&nbsp;Ondřejově. Proti dětskému dalekohledu nachytá 1&nbsp;600krát víc světla.</li>
+      <li data-krok="4"><h2>Deset metrů</h2>40&nbsp;000krát víc. Proto jsou vidět galaxie, ze kterých k&nbsp;nám světlo letí miliardy let.</li>
+    </ul>
+    <p class="pozn dole">Tečky ukazují dopadající světlo. Vlastní výpočet z&nbsp;plochy kruhu.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="proc" data-nazev="proč zrcadla, a ne čočky" data-nadpis="Proč mají obří dalekohledy zrcadla?">
+<div class="kresba" id="obr-proc"></div>
+  <div class="bok">
+    <ul class="dily">
+      <li data-krok="1"><h2>Čočka drží jen za okraj</h2>Musí jí projít světlo, tak ji zespodu nejde podepřít.</li>
+      <li data-krok="2"><h2>Velká čočka se prohne</h2>Je těžká a&nbsp;vlastní vahou změní tvar. Největší používaná má průměr 1 metr a&nbsp;je v&nbsp;USA od roku 1897.</li>
+      <li data-krok="3"><h2>Čočka dělá barvy</h2>Každou barvu láme trochu jinak. Kolem hvězd pak vznikají barevné okraje.</li>
+      <li data-krok="4"><h2>Zrcadlo to nemá</h2>Světlo se jen odrazí, všechny barvy stejně. A&nbsp;zezadu se dá podepřít, třeba na 150 místech.</li>
+    </ul>
+    <p class="pozn dole">Prohnutí i&nbsp;rozdíl barev jsou hodně přehnané.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="velke" data-nazev="největší zrcadla světa" data-nadpis="Jak velké zrcadlo umíme postavit?">
+<div class="misto" id="misto-velke"></div>
+  <div class="bok">
+    <ul class="dily">
+      <li data-krok="1"><h2>Ondřejov: 2 metry</h2>Největší dalekohled v&nbsp;Česku. Slouží od roku 1967.</li>
+      <li data-krok="2"><h2>VLT v&nbsp;Chile: 8,2 metru</h2>Jedno zrcadlo z&nbsp;jednoho kusu. Stojí tam čtyři takové dalekohledy vedle sebe.</li>
+      <li data-krok="3"><h2>Keck na Havaji: 10 metrů</h2>Zrcadla z&nbsp;jednoho kusu končí asi u&nbsp;8 metrů. Větší se skládají, tady z&nbsp;36 šestiúhelníků.</li>
+      <li data-krok="4"><h2>ELT v&nbsp;Chile: 39 metrů</h2>Ještě se staví. Bude mít 798 dílků a&nbsp;začít má v&nbsp;roce 2029.</li>
+    </ul>
+    <div class="mista" id="vel-kdo"><button type="button" data-h="vse">všechna</button><button type="button" data-h="ondrejov">Ondřejov</button><button type="button" data-h="vlt">VLT</button><button type="button" data-h="keck">Keck</button><button type="button" data-h="elt">ELT</button></div>
+  </div>
+</section>
+
+<section class="cast dva" id="hory" data-nazev="proč na horách" data-nadpis="Kolik vzduchu je nad hvězdárnou?">
+<div class="kresba" id="obr-hory"></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--planeta)"><label for="hor-v">Výška</label><output id="hor-vv" for="hor-v"></output><input type="range" id="hor-v" min="0" max="5000" step="100"></div>
+    <ul class="dily">
+      <li data-krok="1"><h2>Ondřejov: asi 500&nbsp;m</h2>Světlo hvězd musí projít skoro celou vrstvou vzduchu.</li>
+      <li data-krok="2"><h2>Kleť: 1&nbsp;070&nbsp;m</h2>Nejvýš položená hvězdárna v&nbsp;Česku. Stojí nad Českým Krumlovem.</li>
+      <li data-krok="3"><h2>Paranal v&nbsp;Chile: 2&nbsp;635&nbsp;m</h2>Poušť Atacama. Jasných nocí je tu do roka asi 300.</li>
+      <li data-krok="4"><h2>Mauna Kea na Havaji: asi 4&nbsp;200&nbsp;m</h2>Mraky jsou často až pod tebou. A&nbsp;s&nbsp;nimi i&nbsp;dvě pětiny všeho vzduchu.</li>
+    </ul>
+    <p class="pozn dole">Vlastní výpočet pro průměrnou atmosféru. Kopule je zvětšená.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="chveni" data-nazev="proč hvězdy blikají" data-nadpis="Proč hvězdy blikají?">
+<div class="kresba" id="obr-chveni"></div>
+  <div class="bok">
+    <div class="posuv" id="chv-posuv" style="--b:var(--planeta)"><label for="chv-s">Neklid vzduchu</label><output id="chv-sv" for="chv-s"></output><input type="range" id="chv-s" min="0" max="100" step="5"></div>
+    <ul class="dily">
+      <li data-krok="1"><h2>Hvězda sama nebliká</h2>Kdyby nebyl vzduch, byla by to klidná ostrá tečka.</li>
+      <li data-krok="2"><h2>Bliká vzduch</h2>Teplý a&nbsp;studený se míchají a&nbsp;paprsky ohýbají pokaždé jinam. V&nbsp;dalekohledu je z&nbsp;hvězdy rozmazaný flek.</li>
+      <li data-krok="3"><h2>Umělá hvězda</h2>Laser rozsvítí bod asi 90&nbsp;km vysoko. Podle něj počítač pozná, co vzduch právě dělá.</li>
+      <li data-krok="4"><h2>Zrcadlo, které se vlní</h2>Pružné zrcadlo se až tisíckrát za sekundu prohne přesně opačně a&nbsp;chyba se vyruší.</li>
+    </ul>
+    <p class="pozn dole">Kresba je hodně zpomalená a&nbsp;vlnění přehnané.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="tma" data-nazev="světelné znečištění" data-nadpis="Kam ve městě zmizely hvězdy?">
+<div class="kresba" id="obr-tma"></div>
+  <div class="bok">
+    <ul class="dily">
+      <li data-krok="1"><h2>Velkoměsto</h2>Lampy svítí i&nbsp;nahoru a&nbsp;vzduch světlo rozptýlí. Obloha září a&nbsp;hvězdy se v&nbsp;ní ztratí.</li>
+      <li data-krok="2"><h2>Menší město</h2>Je jich vidět desetkrát víc, pořád ale jen ty nejjasnější.</li>
+      <li data-krok="3"><h2>Jizerské hory</h2>Od roku 2009 je tu oblast tmavé oblohy, společná s&nbsp;Polskem. Vidět je i&nbsp;Mléčná dráha.</li>
+      <li data-krok="4"><h2>Vadí to i&nbsp;zvířatům</h2>Světlo plete hmyz, netopýry i&nbsp;ptáky na cestách. Pomůže lampa, která svítí jen dolů.</li>
+    </ul>
+    <div class="mista" id="tma-kde"><button type="button" data-h="2">velkoměsto</button><button type="button" data-h="1">město</button><button type="button" data-h="0">Jizerské hory</button></div>
+    <p class="pozn dole">Skutečné hvězdy, pohled na jih v&nbsp;zimě večer. Počet platí pro celou oblohu.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="cesko" data-nazev="hvězdárny v Česku" data-nadpis="Kam u nás za hvězdami?">
+<div class="kresba" id="obr-cesko"></div>
+  <div class="bok">
+    <ul class="dily">
+      <li data-krok="1"><h2>Ondřejov</h2>Založil ho v&nbsp;roce 1898 Josef Jan Frič. V&nbsp;roce 1928 ho daroval státu.</li>
+      <li data-krok="2"><h2>Praha</h2>Štefánikova hvězdárna na Petříně je otevřená od roku 1928. Planetárium stojí ve Stromovce.</li>
+      <li data-krok="3"><h2>Kleť</h2>Astronomové tu objevili přes tisíc planetek.</li>
+      <li data-krok="4"><h2>Brno</h2>Hvězdárna na Kraví hoře má i&nbsp;velké planetárium.</li>
+    </ul>
+    <div class="mista" id="ces-kde"><button type="button" data-h="ondrejov">Ondřejov</button><button type="button" data-h="praha">Praha</button><button type="button" data-h="klet">Kleť</button><button type="button" data-h="brno">Brno</button><button type="button" data-h="jizerka">Jizerské&nbsp;hory</button></div>
+    <p class="pozn dole">Na mapě je výběr z&nbsp;několika desítek hvězdáren.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="planetarium" data-nazev="planetárium v 3D" data-nadpis="Jak se obloha dostane do sálu?">
+<div class="misto" id="misto-planetarium"></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--planeta)"><label for="pla-s">Kde stojíš</label><output id="pla-sv" for="pla-s"></output><input type="range" id="pla-s" min="0" max="90" step="1"></div>
+    <ul class="dily">
+      <li data-krok="1"><h2>Přístroj uprostřed sálu</h2>Svítí na kopuli tisíci tenkých paprsků. Každý udělá jednu hvězdu.</li>
+      <li data-krok="2"><h2>Celá noc za půl minuty</h2>Hvězdy krouží kolem Polárky. Ta jediná zůstává skoro na místě.</li>
+      <li data-krok="3"><h2>Cesta na rovník</h2>Polárka klesla až k&nbsp;obzoru. Její výška ve stupních je stejná jako zeměpisná šířka.</li>
+      <li data-krok="4"><h2>Cesta na severní pól</h2>Polárka je přímo nad hlavou a&nbsp;hvězdy nezapadají, jen krouží dokola.</li>
+    </ul>
+    <div class="mista"><button type="button" id="pla-toci">Zastavit</button><button type="button" id="pla-domu">Zpátky do Česka</button></div>
+  </div>
+</section>
+
+<section class="cast karty tri-karty" id="planetaria" data-nazev="historie planetárií" data-nadpis="Kdo vymyslel umělou oblohu?">
+<div class="trojice">
+    <div data-krok="1"><div class="kresba" id="p-zeiss"></div><h2>1923: první projektor</h2>Postavila ho v&nbsp;Německu firma Zeiss. Uměl promítnout 4&nbsp;500 hvězd.</div>
+    <div data-krok="2"><div class="kresba" id="p-praha"></div><h2>1960: Praha</h2>Planetárium ve Stromovce se otevřelo 20.&nbsp;listopadu.</div>
+    <div data-krok="3"><div class="kresba" id="p-led"></div><h2>2025: kopule, která svítí</h2>V&nbsp;Praze už se nepromítá. Celou kopuli tvoří 45&nbsp;milionů malých světýlek.</div>
+  </div>
+  <p class="pozn">Kresby jsou zjednodušené.</p>
+</section>
+
+<section class="cast dva" id="radio" data-nazev="radioteleskopy" data-nadpis="Dá se vesmír zkoumat i ve dne?">
+<div class="kresba" id="obr-radio"></div>
+  <div class="bok">
+    <ul class="dily">
+      <li data-krok="1"><h2>Světlo</h2>Projde vzduchem až k&nbsp;zemi. Ve dne ho ale přezáří Slunce.</li>
+      <li data-krok="2"><h2>Rádiové vlny</h2>Vesmír vysílá i&nbsp;ty. Chytají je radioteleskopy, velké kovové talíře.</li>
+      <li data-krok="3"><h2>Rentgen a&nbsp;UV neprojdou</h2>Vzduch je zadrží. To je pro nás dobře, astronomové kvůli nim ale musí posílat dalekohledy do vesmíru.</li>
+      <li data-krok="4"><h2>Mraky talířům nevadí</h2>Fungují ve dne i&nbsp;pod mrakem. Největší samostatný talíř je v&nbsp;Číně a&nbsp;měří 500 metrů.</li>
+    </ul>
+    <p class="pozn dole">Výšky ani délky vln nejsou ve správném poměru.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="praha" data-nazev="Tycho Brahe a Kepler" data-nadpis="Kdo zkoumal hvězdy v Praze?">
+<div class="kresba" id="obr-praha"></div>
+  <div class="bok">
+    <ul class="dily">
+      <li data-krok="1"><h2>Tycho Brahe</h2>Dánský astronom přijel v&nbsp;roce 1599 na pozvání císaře Rudolfa II.</li>
+      <li data-krok="2"><h2>Měřil bez dalekohledu</h2>Ten ještě nikdo neznal. Měl jen velké úhloměry, a&nbsp;přesto byl nejpřesnější ze všech.</li>
+      <li data-krok="3"><h2>Johannes Kepler</h2>Přijel za ním v&nbsp;roce 1600. Po Tychově smrti dostal jeho měření Marsu.</li>
+      <li data-krok="4"><h2>Dráha není kruh</h2>Vyšla mu elipsa. V&nbsp;roce 1609 z&nbsp;toho byly první dva Keplerovy zákony.</li>
+    </ul>
+    <p class="pozn dole">Elipsa je hodně přehnaná, skutečná dráha Marsu je skoro kruh.</p>
+  </div>
+</section>
+
+<section class="cast karty tri-karty" id="foto" data-nazev="fotky hvězdáren" data-nadpis="Jak to vypadá doopravdy?">
+<div class="trojice">
+    <div data-krok="1"><div class="kresba"><img class="foto" src="data/foto-lasery.webp" alt="Dalekohledy na hoře Paranal v noci, z kopulí míří vzhůru oranžové laserové paprsky" width="960" height="640"></div><h2>Umělé hvězdy z&nbsp;laserů</h2>Hora Paranal v&nbsp;Chile. Lasery pomáhají zaostřit.</div>
+    <div data-krok="2"><div class="kresba"><img class="foto" src="data/foto-kopule.webp" alt="Člověk stojí uvnitř kopule pod obřím dalekohledem" width="960" height="640"></div><h2>Uvnitř kopule</h2>Najdi na snímku člověka. Tenhle dalekohled má zrcadlo 8,2 metru.</div>
+    <div data-krok="3"><div class="kresba"><img class="foto" src="data/foto-elt.webp" alt="Rozestavěná obří kopule dalekohledu ELT na vrcholu pouštní hory" width="960" height="640"></div><h2>Staví se ELT</h2>Duben 2026. Kopule bude 80&nbsp;metrů vysoká.</div>
+  </div>
+  <p class="pozn">Snímky: A. Trigo/ESO, F. Kamphues/ESO, G. Vecchia/ESO, licence CC BY 4.0, výřezy.</p>
+</section>
+
+<section class="cast karty" id="zajimave" data-nazev="zajímavosti" data-nadpis="Co se o hvězdárnách moc neví?">
+<div class="ctverice">
+    <div data-krok="1"><div class="kresba" id="z-studna"></div><h2>Hvězdy ze studny</h2>Prý jsou ze dna vidět i&nbsp;ve dne. Není to pravda, nebe je moc jasné.</div>
+    <div data-krok="2"><div class="kresba" id="z-kamera"></div><h2>Foťák jako auto</h2>Největší digitální kamera na světě váží 3 tuny. Je v&nbsp;Chile.</div>
+    <div data-krok="3"><div class="kresba" id="z-kopule"></div><h2>Panelák, co se točí</h2>Kopule ELT je vysoká jako 25&nbsp;pater. A&nbsp;celá se otočí.</div>
+    <div data-krok="4"><div class="kresba" id="z-obyvak"></div><h2>Obloha na stropě</h2>Postavil ji z&nbsp;koleček Eise Eisinga. Jde od roku 1781.</div>
+  </div>
+  <p class="pozn">Kresby jsou zjednodušené.</p>
+</section>
+
+<section class="cast karty" id="nevime" data-nazev="co nevíme" data-nadpis="Co mají nové dalekohledy zjistit?">
+<div class="ctverice">
+    <div data-krok="1"><div class="kresba" id="n-zivot"></div><h2>Je někde život?</h2>ELT má hledat jeho stopy ve vzduchu cizích planet.</div>
+    <div data-krok="2"><div class="kresba" id="n-hmota"></div><h2>Co drží galaxie</h2>Temnou hmotu nikdo neviděl. Nové přístroje zjišťují, kde je.</div>
+    <div data-krok="3"><div class="kresba" id="n-druzice"></div><h2>Kolik zkazí družice</h2>Dělají na snímcích čáry. Kolik snímků pokazí, zatím nevíme.</div>
+    <div data-krok="4"><div class="kresba" id="n-zablesk"></div><h2>Co se kde mění</h2>Observatoř Very Rubinové fotí celou jižní oblohu pořád dokola.</div>
+  </div>
+</section>
+
+<section class="cast" id="video" data-nazev="video" data-nadpis="Podívej se na video">
+  <a class="platno-videa" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=khTwn5a6Wdg">
+    <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47"/><path d="M38 27v46l38-23z"/></svg>
+    <b>Exkurze na hvězdárně v&nbsp;Ondřejově</b><span>Astronomický ústav Akademie věd</span><span>14&nbsp;min, česky</span>
+  </a>
+  <div class="k-videu"><h2>Na co se dívat</h2><ol><li>Jak velké je zrcadlo a&nbsp;kde v&nbsp;dalekohledu je?</li><li>Jak se otevírá a&nbsp;otáčí kopule?</li><li>Co astronomové v&nbsp;Ondřejově zkoumají?</li></ol><p class="video-tip">Ještě jedno: <a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=gLgl80LfLUw">nová kopule pražského planetária</a>, Praha TV, 4&nbsp;min, česky.</p><p class="pozn">Video se otevře na YouTube v&nbsp;novém okně. Potřebuje internet.</p></div>
+</section>
+
+<section class="cast" id="zapis" data-nazev="zápis" data-nadpis="Co si zapíšeme do sešitu">
+<div id="obr-zapis"></div>
+  <div class="zapis">
+    <p data-krok="1"><b>Hvězdárna</b> má dalekohled a&nbsp;pozoruje skutečnou oblohu. V <b>planetáriu</b> je obloha umělá.</p>
+    <p data-krok="2"><b>Čočkový</b> dalekohled světlo láme čočkou, <b>zrcadlový</b> ho odráží dutým zrcadlem. Obří dalekohledy mají zrcadla.</p>
+    <p data-krok="3">Větší zrcadlo zachytí víc světla: <b>dvakrát větší průměr, čtyřikrát víc světla</b>.</p>
+    <p data-krok="4">Nejlepší místo je <b>vysoko, v&nbsp;suchu a&nbsp;ve tmě</b>.</p>
+    <p data-krok="5">Největší český dalekohled je v <b>Ondřejově</b>: zrcadlo 2&nbsp;m, rok 1967.</p>
+  </div>
+</section>
+
+<section class="cast listova" id="list" data-nazev="pracovní list 26" data-nadpis="Otázky z pracovního listu">
+<div class="otazky"></div>
+  <div class="odpoved"><h2></h2><div class="text"></div><button type="button"></button></div>
+</section>
+
+</main>
+
+<div hidden>
+  <div id="obr-model">
+    <div class="scena vesmir" id="scena">
+      <canvas id="platno" tabindex="0" role="img" aria-label="Otáčivý model: hvězdárna s otočnou kopulí, zrcadla největších dalekohledů a planetárium se skutečnou oblohou"></canvas>
+      <svg id="vodice" aria-hidden="true"></svg>
+      <div id="nahrada"></div>
+      <div class="stitek" data-v="hvezdarna" data-kotva="k-hvezda" data-dx="6" data-dy="-6">hvězda</div>
+      <div class="stitek" data-v="hvezdarna" data-kotva="k-sterbina" data-dx="9" data-dy="-9">štěrbina</div>
+      <div class="stitek" data-v="hvezdarna" data-kotva="k-osa" data-dx="13" data-dy="-9">osa&nbsp;k&nbsp;Polárce</div>
+      <div class="stitek" data-v="velke" data-kotva="z-ondrejov" data-dx="0" data-dy="-9">Ondřejov 2&nbsp;m</div>
+      <div class="stitek" data-v="velke" data-kotva="z-vlt" data-dx="0" data-dy="-9">VLT 8,2&nbsp;m</div>
+      <div class="stitek" data-v="velke" data-kotva="z-keck" data-dx="0" data-dy="-15">Keck 10&nbsp;m</div>
+      <div class="stitek" data-v="velke" data-kotva="z-elt" data-dx="0" data-dy="8">ELT 39&nbsp;m</div>
+      <div class="stitek" data-v="planetarium" data-kotva="p-polarka" data-dx="7" data-dy="-6">Polárka</div>
+      <div class="stitek" data-v="planetarium" data-kotva="p-sever" data-dx="12" data-dy="-3">sever</div>
+      <div class="stitek" data-v="planetarium" data-kotva="p-stroj" data-dx="0" data-dy="12">promítací&nbsp;přístroj</div>
+    </div>
+    <div class="lista">
+      <button type="button" id="popisky" aria-pressed="true">Popisky</button>
+      <button type="button" id="narovnat">Narovnat</button>
+      <p class="pozn" id="legenda"></p>
+    </div>
+  </div>
+</div>
+<script src="hodina.js?v=20261230d"></script>
+</body>
+</html>

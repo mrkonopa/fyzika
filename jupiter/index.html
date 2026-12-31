@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Vojtěch Konopa">
+<title>Jupiter – Fyzika 9</title>
+<link rel="icon" href="../spolecne/ikona-32.png?v=20261230c" sizes="32x32">
+<link rel="icon" href="../spolecne/ikona.svg?v=20261230c" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="../spolecne/ikona-180.png?v=20261230c">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../spolecne/hodina.css?v=20261230c">
+<link rel="stylesheet" href="../spolecne/jadro.css?v=20261230c">
+<link rel="stylesheet" href="../spolecne/planeta.css?v=20261230c">
+<link rel="stylesheet" href="jupiter.css?v=20261230c">
+</head>
+<body>
+<header>
+  <a class="kap" href="../vesmir/" aria-label="Zpátky na vesmír"><b id="kap">9</b><span>Vesmír</span></a>
+  <div class="nadpisy"><p>Jupiter: <span id="nazev-casti"></span></p><h1 id="nadpis"></h1></div>
+  <nav class="listovani" aria-label="Listování hodinou">
+    <button type="button" id="zpet">Zpět</button>
+    <button type="button" id="kolikata" aria-expanded="false" aria-controls="obsah" aria-label="Obsah hodiny"></button>
+    <button type="button" id="dal" class="hlavni"><span id="dal-text"></span><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 0v10L10 5z"/></svg></button>
+    <div id="obsah" hidden><div></div></div>
+  </nav>
+</header>
+<main>
+
+<section class="cast karty" id="otazka" data-nazev="otázka na začátek" data-nadpis="Jak velký je Jupiter?">
+<p class="veta">Jupiter a&nbsp;Země jsou tu ve správném poměru. <b>Kolik Zemí by se vešlo dovnitř?</b></p>
+  <div class="kresba" id="obr-velikost"></div>
+  <div class="tipy"><p>asi 11</p><p>asi 130</p><p class="spravne">asi 1&nbsp;300</p></div>
+  <p class="zlute" data-krok="1">Jupiter má <b>víc než dvakrát větší hmotnost</b> než všechny ostatní planety dohromady.</p>
+</section>
+
+<section class="cast dva" id="glob" data-nazev="mraky" data-nadpis="Co na Jupiteru vidíš?">
+<div class="misto" id="misto-glob"></div>
+  <div class="bok">
+    <div class="mista" id="glo-mista"><button type="button" data-h="skvrna">Rudá skvrna</button><button type="button" data-h="zona">světlý pruh</button><button type="button" data-h="pas">tmavý pruh</button><button type="button" data-h="pol">severní pól</button></div>
+    <div class="popis"><h2 id="glo-nadpis"></h2><p id="glo-text"></p></div>
+    <i class="nic" data-krok="1"></i><i class="nic" data-krok="2"></i><i class="nic" data-krok="3"></i><i class="nic" data-krok="4"></i>
+    <button type="button" id="glo-toci" class="dole"></button>
+  </div>
+</section>
+
+<section class="cast dva" id="vitr" data-nazev="pruhy a vítr" data-nadpis="Proč má Jupiter pruhy?">
+<div class="kresba" id="obr-vitr"></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--planeta)"><label for="vit-d">Uplynulo</label><output id="vit-dv" for="vit-d"></output><input type="range" id="vit-d" min="0" max="7" step="0.1"></div>
+    <button type="button" id="vit-start"></button>
+    <ul class="dily">
+      <li data-krok="1"><h2>Pruhy dělá vítr</h2>Jupiter se rychle otáčí a&nbsp;vítr roztáhne mraky dokola kolem planety.</li>
+      <li data-krok="2"><h2>Každý fouká jinam</h2>Sousední větry často foukají proti sobě, některý až 500&nbsp;km/h.</li>
+      <li data-krok="3"><h2>Světlé a&nbsp;tmavé</h2>Ve světlých pruzích plyn stoupá a&nbsp;mraky jsou vysoko. V&nbsp;tmavých klesá a&nbsp;mraky jsou níž.</li>
+    </ul>
+    <p class="pozn dole">Červené značky jen ukazují, kam by vítr odnesl mrak. Rychlosti jsou zaokrouhlené.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="skvrna" data-nazev="Velká rudá skvrna" data-nadpis="Jak velká je největší bouře?">
+<div class="kresba" id="obr-skvrna"></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--planeta)"><label for="skv-r">Rok</label><output id="skv-rv" for="skv-r"></output><input type="range" id="skv-r" min="1890" max="2017" step="1"></div>
+    <div class="hodnoty jedna"><p>vešly by se vedle sebe <b id="skv-n"></b></p></div>
+    <ul class="dily">
+      <li data-krok="1"><h2>Zmenšuje se</h2>Když kolem ní v&nbsp;roce 1979 letěl Voyager 1, byla už skoro o&nbsp;polovinu užší.</li>
+      <li data-krok="2"><h2>Pořád širší než Země</h2>V&nbsp;roce 2017 měla přes 16&nbsp;000&nbsp;km. Proč se zmenšuje, se neví.</li>
+      <li data-krok="3"><h2>Otočí se za pár dní</h2>Točí se proti směru hodinových ručiček, jednou asi za 4&nbsp;dny.</li>
+    </ul>
+    <p class="pozn dole">Šířka odpovídá měřením (tečky v&nbsp;grafu), mezi nimi je dopočítaná. Výšku necháváme pořád stejnou.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="den" data-nazev="den na Jupiteru" data-nadpis="Jak dlouhý je na Jupiteru den?">
+<div class="misto" id="misto-den"></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--planeta)"><label for="den-h">Uplynulo</label><output id="den-hv" for="den-h"></output><input type="range" id="den-h" min="0" max="24" step="0.1"></div>
+    <button type="button" id="den-start"></button>
+    <div class="hodnoty"><p>Jupiter <b id="den-j"></b></p><p>Země <b id="den-z"></b></p></div>
+    <ul class="dily">
+      <li data-krok="1"><h2>9&nbsp;hodin 56&nbsp;minut</h2>Nejkratší den ze všech planet. Slunce je nad obzorem ani ne pět hodin.</li>
+      <li data-krok="2"><h2>45&nbsp;000&nbsp;km/h</h2>Tak rychle letí mraky na rovníku. Země se tam točí jen asi 1&nbsp;700&nbsp;km/h.</li>
+      <li data-krok="3"><h2>Je zploštělý</h2>Rychlé otáčení ho roztahuje do šířky. Na rovníku je o&nbsp;7&nbsp;% širší než od pólu k&nbsp;pólu.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="cast dva" id="vrstvy" data-nazev="co je uvnitř" data-nadpis="Co je pod mraky?">
+<div class="misto" id="misto-vrstvy"></div>
+  <div class="bok">
+    <div class="posuv" data-jen-3d style="--b:var(--planeta)"><label for="vrs-r">Rozložit</label><output id="vrs-rv" for="vrs-r"></output><input type="range" id="vrs-r" min="0" max="100" step="1"></div>
+    <div class="vyber-vrstvy" id="vrs-vyber"></div>
+    <div class="popis"><h2 id="vrs-nadpis"></h2><p id="vrs-text"></p><p class="jak" id="vrs-jak"></p></div>
+    <i class="nic" data-krok="1"></i><i class="nic" data-krok="2"></i><i class="nic" data-krok="3"></i><i class="nic" data-krok="4"></i><i class="nic" data-krok="5"></i>
+  </div>
+</section>
+
+<section class="cast dva" id="sonda" data-nazev="sonda v mracích" data-nadpis="Dá se na Jupiteru přistát?">
+<div class="kresba" id="obr-sonda"></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--planeta)"><label for="son-h">Hloubka</label><output id="son-hv" for="son-h"></output><input type="range" id="son-h" min="0" max="133" step="1"></div>
+    <div class="hodnoty"><p>teplota asi <b id="son-t"></b></p><p>tlak proti Zemi <b id="son-p"></b></p></div>
+    <ul class="dily">
+      <li data-krok="1"><h2>7. prosince 1995</h2>Sonda z&nbsp;Galilea vlétla do mraků, otevřela padák a&nbsp;začala měřit.</li>
+      <li data-krok="2"><h2>Chvíli skoro příjemně</h2>Kolem 60&nbsp;km je asi 11&nbsp;°C. Tlak je ale už skoro šestkrát větší než u&nbsp;nás.</li>
+      <li data-krok="3"><h2>Po 58 minutách ticho</h2>Horko přes 150&nbsp;°C sondu umlčelo. Na žádnou zem nenarazila.</li>
+    </ul>
+    <p class="pozn dole">Hloubka se měří od místa, kde je tlak jako u&nbsp;nás. Mezi začátkem a&nbsp;koncem jsou hodnoty dopočítané.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="pole" data-nazev="polární záře" data-nadpis="Proč na Jupiteru svítí obloha?">
+<div class="misto" id="misto-pole"></div>
+  <div class="bok">
+    <ul class="dily">
+      <li data-krok="1"><h2>Největší magnet mezi planetami</h2>Pole vzniká v&nbsp;kovovém vodíku. Kompas by tu ukazoval na jih, obráceně než na Zemi.</li>
+      <li data-krok="2"><h2>Polární záře</h2>Pole žene nabité částice k&nbsp;pólům. Tam narážejí do plynu a&nbsp;ten se rozsvítí.</li>
+      <li data-krok="3"><h2>Pomáhá Io</h2>Sopky na měsíci Io chrlí do okolí asi tunu částic každou sekundu.</li>
+      <li data-krok="4"><h2>Větší než Měsíc na nebi</h2>Kdyby pole Jupiteru svítilo, viděli bychom ho na obloze větší než Měsíc v&nbsp;úplňku.</li>
+    </ul>
+    <button type="button" id="pol-toci" class="dole" data-jen-3d></button>
+  </div>
+</section>
+
+<section class="cast dva" id="galilei" data-nazev="Galileův objev" data-nadpis="Co viděl Galilei v dalekohledu?">
+<div class="kresba" id="obr-gal"></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--planeta)"><label for="gal-h">Kdy</label><output id="gal-hv" for="gal-h"></output><input type="range" id="gal-h" min="0" max="192" step="1"></div>
+    <button type="button" id="gal-start"></button>
+    <div class="dvetl" id="gal-kdy"><button type="button" data-h="tehdy">leden 1610</button><button type="button" data-h="dnes">dnes</button></div>
+    <ul class="dily">
+      <li data-krok="1"><h2>Divné hvězdy</h2>Galilei viděl u&nbsp;Jupiteru tři hvězdy v&nbsp;řadě. Druhý den byly všechny na druhé straně.</li>
+      <li data-krok="2"><h2>Pořád se stěhují</h2>Některý večer chyběly, ale od Jupiteru se nikdy nevzdálily.</li>
+      <li data-krok="3"><h2>Jsou to měsíce</h2>Obíhají kolem Jupiteru. Všechno se tedy netočí kolem Země!</li>
+    </ul>
+    <p class="pozn dole">Polohy měsíců jsou spočítané pro daný den a&nbsp;hodinu, Jupiter je ve správném poměru.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="mesice" data-nazev="čtyři velké měsíce" data-nadpis="Jak vypadají jeho měsíce?">
+<div class="misto" id="misto-mesice"></div>
+  <div class="bok">
+    <div class="mista" id="mes-vyber"><button type="button" data-h="io">Io</button><button type="button" data-h="europa">Europa</button><button type="button" data-h="ganymed">Ganymed</button><button type="button" data-h="callisto">Callisto</button></div>
+    <div class="popis"><h2 id="mes-nadpis"></h2><p id="mes-text"></p></div>
+    <i class="nic" data-krok="1"></i><i class="nic" data-krok="2"></i><i class="nic" data-krok="3"></i><i class="nic" data-krok="4"></i>
+    <p class="zlute" data-krok="5">Celkem má Jupiter <b>115 známých měsíců</b> (konec roku 2026). Většina měří jen pár kilometrů.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="io" data-nazev="sopky na Io" data-nadpis="Proč má Io tolik sopek?">
+<div class="kresba" id="obr-io"></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--planeta)"><label for="io-o">Uplynulo</label><output id="io-ov" for="io-o"></output><input type="range" id="io-o" min="0" max="100" step="1"></div>
+    <button type="button" id="io-start"></button>
+    <ul class="dily">
+      <li data-krok="1"><h2>Jupiter ji hněte</h2>Io je jednou blíž, jednou dál. Povrch se přitom zvedá a&nbsp;klesá až o&nbsp;100 metrů.</li>
+      <li data-krok="2"><h2>Třením se zahřívá</h2>Zkus rychle ohýbat drátek, taky se zahřeje. Hornina uvnitř Io se taví.</li>
+      <li data-krok="3"><h2>Proto sopky</h2>Plyny a&nbsp;prach z&nbsp;nich vyletí i&nbsp;stovky kilometrů vysoko. Činných sopek je přes 400.</li>
+    </ul>
+    <p class="pozn dole">Protažení dráhy i&nbsp;měsíce je mnohokrát zvětšené.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="europa" data-nazev="oceán na Europě" data-nadpis="Co je pod ledem Europy?">
+<div class="kresba" id="obr-europa"></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--planeta)"><label for="eur-l">Tloušťka ledu</label><output id="eur-lv" for="eur-l"></output><input type="range" id="eur-l" min="10" max="30" step="1"></div>
+    <ul class="dily">
+      <li data-krok="1"><h2>Oceán bez Slunce</h2>Vodu udržuje tekutou teplo zevnitř. Jupiter hněte Europu podobně jako Io, jen slaběji.</li>
+      <li data-krok="2"><h2>Víc vody než na Zemi</h2>Nejspíš asi dvakrát víc než ve všech našich mořích dohromady.</li>
+      <li data-krok="3"><h2>Mohl by tam být život?</h2>Je tam voda a&nbsp;teplo. Proto tam letí sonda Europa Clipper, dorazí v&nbsp;roce 2030.</li>
+    </ul>
+    <p class="pozn dole">Tloušťku ledu přesně neznáme, odhady jsou asi 10 až 30&nbsp;km. Hloubky jsou ve správném poměru, Jupiter na nebi ne.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="srovnani" data-nazev="Země a Jupiter" data-nadpis="V čem se Jupiter liší od Země?">
+<div class="misto" id="misto-srovnani"></div>
+  <div class="bok">
+    <table class="tabulka"><thead><tr><th></th><th>Země</th><th>Jupiter</th></tr></thead><tbody>
+      <tr data-krok="1"><th>průměr</th><td>12&nbsp;756&nbsp;km</td><td>142&nbsp;984&nbsp;km</td></tr>
+      <tr data-krok="2"><th>hmotnost</th><td>1 Země</td><td>318 Zemí</td></tr>
+      <tr data-krok="3"><th>přitahuje</th><td>10&nbsp;N/kg</td><td>23&nbsp;N/kg</td></tr>
+      <tr data-krok="4"><th>den</th><td>asi 24&nbsp;h</td><td>9&nbsp;h 56&nbsp;min</td></tr>
+      <tr data-krok="5"><th>rok</th><td>365&nbsp;dní</td><td>11,9 roku</td></tr>
+      <tr data-krok="6"><th>od Slunce</th><td>150 mil. km</td><td>779 mil. km</td></tr>
+    </tbody></table>
+    <p class="zlute" data-krok="7">V&nbsp;mracích bys vážil asi <b>2,4krát víc</b> než doma.</p>
+    <button type="button" id="sro-toci" class="dole"></button>
+  </div>
+</section>
+
+<section class="cast karty" id="sondy" data-nazev="sondy u Jupiteru" data-nadpis="Kdo Jupiter zkoumá?">
+<div class="sestice">
+    <div data-krok="1"><div class="kresba" id="s-pioneer"></div><h2>1973: Pioneer 10</h2><p>První průlet kolem Jupiteru.</p></div>
+    <div data-krok="2"><div class="kresba" id="s-voyager"></div><h2>1979: Voyager 1</h2><p>Snímky skvrny a&nbsp;první činné sopky mimo Zemi, na Io.</p></div>
+    <div data-krok="3"><div class="kresba" id="s-galileo"></div><h2>1995: Galileo</h2><p>Osm let na dráze a&nbsp;sonda vypuštěná do mraků.</p></div>
+    <div data-krok="4"><div class="kresba" id="s-juno"></div><h2>2016: Juno</h2><p>Létá nad póly a&nbsp;měří, co je uvnitř.</p></div>
+    <div data-krok="5"><div class="kresba" id="s-clipper"></div><h2>2030: Europa Clipper</h2><p>Prozkoumá Europu. Letí od roku 2024.</p></div>
+    <div data-krok="6"><div class="kresba" id="s-juice"></div><h2>2031: JUICE</h2><p>Evropská sonda ke Ganymedu. Letí od roku 2023.</p></div>
+  </div>
+  <p class="pozn">Skvrna: Voyager 1, záře: Juno, obojí NASA. Ostatní jsou kresby. Roky 2030 a&nbsp;2031 jsou plánované přílety.</p>
+</section>
+
+<section class="cast dva" id="obloha" data-nazev="kdy je vidět" data-nadpis="Kdy Jupiter uvidíš na obloze?">
+<div class="kresba" id="obr-obloha"></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--planeta)"><label for="obl-d">Datum</label><output id="obl-dv" for="obl-d"></output><input type="range" id="obl-d" min="0" max="400" step="1"></div>
+    <div class="hodnoty jedna"><p>svítí <b id="obl-n"></b></p><p>vzdálenost <b id="obl-v"></b></p><p>světlo letí <b id="obl-s"></b></p></div>
+    <ul class="dily">
+      <li data-krok="1"><h2>Poznáš ho hned</h2>Po Měsíci a&nbsp;Venuši většinou nejjasnější na noční obloze.</li>
+      <li data-krok="2"><h2>Naproti Slunci</h2>Tehdy je nejblíž a&nbsp;svítí celou noc.</li>
+      <li data-krok="3"><h2>Za Sluncem</h2>Pak na pár týdnů zmizí. Celé se to opakuje asi po 13 měsících.</li>
+    </ul>
+    <p class="pozn dole">Polohy planet jsou spočítané, Slunce a&nbsp;planety jsou zvětšené.</p>
+  </div>
+</section>
+
+<section class="cast karty tri-karty" id="nevime" data-nazev="co ještě nevíme" data-nadpis="Co o Jupiteru ještě nevíme?">
+<div class="trojice">
+    <div data-krok="1"><div class="kresba" id="n-barva"></div><h2>Proč je skvrna rudá?</h2><p>Mraky barví nějaké látky, které mění sluneční světlo. Které to jsou, se přesně neví.</p></div>
+    <div data-krok="2"><div class="kresba" id="n-jadro"></div><h2>Jak vypadá jádro?</h2><p>Čekalo se malé a&nbsp;pevné. Juno ukázala, že je spíš velké a&nbsp;rozředěné. Proč, to se teprve zkoumá.</p></div>
+    <div data-krok="3"><div class="kresba" id="n-zivot"></div><h2>Žije něco v&nbsp;Europě?</h2><p>Vodu a&nbsp;teplo tam má. Jestli je tam i&nbsp;život, zatím nikdo neví.</p></div>
+  </div>
+  <p class="zlute" data-krok="4">Dovnitř Jupiteru se nikdo nepodívá. <b>Vědci to poznají z&nbsp;toho, jak přitahuje sondy a&nbsp;jaké má magnetické pole.</b></p>
+</section>
+
+<section class="cast" id="video" data-nazev="video" data-nadpis="Podívej se na video">
+  <a class="platno-videa" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=CC7OJ7gFLvE">
+    <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47"/><path d="M38 27v46l38-23z"/></svg>
+    <b>Průlet kolem Ganymedu a&nbsp;Jupiteru</b><span>animace ze snímků sondy Juno, NASA</span><span>4&nbsp;min, beze slov, s&nbsp;hudbou</span>
+  </a>
+  <div class="k-videu"><h2>Na co se dívat</h2><ol><li>Který měsíc se objeví jako první?</li><li>Poznáš na Jupiteru světlé a&nbsp;tmavé pruhy?</li><li>Čím se liší mraky u&nbsp;pólu od mraků u&nbsp;rovníku?</li></ol><p class="video-tip">Sonda Juno takhle proletěla v&nbsp;červnu 2021. Video je složené z&nbsp;jejích skutečných snímků.</p><p class="pozn">Video se otevře na YouTube v&nbsp;novém okně. Potřebuje internet.</p></div>
+</section>
+
+<section class="cast" id="zapis" data-nazev="zápis" data-nadpis="Co si zapíšeme do sešitu">
+<div id="obr-zapis"></div>
+  <div class="zapis">
+    <p data-krok="1"><b>Jupiter</b> je největší planeta. Je 11krát širší než Země a&nbsp;má nejkratší den, 9&nbsp;h 56&nbsp;min.</p>
+    <p data-krok="2"><b>Plynný obr:</b> je hlavně z&nbsp;vodíku a&nbsp;helia a&nbsp;nemá pevný povrch.</p>
+    <p data-krok="3"><b>Velká rudá skvrna</b> je obří bouře, širší než celá Země.</p>
+    <p data-krok="4"><b>Čtyři velké měsíce:</b> Io, Europa, Ganymed, Callisto. Objevil je Galileo Galilei v&nbsp;roce 1610.</p>
+    <p data-krok="5"><b>Ganymed</b> je největší měsíc Sluneční soustavy. Pod ledem Europy je oceán.</p>
+  </div>
+</section>
+
+<section class="cast listova" id="list" data-nazev="pracovní list 9" data-nadpis="Otázky z pracovního listu">
+<div class="otazky"></div>
+  <div class="odpoved"><h2></h2><div class="text"></div><button type="button"></button></div>
+</section>
+
+</main>
+
+<div hidden>
+  <div id="obr-model">
+    <div class="scena vesmir" id="scena">
+      <canvas id="platno" tabindex="0" role="img" aria-label="Otáčivý model Jupiteru"></canvas>
+      <svg id="vodice" aria-hidden="true"></svg>
+      <div id="nahrada"></div>
+      <div class="stitek" data-v="glob" data-kotva="skvrna" data-dx="-8" data-dy="7">Velká rudá skvrna</div>
+      <div class="stitek" data-v="glob" data-kotva="zona" data-dx="-9" data-dy="-3">světlý pruh</div>
+      <div class="stitek" data-v="glob" data-kotva="pas" data-dx="8" data-dy="-5">tmavý pruh</div>
+      <div class="stitek" data-v="glob" data-kotva="pol" data-dx="9" data-dy="-4">severní pól</div>
+      <div class="stitek" data-v="den" data-kotva="den-jupiter" data-dx="0" data-dy="2.4">Jupiter</div>
+      <div class="stitek" data-v="den" data-kotva="den-zeme" data-dx="0" data-dy="2.4">Země</div>
+      <div class="stitek" data-v="vrstvy" data-kotva="v-plyn" data-dx="-8" data-dy="-4" data-typ="plyn">mraky a&nbsp;plyn</div>
+      <div class="stitek" data-v="vrstvy" data-kotva="v-kapalny" data-dx="1" data-dy="-9" data-typ="kapalny">kapalný vodík</div>
+      <div class="stitek" data-v="vrstvy" data-kotva="v-kovovy" data-dx="2" data-dy="-8" data-typ="kovovy">kovový vodík</div>
+      <div class="stitek" data-v="vrstvy" data-kotva="v-jadro" data-dx="3" data-dy="7" data-typ="jadro">rozředěné jádro</div>
+      <div class="stitek" data-v="pole" data-kotva="zare" data-dx="-11" data-dy="-9">polární záře</div>
+      <div class="stitek" data-v="pole" data-kotva="cara" data-dx="-3" data-dy="-8">čára magnetického pole</div>
+      <div class="stitek" data-v="pole" data-kotva="io" data-dx="0" data-dy="8">Io</div>
+      <div class="stitek" data-v="mesice" data-kotva="m-io" data-dx="0" data-dy="3">Io</div>
+      <div class="stitek" data-v="mesice" data-kotva="m-europa" data-dx="0" data-dy="3">Europa</div>
+      <div class="stitek" data-v="mesice" data-kotva="m-ganymed" data-dx="0" data-dy="3">Ganymed</div>
+      <div class="stitek" data-v="mesice" data-kotva="m-callisto" data-dx="0" data-dy="3">Callisto</div>
+      <div class="stitek" data-v="srovnani" data-kotva="zeme" data-dx="0" data-dy="2.4">Země</div>
+      <div class="stitek" data-v="srovnani" data-kotva="jupiter" data-dx="0" data-dy="2.4">Jupiter</div>
+    </div>
+    <div class="lista">
+      <button type="button" id="popisky" aria-pressed="true">Popisky</button>
+      <button type="button" id="narovnat">Narovnat</button>
+      <p class="pozn" id="legenda"></p>
+    </div>
+  </div>
+</div>
+<script src="hodina.js?v=20261230c"></script>
+</body>
+</html>

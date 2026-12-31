@@ -1,0 +1,6 @@
+:root { --planeta: #0f6a6e; }
+.obrys-tma { paint-order: stroke; stroke: #0b1222; stroke-width: 9; stroke-linejoin: round; }
+.foto { width: 100%; height: auto; aspect-ratio: 3 / 2; max-height: 100%; object-fit: cover; border-radius: .9rem; display: block; background: #05070c; }
+.trojice .kresba:has(.foto), .ctverice .kresba:has(.foto) { display: grid; align-items: center; }
+.video-tip a { color: inherit; display: inline-block; padding: .5rem 0; font-weight: 700; }
+.vesmir #vodice path, .vesmir #vodice circle { filter: drop-shadow(0 0 1.5px #0b1222) drop-shadow(0 0 1.5px #0b1222); }

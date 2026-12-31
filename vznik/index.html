@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Vojtěch Konopa">
+<title>Vznik vesmíru – Fyzika 9</title>
+<link rel="icon" href="../spolecne/ikona-32.png?v=20261230c" sizes="32x32">
+<link rel="icon" href="../spolecne/ikona.svg?v=20261230c" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="../spolecne/ikona-180.png?v=20261230c">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../spolecne/hodina.css?v=20261230c">
+<link rel="stylesheet" href="../spolecne/jadro.css?v=20261230c">
+<link rel="stylesheet" href="../spolecne/planeta.css?v=20261230c">
+<link rel="stylesheet" href="vznik.css?v=20261230d">
+</head>
+<body>
+<header>
+  <a class="kap" href="../vesmir/" aria-label="Zpátky na vesmír"><b id="kap">1</b><span>Vesmír</span></a>
+  <div class="nadpisy"><p>Vznik vesmíru: <span id="nazev-casti"></span></p><h1 id="nadpis"></h1></div>
+  <nav class="listovani" aria-label="Listování hodinou">
+    <button type="button" id="zpet">Zpět</button>
+    <button type="button" id="kolikata" aria-expanded="false" aria-controls="obsah" aria-label="Obsah hodiny"></button>
+    <button type="button" id="dal" class="hlavni"><span id="dal-text"></span><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 0v10L10 5z"/></svg></button>
+    <div id="obsah" hidden><div></div></div>
+  </nav>
+</header>
+<main>
+
+<section class="cast karty" id="otazka" data-nazev="otázka na začátek" data-nadpis="Co jsou všechny ty tečky?">
+<p class="veta">Tenhle kousek oblohy zakryje <b>zrnko písku na natažené ruce</b>. Vyfotil ho dalekohled Webb v&nbsp;roce 2022.</p>
+  <div class="kresba" id="obr-otazka"></div>
+  <div class="tipy"><p>samé hvězdy</p><p>planety</p><p class="spravne">skoro samé galaxie</p></div>
+  <p class="zlute" data-krok="1">Skoro každá tečka je <b>celá galaxie</b> a&nbsp;v&nbsp;ní miliardy hvězd. Hvězdy z&nbsp;naší Galaxie poznáš podle paprsků, dělá je zrcadlo dalekohledu. Kde se to všechno vzalo?</p>
+</section>
+
+<section class="cast dva" id="rozpinani" data-nazev="vesmír se rozpíná" data-nadpis="Co dělají galaxie?">
+<div class="misto" id="misto-rozpinani"></div>
+  <div class="bok">
+    <div class="posuv" data-jen-3d style="--b:var(--planeta)"><label for="roz-t">Čas</label><output id="roz-tv" for="roz-t"></output><input type="range" id="roz-t" min="1" max="13.8" step="0.05"></div>
+    <button type="button" id="roz-start" data-jen-3d></button>
+    <div class="mista" id="roz-vyber" data-jen-3d><button type="button" data-h="my">od nás</button><button type="button" data-h="daleka">z&nbsp;daleké galaxie</button></div>
+    <div class="hodnoty"><p>k&nbsp;blízké <b id="roz-a"></b></p><p><span id="roz-bk"></span> <b id="roz-b"></b></p></div>
+    <ul class="dily">
+      <li data-krok="1"><h2>Pusť čas pozpátku</h2>Galaxie se slétají k&nbsp;sobě. Kdysi muselo být všechno namačkané a&nbsp;horké.</li>
+      <li data-krok="2"><h2>A&nbsp;teď dopředu</h2>Vzdálenosti mezi nimi rostou. Samy galaxie se nenafukují.</li>
+      <li data-krok="3"><h2>Odjinud to vypadá stejně</h2>I&nbsp;tam ti všechny ostatní utíkají. Nejsme uprostřed, žádný střed není.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="cast dva" id="graf" data-nazev="čím dál, tím rychleji" data-nadpis="Jak se na to přišlo?">
+<div class="kresba" id="obr-graf"></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--planeta)"><label for="gra-d">Jak daleko</label><output id="gra-dv" for="gra-d"></output><input type="range" id="gra-d" min="50" max="1000" step="10"></div>
+    <div class="hodnoty jedna"><p>vzdaluje se <b id="gra-r"></b></p></div>
+    <ul class="dily">
+      <li data-krok="1"><h2>Světlo zčervená</h2>Z&nbsp;galaxií, které se vzdalují, přichází světlo natažené k&nbsp;červené. Tmavé čáry se posunou.</li>
+      <li data-krok="2"><h2>Čím dál, tím rychleji</h2>Dvakrát dál znamená dvakrát rychleji. Vyčetl to z&nbsp;měření Edwin Hubble v&nbsp;roce 1929.</li>
+      <li data-krok="3"><h2>Někdo to tušil dřív</h2>Belgický kněz Georges Lemaître to odvodil už v&nbsp;roce 1927, jen si toho málokdo všiml.</li>
+    </ul>
+    <p class="pozn dole">Rychlost počítáme ze 70&nbsp;km/s na megaparsek. Měření dávají 67 až 73.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="vybuch" data-nazev="nebyl to výbuch" data-nadpis="Byl velký třesk výbuch?">
+<div class="kresba" id="obr-vybuch"></div>
+  <div class="bok">
+    <ul class="dily">
+      <li data-krok="1"><h2>Výbuch má střed a&nbsp;okolí</h2>Střepy letí z&nbsp;jednoho místa do prázdna. Tak to nebylo.</li>
+      <li data-krok="2"><h2>Rostl sám prostor</h2>Jako těsto s&nbsp;rozinkami. Rozinky v&nbsp;něm nikam nelezou, ale těsto mezi nimi kyne a&nbsp;vzdálenosti rostou.</li>
+      <li data-krok="3"><h2>Za název může odpůrce</h2>„Big bang“ řekl v&nbsp;roce 1949 v&nbsp;rádiu Fred Hoyle. Té teorii přitom nevěřil.</li>
+    </ul>
+    <p class="pozn dole">Těsto okraj i&nbsp;střed má, vesmír podle všeho ne. V&nbsp;tomhle přirovnání nesedí.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="mlha" data-nazev="první atomy" data-nadpis="Co bylo, než vznikly atomy?">
+<div class="kresba" id="obr-mlha"></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--planeta)"><label for="mlh-t">Stáří</label><output id="mlh-tv" for="mlh-t"></output><input type="range" id="mlh-t" min="200" max="500" step="2"></div>
+    <button type="button" id="mlh-start"></button>
+    <ul class="dily">
+      <li data-krok="1"><h2>Nejdřív jen jádra</h2>V&nbsp;prvních minutách se slepila jádra vodíku a&nbsp;helia. Elektrony létaly zvlášť.</li>
+      <li data-krok="2"><h2>Všude svítící mlha</h2>Světlo do elektronů pořád naráželo, daleko nedoletělo.</li>
+      <li data-krok="3"><h2>Po 380&nbsp;000 letech se vyjasnilo</h2>Vesmír vychladl asi na 2&nbsp;700&nbsp;°C. Jádra si chytila elektrony, vznikly první atomy a&nbsp;světlo se rozletělo.</li>
+    </ul>
+    <p class="pozn dole">Velikosti nejsou ve správném poměru, elektrony i&nbsp;jádra jsou ve skutečnosti mnohem menší a&nbsp;dál od sebe.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="glob" data-nazev="reliktní záření" data-nadpis="Kde je to světlo dnes?">
+<div class="misto" id="misto-glob"></div>
+  <div class="bok">
+    <div class="mista" id="glo-mista"><button type="button" data-h="teple">Teplejší místo</button><button type="button" data-h="studene">Chladnější místo</button><button type="button" data-h="skvrna">Studená skvrna</button></div>
+    <div class="popis"><h2 id="glo-nadpis"></h2><p id="glo-text"></p></div>
+    <i class="nic" data-krok="1"></i><i class="nic" data-krok="2"></i><i class="nic" data-krok="3"></i>
+    <p class="pozn dole">Říká se mu reliktní záření. Relikt je zbytek po něčem dávném. Mapa: ESA and the Planck Collaboration, upraveno.</p>
+    <button type="button" id="glo-toci"></button>
+  </div>
+</section>
+
+<section class="cast dva" id="objev" data-nazev="holubi v anténě" data-nadpis="Kdo ho našel? Náhoda a holubi">
+<div class="kresba" id="obr-objev"></div>
+  <div class="bok">
+    <ul class="dily">
+      <li data-krok="1"><h2>Anténa pořád šuměla</h2>Arno Penzias a&nbsp;Robert Wilson slyšeli stejný šum ze všech stran, ve dne i&nbsp;v&nbsp;noci.</li>
+      <li data-krok="2"><h2>Podezřelí byli holubi</h2>Bydleli uvnitř. Vědci je vystěhovali a&nbsp;trus vyčistili. Šum zůstal.</li>
+      <li data-krok="3"><h2>Byla to ozvěna třesku</h2>V&nbsp;roce 1965 to zveřejnili a&nbsp;v&nbsp;roce 1978 za to dostali Nobelovu cenu.</li>
+      <li data-krok="4"><h2>Bylo to i&nbsp;v&nbsp;televizi</h2>Malý kousek zrnění na staré televizi bez signálu dělalo tohle záření.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="cast dva" id="smes" data-nazev="vodík a helium" data-nadpis="Sedí i recept na vesmír?">
+<div class="kresba" id="obr-smes"></div>
+  <div class="bok">
+    <ul class="dily">
+      <li data-krok="1"><h2>Na 2 neutrony 14 protonů</h2>Tolik jich podle výpočtu zbylo, když vesmír trochu vychladl.</li>
+      <li data-krok="2"><h2>Slepí se helium</h2>Oba neutrony si vezmou dva protony. Zbylých 12 protonů jsou jádra vodíku.</li>
+      <li data-krok="3"><h2>Čtvrtina hmotnosti</h2>Helium má 4 kuličky ze 16, to je 25&nbsp;%. V&nbsp;nejstarším plynu ve vesmíru ho astronomové naměřili skoro přesně tolik.</li>
+    </ul>
+    <p class="pozn dole">Vzniklo i&nbsp;trochu dalších lehkých jader, třeba lithium. Je jich tak málo, že tu nejsou.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="vrstvy" data-nazev="stroj času" data-nadpis="Jak vidět do minulosti?">
+<div class="misto" id="misto-vrstvy"></div>
+  <div class="bok">
+    <div class="posuv" data-jen-3d style="--b:var(--planeta)"><label for="vrs-r">Rozložit</label><output id="vrs-rv" for="vrs-r"></output><input type="range" id="vrs-r" min="0" max="100" step="1"></div>
+    <div class="vyber-vrstvy" id="vrs-vyber"></div>
+    <div class="popis"><h2 id="vrs-nadpis"></h2><p id="vrs-text"></p><p class="jak" id="vrs-jak"></p></div>
+    <i class="nic" data-krok="1"></i><i class="nic" data-krok="2"></i><i class="nic" data-krok="3"></i><i class="nic" data-krok="4"></i><i class="nic" data-krok="5"></i><i class="nic" data-krok="6"></i>
+  </div>
+</section>
+
+<section class="cast dva" id="prvky" data-nazev="hvězdy vaří prvky" data-nadpis="Kde se vzalo železo?">
+<div class="kresba" id="obr-prvky"></div>
+  <div class="bok">
+    <ul class="dily">
+      <li data-krok="1"><h2>Hvězda je továrna</h2>První se rozsvítily po 100 až 200&nbsp;milionech let. Uvnitř se lehká jádra slévají na těžší, nejdál až po železo.</li>
+      <li data-krok="2"><h2>Velké hvězdy vybuchnou</h2>Co uvařily, rozhodí do okolí. Při výbuších a&nbsp;srážkách hvězd vzniká i&nbsp;zlato.</li>
+      <li data-krok="3"><h2>Z&nbsp;popela je nová hvězda</h2>Před 4,6&nbsp;miliardy let se z&nbsp;takového mraku zrodilo Slunce i&nbsp;Země.</li>
+    </ul>
+    <p class="pozn dole">Slupky nejsou ve správném poměru a&nbsp;chybí mezi nimi několik dalších prvků.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="telo" data-nazev="z čeho jsi ty" data-nadpis="Jak staré je tvoje tělo?">
+<div class="kresba" id="obr-telo"></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--planeta)"><label for="tel-kg">Hmotnost</label><output id="tel-kgv" for="tel-kg"></output><input type="range" id="tel-kg" min="30" max="120" step="1"></div>
+    <ul class="dily">
+      <li data-krok="1"><h2>Vodík pamatuje začátek</h2>Jádra vodíku v&nbsp;tobě vznikla v&nbsp;prvních minutách. Jsou skoro tak stará jako celý vesmír.</li>
+      <li data-krok="2"><h2>Zbytek uvařily hvězdy</h2>Kyslík, který dýcháš, i&nbsp;uhlík ve svalech prošly nitrem hvězdy, která už dávno nesvítí.</li>
+      <li data-krok="3"><h2>Jsi z&nbsp;hvězdného prachu</h2>Není to jen hezká věta. Bere se to doslova.</li>
+    </ul>
+    <p class="pozn dole">Průměrné složení, zaokrouhleno na celé kilogramy. Barvy jen rozlišují, v&nbsp;těle je všechno promíchané.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="hodina" data-nazev="vesmír za 45 minut" data-nadpis="Celý vesmír za jednu hodinu fyziky">
+<div class="kresba" id="obr-hodina"></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--planeta)"><label for="hod-m">Čas hodiny</label><output id="hod-mv" for="hod-m"></output><input type="range" id="hod-m" min="0" max="45" step="0.01"></div>
+    <button type="button" id="hod-start"></button>
+    <ul class="dily">
+      <li data-krok="1"><h2>Zazvonilo</h2>Atomy jsou tu hned, první hvězdy asi za půl minuty.</li>
+      <li data-krok="2"><h2>30. minuta</h2>Teprve teď vznikají Slunce a&nbsp;Země.</li>
+      <li data-krok="3"><h2>34. minuta</h2>Objevuje se život. Hodně dlouho jsou to jen mikroby.</li>
+      <li data-krok="4"><h2>Poslední vteřiny</h2>Dinosauři vymřou 13&nbsp;sekund před zvoněním. Lidé přijdou v&nbsp;poslední desetině sekundy.</li>
+    </ul>
+    <p class="pozn dole">Jedna minuta je tu asi 307&nbsp;milionů let.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="slozeni" data-nazev="z čeho je vesmír" data-nadpis="Z čeho je vesmír dnes?">
+<div class="kresba" id="obr-slozeni"></div>
+  <div class="bok">
+    <ul class="dily">
+      <li data-krok="1"><h2>Všechno, co znáš, je 5&nbsp;%</h2>Hvězdy, planety, plyn, ty i&nbsp;tahle tabule.</li>
+      <li data-krok="2"><h2>Temná hmota drží galaxie</h2>Není vidět, ale přitahuje. Bez ní by se galaxie při svém otáčení rozletěly.</li>
+      <li data-krok="3"><h2>Temná energie tlačí od sebe</h2>Vesmír se kvůli ní rozpíná čím dál rychleji. Co to je, nikdo neví.</li>
+    </ul>
+    <p class="pozn dole">Podíly ze všeho, co ve vesmíru je. Vycházejí z&nbsp;měření reliktního záření a&nbsp;galaxií.</p>
+  </div>
+</section>
+
+<section class="cast karty tri-karty" id="nevime" data-nazev="co ještě nevíme" data-nadpis="Co ještě nevíme?">
+<div class="trojice">
+    <div data-krok="1"><div class="kresba" id="n-zacatek"></div><h2>Proč to začalo?</h2><p>Popsat umíme až zlomek vteřiny po začátku. Co se dělo úplně první, ani jestli něco bylo předtím, nevíme.</p></div>
+    <div data-krok="2"><div class="kresba" id="n-velikost"></div><h2>Jak je vesmír velký?</h2><p>Vidíme jen část, ze které k&nbsp;nám stihlo doletět světlo. Jestli má vesmír konec, nevíme.</p></div>
+    <div data-krok="3"><div class="kresba" id="n-rychlost"></div><h2>Jak rychle se rozpíná?</h2><p>Z&nbsp;reliktního záření vychází 67, z&nbsp;galaxií 73. Proč se dvě měření neshodnou, se zatím neví.</p></div>
+  </div>
+  <p class="zlute" data-krok="4">Víme, jak vesmír vypadal, když mu bylo 380&nbsp;000&nbsp;let. <b>Na co jsme ještě nepřišli, čeká na někoho z&nbsp;vás.</b></p>
+</section>
+
+<section class="cast" id="video" data-nazev="video" data-nadpis="Podívej se na video">
+  <a class="platno-videa" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=MLXHFzWvI2o">
+    <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47"/><path d="M38 27v46l38-23z"/></svg>
+    <b>Jak vznikl vesmír</b><span>NEZkreslená věda</span><span>11&nbsp;min, česky</span>
+  </a>
+  <div class="k-videu"><h2>Na co se dívat</h2><ol><li>Co se stalo v&nbsp;první vteřině?</li><li>Kdy a&nbsp;jak vznikly první atomy?</li><li>Jaké důkazy pro velký třesk video uvádí?</li></ol><p class="video-tip">Video je starší než dalekohled Webb. Nejvzdálenější galaxie, které dnes známe, v&nbsp;něm nečekej.</p><p class="pozn">Video se otevře na YouTube v&nbsp;novém okně. Potřebuje internet.</p></div>
+</section>
+
+<section class="cast" id="zapis" data-nazev="zápis" data-nadpis="Co si zapíšeme do sešitu">
+<div id="obr-zapis"></div>
+  <div class="zapis">
+    <p data-krok="1"><b>Vesmír</b> je starý asi 13,8&nbsp;miliardy let. Začal velkým třeskem, od té doby roste a&nbsp;chladne.</p>
+    <p data-krok="2"><b>Velký třesk</b> nebyl výbuch do prázdna, rozpínal se samotný prostor.</p>
+    <p data-krok="3"><b>Důkazy:</b> galaxie se vzdalují, reliktní záření, podíl vodíku a&nbsp;helia.</p>
+    <p data-krok="4"><b>První atomy</b> vznikly po 380&nbsp;000 letech, první hvězdy po 100 až 200&nbsp;milionech let.</p>
+    <p data-krok="5"><b>Uhlík, kyslík i&nbsp;železo</b> vyrobily hvězdy. Pohled do dálky je pohled do minulosti.</p>
+  </div>
+</section>
+
+<section class="cast listova" id="list" data-nazev="pracovní list 1" data-nadpis="Otázky z pracovního listu">
+<div class="otazky"></div>
+  <div class="odpoved"><h2></h2><div class="text"></div><button type="button"></button></div>
+</section>
+
+</main>
+
+<div hidden>
+  <div id="obr-model">
+    <div class="scena vesmir" id="scena">
+      <canvas id="platno" tabindex="0" role="img" aria-label="Otáčivý model k hodině o vzniku vesmíru"></canvas>
+      <svg id="vodice" aria-hidden="true"></svg>
+      <div id="nahrada"></div>
+      <div class="stitek" data-v="rozpinani" data-kotva="g-my" data-dx="3" data-dy="7">Mléčná&nbsp;dráha</div>
+      <div class="stitek" data-v="rozpinani" data-kotva="g-blizka" data-dx="6" data-dy="-5">blízká</div>
+      <div class="stitek" data-v="rozpinani" data-kotva="g-daleka" data-dx="-3" data-dy="-7">daleká</div>
+      <div class="stitek" data-v="glob" data-kotva="teple" data-dx="-7" data-dy="6">Teplejší&nbsp;místo</div>
+      <div class="stitek" data-v="glob" data-kotva="studene" data-dx="7" data-dy="-6">Chladnější&nbsp;místo</div>
+      <div class="stitek" data-v="glob" data-kotva="skvrna" data-dx="-7" data-dy="6">Studená&nbsp;skvrna</div>
+      <div class="stitek" data-v="vrstvy" data-kotva="v-zareni" data-dx="-1" data-dy="-6" data-typ="zareni">nejstarší&nbsp;světlo</div>
+      <div class="stitek" data-v="vrstvy" data-kotva="v-prvni" data-dx="0" data-dy="7" data-typ="prvni">první&nbsp;galaxie</div>
+      <div class="stitek" data-v="vrstvy" data-kotva="v-galaxie" data-dx="1" data-dy="-7" data-typ="galaxie">Andromeda</div>
+      <div class="stitek" data-v="vrstvy" data-kotva="v-hvezdy" data-dx="0" data-dy="8.5" data-typ="hvezdy">nejbližší&nbsp;hvězda</div>
+      <div class="stitek" data-v="vrstvy" data-kotva="v-slunce" data-dx="1.5" data-dy="3" data-typ="slunce">Slunce</div>
+    </div>
+    <div class="lista">
+      <button type="button" id="popisky" aria-pressed="true">Popisky</button>
+      <button type="button" id="narovnat">Narovnat</button>
+      <p class="pozn" id="legenda"></p>
+    </div>
+  </div>
+</div>
+<script src="hodina.js?v=20261230d"></script>
+</body>
+</html>

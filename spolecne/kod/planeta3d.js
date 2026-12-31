@@ -1,11 +1,12 @@
 // 3D model planety pro hodiny vesmíru: glóbus s místy, rozkládací vrstvy a srovnání s jinými tělesy. Další pohledy (sopka, útes) si přidá hodina.
-import { Mesh, Vector3, PlaneGeometry, BoxGeometry, MeshBasicMaterial } from 'three';
+import { Mesh, Vector3, PlaneGeometry, BoxGeometry, MeshBasicMaterial, CanvasTexture, SRGBColorSpace } from 'three';
 import { zalozVesmir, naKouli, srafy, miska } from './vesmir3d.js';
 
 const R = 2, rad = Math.PI / 180, OSA = new Vector3(0, 1, 0);
+export const ZRYCHLENI = 250; // o kolik jde na srovnání zrychlit čas, aby bylo vidět i otáčení pomalých těles
 export const jemne = (x) => x * x * (3 - 2 * x), usek = (x, a, b) => jemne(Math.max(0, Math.min(1, (x - a) / (b - a))));
 
-// N = { polomer, barva, mapa, svahy, mista: { id: { sirka, delka, vzd } }, celo: [šířka, délka], vrstvy, posuny: { id: x },
+// N = { polomer, barva, mapa, svahy, mista: { id: { sirka, delka, vzd } }, celo: [šířka, délka], vrstvy, posuny: { id: x }, sklon a smer (−1 = pozpátku) glóbu,
 //       srovnani: [{ id, km, x, mapa, barva, naklon, den }], miraSrovnani: [výška, šířka], dalsi: { pohled: { smer, cil, mira, meze, uhly, svetlo, odkud, okoli } } }
 export function zalozPlanetu(platno, N) {
   const V = zalozVesmir(platno), { latka, obrazek, koule, skupina, ovladani, kamera } = V, v = new Vector3(), w = new Vector3(), S = R / N.polomer;
@@ -13,7 +14,7 @@ export function zalozPlanetu(platno, N) {
   const pohledy = Object.fromEntries(['glob', 'vrstvy', 'srovnani', ...Object.keys(N.dalsi || {})].map((k) => [k, skupina()])), stav = { rozlozeno: 0, vrstva: null };
   let pohled = 'glob', let_ = null;
 
-  const glob = skupina(pohledy.glob); koule(glob, R, povrch, 128);
+  const glob = skupina(pohledy.glob); koule(glob, R, povrch, 128); pohledy.glob.rotation.z = -(N.sklon || 0) * rad; // Uran na glóbu leží na boku
 
   // vrstvy ve správném poměru; nejisté jsou šrafované
   const vrstvy = Object.fromEntries(N.vrstvy.map((q) => {
@@ -24,8 +25,12 @@ export function zalozPlanetu(platno, N) {
 
   // tělesa vedle sebe ve správném poměru, největší má poloměr 1,7
   const nej = Math.max(...N.srovnani.map((t) => t.km)), telesa = Object.fromEntries(N.srovnani.map((t) => {
-    const g = skupina(pohledy.srovnani), r = (1.7 * t.km) / nej, k = koule(g, r, t.mapa === N.mapa ? povrch : obrazek(t.mapa, latka(t.barva))); g.position.x = t.x; g.rotation.z = -(t.naklon || 0) * rad; k.rotation.y = (t.natoceni || 0) * rad; return [t.id, { g, k, r, den: t.den }];
+    const g = skupina(pohledy.srovnani), r = (1.7 * t.km) / nej, k = koule(g, r, t.mapa === N.mapa ? povrch : obrazek(t.mapa, latka(t.barva))); g.position.x = t.x; g.rotation.z = -(t.naklon || 0) * rad; k.rotation.y = (t.natoceni || 0) * rad; return [t.id, { g, k, r, den: t.den, mapa: t.mapa, barva: t.barva, pruhy: null }];
   }));
+
+  // co se při zrychlení točí víckrát za sekundu, splyne do pruhů: každá řádka mapy má svou průměrnou barvu
+  const tempo = (t) => (0.35 * (N.rychlost || 24) * (stav.rychle ? ZRYCHLENI : 1)) / t.den, splyne = (t) => !!stav.rychle && Math.abs(tempo(t)) > 6;
+  const rozmaz = (t) => { const m = V.latka(t.barva); t.pruhy = V.koule(t.g, t.r, m); V.textura(t.mapa, true, ({ image: o }) => { const c = document.createElement('canvas'), x = c.getContext('2d', { willReadFrequently: true }), w = 128, h = 256; c.width = w; c.height = h; x.drawImage(o, 0, 0, w, h); const d = x.getImageData(0, 0, w, h); for (let j = 0; j < h; j++) for (let b = 0; b < 3; b++) { let s = 0; for (let i = 0; i < w; i++) s += d.data[(j * w + i) * 4 + b]; for (let i = 0; i < w; i++) d.data[(j * w + i) * 4 + b] = s / w; } x.putImageData(d, 0, 0); m.map = new CanvasTexture(c); m.map.colorSpace = SRGBColorSpace; m.color.set(0xffffff); m.needsUpdate = true; }); };
 
   const POHLEDY = {
     glob: { smer: naKouli(...N.celo, 1), mira: [2.25, 2.25], pridej: 1, meze: [0.42, 1.25] },
@@ -47,7 +52,7 @@ export function zalozPlanetu(platno, N) {
     pohled(p) { pohled = p; const q = POHLEDY[p]; for (const [k, g] of Object.entries(pohledy)) g.visible = k === p; if (p === 'glob') glob.rotation.y = 0; V.svetlo = q.svetlo || [-0.75, 0.45]; V.odkud = q.odkud || null; V.okoli.intensity = q.okoli ?? 0.55; [ovladani.minPolarAngle, ovladani.maxPolarAngle] = q.uhly || [0.12, Math.PI - 0.12]; api.vychozi(); },
     vychozi() { let_ = null; V.pohled(POHLEDY[pohled].smer, cil(), vzdal(), POHLEDY[pohled].meze || [0.5, 1.25]); },
     // přelet nad místo na glóbu
-    let(kam) { const m = N.mista[kam], d = V.odstup(...POHLEDY.glob.mira) + 1; if (!m) return; const a = kamera.position.clone(), b = predni(m).applyAxisAngle(OSA, glob.rotation.y); if (Math.abs(b.y) > 0.97) { const y = 0.97 * Math.sign(b.y), k = Math.sqrt(1 - y * y) / Math.hypot(b.x, b.z); b.set(b.x * k, y, b.z * k); } let_ = { a: a.clone().normalize(), da: a.length(), b, db: Math.max(3.1, d * m.vzd), t: 0 }; ovladani.minDistance = 2.6; },
+    let(kam) { const m = N.mista[kam], d = V.odstup(...POHLEDY.glob.mira) + 1; if (!m) return; const a = kamera.position.clone(), b = predni(m).applyAxisAngle(OSA, glob.rotation.y).applyQuaternion(pohledy.glob.quaternion); if (Math.abs(b.y) > 0.97) { const y = 0.97 * Math.sign(b.y), k = Math.sqrt(1 - y * y) / Math.hypot(b.x, b.z); b.set(b.x * k, y, b.z * k); } let_ = { a: a.clone().normalize(), da: a.length(), b, db: Math.max(3.1, d * m.vzd), t: 0 }; ovladani.minDistance = 2.6; },
     letiNekam: () => !!let_,
     krokLetu(dt, hned) {
       if (!let_) return false; let_.t = hned ? 1 : Math.min(1, let_.t + dt / 1.6); const e = jemne(let_.t), uhel = let_.a.angleTo(let_.b);
@@ -55,8 +60,8 @@ export function zalozPlanetu(platno, N) {
       kamera.position.copy(w).multiplyScalar(let_.da + (let_.db - let_.da) * e + oblouk); kamera.up.set(0, 1, 0); if (let_.t === 1) let_ = null; ovladani.update(); return !!let_;
     },
     otoc(dt) { // na srovnání ve správném poměru dob otočky (záporná = pozpátku), glóbus jen pro pohled
-      if (pohled === 'glob') glob.rotation.y += dt * 0.09;
-      if (pohled === 'srovnani') for (const t of Object.values(telesa)) t.k.rotation.y += (dt * 0.35 * (N.rychlost || 24)) / t.den;
+      if (pohled === 'glob') glob.rotation.y += dt * 0.09 * (N.smer || 1);
+      if (pohled === 'srovnani') for (const t of Object.values(telesa)) t.k.rotation.y += dt * tempo(t);
     },
     ukaz(s) {
       const zmena = s.rozlozeno !== stav.rozlozeno; Object.assign(stav, s); // kamera couvá, i když se rozkládá rukou posuvníkem
@@ -65,15 +70,16 @@ export function zalozPlanetu(platno, N) {
         for (const q of N.vrstvy) { const g = vrstvy[q.id]; g.position.x = b * N.posuny[q.id]; g.visible = x > 0; const e = stav.vrstva === q.id ? 0.3 : 0; g.traverse((m) => { if (m.material && m.material !== povrch) m.material.emissive.setHex(e ? q.barva : 0).multiplyScalar(e); }); }
         const d = vzdal(), ted = kamera.position.distanceTo(ovladani.target); ovladani.maxDistance = d * 1.25; ovladani.minDistance = d * 0.5; if (Math.abs(ted - d) > 0.01 && zmena) kamera.position.sub(ovladani.target).setLength(d).add(ovladani.target);
       }
+      if (pohled === 'srovnani') for (const t of Object.values(telesa)) { const s = splyne(t); if (s && !t.pruhy) rozmaz(t); t.k.visible = !s; if (t.pruhy) t.pruhy.visible = s; }
       N.ukaz?.(api, stav); V.scena.updateMatrixWorld();
     },
     bod: (k) => V.naPlatne(kotvy[k]()),
     // je místo na přivrácené straně planety?
     videt(k) { if (!N.mista[k]) return true; w.copy(kotvy[k]()); v.copy(kamera.position).sub(w).normalize(); return w.normalize().dot(v) > 0.12; },
     kontrola() {
-      const s = v.copy(kamera.position).applyAxisAngle(OSA, -glob.rotation.y).normalize(), sviti = (g) => { let e = false; g.traverse((m) => { if (m.material && m.material !== povrch && m.material.emissive?.getHex()) e = true; }); return e; };
+      const s = v.copy(kamera.position).applyQuaternion(pohledy.glob.quaternion.clone().invert()).applyAxisAngle(OSA, -glob.rotation.y).normalize(), sviti = (g) => { let e = false; g.traverse((m) => { if (m.material && m.material !== povrch && m.material.emissive?.getHex()) e = true; }); return e; };
       return {
-        pohled, viditelne: Object.keys(pohledy).filter((k) => pohledy[k].visible), stred: [Math.asin(s.y) / rad, Math.atan2(-s.z, s.x) / rad], leti: !!let_, natoceni: glob.rotation.y, planety: Object.fromEntries(Object.entries(telesa).map(([k, t]) => [k, t.k.rotation.y])), polomery: Object.fromEntries(Object.entries(telesa).map(([k, t]) => [k, t.r])),
+        pohled, viditelne: Object.keys(pohledy).filter((k) => pohledy[k].visible), stred: [Math.asin(s.y) / rad, Math.atan2(-s.z, s.x) / rad], leti: !!let_, natoceni: glob.rotation.y, planety: Object.fromEntries(Object.entries(telesa).map(([k, t]) => [k, t.k.rotation.y])), splynule: Object.keys(telesa).filter((k) => !telesa[k].k.visible), polomery: Object.fromEntries(Object.entries(telesa).map(([k, t]) => [k, t.r])),
         vrstvy: Object.fromEntries(N.vrstvy.map((q) => [q.id, { x: vrstvy[q.id].position.x, r: q.r * S, videt: vrstvy[q.id].visible, sviti: sviti(vrstvy[q.id]) }])), cely: cely.visible, ...N.kontrola?.(api),
       };
     },

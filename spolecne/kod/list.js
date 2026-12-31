@@ -16,7 +16,8 @@ export function pracovniList(koren, OTAZKY) {
     if (seznam.scrollHeight > seznam.clientHeight + 2) seznam.children[i].scrollIntoView({ block: 'nearest' }); // jen v malém okně
     karta.querySelector('h2').innerHTML = OTAZKY[i].o;
     const a = videt(i) && odpovedi(koren.id)?.[i];
-    karta.querySelector('.text').innerHTML = !videt(i) ? OTAZKY[i].vzdy || '' : typeof a === 'string' && a ? a : '<p>Odpověď se nenačetla.</p>';
+    const { vzdy = '', nech } = OTAZKY[i], odp = typeof a === 'string' && a ? a : '<p>Odpověď se nenačetla.</p>';
+    karta.querySelector('.text').innerHTML = !videt(i) ? vzdy : nech ? `<div class="sobrazkem"><div>${vzdy}</div><div>${odp}</div></div>` : odp;
     karta.classList.toggle('odkryta', videt(i));
     tl.innerHTML = videt(i) ? 'Skrýt odpověď' : `${odemceno() ? '' : ZAMEK}Ukázat odpověď`;
   }
@@ -38,5 +39,5 @@ const mezery = (t) => t.replace(/(^|[\s>(])([aiouksvz]) (?=[^\s=])/gi, '$1$2\u00
 const jednotky = (t) => t.replace(/(\d) (?=(?:[mk]?[VAWsg]|k?Hz|Ω|%)(?![A-Za-zÀ-ž]))/g, '$1\u00a0'); // a mezi číslem a jednotkou
 const tisice = (t) => t.replace(/(\d) (?=\d{3}(?!\d)(?![^<>]*>))/g, '$1\u00a0'); // a uvnitř čísla (2 000), ne v souřadnicích kreseb
 export const pevne = (t) => tisice(jednotky(mezery(mezery(t))));
-// otázky { o, vzdy }: znění a co je vidět ještě před odpovědí
+// otázky { o, vzdy, nech }: znění, co je vidět ještě před odpovědí a jestli obrázek zůstane i u odpovědi
 export const otazky = (seznam) => seznam.map((q) => ({ ...q, o: pevne(q.o) }));

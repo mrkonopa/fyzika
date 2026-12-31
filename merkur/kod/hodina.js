@@ -21,7 +21,7 @@ const VRS = {
   jadro: ['Obří jádro', 'Hlavně železo. Má poloměr asi 2 000 km a zabírá víc než polovinu objemu celé planety. Zvenku je roztavené.', '<b>Jak to víme:</b> Merkur se při otáčení kývá víc, než by se kýval celý pevný.'],
   vnitrni: ['Pevný střed', 'Uprostřed je nejspíš pevná železná koule. Podle studie z roku 2019 je široká asi 2 000 km.', '<b>Velikost není jistá,</b> odhady se dost liší. Na Merkuru ještě nikdo neměřil otřesy.'],
 };
-const LEGENDA = { glob: 'Mapa je ze skutečných snímků, barvy a nerovnosti jsou zvýrazněné.', vrstvy: 'Tloušťky jsou ve správném poměru, barvy jen pro rozlišení.', utes: 'Skutečné výšky i snímek z měření sondy MESSENGER.', srovnani: 'Velikosti jsou ve správném poměru, vzdálenosti ne.' };
+const LEGENDA = { glob: 'Mapa je ze skutečných snímků, barvy a nerovnosti jsou zvýrazněné.', vrstvy: 'Tloušťky jsou ve správném poměru, barvy jen pro rozlišení.', utes: 'Skutečné výšky i snímek z měření sondy MESSENGER.', srovnani: (s) => (s.rychle ? 'Merkur se otočí za 59 dní, Měsíc za 27 dní. Země je teď tak rychlá, že splyne do pruhů.' : 'Velikosti jsou ve správném poměru. Merkur i Měsíc se točí hrozně pomalu, zrychli čas.') };
 
 const dilUtes = () => { dil('ute-z', stav.zvetseni); napis('ute-zv', stav.zvetseni === 1 ? 'skutečná' : `${cislo(stav.zvetseni, stav.zvetseni % 1 ? 1 : 0)}krát`); };
 const kresbaDen = () => { const t = stav.den; dil('den-d', t); napis('den-dv', `${Math.round(t)}.${NB}den`); napis('den-otocka', `${cislo(t / OTOCKA.merkur, 1)}krát`); napis('den-rok', `${cislo(t / obeh('merkur'), 1)}krát`); napis('den-doba', denniDoba(hodinovy('merkur', t))); napis('obr-den', denRok('merkur', t, { nazev: 'Merkur', barva: '#a89a8c' })); $('den-start').textContent = jizdy.den.jede() ? 'Zastavit' : 'Pustit čas'; };

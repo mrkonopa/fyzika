@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Vojtěch Konopa">
+<title>Zatmění – Fyzika 9</title>
+<link rel="icon" href="../spolecne/ikona-32.png?v=20261230c" sizes="32x32">
+<link rel="icon" href="../spolecne/ikona.svg?v=20261230c" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="../spolecne/ikona-180.png?v=20261230c">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../spolecne/hodina.css?v=20261230c">
+<link rel="stylesheet" href="../spolecne/jadro.css?v=20261230c">
+<link rel="stylesheet" href="../spolecne/planeta.css?v=20261230c">
+<link rel="stylesheet" href="zatmeni.css?v=20261230d">
+</head>
+<body>
+<header>
+  <a class="kap" href="../vesmir/" aria-label="Zpátky na vesmír"><b id="kap">23</b><span>Vesmír</span></a>
+  <div class="nadpisy"><p>Zatmění: <span id="nazev-casti"></span></p><h1 id="nadpis"></h1></div>
+  <nav class="listovani" aria-label="Listování hodinou">
+    <button type="button" id="zpet">Zpět</button>
+    <button type="button" id="kolikata" aria-expanded="false" aria-controls="obsah" aria-label="Obsah hodiny"></button>
+    <button type="button" id="dal" class="hlavni"><span id="dal-text"></span><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 0v10L10 5z"/></svg></button>
+    <div id="obsah" hidden><div></div></div>
+  </nav>
+</header>
+<main>
+
+<section class="cast karty" id="otazka" data-nazev="otázka na začátek" data-nadpis="Co ukouslo kus Slunce?">
+<p class="veta">Ve středu <b>12. srpna 2026</b> večer zbyl ze Slunce nad Českem jen tenhle srpek. Co z&nbsp;něj ukouslo tak velký kus?</p>
+  <div class="kresba" id="obr-otazka"></div>
+  <div class="tipy"><p>mrak</p><p class="spravne">Měsíc</p><p>stín Země</p></div>
+  <p class="zlute" data-krok="1">Byl to <b>Měsíc</b>. Procházel zrovna přesně mezi námi a&nbsp;Sluncem. Svítí na něj zezadu, a&nbsp;proto na obloze nebyl vidět on sám, jen díra ve Slunci.</p>
+</section>
+
+<section class="cast dva" id="rada" data-nazev="kdo komu stíní" data-nadpis="Kdo komu stojí ve světle?">
+<div class="misto" id="misto-rada"></div>
+  <div class="bok">
+    <div class="mista" id="rad-vyber" data-jen-3d><button type="button" data-h="slunce">zatmění Slunce</button><button type="button" data-h="mesic">zatmění Měsíce</button></div>
+    <div class="posuv" style="--b:var(--planeta)"><label for="rad-u">Měsíc</label><output id="rad-uv" for="rad-u"></output><input type="range" id="rad-u" min="0" max="360" step="1"></div>
+    <ul class="dily">
+      <li data-krok="1"><h2>Zatmění Slunce</h2>Měsíc vrhá stín na Zemi. Kdo stojí ve stínu, tomu Slunce zmizí. Tak stojí Měsíc jen <b>v&nbsp;novu</b>.</li>
+      <li data-krok="2"><h2>Zatmění Měsíce</h2>Teď vrhá stín Země a&nbsp;Měsíc jím proplouvá. Vidí to každý, kdo má zrovna noc. Tak stojí Měsíc jen <b>v&nbsp;úplňku</b>.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="cast dva" id="stin" data-nazev="stín 12. srpna 2026" data-nadpis="Kudy běžel stín 12. srpna 2026?">
+<div class="misto" id="misto-stin"></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--planeta)"><label for="sti-t">Čas v&nbsp;Česku</label><output id="sti-tv" for="sti-t"></output><input type="range" id="sti-t" min="19.05" max="20.5" step="0.005"></div>
+    <div class="hodnoty"><p>v&nbsp;Praze zakryto <b id="sti-p"></b></p></div>
+    <ul class="dily">
+      <li data-krok="1"><h2>19:49 Island</h2>Úplné zatmění. Tmavý střed stínu je široký jen asi 290&nbsp;km.</li>
+      <li data-krok="2"><h2>20:12 Česko</h2>Střed stínu je daleko nad Atlantikem. U&nbsp;nás je zatmění jen částečné.</li>
+      <li data-krok="3"><h2>20:29 Španělsko</h2>Z&nbsp;Islandu sem stín doběhl za 40&nbsp;minut. Slunce už je nízko nad obzorem.</li>
+    </ul>
+    <p class="pozn dole">Vlastní výpočet z&nbsp;poloh Slunce a&nbsp;Měsíce podle JPL (NASA). Zakrytí je podíl plochy Slunce.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="mesto" data-nazev="pohled z různých měst" data-nadpis="Jak to vypadalo odjinud?">
+<div class="kresba" id="obr-mesto"></div>
+  <div class="bok">
+    <div class="mista" id="mes-vyber"><button type="button" data-h="praha">Praha</button><button type="button" data-h="londyn">Londýn</button><button type="button" data-h="burgos">Burgos (Španělsko)</button><button type="button" data-h="island">Reykjavík (Island)</button></div>
+    <div class="posuv" style="--b:var(--planeta)"><label for="mes-t">Čas v&nbsp;Česku</label><output id="mes-tv" for="mes-t"></output><input type="range" id="mes-t" min="19" max="21.2" step="0.005"></div>
+    <div class="hodnoty"><p>zakryto <b id="mes-p"></b></p></div>
+    <ul class="dily">
+      <li data-krok="1"><h2>Praha: 86&nbsp;%</h2>Za čtvrt hodiny Slunce zapadlo.</li>
+      <li data-krok="2"><h2>Londýn: 91&nbsp;%</h2>I&nbsp;tenký srpek svítí tolik, že je pořád den.</li>
+      <li data-krok="3"><h2>Burgos: 100&nbsp;%</h2>Setmí se a&nbsp;kolem Měsíce se objeví <b>koróna</b>, horký plyn okolo Slunce. Na necelé dvě minuty.</li>
+    </ul>
+    <p class="pozn dole">Vlastní výpočet. Velké Slunce je pohled zblízka.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="proc" data-nazev="kulička a míč" data-nadpis="Jak malý Měsíc zakryje Slunce?">
+<div class="kresba" id="obr-proc"></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--planeta)"><label for="pro-d">Kulička od oka</label><output id="pro-dv" for="pro-d"></output><input type="range" id="pro-d" min="40" max="150" step="1"></div>
+    <ul class="dily">
+      <li data-krok="1"><h2>Zmenši Měsíc na 1&nbsp;cm</h2>Kulička pak patří 110&nbsp;cm od tvého oka.</li>
+      <li data-krok="2"><h2>Slunce by byl míč</h2>Vysoký 4 metry, ale 430 metrů daleko. To je přes čtyři fotbalová hřiště.</li>
+      <li data-krok="3"><h2>Kulička ho schová</h2>Co je blízko, vypadá velké. Náhodou to vychází skoro přesně, proto Měsíc Slunce tak akorát zakryje.</li>
+    </ul>
+    <p class="pozn dole">Kolikrát je Slunce větší, spočítáš v&nbsp;pracovním listu. Vzdálenosti na kresbě nejsou ve správném poměru.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="prstenec" data-nazev="úplné a prstencové" data-nadpis="Proč někdy zbude prstenec?">
+<div class="kresba" id="obr-prstenec"></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--planeta)"><label for="prs-d">Měsíc od Země</label><output id="prs-dv" for="prs-d"></output><input type="range" id="prs-d" min="356400" max="406700" step="100"></div>
+    <div class="hodnoty"><p>zatmění bude <b id="prs-j"></b></p></div>
+    <ul class="dily">
+      <li data-krok="1"><h2>Měsíc je blíž</h2>Zakryje Slunce celé a&nbsp;stín dosáhne až na zem.</li>
+      <li data-krok="2"><h2>Měsíc je dál</h2>Vypadá menší a&nbsp;špička stínu na zem nedosáhne. Kolem Měsíce zůstane zářící prstenec.</li>
+      <li data-krok="3"><h2>Úplná jednou skončí</h2>Měsíc se vzdaluje o&nbsp;3,8&nbsp;cm za rok. Asi za 600&nbsp;milionů let už Slunce nezakryje nikdy.</li>
+    </ul>
+    <p class="pozn dole">Měsíc obíhá po mírně protáhlé dráze, proto je jednou blíž a&nbsp;jednou dál. Kuželový stín je na kresbě zkrácený.</p>
+  </div>
+</section>
+
+<section class="cast karty" id="fotky" data-nazev="fotky zatmění" data-nadpis="Jak to vypadalo doopravdy?">
+<div class="ctverice">
+    <div data-krok="1"><div class="kresba"><img class="foto cela" src="data/foto-castecne.webp" alt="Slunce, ze kterého Měsíc shora ukousl kus"></div><h2>Částečné</h2><p>USA 12. 8. 2026. <span class="bryle">Jen přes brýle!</span></p></div>
+    <div data-krok="2"><div class="kresba"><img class="foto" src="data/foto-prsten.webp" alt="Tmavý Měsíc a na jeho okraji poslední oslnivý bod Slunce"></div><h2>Diamantový prsten</h2><p>Zbývá poslední kousek Slunce. <span class="bryle">Pořád brýle!</span></p></div>
+    <div data-krok="3"><div class="kresba"><img class="foto cela" src="data/foto-korona.webp" alt="Černý kruh Měsíce a kolem něj bílá koróna"></div><h2>Úplné</h2><p>Slunce zmizelo celé a&nbsp;svítí koróna. <span class="bryle volno">Teď smíš i&nbsp;bez brýlí.</span></p></div>
+    <div data-krok="4"><div class="kresba"><img class="foto" src="data/foto-soumrak.webp" alt="Setmělá krajina, nahoře malý kroužek zakrytého Slunce"></div><h2>Tma v&nbsp;poledne</h2><p>Ochladí se, ztichnou ptáci a&nbsp;některé květy se zavřou.</p></div>
+  </div>
+  <p class="zlute" data-krok="5">Do Slunce se bez speciálních brýlí na zatmění nedívej <b>nikdy</b>, ani když z&nbsp;něj zbývá srpek. Sluneční brýle nestačí. Zatmění Měsíce je bezpečné vždycky.</p>
+  <p class="pozn">Fotky: NASA/Joel Kowsky (první), NASA/Keegan Barber (Dallas, 8. 4. 2024).</p>
+</section>
+
+<section class="cast dva" id="silvestr" data-nazev="Silvestr 2028" data-nadpis="Co nás čeká na Silvestra 2028?">
+<div class="misto" id="misto-silvestr"></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--planeta)"><label for="sil-t">31. 12. 2028</label><output id="sil-tv" for="sil-t"></output><input type="range" id="sil-t" min="16" max="19.75" step="0.01"></div>
+    <div class="hodnoty"><p>Měsíc je <b id="sil-s"></b></p></div>
+    <ul class="dily">
+      <li data-krok="1"><h2>16:08 stín se zakousne</h2>Měsíc zrovna vyšel a&nbsp;vplouvá do stínu Země.</li>
+      <li data-krok="2"><h2>17:16 až 18:28 celý ve stínu</h2>Nezmizí, ale zrudne. Uvidí to celé Česko, když nebudou mraky.</li>
+      <li data-krok="3"><h2>Stín má kulatý okraj</h2>Země vrhá kulatý stín, ať svítí Slunce odkudkoli. To umí jenom koule.</li>
+    </ul>
+    <p class="pozn dole">Vlastní výpočet z&nbsp;poloh podle JPL (NASA). Sever je nahoře.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="ruda" data-nazev="rudý Měsíc" data-nadpis="Proč je ve stínu červený?">
+<div class="kresba" id="obr-ruda"></div>
+  <div class="bok">
+    <ul class="dily">
+      <li data-krok="1"><h2>Vzduch rozptýlí modrou</h2>Proto máme přes den modrou oblohu.</li>
+      <li data-krok="2"><h2>Červená projde dál</h2>Vzduch ji ohne jako čočka, takže dopadne na Měsíc, i&nbsp;když ho Země celý zakrývá.</li>
+      <li data-krok="3"><h2>Pohled z&nbsp;Měsíce</h2>Kolem černé Země bys viděl červený prstenec. Jsou to všechny východy a&nbsp;západy Slunce, které na ní zrovna jsou.</li>
+      <li data-krok="4"><h2>A&nbsp;tohle vidíme my</h2>Zatmění z&nbsp;8. listopadu 2022. Světlý okraj už ze stínu vystupuje.</li>
+    </ul>
+    <p class="pozn dole">Velikosti ani vzdálenosti nejsou ve správném poměru, ohyb světla je zvětšený.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="sklon" data-nazev="nakloněná dráha" data-nadpis="Proč není zatmění každý měsíc?">
+<div class="misto" id="misto-sklon"></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--planeta)"><label for="skl-n">Nov v&nbsp;roce 2026</label><output id="skl-nv" for="skl-n"></output><input type="range" id="skl-n" min="0" max="11" step="1"></div>
+    <div class="hodnoty"><p>stín Měsíce: <b id="skl-j"></b></p></div>
+    <ul class="dily">
+      <li data-krok="1"><h2>17. února: zásah</h2>Prstencové zatmění. Vidět bylo v&nbsp;Antarktidě.</li>
+      <li data-krok="2"><h2>15. června: vedle</h2>Měsíc prošel nad Zemí. Jeho dráha je totiž nakloněná, asi o&nbsp;5°.</li>
+      <li data-krok="3"><h2>12. srpna: zásah</h2>Zatmění, které jsme viděli i&nbsp;u&nbsp;nás.</li>
+      <li data-krok="4"><h2>Dvanáct novů, dva zásahy</h2>Zatmění Slunce jsou ve světě za rok nejméně dvě a&nbsp;nejvýš pět.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="cast karty" id="historie" data-nazev="k čemu byla zatmění dobrá" data-nadpis="K čemu byla zatmění dobrá?">
+<div class="ctverice">
+    <div data-krok="1"><div class="kresba" id="h-babylon"></div><h2>Předpověď</h2><p>V&nbsp;Babylonu už před víc než 2&nbsp;000 lety věděli, že se zatmění opakují po 18 letech.</p></div>
+    <div data-krok="2"><div class="kresba" id="h-aristoteles"></div><h2>Kulatá Země</h2><p>Aristoteles to poznal podle okraje stínu na Měsíci.</p></div>
+    <div data-krok="3"><div class="kresba" id="h-helium"></div><h2>1868: helium</h2><p>Při zatmění našli ve světle Slunce čáru, kterou nikdo neznal. Nový prvek!</p></div>
+    <div data-krok="4"><div class="kresba" id="h-einstein"></div><h2>1919: Einstein</h2><p>Hvězdy u&nbsp;Slunce byly na snímcích trochu jinde. Slunce jejich světlo ohnulo.</p></div>
+  </div>
+  <p class="pozn">Kresby nejsou ve správném poměru, ohyb světla je mnohokrát zvětšený.</p>
+</section>
+
+<section class="cast dva" id="kdy" data-nazev="příští zatmění" data-nadpis="Kdy uvidíš další?">
+<div class="kresba" id="obr-kdy"></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--planeta)"><label for="kdy-r">Rok narození</label><output id="kdy-rv" for="kdy-r"></output><input type="range" id="kdy-r" min="1950" max="2025" step="1"></div>
+    <ul class="dily">
+      <li data-krok="1"><h2>Už v&nbsp;létě 2027</h2>Měsíc u&nbsp;nás zakryje 42&nbsp;% Slunce. Na jihu Španělska a&nbsp;v&nbsp;Egyptě bude zatmění úplné.</li>
+      <li data-krok="2"><h2>Silvestr 2028</h2>Úplné zatmění Měsíce hned po setmění. Brýle si nech doma.</li>
+      <li data-krok="3"><h2>Úplné zatmění Slunce</h2>V&nbsp;roce 2081 stačí zajet do Rakouska. Do Česka přijde až roku 2135.</li>
+    </ul>
+    <p class="pozn dole">Je tu výběr, ne všechna zatmění. Věk platí na konci toho roku.</p>
+  </div>
+</section>
+
+<section class="cast karty tri-karty" id="nevime" data-nazev="co ještě nevíme" data-nadpis="Co ještě nevíme?">
+<div class="trojice">
+    <div data-krok="1"><div class="kresba" id="n-barva"></div><h2>Jak bude rudý?</h2><p>Záleží na prachu a&nbsp;mracích ve vzduchu. V&nbsp;prosinci 1992, po výbuchu sopky Pinatubo, Měsíc ve stínu skoro zmizel.</p></div>
+    <div data-krok="2"><div class="kresba" id="n-korona"></div><h2>Proč je koróna tak horká?</h2><p>Je dál od středu Slunce než jeho povrch, a&nbsp;přitom mnohem teplejší. Souvisí to s&nbsp;magnetickým polem, ale jak přesně?</p></div>
+    <div data-krok="3"><div class="kresba" id="n-zvirata"></div><h2>Co na to zvířata?</h2><p>NASA při zatměních sbírá zvuky přírody od dobrovolníků. Chce vědět, kdo ztichne a&nbsp;kdo se ozve.</p></div>
+  </div>
+  <p class="zlute" data-krok="4">Každé zatmění znamená jen <b>pár minut na měření</b>. Vědci za ním proto cestují přes půl světa.</p>
+</section>
+
+<section class="cast" id="video" data-nazev="video" data-nadpis="Podívej se na video">
+  <a class="platno-videa" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=G10m2ZZRH4U">
+    <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47"/><path d="M38 27v46l38-23z"/></svg>
+    <b>What it’s like to watch a&nbsp;Total Solar Eclipse</b><span>Veritasium</span><span>5&nbsp;min, anglicky</span>
+  </a>
+  <div class="k-videu"><h2>Na co se dívat</h2><ol><li>Kdy si lidé sundají brýle a&nbsp;kdy si je zase nasadí?</li><li>Jak se během zatmění změní světlo a&nbsp;nebe?</li><li>Co je vidět kolem černého Měsíce?</li></ol><p class="video-tip">NEZkreslená věda díl o&nbsp;zatmění nemá. Česky: <a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=XheGb8gmMew">Zatmění Slunce a&nbsp;Měsíce</a>, Planetárium Ostrava, 12&nbsp;min.</p><p class="pozn">Video se otevře na YouTube v&nbsp;novém okně. Potřebuje internet.</p></div>
+</section>
+
+<section class="cast" id="zapis" data-nazev="zápis" data-nadpis="Co si zapíšeme do sešitu">
+<div id="obr-zapis"></div>
+  <div class="zapis">
+    <p data-krok="1"><b>Zatmění Slunce:</b> stín Měsíce dopadne na Zemi. Jen v&nbsp;novu.</p>
+    <p data-krok="2"><b>Zatmění Měsíce:</b> Měsíc projde stínem Země a&nbsp;zrudne. Jen v&nbsp;úplňku.</p>
+    <p data-krok="3"><b>Druhy zatmění Slunce:</b> úplné (svítí jen koróna), částečné a&nbsp;prstencové.</p>
+    <p data-krok="4"><b>Není každý měsíc,</b> protože dráha Měsíce je nakloněná.</p>
+    <p data-krok="5"><b>Do Slunce</b> se díváme jen přes brýle na zatmění.</p>
+  </div>
+</section>
+
+<section class="cast listova" id="list" data-nazev="pracovní list 23" data-nadpis="Otázky z pracovního listu">
+<div class="otazky"></div>
+  <div class="odpoved"><h2></h2><div class="text"></div><button type="button"></button></div>
+</section>
+
+</main>
+
+<div hidden>
+  <div id="obr-model">
+    <div class="scena vesmir" id="scena">
+      <canvas id="platno" tabindex="0" role="img" aria-label="Otáčivý model Slunce, Země a Měsíce"></canvas>
+      <svg id="vodice" aria-hidden="true"></svg>
+      <div id="nahrada"></div>
+      <div class="stitek" data-v="rada" data-kotva="r-slunce" data-dx="0" data-dy="4">Slunce</div>
+      <div class="stitek" data-v="rada" data-kotva="r-zeme" data-dx="0" data-dy="-5">Země</div>
+      <div class="stitek" data-v="rada" data-kotva="r-mesic" data-dx="0" data-dy="5">Měsíc</div>
+      <div class="stitek" data-v="rada" data-kotva="r-stin" data-dx="-1" data-dy="-5">stín&nbsp;Země</div>
+      <div class="stitek" data-v="stin" data-kotva="s-island" data-dx="-6" data-dy="1">Island</div>
+      <div class="stitek" data-v="stin" data-kotva="s-praha" data-dx="4" data-dy="-2">Praha</div>
+      <div class="stitek" data-v="stin" data-kotva="s-burgos" data-dx="1" data-dy="6">Španělsko</div>
+      <div class="stitek" data-v="silvestr" data-kotva="m-mesic" data-dx="0" data-dy="4">Měsíc</div>
+      <div class="stitek" data-v="silvestr" data-kotva="m-stin" data-dx="2" data-dy="5">stín&nbsp;Země</div>
+      <div class="stitek" data-v="silvestr" data-kotva="m-polostin" data-dx="2" data-dy="4">polostín</div>
+      <div class="stitek" data-v="sklon" data-strana="1" data-kotva="k-mesic+" data-dx="0" data-dy="-5">Měsíc</div>
+      <div class="stitek" data-v="sklon" data-strana="-1" data-kotva="k-mesic-" data-dx="0" data-dy="5">Měsíc</div>
+      <div class="stitek" data-v="sklon" data-strana="1" data-kotva="k-zeme+" data-dx="1" data-dy="5">Země</div>
+      <div class="stitek" data-v="sklon" data-strana="-1" data-kotva="k-zeme-" data-dx="1" data-dy="-5">Země</div>
+      <div class="stitek" data-v="sklon" data-strana="1" data-kotva="k-stin+" data-dx="1" data-dy="-5">stín&nbsp;Měsíce</div>
+      <div class="stitek" data-v="sklon" data-strana="-1" data-kotva="k-stin-" data-dx="1" data-dy="5">stín&nbsp;Měsíce</div>
+      <div class="stitek" data-v="sklon" data-strana="1" data-kotva="k-slunce+" data-dx="1" data-dy="5">ke&nbsp;Slunci</div>
+      <div class="stitek" data-v="sklon" data-strana="-1" data-kotva="k-slunce-" data-dx="1" data-dy="-5">ke&nbsp;Slunci</div>
+    </div>
+    <div class="lista">
+      <button type="button" id="popisky" aria-pressed="true">Popisky</button>
+      <button type="button" id="narovnat">Narovnat</button>
+      <p class="pozn" id="legenda"></p>
+    </div>
+  </div>
+</div>
+<script src="hodina.js?v=20261230d"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+:root { --planeta: #2766a8; }
+.obrys-tma { paint-order: stroke; stroke: #0b1222; stroke-width: 9; stroke-linejoin: round; }
+#tri-vyber [aria-pressed=true], #skv-vyber [aria-pressed=true] { background: var(--inkoust); color: #fff; }
+#skv-vyber { grid-template-columns: repeat(3, 1fr); }
+.vedle { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
+#obsah div { grid-template-rows: repeat(10, auto); }
