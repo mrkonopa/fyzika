@@ -75,7 +75,8 @@ $('cela').addEventListener('click', () => vyber(null));
 $('bezi').addEventListener('click', () => { stav.bezi = !stav.bezi; prekresli(); });
 $('dnes').addEventListener('click', () => { stav.den = 0; stav.bezi = false; prekresli(); });
 $('vzdalenosti').addEventListener('click', () => { stav.chceQ = 1 - stav.chceQ; prekresli(); });
-$('temata').innerHTML = TEMATA.map(([n, a], i) => `<li>${a ? `<a href="${a}">` : '<span>'}<b>${i + 1}</b>${n}${a ? '</a>' : '</span>'}</li>`).join('');
+$('temata').style.setProperty('--radku', Math.ceil(TEMATA.length / 3));
+$('temata').innerHTML = TEMATA.map(([n, a, c], i) => `<li>${a ? `<a href="${a}">` : '<span>'}<b>${c || i + 1}</b>${n}${a ? '</a>' : '</span>'}</li>`).join('');
 
 function velikost() { if (!model) return; minulyDen = null; okraj = parseFloat(getComputedStyle(popisky.mars).paddingLeft); model.velikost(scena.clientWidth, scena.clientHeight); if (stav.vybrana && stav.vybrana !== 'slunce') { model.ukaz(DNES + stav.den * DEN, stav.q); model.vyber(stav.vybrana, true); } kresli(); }
 new ResizeObserver(velikost).observe(scena);
