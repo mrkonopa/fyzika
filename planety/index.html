@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Vojtěch Konopa">
+<title>Rozdělení planet – Fyzika 9</title>
+<link rel="icon" href="../spolecne/ikona-32.png?v=20261230c" sizes="32x32">
+<link rel="icon" href="../spolecne/ikona.svg?v=20261230c" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="../spolecne/ikona-180.png?v=20261230c">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../spolecne/hodina.css?v=20261230c">
+<link rel="stylesheet" href="../spolecne/jadro.css?v=20261230c">
+<link rel="stylesheet" href="../spolecne/planeta.css?v=20261230c">
+<link rel="stylesheet" href="planety.css?v=20261230d">
+</head>
+<body>
+<header>
+  <a class="kap" href="../vesmir/" aria-label="Zpátky na vesmír"><b id="kap">3</b><span>Vesmír</span></a>
+  <div class="nadpisy"><p>Rozdělení planet: <span id="nazev-casti"></span></p><h1 id="nadpis"></h1></div>
+  <nav class="listovani" aria-label="Listování hodinou">
+    <button type="button" id="zpet">Zpět</button>
+    <button type="button" id="kolikata" aria-expanded="false" aria-controls="obsah" aria-label="Obsah hodiny"></button>
+    <button type="button" id="dal" class="hlavni"><span id="dal-text"></span><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 0v10L10 5z"/></svg></button>
+    <div id="obsah" hidden><div></div></div>
+  </nav>
+</header>
+<main>
+
+<section class="cast karty" id="otazka" data-nazev="otázka na začátek" data-nadpis="Na kolika planetách se dá stát?">
+<p class="veta">Ve Sluneční soustavě je <b>osm planet</b>. Kdybys na každé vystoupil z&nbsp;rakety, na kolika bys měl pod nohama pevnou zem?</p>
+  <div class="kresba" id="obr-otazka"></div>
+  <div class="tipy"><p>na všech osmi</p><p class="spravne">na čtyřech</p><p>jen na Zemi</p></div>
+  <p class="zlute" data-krok="1">Pevnou zem mají jen <b>čtyři planety nejblíž Slunci</b>. Ty ostatní jsou obrovské, ale propadl by ses do nich. Proč jsou tak jiné?</p>
+</section>
+
+<section class="cast dva" id="poradi" data-nazev="pořadí planet" data-nadpis="Jak si zapamatovat pořadí?">
+<div class="kresba" id="obr-poradi"></div>
+  <div class="bok">
+    <ul class="dily">
+      <li data-krok="1"><h2>Zebra ti pomůže</h2>„Moje velká zebra má jen sedm úzkých nohou.“ Zkus tu větu říct zpaměti.</li>
+      <li data-krok="2"><h2>První písmena jsou planety</h2>Začíná se u&nbsp;Slunce. Pozor na dvě M: Merkur je první, Mars až čtvrtý.</li>
+      <li data-krok="3"><h2>Po čtvrté je předěl</h2>Mezi Marsem a&nbsp;Jupiterem obíhá spousta kamenů, pás planetek. Za ním začínají obři.</li>
+    </ul>
+    <p class="pozn dole">Velikosti planet na obrázku nejsou ve správném poměru.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="srovnani" data-nazev="skutečné velikosti" data-nadpis="Jak jsou doopravdy velké?">
+<div class="misto" id="misto-srovnani"></div>
+  <div class="bok">
+    <div class="mista" id="sro-vyber" data-jen-3d><button type="button" data-h="vse">všechny</button><button type="button" data-h="kamenne">kamenné</button><button type="button" data-h="plynni">plynní obři</button><button type="button" data-h="ledovi">ledoví obři</button></div>
+    <ul class="dily">
+      <li data-krok="1"><h2>Kamenné planety</h2>Merkur, Venuše, Země a&nbsp;Mars. Malé, tvrdé a&nbsp;s&nbsp;pevným povrchem.</li>
+      <li data-krok="2"><h2>Plynní obři</h2>Jupiter a&nbsp;Saturn. Hlavně vodík a&nbsp;helium, na povrch bys nikdy nenarazil.</li>
+      <li data-krok="3"><h2>Ledoví obři</h2>Uran a&nbsp;Neptun. Menší než plynní, zato mají v&nbsp;sobě hodně vody, metanu a&nbsp;čpavku.</li>
+    </ul>
+    <div class="dvetl dole"><button type="button" id="sro-toci"></button><button type="button" id="sro-rychle" data-jen-3d></button></div>
+  </div>
+</section>
+
+<section class="cast dva" id="cesta" data-nazev="jak je to daleko" data-nadpis="Jak dlouho bys jel k Neptunu?">
+<div class="kresba" id="obr-cesta"></div>
+  <div class="bok">
+    <div class="mista" id="ces-vyber"><button type="button" data-h="auto">auto</button><button type="button" data-h="letadlo">letadlo</button><button type="button" data-h="svetlo">světlo</button></div>
+    <div class="posuv" style="--b:var(--planeta)"><label for="ces-s">Od Slunce</label><output id="ces-sv" for="ces-s"></output><input type="range" id="ces-s" min="0" max="4515" step="1"></div>
+    <div class="hodnoty"><p>cesta trvá <b id="ces-t"></b></p><p>už za tebou <b id="ces-m"></b></p></div>
+    <ul class="dily">
+      <li data-krok="1"><h2>Autem 130&nbsp;km/h</h2>K&nbsp;Zemi 132&nbsp;let. K&nbsp;Neptunu skoro 4&nbsp;000&nbsp;let.</li>
+      <li data-krok="2"><h2>Letadlem 900&nbsp;km/h</h2>K&nbsp;Zemi 19&nbsp;let. K&nbsp;Neptunu přes 570&nbsp;let.</li>
+      <li data-krok="3"><h2>Rychlostí světla</h2>K&nbsp;Zemi 8&nbsp;minut, k&nbsp;Neptunu přes 4 hodiny. Rychleji už to nejde.</li>
+    </ul>
+    <p class="pozn dole">Čas = dráha : rychlost. Vzdálenosti jsou ve správném poměru, planety jsou zvětšené.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="jupiter" data-nazev="co se vejde do Jupiteru" data-nadpis="Vejdou se všechny do Jupiteru?">
+<div class="kresba" id="obr-jupiter"></div>
+  <div class="bok">
+    <ul class="dily">
+      <li data-krok="1"><h2>Saturn</h2>Zabere víc než polovinu.</li>
+      <li data-krok="2"><h2>Uran a&nbsp;Neptun</h2>Dohromady jen necelou desetinu.</li>
+      <li data-krok="3"><h2>Všechny kamenné</h2>Tenounký proužek, i&nbsp;se Zemí. A&nbsp;třetina Jupiteru je pořád prázdná.</li>
+      <li data-krok="4"><h2>Je i&nbsp;nejtěžší</h2>Váží asi 2,5krát víc než všech sedm ostatních planet dohromady.</li>
+    </ul>
+    <p class="pozn dole">Porovnáváme objem, jako bys planety přelil. Celé koule by se dovnitř nevešly, vadily by si.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="rezy" data-nazev="co je uvnitř" data-nadpis="Z čeho jsou uvnitř?">
+<div class="misto" id="misto-rezy"></div>
+  <div class="bok">
+    <button type="button" id="rez-velikost" data-jen-3d></button>
+    <ul class="dily">
+      <li data-krok="1"><h2>Země: kámen a&nbsp;kov</h2>Nahoře kámen, uprostřed železné jádro. Plyn je jen tenounká slupka vzduchu.</li>
+      <li data-krok="2"><h2>Jupiter: hlavně vodík</h2>Čím hlouběji, tím víc je stlačený. Plyn přejde v&nbsp;kapalinu a&nbsp;ta v&nbsp;kov.</li>
+      <li data-krok="3"><h2>Neptun: horká směs</h2>Voda, metan a&nbsp;čpavek. Říká se tomu led, ale je to horké a&nbsp;tekuté.</li>
+      <li data-krok="4"><h2>A&nbsp;teď doopravdy</h2>Do Jupiteru by se vešlo asi 1&nbsp;300 Zemí.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="cast dva" id="graf" data-nazev="velikost a hustota" data-nadpis="Jak poznáš, kdo kam patří?">
+<div class="kresba" id="obr-graf"></div>
+  <div class="bok">
+    <div class="mista" id="gra-vyber"><button type="button" data-h="merkur">Merkur</button><button type="button" data-h="venuse">Venuše</button><button type="button" data-h="zeme">Země</button><button type="button" data-h="mars">Mars</button><button type="button" data-h="jupiter">Jupiter</button><button type="button" data-h="saturn">Saturn</button><button type="button" data-h="uran">Uran</button><button type="button" data-h="neptun">Neptun</button></div>
+    <div class="hodnoty"><p>průměr <b id="gra-p"></b></p><p>hustota <b id="gra-h"></b></p></div>
+    <ul class="dily">
+      <li data-krok="1"><h2>Malé a&nbsp;husté</h2>Kostka planety s&nbsp;hranou 1&nbsp;cm by vážila 4 až 5,5 gramu. To zvládne jen kámen s&nbsp;kovem.</li>
+      <li data-krok="2"><h2>Obrovské a&nbsp;řídké</h2>Vodík je lehký. Saturn má menší hustotu než voda.</li>
+      <li data-krok="3"><h2>Něco mezi</h2>Uran a&nbsp;Neptun jsou skoro stejní, proto mají vlastní skupinu.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="cast dva" id="snih" data-nazev="proč jsou různé" data-nadpis="Proč jsou kamenné blízko Slunce?">
+<div class="kresba" id="obr-snih"></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--planeta)"><label for="sni-d">Od Slunce</label><output id="sni-dv" for="sni-d"></output><input type="range" id="sni-d" min="45" max="900" step="5"></div>
+    <div class="hodnoty jedna"><p>teplota v&nbsp;mlhovině <b id="sni-t"></b></p></div>
+    <ul class="dily">
+      <li data-krok="1"><h2>Blízko bylo horko</h2>Před 4,6&nbsp;miliardy let tu kroužil jen plyn a&nbsp;prach. Voda se u&nbsp;Slunce vypařila, zbyl kámen a&nbsp;kov.</li>
+      <li data-krok="2"><h2>Dál zůstal led</h2>Za sněžnou čarou přibyl ke kamení i&nbsp;led. Materiálu na planety tam bylo víc.</li>
+      <li data-krok="3"><h2>Velký bere víc</h2>Velká jádra přitáhla plyn a&nbsp;nabalila ho na sebe. Malé planety ho neudržely.</li>
+    </ul>
+    <p class="pozn dole">Kde přesně sněžná čára byla, se neví. Odhady jsou od 150 do 480&nbsp;milionů km.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="pas" data-nazev="pás planetek" data-nadpis="Proletí sonda pásem planetek?">
+<div class="misto" id="misto-pas"></div>
+  <div class="bok">
+    <div class="mista" id="pas-vyber" data-jen-3d><button type="button" data-h="film">jako ve filmu</button><button type="button" data-h="opravdu">doopravdy</button></div>
+    <ul class="dily">
+      <li data-krok="1"><h2>Skoro samé prázdno</h2>K&nbsp;nejbližší sousední planetce je průměrně asi milion kilometrů. To je přes dvakrát dál než na Měsíc.</li>
+      <li data-krok="2"><h2>Zkus to s&nbsp;pískem</h2>Kdyby kilometrová planetka byla milimetrové zrnko, další zrnko by leželo o&nbsp;kilometr dál.</li>
+      <li data-krok="3"><h2>Proletěly všechny</h2>První byl v&nbsp;letech 1972 a&nbsp;1973 Pioneer 10. Od té doby se v&nbsp;pásu žádná sonda nesrazila.</li>
+    </ul>
+    <button type="button" id="pas-toci" class="dole"></button>
+  </div>
+</section>
+
+<section class="cast dva" id="mesice" data-nazev="měsíce a prstence" data-nadpis="Kdo má nejvíc měsíců?">
+<div class="kresba" id="obr-mesice"></div>
+  <div class="bok">
+    <ul class="dily">
+      <li data-krok="1"><h2>Kamenné planety mají tři</h2>Jeden Země, dva malé Mars. Merkur a&nbsp;Venuše ani jeden.</li>
+      <li data-krok="2"><h2>Obři jich mají stovky</h2>Silná gravitace jich udrží hodně. Většina jsou jen kusy ledu a&nbsp;kamene.</li>
+      <li data-krok="3"><h2>A&nbsp;všichni čtyři mají prstence</h2>Saturnovy jsou jasné, ostatní tak slabé, že je dlouho nikdo neviděl.</li>
+    </ul>
+    <p class="pozn dole">Jedna tečka = jeden známý měsíc, konec roku 2026. Pořád se objevují další.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="pravidla" data-nazev="kdy je to planeta" data-nadpis="Projde Pluto zkouškou na planetu?">
+<div class="kresba" id="obr-pravidla"></div>
+  <div class="bok">
+    <ul class="dily">
+      <li data-krok="1"><h2>Země</h2>Tři ano. Od roku 2006 je to takhle dané: kdo splní všechny tři, je planeta.</li>
+      <li data-krok="2"><h2>Pluto</h2>Kolem něj je plno jiných ledových těles. Dráhu si neuklidilo.</li>
+      <li data-krok="3"><h2>Ceres</h2>Leží v&nbsp;pásu planetek a&nbsp;kolem jsou miliony kamenů.</li>
+      <li data-krok="4"><h2>Měsíc</h2>Kulatý je krásně, jenže obíhá Zemi.</li>
+    </ul>
+    <p class="pozn dole">Velikosti nejsou ve správném poměru.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="exo" data-nazev="planety jinde" data-nadpis="Kam patří planety jiných hvězd?">
+<div class="kresba" id="obr-exo"></div>
+  <div class="bok">
+    <ul class="dily">
+      <li data-krok="1"><h2><span class="cele">TRAPPIST-1 e</span></h2>Skoro jako Země, jen o&nbsp;kousek menší. Kamenná.</li>
+      <li data-krok="2"><h2><span class="cele">HD 209458 b</span></h2>Větší než Jupiter a&nbsp;ještě řidší než Saturn. Plynný obr, a&nbsp;horký: kolem hvězdy oběhne za 3,5&nbsp;dne.</li>
+      <li data-krok="3"><h2><span class="cele">GJ 1214 b</span></h2>Větší než Země, menší než Neptun. Do našich tří skupin nepatří.</li>
+    </ul>
+    <p class="pozn dole">Známe přes 6&nbsp;400 planet u&nbsp;jiných hvězd (prosinec 2026).</p>
+  </div>
+</section>
+
+<section class="cast karty tri-karty" id="nevime" data-nazev="co ještě nevíme" data-nadpis="Co ještě nevíme?">
+<div class="trojice">
+    <div data-krok="1"><div class="kresba" id="n-super"></div><h2>Proč nám jedna chybí?</h2><p>Mezi Zemí a&nbsp;Neptunem je velká mezera. Mezi známými planetami jiných hvězd je přitom tahle velikost nejčastější.</p></div>
+    <div data-krok="2"><div class="kresba" id="n-ledovi"></div><h2>Jsou ledoví obři z&nbsp;ledu?</h2><p>Možná je v&nbsp;nich víc kamene než ledu, ukázal výpočet z&nbsp;roku 2025. Zblízka je viděla jediná sonda.</p></div>
+    <div data-krok="3"><div class="kresba" id="n-devata"></div><h2>Není někde devátá?</h2><p>Dráhy některých ledových těles vypadají, jako by je něco velkého tahalo. Zatím to nikdo nenašel.</p></div>
+  </div>
+  <p class="zlute" data-krok="4">Osm planet, tři skupiny. <b>A&nbsp;u&nbsp;jiných hvězd je to ještě úplně jinak.</b></p>
+</section>
+
+<section class="cast" id="video" data-nazev="video" data-nadpis="Podívej se na video">
+  <a class="platno-videa" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=zR3Igc3Rhfg">
+    <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47"/><path d="M38 27v46l38-23z"/></svg>
+    <b>To Scale: The Solar System</b><span>To Scale:</span><span>7&nbsp;min, anglicky</span>
+  </a>
+  <div class="k-videu"><h2>Na co se dívat</h2><ol><li>Kolik místa potřebovali na celou soustavu?</li><li>Jak velká je v&nbsp;jejich modelu Země?</li><li>Proč takový obrázek nenajdeš v&nbsp;žádné učebnici?</li></ol><p class="video-tip">Parta kamarádů staví na dně vyschlého jezera Sluneční soustavu ve správném poměru.</p><p class="pozn">Video se otevře na YouTube v&nbsp;novém okně. Potřebuje internet.</p></div>
+</section>
+
+<section class="cast" id="zapis" data-nazev="zápis" data-nadpis="Co si zapíšeme do sešitu">
+<div id="obr-zapis"></div>
+  <div class="zapis">
+    <p data-krok="1"><b>Kamenné planety:</b> Merkur, Venuše, Země, Mars. Malé, husté, mají pevný povrch.</p>
+    <p data-krok="2"><b>Plynní obři:</b> Jupiter a&nbsp;Saturn. Hlavně vodík a&nbsp;helium, pevný povrch nemají.</p>
+    <p data-krok="3"><b>Ledoví obři:</b> Uran a&nbsp;Neptun. Hodně vody, metanu a&nbsp;čpavku.</p>
+    <p data-krok="4"><b>Obři</b> mají prstence a&nbsp;spoustu měsíců.</p>
+    <p data-krok="5"><b>Pás planetek</b> odděluje kamenné planety od obrů.</p>
+  </div>
+</section>
+
+<section class="cast listova" id="list" data-nazev="pracovní list 3" data-nadpis="Otázky z pracovního listu">
+<div class="otazky"></div>
+  <div class="odpoved"><h2></h2><div class="text"></div><button type="button"></button></div>
+</section>
+
+</main>
+
+<div hidden>
+  <div id="obr-model">
+    <div class="scena vesmir" id="scena">
+      <canvas id="platno" tabindex="0" role="img" aria-label="Otáčivý model planet ve správném poměru velikostí"></canvas>
+      <svg id="vodice" aria-hidden="true"></svg>
+      <div id="nahrada"></div>
+      <div class="stitek" data-v="srovnani" data-kotva="skupina" data-sk="vse" data-dx="1" data-dy="-10">kamenné&nbsp;planety</div>
+      <div class="stitek" data-v="srovnani" data-kotva="merkur" data-sk="kamenne" data-dx="0" data-dy="4">Merkur</div>
+      <div class="stitek" data-v="srovnani" data-kotva="venuse" data-sk="kamenne" data-dx="0" data-dy="4">Venuše</div>
+      <div class="stitek" data-v="srovnani" data-kotva="zeme" data-sk="kamenne" data-dx="0" data-dy="4">Země</div>
+      <div class="stitek" data-v="srovnani" data-kotva="mars" data-sk="kamenne" data-dx="0" data-dy="4">Mars</div>
+      <div class="stitek" data-v="srovnani" data-kotva="jupiter" data-sk="vse plynni" data-dx="0" data-dy="4">Jupiter</div>
+      <div class="stitek" data-v="srovnani" data-kotva="saturn" data-sk="vse plynni" data-dx="0" data-dy="4">Saturn</div>
+      <div class="stitek" data-v="srovnani" data-kotva="uran" data-sk="vse ledovi" data-dx="-1" data-dy="7">Uran</div>
+      <div class="stitek" data-v="srovnani" data-kotva="neptun" data-sk="vse ledovi" data-dx="0" data-dy="4">Neptun</div>
+      <div class="stitek" data-v="rezy" data-vzdy="1" data-kotva="r-zeme" data-dx="0" data-dy="4">Země</div>
+      <div class="stitek" data-v="rezy" data-vzdy="1" data-kotva="r-jupiter" data-dx="0" data-dy="4">Jupiter</div>
+      <div class="stitek" data-v="rezy" data-vzdy="1" data-kotva="r-neptun" data-dx="0" data-dy="4">Neptun</div>
+      <div class="stitek" data-v="rezy" data-n="1" data-kotva="zeme-plast" data-dx="1" data-dy="-7">kámen</div>
+      <div class="stitek" data-v="rezy" data-n="1" data-kotva="zeme-vnejsi" data-dx="-3" data-dy="-12">železo</div>
+      <div class="stitek" data-v="rezy" data-n="2" data-kotva="jupiter-kapalny" data-dx="2" data-dy="-7">kapalný&nbsp;vodík</div>
+      <div class="stitek" data-v="rezy" data-n="2" data-kotva="jupiter-kovovy" data-dx="-4" data-dy="-12">kovový&nbsp;vodík</div>
+      <div class="stitek" data-v="rezy" data-n="3" data-kotva="neptun-plyn" data-dx="1" data-dy="-6">vodík&nbsp;a&nbsp;helium</div>
+      <div class="stitek" data-v="rezy" data-n="3" data-kotva="neptun-plast" data-dx="-3" data-dy="-12">horká&nbsp;směs</div>
+      <div class="stitek" data-v="pas" data-kotva="sonda" data-dx="-2" data-dy="-3">sonda</div>
+      <div class="stitek" data-v="pas" data-kotva="planetka" data-dx="2" data-dy="4">planetka</div>
+    </div>
+    <div class="lista">
+      <button type="button" id="popisky" aria-pressed="true">Popisky</button>
+      <button type="button" id="narovnat">Narovnat</button>
+      <p class="pozn" id="legenda"></p>
+    </div>
+  </div>
+</div>
+<script src="hodina.js?v=20261230d"></script>
+</body>
+</html>

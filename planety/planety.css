@@ -1,0 +1,11 @@
+:root { --planeta: #1d6472; }
+.obrys-tma { paint-order: stroke; stroke: #0b1222; stroke-width: 9; stroke-linejoin: round; }
+#sro-vyber [aria-pressed=true], #ces-vyber [aria-pressed=true], #gra-vyber [aria-pressed=true], #pas-vyber [aria-pressed=true] { background: var(--inkoust); color: #fff; }
+#sro-vyber, #pas-vyber { grid-template-columns: 1fr 1fr; }
+#ces-vyber { grid-template-columns: repeat(3, 1fr); }
+#gra-vyber { grid-template-columns: repeat(4, 1fr); }
+#gra-vyber button { padding-inline: .2rem; }
+.text .stavba { display: block; width: min(100%, 62rem); margin: 0 auto .6rem; }
+.cele { white-space: nowrap; }
+.dvetl { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
+#obr-zapis .pozn { margin-top: .6rem; text-align: center; }

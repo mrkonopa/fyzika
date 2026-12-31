@@ -65,15 +65,15 @@ export function hodinaPlanety({ nazev, vytvorModel, stav: dalsi, VRSTVY, MISTA, 
   const H = { stav, model, prekresli, kresli, nejbliz: null, cast: () => cast, odkryto: () => odkryto };
 
   // ---------- ovládání ----------
-  H.klik = (id, fce) => $(id).addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { fce(b.dataset.h); prekresli(); } });
-  H.posuvnik = (id, fce) => $(id).addEventListener('input', (e) => { fce(+e.target.value); prekresli(); });
+  H.klik = (id, fce) => $(id)?.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { fce(b.dataset.h); prekresli(); } });
+  H.posuvnik = (id, fce) => $(id)?.addEventListener('input', (e) => { fce(+e.target.value); prekresli(); });
   $('popisky').addEventListener('click', () => { const vyp = scena.classList.toggle('bez-popisku'); $('popisky').setAttribute('aria-pressed', !vyp); });
   $('narovnat').addEventListener('click', () => { if (cast === 'glob') stav.misto = null; if (model) { model.vychozi(); prekresli(); } });
   H.klik('glo-mista', (h) => { leti(h); naGlobu?.misto?.(h, H); });
-  for (const [k, o] of Object.entries(O)) if (o.toci) $(o.toci).addEventListener('click', () => { if (k === 'glob' && stav.misto) { stav.misto = null; stav.toci = true; model?.vychozi(); } else stav.toci = !stav.toci; prekresli(); });
+  for (const [k, o] of Object.entries(O)) if (o.toci && $(o.toci)) $(o.toci).addEventListener('click', () => { if (k === 'glob' && stav.misto) { stav.misto = null; stav.toci = true; model?.vychozi(); } else stav.toci = !stav.toci; prekresli(); });
   $('sro-rychle')?.addEventListener('click', () => { stav.rychle = !stav.rychle; stav.toci = true; prekresli(); });
   H.posuvnik('vrs-r', (x) => { stav.rozlozeno = x / 100; jede = null; });
-  $('vrs-vyber').innerHTML = VRSTVY.map((q) => `<button type="button" data-h="${q.id}" class="${q.jiste ? '' : 'nejiste'}" style="--c:#${q.barva.toString(16).padStart(6, '0')}"><i></i>${q.nazev}</button>`).join('');
+  if ($('vrs-vyber')) $('vrs-vyber').innerHTML = VRSTVY.map((q) => `<button type="button" data-h="${q.id}" class="${q.jiste ? '' : 'nejiste'}" style="--c:#${q.barva.toString(16).padStart(6, '0')}"><i></i>${q.nazev}</button>`).join('');
   H.klik('vrs-vyber', (h) => { stav.vrstva = stav.vrstva === h && stav.rozlozeno === 1 ? null : h; if (stav.vrstva && stav.rozlozeno < 1) jede = 1; });
   for (const [id, o] of Object.entries(OBRAZKY)) $(id).innerHTML = o;
 
