@@ -1,0 +1,9 @@
+:root { --planeta: #8a5a00; }
+.obrys-tma { paint-order: stroke; stroke: #0b1222; stroke-width: 9; stroke-linejoin: round; }
+#ziv-typ, #bli-co { grid-template-columns: repeat(3, 1fr); }
+#ziv-typ [aria-pressed=true], #bli-co [aria-pressed=true] { background: var(--inkoust); color: #fff; }
+.text .stavba { display: block; width: min(100%, 62rem); margin: 0 auto .6rem; }
+.foto { width: 100%; height: 100%; object-fit: cover; border-radius: .9rem; display: block; background: #05070c; }
+.foto.cela { object-fit: contain; }
+.video-tip a { color: inherit; display: inline-block; padding: .5rem 0; font-weight: 700; }
+#ziv-typ button, #bli-co button { padding-inline: .2rem; }

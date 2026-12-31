@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Vojtěch Konopa">
+<title>Hvězdy – Fyzika 9</title>
+<link rel="icon" href="../spolecne/ikona-32.png?v=20261230c" sizes="32x32">
+<link rel="icon" href="../spolecne/ikona.svg?v=20261230c" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="../spolecne/ikona-180.png?v=20261230c">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../spolecne/hodina.css?v=20261230c">
+<link rel="stylesheet" href="../spolecne/jadro.css?v=20261230c">
+<link rel="stylesheet" href="../spolecne/planeta.css?v=20261230c">
+<link rel="stylesheet" href="hvezdy.css?v=20261230d">
+</head>
+<body>
+<header>
+  <a class="kap" href="../vesmir/" aria-label="Zpátky na vesmír"><b id="kap">25</b><span>Vesmír</span></a>
+  <div class="nadpisy"><p>Hvězdy: <span id="nazev-casti"></span></p><h1 id="nadpis"></h1></div>
+  <nav class="listovani" aria-label="Listování hodinou">
+    <button type="button" id="zpet">Zpět</button>
+    <button type="button" id="kolikata" aria-expanded="false" aria-controls="obsah" aria-label="Obsah hodiny"></button>
+    <button type="button" id="dal" class="hlavni"><span id="dal-text"></span><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 0v10L10 5z"/></svg></button>
+    <div id="obsah" hidden><div></div></div>
+  </nav>
+</header>
+<main>
+
+<section class="cast karty" id="otazka" data-nazev="otázka na začátek" data-nadpis="Proč je jedna rudá a druhá modrá?">
+<p class="veta">Zimní večer, díváš se na jih. V&nbsp;souhvězdí Orion svítí rudá <b>Betelgeuze</b> a&nbsp;modrobílý <b>Rigel</b>. Proč má každá hvězda jinou barvu?</p>
+  <div class="kresba" id="obr-otazka"></div>
+  <div class="tipy"><p>jedna je blíž</p><p class="spravne">jsou různě horké</p><p>jsou z&nbsp;jiného plynu</p></div>
+  <p class="zlute" data-krok="1">Rozhoduje <b>teplota</b>. A&nbsp;je to obráceně než na kohoutku: červená je ta studenější, modrá ta žhavější.</p>
+</section>
+
+<section class="cast dva" id="barvy" data-nazev="barva a teplota" data-nadpis="Co prozradí barva hvězdy?">
+<div class="misto" id="misto-barvy"></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--planeta)"><label for="bar-t">Teplota povrchu</label><output id="bar-tv" for="bar-t"></output><input type="range" id="bar-t" min="2500" max="30000" step="100"></div>
+    <div class="hodnoty"><p>barva <b id="bar-s"></b></p><p>třeba <b id="bar-h"></b></p></div>
+    <ul class="dily">
+      <li data-krok="1"><h2>Betelgeuze: 3&nbsp;200&nbsp;°C</h2>Rudá. Na hvězdu je to málo, železo by se tu ale vypařilo.</li>
+      <li data-krok="2"><h2>Slunce: 5&nbsp;500&nbsp;°C</h2>Říkáme mu žluté. Z&nbsp;vesmíru je skoro bílé.</li>
+      <li data-krok="3"><h2>Sirius: 9&nbsp;700&nbsp;°C</h2>Bílý. Nejjasnější hvězda noční oblohy.</li>
+      <li data-krok="4"><h2>Bellatrix: 21&nbsp;500&nbsp;°C</h2>Modrá. Najdeš ji v&nbsp;Orionu vpravo nahoře.</li>
+    </ul>
+    <div class="mista"><button type="button" id="bar-toci"></button></div>
+  </div>
+</section>
+
+<section class="cast dva" id="rovnovaha" data-nazev="co ji drží pohromadě" data-nadpis="Proč se hvězda nezhroutí?">
+<div class="kresba" id="obr-rovnovaha"></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--planeta)"><label for="rov-x">Velikost</label><output id="rov-xv" for="rov-x"></output><input type="range" id="rov-x" min="80" max="130" step="1"></div>
+    <div class="mista" id="rov-pust"><button type="button" data-h="pust">Pustit</button></div>
+    <ul class="dily">
+      <li data-krok="1"><h2>Gravitace stlačuje</h2>Hvězda je tak těžká, že se tiskne sama do sebe.</li>
+      <li data-krok="2"><h2>Horký plyn tlačí zpátky</h2>Uvnitř se jádra vodíku slučují na helium. Je to jaderná fúze a&nbsp;ta plyn pořád ohřívá.</li>
+      <li data-krok="3"><h2>Hlídá se sama</h2>Stlač ji a&nbsp;pusť. Tlak vzroste víc než gravitace a&nbsp;hvězda se vrátí.</li>
+      <li data-krok="4"><h2>Dokud má palivo</h2>Jakmile vodík v&nbsp;jádru dojde, rovnováha skončí.</li>
+    </ul>
+    <p class="pozn dole">Šipky ukazují poměr obou sil při stejném množství plynu. Kmitání je zjednodušené.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="velikosti" data-nazev="malé a obří hvězdy" data-nadpis="Jak velké hvězdy jsou?">
+<div class="misto" id="misto-velikosti"></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--planeta)"><label for="vel-z">Oddálení</label><output id="vel-zv" for="vel-z"></output><input type="range" id="vel-z" min="0" max="100" step="1"></div>
+    <ul class="dily">
+      <li data-krok="1"><h2>Arktur: 25× Slunce</h2>Hvězda, která už stárne. Nafoukla se.</li>
+      <li data-krok="2"><h2>Rigel: 74× Slunce</h2>Je daleko, a&nbsp;přesto patří k&nbsp;nejjasnějším. Svítí obrovsky.</li>
+      <li data-krok="3"><h2>Betelgeuze: asi 700×</h2>Slunce je vedle ní jen tečka.</li>
+      <li data-krok="4"><h2>Kdyby byla místo Slunce</h2>Spolkla by Zemi i&nbsp;Mars. K&nbsp;Jupiteru by nedosáhla.</li>
+    </ul>
+    <div class="mista"><button type="button" id="vel-toci"></button></div>
+  </div>
+</section>
+
+<section class="cast dva" id="zivot" data-nazev="život hvězdy" data-nadpis="Jak hvězda žije a umírá?">
+<div class="misto" id="misto-zivot"></div>
+  <div class="bok">
+    <div class="mista" id="ziv-typ" data-jen-3d><button type="button" data-h="slunce">jako Slunce</button><button type="button" data-h="tezka">10× hmotnější</button><button type="button" data-h="nejtezsi">30× hmotnější</button></div>
+    <div class="posuv" style="--b:var(--planeta)"><label for="ziv-c">Čas</label><output id="ziv-cv" for="ziv-c"></output><input type="range" id="ziv-c" min="0" max="300" step="1"></div>
+    <ul class="dily">
+      <li data-krok="1"><h2>Mlhovina</h2>Oblak plynu a&nbsp;prachu. Gravitace ho stahuje k&nbsp;sobě.</li>
+      <li data-krok="2"><h2>Hvězda</h2>Střed se zahřeje a&nbsp;začne fúze. Tak prožije většinu života.</li>
+      <li data-krok="3"><h2>Obr</h2>Dojde vodík v&nbsp;jádru. Hvězda se nafoukne a&nbsp;zrudne.</li>
+      <li data-krok="4"><h2>Konec podle hmotnosti</h2>Lehká odhodí plyn. Těžká vybuchne jako supernova.</li>
+    </ul>
+    <div class="mista"><button type="button" id="ziv-toci"></button></div>
+  </div>
+</section>
+
+<section class="cast dva" id="hmota" data-nazev="kdo žije déle" data-nadpis="Žije větší hvězda déle?">
+<div class="kresba" id="obr-hmota"></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--planeta)"><label for="hmo-m">Hmotnost hvězdy</label><output id="hmo-mv" for="hmo-m"></output><input type="range" id="hmo-m" min="0" max="16" step="1"></div>
+    <div class="hodnoty"><p>svítí asi <b id="hmo-d"></b></p></div>
+    <ul class="dily">
+      <li data-krok="1"><h2>10× hmotnější žije krátce</h2>Paliva má desetkrát víc, ale spaluje ho asi třítisíckrát rychleji.</li>
+      <li data-krok="2"><h2>Malé hvězdy šetří</h2>Červený trpaslík vydrží stovky miliard let. Žádný ještě nestihl zestárnout, vesmír je na to moc mladý.</li>
+      <li data-krok="3"><h2>Ty největší</h2>Pár milionů let a&nbsp;výbuch. Za éry dinosaurů by se jich vystřídaly desítky.</li>
+    </ul>
+    <p class="pozn dole">Hrubý vlastní výpočet, skutečné hvězdy se liší. Kde přesně začíná černá díra, vědci ještě ladí.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="pulsar" data-nazev="neutronová hvězda" data-nadpis="Co zbude po výbuchu?">
+<div class="misto" id="misto-pulsar"></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--planeta)"><label for="pul-s">Průměr jádra</label><output id="pul-sv" for="pul-s"></output><input type="range" id="pul-s" min="0" max="100" step="1"></div>
+    <div class="hodnoty"><p>otočí se za <b id="pul-p"></b></p><p>míří k&nbsp;nám <b id="pul-j"></b></p></div>
+    <ul class="dily">
+      <li data-krok="1"><h2>Jádro se zhroutí</h2>Z&nbsp;koule velké skoro jako Země zbude koule velká jako město. Roztočí se jako krasobruslařka, která přitáhne ruce.</li>
+      <li data-krok="2"><h2>Lžička váží miliardu tun</h2>Atomy se rozdrtily, zbyly hlavně neutrony.</li>
+      <li data-krok="3"><h2>Vesmírný maják</h2>Od pólů magnetu letí kužely záření. Když na nás míří, blikne. Říká se jí pulsar.</li>
+      <li data-krok="4"><h2>Rekord: 716 otáček za sekundu</h2>Kolo auta se na dálnici otočí asi 18× za sekundu.</li>
+    </ul>
+    <div class="mista"><button type="button" id="pul-toci"></button></div>
+  </div>
+</section>
+
+<section class="cast dva" id="svetlo" data-nazev="světlo z minulosti" data-nadpis="Jak staré světlo vidíš?">
+<div class="kresba" id="obr-svetlo"></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--planeta)"><label for="sve-h">Hvězda</label><output id="sve-hv" for="sve-h"></output><input type="range" id="sve-h" min="0" max="4" step="1"></div>
+    <div class="hodnoty"><p>světlo k&nbsp;nám letí <b id="sve-d"></b></p></div>
+    <ul class="dily">
+      <li data-krok="1"><h2>Světelný rok není čas</h2>Je to délka, kterou světlo uletí za rok: asi 9,5 bilionu km.</li>
+      <li data-krok="2"><h2>Vega: 25&nbsp;let</h2>Uvidíš ji v&nbsp;létě vysoko nad hlavou.</li>
+      <li data-krok="3"><h2>Polárka: skoro 450&nbsp;let</h2>Ukazuje sever. Když její světlo vyletělo, nikdo ještě neměl dalekohled.</li>
+      <li data-krok="4"><h2>Rigel: asi 860&nbsp;let</h2>Vidíš ho, jaký byl ve středověku. Jaký je dnes, nikdo neví.</li>
+    </ul>
+    <p class="pozn dole">Vzdálenosti Polárky a&nbsp;Rigelu známe jen přibližně, a&nbsp;tak je přibližný i&nbsp;rok.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="blikani" data-nazev="proč blikají" data-nadpis="Proč hvězdy blikají?">
+<div class="kresba" id="obr-blikani"></div>
+  <div class="bok">
+    <div class="mista" id="bli-co"><button type="button" data-h="vesmir">bez vzduchu</button><button type="button" data-h="hvezda">hvězda</button><button type="button" data-h="planeta">planeta</button></div>
+    <div class="posuv" style="--b:var(--planeta)"><label for="bli-n">Vzduch</label><output id="bli-nv" for="bli-n"></output><input type="range" id="bli-n" min="0" max="100" step="1"></div>
+    <ul class="dily">
+      <li data-krok="1"><h2>Hvězda za to nemůže</h2>Z&nbsp;vesmírné stanice svítí klidně. Bliká až pod vzduchem.</li>
+      <li data-krok="2"><h2>Vzduch ohýbá světlo</h2>Teplý a&nbsp;studený se míchají. Jednou k&nbsp;nám světla doletí víc, jednou míň.</li>
+      <li data-krok="3"><h2>Planeta skoro nebliká</h2>Je blízko, a&nbsp;tak to není bod, ale kotouček. Chvění z&nbsp;různých míst se vyrovná.</li>
+    </ul>
+    <div class="mista" id="bli-beh"><button type="button" id="bli-toci"></button></div>
+    <p class="pozn dole">Ohyb paprsků je hodně zvětšený.</p>
+  </div>
+</section>
+
+<section class="cast karty tri-karty" id="fotky" data-nazev="fotky z dalekohledů" data-nadpis="Vidíme hvězdy vznikat a umírat?">
+<div class="trojice">
+    <div data-krok="1"><div class="kresba"><img class="foto" src="data/foto-carina.webp" alt="Oranžový hřeben plynu a prachu, nad ním modré nebe plné hvězd"></div><h2>Porodnice hvězd</h2><p>Okraj mlhoviny Carina, vyfotil ho dalekohled Jamese Webba. Uvnitř se rodí hvězdy.</p></div>
+    <div data-krok="2"><div class="kresba"><img class="foto" src="data/foto-prstenec.webp" alt="Prstenec plynu kolem umírající hvězdy"></div><h2>Konec malé hvězdy</h2><p>Mlhovina Jižní prstenec. Hvězda odhodila plyn a&nbsp;zbyl z&nbsp;ní bílý trpaslík.</p></div>
+    <div data-krok="3"><div class="kresba"><img class="foto" src="data/foto-krab.webp" alt="Krabí mlhovina, barevná vlákna plynu po výbuchu"></div><h2>Konec velké hvězdy</h2><p>Krabí mlhovina. Výbuch viděli v&nbsp;roce 1054 v&nbsp;Číně a&nbsp;tři týdny svítil i&nbsp;ve dne.</p></div>
+  </div>
+  <p class="pozn">První dvě vyfotil Webbův dalekohled (NASA, ESA, CSA, STScI), třetí Hubbleův (NASA, ESA, J. Hester a&nbsp;A. Loll, Arizona State University). Okem by barvy vypadaly jinak.</p>
+</section>
+
+<section class="cast karty" id="zajimave" data-nazev="co se o hvězdách plete" data-nadpis="Víš to správně?">
+<div class="ctverice">
+    <div data-krok="1"><div class="kresba" id="z-cipy"></div><h2>Nemají cípy</h2><p>Jsou to koule. Paprsky kolem nich vyrobí až oko nebo dalekohled.</p></div>
+    <div data-krok="2"><div class="kresba" id="z-dvoj"></div><h2>Často jsou dvě</h2><p>Asi polovina hvězd podobných Slunci má souputníka.</p></div>
+    <div data-krok="3"><div class="kresba" id="z-den"></div><h2>Svítí i&nbsp;ve dne</h2><p>Jen je nevidíš, přesvítí je modrá obloha.</p></div>
+    <div data-krok="4"><div class="kresba" id="z-kolik"></div><h2>Nejsou jich miliony</h2><p>Okem jich z&nbsp;celé oblohy uvidíš asi 9&nbsp;000, ve městě pár set.</p></div>
+  </div>
+  <p class="zlute" data-krok="5">V&nbsp;naší Galaxii je hvězd <b>100 až 400&nbsp;miliard</b>. Ostatní jsou moc slabé nebo daleko.</p>
+</section>
+
+<section class="cast karty" id="tipy" data-nazev="najdi je na obloze" data-nadpis="Co najdeš na zimní obloze?">
+<div class="ctverice">
+    <div data-krok="1"><div class="kresba" id="t-orion"></div><h2>Orion</h2><p>V&nbsp;zimě večer na jihu. Poznáš ho podle tří hvězd v&nbsp;řadě.</p></div>
+    <div data-krok="2"><div class="kresba" id="t-barvy"></div><h2>Dvě barvy</h2><p>Betelgeuze je nahoře vlevo, Rigel dole vpravo. Porovnej je.</p></div>
+    <div data-krok="3"><div class="kresba" id="t-sirius"></div><h2>Sirius</h2><p>Jdi podél pásu dolů doleva. Nejjasnější hvězda, kterou uvidíš.</p></div>
+    <div data-krok="4"><div class="kresba" id="t-planeta"></div><h2>Hvězda, nebo planeta?</h2><p>Hvězda se třpytí, planeta svítí klidně.</p></div>
+  </div>
+  <p class="zlute" data-krok="5">Dej očím ve tmě aspoň <b>20&nbsp;minut</b> a&nbsp;nekoukej do mobilu. Uvidíš hvězd mnohem víc.</p>
+</section>
+
+<section class="cast karty tri-karty" id="nevime" data-nazev="co ještě nevíme" data-nadpis="Co o hvězdách ještě nevíme?">
+<div class="trojice">
+    <div data-krok="1"><div class="kresba" id="n-betel"></div><h2>Kdy vybuchne Betelgeuze?</h2><p>Nejspíš do 100&nbsp;000&nbsp;let. Pak bude nějaký čas vidět i&nbsp;ve dne. Zemi to neohrozí.</p></div>
+    <div data-krok="2"><div class="kresba" id="n-prvni"></div><h2>Jaké byly první hvězdy?</h2><p>Byly jen z&nbsp;vodíku a&nbsp;helia. Dalekohled Jamese Webba je možná zahlédl, jisté to není.</p></div>
+    <div data-krok="3"><div class="kresba" id="n-pisek"></div><h2>Je víc hvězd, nebo písku?</h2><p>Hvězd ve vesmíru je asi tolik jako zrnek na všech plážích. Kdo vyhrává, záleží na odhadu.</p></div>
+  </div>
+  <p class="zlute" data-krok="4">Hvězdy nikdo nenavštívil. Skoro všechno o&nbsp;nich víme jen <b>ze světla</b>.</p>
+</section>
+
+<section class="cast" id="video" data-nazev="video" data-nadpis="Podívej se na video">
+  <a class="platno-videa" target="_blank" rel="noopener" href="https://edu.ceskatelevize.cz/video/2314-smrt-hvezdy">
+    <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47"/><path d="M38 27v46l38-23z"/></svg>
+    <b>Smrt hvězdy</b><span>Planeta Věda, Česká televize</span><span>3&nbsp;min, česky</span>
+  </a>
+  <div class="k-videu"><h2>Na co se dívat</h2><ol><li>Co se stane, když hvězdě dojde palivo?</li><li>Která hvězda skončí jako černá díra?</li><li>Sedí to s&nbsp;modelem, který jsme viděli?</li></ol><p class="video-tip">NEZkreslená věda díl o&nbsp;hvězdách nemá. Ještě jedno: <a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=h5MdZMf_qoE">Proč hvězdy blikají?</a>, Hvězdárna a&nbsp;planetárium Brno, 4&nbsp;min.</p><p class="pozn">Video se otevře na stránkách ČT edu v&nbsp;novém okně. Potřebuje internet.</p></div>
+</section>
+
+<section class="cast" id="zapis" data-nazev="zápis" data-nadpis="Co si zapíšeme do sešitu">
+<div id="obr-zapis"></div>
+  <div class="zapis">
+    <p data-krok="1"><b>Hvězda</b> je koule žhavého plynu, která sama svítí. Energii jí dává jaderná fúze v&nbsp;jádru.</p>
+    <p data-krok="2"><b>Barva</b> ukazuje teplotu: červená asi 3&nbsp;000&nbsp;°C, žlutá asi 5&nbsp;500&nbsp;°C, modrá přes 20&nbsp;000&nbsp;°C.</p>
+    <p data-krok="3"><b>Hvězda jako Slunce:</b> mlhovina, hvězda, červený obr, bílý trpaslík.</p>
+    <p data-krok="4"><b>Velmi hmotná hvězda</b> vybuchne jako supernova. Zbude neutronová hvězda, nebo černá díra.</p>
+    <p data-krok="5"><b>Světelný rok</b> je vzdálenost, kterou světlo uletí za rok.</p>
+  </div>
+</section>
+
+<section class="cast listova" id="list" data-nazev="pracovní list 25" data-nadpis="Otázky z pracovního listu">
+<div class="otazky"></div>
+  <div class="odpoved"><h2></h2><div class="text"></div><button type="button"></button></div>
+</section>
+
+</main>
+
+<div hidden>
+  <div id="obr-model">
+    <div class="scena vesmir" id="scena">
+      <canvas id="platno" tabindex="0" role="img" aria-label="Otáčivý model hvězdy"></canvas>
+      <svg id="vodice" aria-hidden="true"></svg>
+      <div id="nahrada"></div>
+      <div class="stitek" data-v="velikosti" data-kotva="h-proxima" data-dx="-1" data-dy="5">Proxima</div>
+      <div class="stitek" data-v="velikosti" data-kotva="h-slunce" data-dx="-3" data-dy="4">Slunce</div>
+      <div class="stitek" data-v="velikosti" data-kotva="h-sirius" data-dx="2.4" data-dy="3">Sirius</div>
+      <div class="stitek" data-v="velikosti" data-kotva="h-arktur" data-dx="1.6" data-dy="4">Arktur</div>
+      <div class="stitek" data-v="velikosti" data-kotva="h-rigel" data-dx="2.2" data-dy="4">Rigel</div>
+      <div class="stitek" data-v="velikosti" data-kotva="h-betelgeuze" data-dx="3" data-dy="3">Betelgeuze</div>
+      <div class="stitek" data-v="velikosti" data-kotva="d-zeme" data-dx="4" data-dy="6">dráha&nbsp;Země</div>
+      <div class="stitek" data-v="velikosti" data-kotva="d-mars" data-dx="-6" data-dy="6">dráha&nbsp;Marsu</div>
+      <div class="stitek" data-v="velikosti" data-kotva="d-jupiter" data-dx="0" data-dy="5">dráha&nbsp;Jupitera</div>
+      <div class="stitek" data-v="zivot" data-kotva="c-stred" data-dx="0" data-dy="3" id="ziv-st">mlhovina</div>
+      <div class="stitek" data-v="pulsar" data-kotva="p-kulka" data-dx="-9" data-dy="4">neutronová&nbsp;hvězda</div>
+      <div class="stitek" data-v="pulsar" data-kotva="p-osa" data-dx="5" data-dy="-1">osa&nbsp;otáčení</div>
+    </div>
+    <div class="lista">
+      <button type="button" id="popisky" aria-pressed="true">Popisky</button>
+      <button type="button" id="narovnat">Narovnat</button>
+      <p class="pozn" id="legenda"></p>
+    </div>
+  </div>
+</div>
+<script src="hodina.js?v=20261230d"></script>
+</body>
+</html>
