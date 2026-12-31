@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Vojtěch Konopa">
+<title>První umělé družice – Fyzika 9</title>
+<link rel="icon" href="../spolecne/ikona-32.png?v=20261230c" sizes="32x32">
+<link rel="icon" href="../spolecne/ikona.svg?v=20261230c" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="../spolecne/ikona-180.png?v=20261230c">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../spolecne/hodina.css?v=20261230c">
+<link rel="stylesheet" href="../spolecne/jadro.css?v=20261230c">
+<link rel="stylesheet" href="../spolecne/planeta.css?v=20261230c">
+<link rel="stylesheet" href="druzice.css?v=20261230d">
+</head>
+<body>
+<header>
+  <a class="kap" href="../vesmir/" aria-label="Zpátky na vesmír"><b id="kap">22</b><span>Vesmír</span></a>
+  <div class="nadpisy"><p>První umělé družice: <span id="nazev-casti"></span></p><h1 id="nadpis"></h1></div>
+  <nav class="listovani" aria-label="Listování hodinou">
+    <button type="button" id="zpet">Zpět</button>
+    <button type="button" id="kolikata" aria-expanded="false" aria-controls="obsah" aria-label="Obsah hodiny"></button>
+    <button type="button" id="dal" class="hlavni"><span id="dal-text"></span><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 0v10L10 5z"/></svg></button>
+    <div id="obsah" hidden><div></div></div>
+  </nav>
+</header>
+<main>
+
+<section class="cast karty" id="otazka" data-nazev="otázka na začátek" data-nadpis="K čemu byla koule, která jen pípala?">
+<p class="veta">V&nbsp;říjnu 1957 začala kolem Země kroužit kovová koule. Uměla jediné: vysílat pípání.</p>
+  <div class="kresba" id="obr-otazka"></div>
+  <div class="tipy"><p>vyfotit Ameriku</p><p>měřit počasí</p><p class="spravne">ukázat, že to jde</p></div>
+  <p class="zlute" data-krok="1">Dokázala, že člověk umí poslat věc na oběžnou dráhu. A&nbsp;z&nbsp;jejího pípání se zrodil nápad na <b>navigaci</b>, kterou máš v&nbsp;mobilu.</p>
+  <p class="pozn">Velikosti ani vzdálenosti nejsou ve správném poměru.</p>
+</section>
+
+<section class="cast dva" id="sputnik" data-nazev="Sputnik 1 na díly" data-nadpis="Co bylo uvnitř Sputniku?">
+<div class="misto" id="misto-sputnik"></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--planeta)"><label for="spu-r">Rozložit</label><output id="spu-rv" for="spu-r"></output><input type="range" id="spu-r" min="0" max="100" step="1"></div>
+    <ul class="dily">
+      <li data-krok="1"><h2>Obal a&nbsp;antény</h2>Dvě hliníkové polokoule držely u&nbsp;sebe šrouby. Koule měla v&nbsp;průměru 58&nbsp;cm a&nbsp;vážila 83,6&nbsp;kg.</li>
+      <li data-krok="2"><h2>Baterie</h2>Měly vydržet dva týdny. Vydržely tři.</li>
+      <li data-krok="3"><h2>Vysílač</h2>Výkon jen 1 watt. Pípání přesto chytali i&nbsp;lidé doma na rádio.</li>
+      <li data-krok="4"><h2>Větrák</h2>Proháněl uvnitř plyn dusík, aby se přístroje nepřehřály.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="cast dva" id="pipani" data-nazev="z pípání navigace" data-nadpis="Co prozradí tón Sputniku?">
+<div class="kresba" id="obr-pipani"></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--planeta)"><label for="pip-t">Přelet</label><output id="pip-tv" for="pip-t"></output><input type="range" id="pip-t" min="-34" max="34" step="1"></div>
+    <ul class="dily">
+      <li data-krok="1"><h2>Blíží se: vyšší tón</h2>Vlny se před družicí mačkají k&nbsp;sobě. Stejně zní i&nbsp;sanitka, která jede k&nbsp;tobě.</li>
+      <li data-krok="2"><h2>Vzdaluje se: nižší tón</h2>Vlny se natahují. Říká se tomu Dopplerův jev.</li>
+      <li data-krok="3"><h2>Kde je Sputnik?</h2>Dva Američané z&nbsp;toho, jak se tón mění, spočítali celou jeho dráhu.</li>
+      <li data-krok="4"><h2>A&nbsp;teď obráceně</h2>Když znáš dráhu družice, zjistíš z&nbsp;tónu, kde jsi ty. Tak vznikla první družicová navigace.</li>
+    </ul>
+    <div class="mista"><button type="button" id="pip-hraj">Pustit zvuk</button></div>
+  </div>
+</section>
+
+<section class="cast dva" id="rodina" data-nazev="první družice vedle sebe" data-nadpis="Jak velké byly první družice?">
+<div class="misto" id="misto-rodina"></div>
+  <div class="bok">
+    <ul class="dily">
+      <li data-krok="1"><h2>Sputnik 2, listopad 1957</h2>Půl tuny a&nbsp;na palubě fenka Lajka. Letěl jen měsíc po Sputniku 1.</li>
+      <li data-krok="2"><h2>Explorer 1, leden 1958</h2>První družice USA. Dva metry dlouhá trubka, celá vážila 14&nbsp;kg.</li>
+      <li data-krok="3"><h2>Vanguard 1, březen 1958</h2>Velký jako grep. První družice na sluneční energii.</li>
+      <li data-krok="4"><h2>CubeSat, dnes</h2>Kostka o&nbsp;hraně 10&nbsp;cm. Staví je i&nbsp;studenti.</li>
+    </ul>
+    <div class="mista" id="rod-kdo"><button type="button" data-h="vse">všechny</button><button type="button" data-h="sputnik">Sputnik&nbsp;1</button><button type="button" data-h="sputnik2">Sputnik&nbsp;2</button><button type="button" data-h="explorer">Explorer&nbsp;1</button><button type="button" data-h="vanguard">Vanguard&nbsp;1</button><button type="button" data-h="telstar">Telstar&nbsp;1</button><button type="button" data-h="cubesat">CubeSat</button></div>
+  </div>
+</section>
+
+<section class="cast dva" id="drahy" data-nazev="dráhy prvních družic" data-nadpis="Kudy první družice létaly?">
+<div class="misto" id="misto-drahy"></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--planeta)"><label for="dra-m">Uplynulo</label><output id="dra-mv" for="dra-m"></output><input type="range" id="dra-m" min="0" max="270" step="1"></div>
+    <ul class="dily">
+      <li data-krok="1"><h2>Sputnik 1</h2>Výška 215 až 939&nbsp;km. Zemi oblétl za něco přes hodinu a&nbsp;půl.</li>
+      <li data-krok="2"><h2>Explorer 1</h2>Výška 358 až 2&nbsp;550&nbsp;km. Jeden oblet mu trval skoro dvě hodiny.</li>
+      <li data-krok="3"><h2>Vanguard 1</h2>Výška 654 až 3&nbsp;969&nbsp;km. Obíhá dodnes, je to nejstarší věc na oběžné dráze.</li>
+      <li data-krok="4"><h2>Protažené dráhy</h2>Žádná z&nbsp;nich není kruh. Dole družice letí rychleji, nahoře pomaleji.</li>
+    </ul>
+    <div class="mista"><button type="button" id="dra-toci">Zastavit</button></div>
+  </div>
+</section>
+
+<section class="cast dva" id="spadne" data-nazev="proč družice padají" data-nadpis="Jak dlouho družice vydrží?">
+<div class="kresba" id="obr-spadne"></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--planeta)"><label for="spa-h">Výška</label><output id="spa-hv" for="spa-h"></output><input type="range" id="spa-h" min="0" max="5" step="1"></div>
+    <ul class="dily">
+      <li data-krok="1"><h2>Zbytky vzduchu</h2>I&nbsp;stovky kilometrů vysoko je trochu vzduchu. Družici pomalu brzdí a&nbsp;ta klesá.</li>
+      <li data-krok="2"><h2>Sputnik shořel za 3 měsíce</h2>Na každém oběhu klesl až k&nbsp;215&nbsp;km. Shořel 4. ledna 1958.</li>
+      <li data-krok="3"><h2>Vanguard vydrží staletí</h2>Nahoře vzduch skoro není. Má tam kroužit ještě asi 200&nbsp;let.</li>
+      <li data-krok="4"><h2>Slunce to mění</h2>Když je Slunce aktivní, horní vzduch nabobtná a&nbsp;družice padají rychleji.</li>
+    </ul>
+    <p class="pozn dole">Hrubý vlastní výpočet pro družici jako Sputnik 1 na kruhové dráze.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="pasy" data-nazev="objev Exploreru 1" data-nadpis="Proč počítač částic ztichl?">
+<div class="misto" id="misto-pasy"></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--planeta)"><label for="pas-m">Výška</label><output id="pas-mv" for="pas-m"></output><input type="range" id="pas-m" min="0" max="50" step="1"></div>
+    <ul class="dily">
+      <li data-krok="1"><h2>Dole všechno v&nbsp;pořádku</h2>Explorer 1 nesl počítač částic z&nbsp;vesmíru. Napočítal jich asi 30 za sekundu.</li>
+      <li data-krok="2"><h2>Nahoře nula</h2>Že by tam nic nebylo? Naopak. Částic bylo tolik, že je přístroj nestíhal počítat.</li>
+      <li data-krok="3"><h2>Vnitřní pás</h2>Zemi obklopuje prstenec rychlých částic. Drží je její magnetické pole.</li>
+      <li data-krok="4"><h2>Vnější pás</h2>Je ještě dál. Oběma se říká Van Allenovy pásy podle vědce, který na to přišel.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="cast karty tri-karty" id="foto" data-nazev="fotky družic" data-nadpis="Jak to vypadá doopravdy?">
+<div class="trojice">
+    <div data-krok="1"><div class="kresba"><img class="foto" src="data/foto-explorer.webp" alt="Tři muži v oblecích drží nad hlavou model družice Explorer 1" width="960" height="640"></div><h2>Úspěch v&nbsp;lednu 1958</h2>Muži, kteří stáli za Explorerem 1, zvedají jeho model. Uprostřed James Van Allen.</div>
+    <div data-krok="2"><div class="kresba"><img class="foto" src="data/foto-cubesat.webp" alt="Tři malé družice odlétají od vesmírné stanice, nahoře je okraj Země" width="960" height="640"></div><h2>Družice od studentů</h2>Malé CubeSaty právě vyletěly z&nbsp;vesmírné stanice, únor 2026.</div>
+    <div data-krok="3"><div class="kresba"><img class="foto" src="data/foto-okno.webp" alt="Tmavá hvězdicovitá stopa po nárazu v okně raketoplánu" width="960" height="640"></div><h2>Zásah do okna</h2>Do okna raketoplánu narazil v&nbsp;roce 1996 drobný úlomek.</div>
+  </div>
+  <p class="pozn">Snímky: NASA (volné dílo), výřezy.</p>
+</section>
+
+<section class="cast dva" id="gps" data-nazev="jak funguje GPS" data-nadpis="Jak mobil pozná, kde jsi?">
+<div class="kresba" id="obr-gps"></div>
+  <div class="bok">
+    <ul class="dily">
+      <li data-krok="1"><h2>Jedna družice</h2>Pošle přesný čas. Signál letí 7 setin sekundy a&nbsp;z&nbsp;toho mobil spočítá vzdálenost. Jsi někde na kruhu.</li>
+      <li data-krok="2"><h2>Dvě družice</h2>Kruhy se u&nbsp;Země protnou v&nbsp;jediném bodě. Kdyby měl mobil přesné hodiny, stačilo by to.</li>
+      <li data-krok="3"><h2>Třetí opraví hodiny</h2>Zkus je rozladit. Kruhy se rozejdou a&nbsp;mobil si čas posune tak, aby zase seděly.</li>
+      <li data-krok="4"><h2>Ve skutečnosti čtyři</h2>Tohle je jen řez. Doopravdy to nejsou kruhy, ale koule, a&nbsp;proto je potřeba o&nbsp;družici víc.</li>
+    </ul>
+    <div class="posuv" id="gps-posuv" style="--b:var(--planeta)"><label for="gps-c">Hodiny mobilu</label><output id="gps-cv" for="gps-c"></output><input type="range" id="gps-c" min="-10" max="10" step="1"></div>
+    <p class="pozn dole">Země a&nbsp;výška družic jsou ve správném poměru.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="visi" data-nazev="družice, která visí" data-nadpis="Proč se televizní talíř nehýbe?">
+<div class="misto" id="misto-visi"></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--planeta)"><label for="vis-h">Výška</label><output id="vis-hv" for="vis-h"></output><input type="range" id="vis-h" min="0" max="7" step="1"></div>
+    <ul class="dily">
+      <li data-krok="1"><h2>400&nbsp;km: uteče</h2>Oběhne Zemi za hodinu a&nbsp;půl. Zem se pod ní otáčí mnohem pomaleji.</li>
+      <li data-krok="2"><h2>20&nbsp;200&nbsp;km: pořád napřed</h2>Tady létají družice GPS. Jeden oběh jim trvá 12&nbsp;hodin.</li>
+      <li data-krok="3"><h2>35&nbsp;786&nbsp;km: visí</h2>Oběhne přesně jednou, zatímco se Země jednou otočí. Říká se jí geostacionární.</li>
+      <li data-krok="4"><h2>Talíř míří na jih</h2>Družice visí nad rovníkem. Z&nbsp;Česka je vidět asi 33 stupňů nad obzorem.</li>
+    </ul>
+    <div class="mista"><button type="button" id="vis-toci">Zastavit</button><button type="button" id="vis-otoc">Otáčet se se Zemí</button></div>
+  </div>
+</section>
+
+<section class="cast dva" id="magion" data-nazev="Magion, naše první družice" data-nadpis="Kdy letěla naše první družice?">
+<div class="kresba" id="obr-magion"></div>
+  <div class="bok">
+    <ul class="dily">
+      <li data-krok="1"><h2>24. října 1978</h2>Sovětská raketa ji vynesla připojenou k&nbsp;družici Interkosmos 18.</li>
+      <li data-krok="2"><h2>Po třech týdnech sama</h2>Oddělila se a&nbsp;letěla kousek od ní.</li>
+      <li data-krok="3"><h2>Měření na dvou místech</h2>Obě měřily stejné elektromagnetické vlny. Tak šlo poznat, jak velká je oblast, kde vznikají.</li>
+      <li data-krok="4"><h2>Velká jako krabice od bot</h2>30 × 15 × 16&nbsp;cm, 15&nbsp;kg. Shořela v&nbsp;září 1981. Pak letěly další čtyři Magiony.</li>
+    </ul>
+    <p class="pozn dole">Družice jsou zjednodušené, vzdálenost mezi nimi není ve správném poměru.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="dnes" data-nazev="družice dnes" data-nadpis="Kolik družic teď létá kolem Země?">
+<div class="misto" id="misto-dnes"></div>
+  <div class="bok">
+    <ul class="dily">
+      <li data-krok="1"><h2>Rok 2016: asi 1&nbsp;400</h2>Skoro šedesát let po Sputniku jich fungovalo jen tolik.</li>
+      <li data-krok="2"><h2>Rok 2023: asi 6&nbsp;800</h2>Firma SpaceX začala vypouštět desítky družic najednou.</li>
+      <li data-krok="3"><h2>Konec roku 2026: asi 16&nbsp;000</h2>Dvě třetiny z&nbsp;nich patří síti Starlink. Rozvádějí internet.</li>
+      <li data-krok="4"><h2>A&nbsp;teď zdálky</h2>Televizní družice a&nbsp;některé družice pro počasí krouží daleko, nad rovníkem.</li>
+    </ul>
+    <div class="mista" id="dne-rok"><button type="button" data-h="0">2016</button><button type="button" data-h="1">2020</button><button type="button" data-h="2">2023</button><button type="button" data-h="3">2026</button></div>
+    <div class="mista"><button type="button" id="dne-dal">Oddálit</button></div>
+  </div>
+</section>
+
+<section class="cast dva" id="smeti" data-nazev="kosmické smetí" data-nadpis="Co udělá úlomek velký jako hrášek?">
+<div class="kresba" id="obr-smeti"></div>
+  <div class="bok">
+    <div class="posuv" id="sme-posuv" style="--b:var(--planeta)"><label for="sme-k">Velikost úlomku</label><output id="sme-kv" for="sme-k"></output><input type="range" id="sme-k" min="0" max="4" step="1"></div>
+    <ul class="dily">
+      <li data-krok="1"><h2>Co tam létá</h2>Vysloužilé družice, kusy raket a&nbsp;úlomky. Těch nad 1&nbsp;cm je podle odhadu ESA přes milion.</li>
+      <li data-krok="2"><h2>Hrášek jako auto</h2>Při srážce se potkají rychlostí kolem 10&nbsp;km za sekundu. Proto i&nbsp;drobek prorazí díru.</li>
+      <li data-krok="3"><h2>Deset centimetrů</h2>Takový kus rozbije celou družici a&nbsp;nadělá tisíce dalších úlomků.</li>
+      <li data-krok="4"><h2>Stalo se v&nbsp;roce 2009</h2>Nad Sibiří se srazily dvě celé družice, americká Iridium 33 a&nbsp;vysloužilý ruský Kosmos 2251.</li>
+    </ul>
+    <p class="pozn dole">Vlastní výpočet: hliníková kulička, 10&nbsp;km/s, auto 1&nbsp;000&nbsp;kg.</p>
+  </div>
+</section>
+
+<section class="cast karty" id="zajimave" data-nazev="zajímavosti" data-nadpis="Co se o prvních družicích moc neví?">
+<div class="ctverice">
+    <div data-krok="1"><div class="kresba" id="z-lajka"></div><h2>Lajka se nevrátila</h2>Přežila jen pár hodin. Přiznali to až v&nbsp;roce 2002.</div>
+    <div data-krok="2"><div class="kresba" id="z-raketa"></div><h2>Viděli raketu</h2>Lidé na nebi sledovali poslední stupeň rakety. Sputnik byl moc malý.</div>
+    <div data-krok="3"><div class="kresba" id="z-grep"></div><h2>Grep ve vesmíru</h2>Tak se Vanguardu smál sovětský vůdce. Létá dodnes.</div>
+    <div data-krok="4"><div class="kresba" id="z-hriste"></div><h2>Nejdřív baseball</h2>Telstar, rok 1962: přenos už běžel, jen prezident ještě ne.</div>
+  </div>
+  <p class="pozn">Kresby jsou zjednodušené.</p>
+</section>
+
+<section class="cast karty" id="nevime" data-nazev="co nevíme" data-nadpis="Co o družicích pořád nevíme?">
+<div class="ctverice">
+    <div data-krok="1"><div class="kresba" id="n-kdy"></div><h2>Kdy a&nbsp;kam spadne</h2>Ani pár hodin předem to nejde říct přesně. Horní vzduch se pořád mění.</div>
+    <div data-krok="2"><div class="kresba" id="n-drobky"></div><h2>Kolik je drobků</h2>Sledujeme jen velké kusy. Malé úlomky se dají jen odhadnout.</div>
+    <div data-krok="3"><div class="kresba" id="n-vanguard"></div><h2>Stav Vanguardu</h2>Skoro 70&nbsp;let ho nikdo neviděl zblízka. Možná ho přivezou zpátky.</div>
+    <div data-krok="4"><div class="kresba" id="n-lavina"></div><h2>Přijde lavina?</h2>Ze srážky jsou úlomky a&nbsp;ty způsobí další srážky. Kdy, nevíme.</div>
+  </div>
+</section>
+
+<section class="cast" id="video" data-nazev="video" data-nadpis="Podívej se na video">
+  <a class="platno-videa" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=5-sOal7DKRk">
+    <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47"/><path d="M38 27v46l38-23z"/></svg>
+    <b>Jak Češi ovlivnili vesmír?</b><span>Magion, kanál Zvědaví</span><span>8&nbsp;min, česky</span>
+  </a>
+  <div class="k-videu"><h2>Na co se dívat</h2><ol><li>Kdo Magion postavil a&nbsp;kde?</li><li>Co družice ve vesmíru měřila?</li><li>Co následovalo po ní?</li></ol><p class="video-tip">Ještě jedno: <a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=0692-Bc1-Dk">jak funguje GPS</a>, Na ubrousek, 9&nbsp;min, česky.</p><p class="pozn">Video se otevře na YouTube v&nbsp;novém okně. Potřebuje internet.</p></div>
+</section>
+
+<section class="cast" id="zapis" data-nazev="zápis" data-nadpis="Co si zapíšeme do sešitu">
+<div id="obr-zapis"></div>
+  <div class="zapis">
+    <p data-krok="1"><b>Sputnik 1</b> odstartoval 4. října 1957 v&nbsp;Sovětském svazu. Byl to první umělý předmět na oběžné dráze.</p>
+    <p data-krok="2"><b>Explorer 1</b> (USA, 1958) našel kolem Země pásy rychlých částic, <b>Van Allenovy pásy</b>.</p>
+    <p data-krok="3"><b>Magion 1</b> (1978) je první československá družice.</p>
+    <p data-krok="4"><b>Nízko</b> družici brzdí zbytky vzduchu, nakonec klesne a&nbsp;shoří.</p>
+    <p data-krok="5"><b>Geostacionární</b> družice krouží nad rovníkem ve výšce asi 36&nbsp;000&nbsp;km.</p>
+    <p data-krok="6"><b>GPS</b>: mobil měří, jak dlouho k&nbsp;němu letí signál od nejméně čtyř družic.</p>
+  </div>
+</section>
+
+<section class="cast listova" id="list" data-nazev="pracovní list 22" data-nadpis="Otázky z pracovního listu">
+<div class="otazky"></div>
+  <div class="odpoved"><h2></h2><div class="text"></div><button type="button"></button></div>
+</section>
+
+</main>
+
+<div hidden>
+  <div id="obr-model">
+    <div class="scena vesmir" id="scena">
+      <canvas id="platno" tabindex="0" role="img" aria-label="Otáčivý model: první umělé družice, jejich dráhy a družice kolem Země dnes"></canvas>
+      <svg id="vodice" aria-hidden="true"></svg>
+      <div id="nahrada"></div>
+      <div class="stitek" data-v="sputnik" data-kotva="s-obal" data-dx="5" data-dy="-7">obal</div>
+      <div class="stitek" data-v="sputnik" data-kotva="s-anteny" data-dx="-8" data-dy="-7">anténa</div>
+      <div class="stitek" data-v="sputnik" data-kotva="s-baterie" data-dx="1" data-dy="12">baterie</div>
+      <div class="stitek" data-v="sputnik" data-kotva="s-vysilac" data-dx="7" data-dy="15">vysílač</div>
+      <div class="stitek" data-v="sputnik" data-kotva="s-vetrak" data-dx="-7" data-dy="13">větrák</div>
+      <div class="stitek" data-v="rodina" data-kotva="f-clovek" data-dx="0" data-dy="-7">člověk</div>
+      <div class="stitek" data-v="rodina" data-kotva="f-sputnik" data-dx="0" data-dy="8">Sputnik&nbsp;1</div>
+      <div class="stitek" data-v="rodina" data-kotva="f-sputnik2" data-dx="0" data-dy="8">Sputnik&nbsp;2</div>
+      <div class="stitek" data-v="rodina" data-kotva="f-explorer" data-dx="0" data-dy="8">Explorer&nbsp;1</div>
+      <div class="stitek" data-v="rodina" data-kotva="f-vanguard" data-dx="0" data-dy="-9">Vanguard&nbsp;1</div>
+      <div class="stitek" data-v="rodina" data-kotva="f-telstar" data-dx="0" data-dy="8">Telstar&nbsp;1</div>
+      <div class="stitek" data-v="rodina" data-kotva="f-cubesat" data-dx="0" data-dy="-9">CubeSat</div>
+      <div class="stitek" data-v="drahy" data-kotva="d-sputnik" data-dx="5" data-dy="-7">Sputnik&nbsp;1</div>
+      <div class="stitek" data-v="drahy" data-kotva="d-explorer" data-dx="5" data-dy="7">Explorer&nbsp;1</div>
+      <div class="stitek" data-v="drahy" data-kotva="d-vanguard" data-dx="-5" data-dy="-7">Vanguard&nbsp;1</div>
+      <div class="stitek" data-v="pasy" data-kotva="p-explorer" data-dx="6" data-dy="-7" id="stitek-pocet">počítač</div>
+      <div class="stitek" data-v="pasy" data-kotva="p-vnitrni" data-dx="-5" data-dy="11">vnitřní&nbsp;pás</div>
+      <div class="stitek" data-v="pasy" data-kotva="p-vnejsi" data-dx="3" data-dy="11">vnější&nbsp;pás</div>
+      <div class="stitek" data-v="visi" data-kotva="g-druzice" data-dx="6" data-dy="-7" id="stitek-visi">družice</div>
+      <div class="stitek" data-v="visi" data-kotva="g-misto" data-dx="6" data-dy="8">místo&nbsp;na&nbsp;rovníku</div>
+      <div class="stitek" data-v="dnes" data-kotva="n-geo" data-dx="0" data-dy="9">ve výšce 36&nbsp;000&nbsp;km</div>
+    </div>
+    <div class="lista">
+      <button type="button" id="popisky" aria-pressed="true">Popisky</button>
+      <button type="button" id="narovnat">Narovnat</button>
+      <p class="pozn" id="legenda"></p>
+    </div>
+  </div>
+</div>
+<script src="hodina.js?v=20261230d"></script>
+</body>
+</html>

@@ -20,7 +20,7 @@ const kdeJe = (p, id) => p.evaluate((x) => [...document.querySelectorAll('.cast:
 async function vypocty() {
   for (const h of HODINY) {
     const l = await nacti(h, 'list'), n = (l.ULOHY?.length || 0) + l.OTAZKY.length, d = DATA[h]; over(n === POCTY[h].reduce((a, b) => a + b) && d.list.length === POCTY[h][0] && (d.list2?.length || 0) === (POCTY[h][1] || 0), `${h}: otázek ${n}, odpovědí ${d.list.length} + ${d.list2?.length || 0}`);
-    over([...(l.ULOHY || []), ...l.OTAZKY].every((q) => Object.keys(q).every((k) => k === 'o' || k === 'vzdy')) && !(l.DOPLNOVACKA || []).some((s) => s.slovo), `${h}: v seznamu otázek je něco navíc`);
+    over([...(l.ULOHY || []), ...l.OTAZKY].every((q) => Object.keys(q).every((k) => k === 'o' || k === 'vzdy' || k === 'nech')) && !(l.DOPLNOVACKA || []).some((s) => s.slovo), `${h}: v seznamu otázek je něco navíc`);
     over(Object.keys(d).join() === (h === 'elektrarny' ? 'list,list2,krizovka' : POCTY[h][1] ? 'list,list2' : 'list'), `${h}: data ${Object.keys(d)}`);
   }
   await sestaveno('rozcestnik');
@@ -57,6 +57,16 @@ for (let cast = 0; cast < 4; cast++) chovani[`zamceno${cast + 1}`] = async () =>
     over(await ulozeno(p) === null, `${h}: něco se uložilo`); await konec();
   }
   const ma = moje.reduce((s, h) => s + POCTY[h][0] + (POCTY[h][1] || 0), 0); over(moje.length >= 5 && otazek === ma, `prošlo se ${otazek} otázek z ${ma}`);
+};
+// otázky, kde odpověď odkazuje na písmena v obrázku: obrázek zůstane i u odpovědi, nic nepřetéká a po skrytí odpovědi je zase jen obrázek
+for (const [w, h] of [[1366, 641], [1024, 694]]) for (let cast = 0; cast < 2; cast++) chovani[`obrazky${w}${'ab'[cast]}`] = async () => {
+  const kde = []; for (const x of HODINY) { const l = await nacti(x, 'list'); (l.OTAZKY || []).forEach((q, i) => { if (q.nech) kde.push([x, i]); }); } over(kde.length === 15, `otázek s obrázkem u odpovědi je ${kde.length}`);
+  for (const [x, i] of kde.filter((_, j) => j % 2 === cast)) {
+    const { p, konec } = await otevri(w, h, { cesta: `${x}/` }), T = '#list .text', B = '#list .odpoved > button'; await jdiNa(p, 'list'); await p.click(`#list .otazky button:nth-child(${i + 1})`); const obr = () => p.locator(`${T} :is(svg, img)`).count(), n = await obr(); over(n > 0 && await p.locator(`${T} .sobrazkem`).count() === 0, `${x}: obrázek v zadání`);
+    await p.click(B); await p.waitForTimeout(60); const pis = cisty(DATA[x].list[i]), m = await p.evaluate(() => { const r = (e) => e.getBoundingClientRect(), t = document.querySelector('#list .text'), b = r(document.querySelector('#list .odpoved > button')), k = [...t.querySelectorAll('li, svg, img, figcaption')].map(r), o = r(t.querySelector('.sobrazkem > div')), a = r(t.querySelector('.sobrazkem > div:last-child')); return { dole: b.top - Math.max(...k.map((q) => q.bottom)), vpravo: innerWidth - Math.max(...k.map((q) => q.right)), pod: a.top - Math.max(...[...t.querySelectorAll('.sobrazkem > div:first-child :is(svg, img)')].map((e) => r(e).bottom)), velky: o.height }; });
+    over(await obr() === n && (await text(p, T)).includes(pis), `${x}: obrázek i odpověď zároveň`); over(m.dole > 4 && m.vpravo > 4 && m.pod > 4 && m.velky > 90, `${x} ${w}×${h}: ${JSON.stringify(m)}`);
+    await p.click(B); over(await obr() === n && await p.locator(`${T} .sobrazkem`).count() === 0 && !(await text(p, T)).includes(pis), `${x}: po skrytí jen zadání`); await konec();
+  }
 };
 Object.assign(chovani, {
   // celá cesta: špatný PIN, výpadek, moc pokusů, správný PIN, jiná hodina, nové načtení, zamčení na rozcestníku

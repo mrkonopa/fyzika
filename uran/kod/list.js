@@ -6,7 +6,7 @@ const osa = (u) => { const a = (u * Math.PI) / 180, s = Math.sin(a), c = Math.co
 const teleso = (n, k, u) => `<figure><svg viewBox="0 0 200 156" role="img" aria-label="${n} s nakreslenou osou" style="width:15rem">${osa(u)}<image href="data/koule-${k}.webp" x="52" y="30" width="96" height="96"/></svg><figcaption>${n}</figcaption></figure>`;
 export const OTAZKY = otazky([
   { o: 'Doplň do vět chybějící slova.', vzdy: veta([`Uran je sedmá planeta od Slunce a patří mezi ${M}.`, `Modrozelenou barvu mu dává plyn ${M}.`, `Uran objevil v roce 1781 ${M}.`, `Jediná sonda, která Uran navštívila, je ${M}.`]) },
-  { o: 'Porovnej sklon osy Země a Uranu. Co je na obrázku zvláštního? Napiš do rámečků.', vzdy: `<div class="telesa dve">${teleso('Země', 'zeme', 23.4)}${teleso('Uran', 'uran', 98)}</div>` },
+  { o: 'Porovnej sklon osy Země a Uranu. Co je na obrázku zvláštního? Napiš do rámečků.', vzdy: `<div class="telesa dve">${teleso('Země', 'zeme', 23.4)}${teleso('Uran', 'uran', 98)}</div>`, nech: true },
   { o: 'Rozhodni, zda je tvrzení pravdivé (ANO), nebo nepravdivé (NE).', vzdy: veta(['Uran byl první planeta objevená dalekohledem.', 'Uran má pevný kamenný povrch.', 'Póly Uranu mají střídavě 42\u00a0let den a 42\u00a0let noc.', 'Uran nemá žádné prstence.']) },
   { o: 'Trocha matematiky: Uran oběhne Slunce za 84\u00a0let. Kolik oběhů udělal od svého objevu (1781) do roku 2026?' },
   { o: 'Proč je Uran modrozelený?' },

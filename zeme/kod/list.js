@@ -7,7 +7,7 @@ export const REZ = (() => {
   return `<svg class="schema rez" viewBox="0 0 560 420" role="img" aria-label="Řez Zemí se čtyřmi vrstvami označenými A až D">${kruh(200, '#5b8f4a')}${kruh(184, '#c8502c')}${kruh(106, '#f0932b')}${kruh(40, '#ffdf6b')}${bod(371, 104, 500, 60, 'A')}${bod(346, 160, 500, 160, 'B')}${bod(284, 226, 500, 262, 'C')}${bod(222, 222, 500, 362, 'D')}</svg>`;
 })();
 export const OTAZKY = otazky([
-  { o: 'Popiš stavbu Země. Nápověda: kůra, plášť, vnější jádro, vnitřní jádro.', vzdy: REZ },
+  { o: 'Popiš stavbu Země. Nápověda: kůra, plášť, vnější jádro, vnitřní jádro.', vzdy: REZ, nech: true },
   { o: 'Doplň do vět chybějící slova.', vzdy: veta([`Země je ${M} planeta od Slunce. Asi 71 % povrchu pokrývá ${M}.`, `Atmosféra obsahuje hlavně dusík a ${M}.`, `Roční období vznikají, protože je zemská osa ${M}.`]) },
   { o: 'Rozhodni, zda je tvrzení pravdivé (ANO), nebo nepravdivé (NE).', vzdy: veta(['Země oběhne Slunce za 24\u00a0hodin.', 'Vnitřní jádro Země je pevné.', 'Magnetické pole nás chrání před slunečním větrem.', 'Země je dokonalá koule.']) },
   { o: 'Trocha matematiky: Obvod Země na rovníku je asi 40\u00a0000\u00a0km. Jak rychle se pohybuje bod na rovníku, když se Země otočí za 24\u00a0hodin?' },
