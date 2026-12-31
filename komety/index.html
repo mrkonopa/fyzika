@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Vojtěch Konopa">
+<title>Komety – Fyzika 9</title>
+<link rel="icon" href="../spolecne/ikona-32.png?v=20261230c" sizes="32x32">
+<link rel="icon" href="../spolecne/ikona.svg?v=20261230c" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="../spolecne/ikona-180.png?v=20261230c">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../spolecne/hodina.css?v=20261230c">
+<link rel="stylesheet" href="../spolecne/jadro.css?v=20261230c">
+<link rel="stylesheet" href="../spolecne/planeta.css?v=20261230c">
+<link rel="stylesheet" href="komety.css?v=20261230d">
+</head>
+<body>
+<header>
+  <a class="kap" href="../vesmir/" aria-label="Zpátky na vesmír"><b id="kap">13</b><span>Vesmír</span></a>
+  <div class="nadpisy"><p>Komety: <span id="nazev-casti"></span></p><h1 id="nadpis"></h1></div>
+  <nav class="listovani" aria-label="Listování hodinou">
+    <button type="button" id="zpet">Zpět</button>
+    <button type="button" id="kolikata" aria-expanded="false" aria-controls="obsah" aria-label="Obsah hodiny"></button>
+    <button type="button" id="dal" class="hlavni"><span id="dal-text"></span><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 0v10L10 5z"/></svg></button>
+    <div id="obsah" hidden><div></div></div>
+  </nav>
+</header>
+<main>
+
+<section class="cast karty" id="otazka" data-nazev="otázka na začátek" data-nadpis="Proč má kometa ohon?">
+<p class="veta">Tuhle kometu bylo v&nbsp;červenci 2020 vidět i&nbsp;bez dalekohledu. Táhne za sebou <b>svítící ohon</b>. Za sebou? Opravdu?</p>
+  <div class="kresba" id="obr-otazka"></div>
+  <div class="tipy"><p>hoří jako raketa</p><p>brzdí o&nbsp;vzduch</p><p class="spravne">fouká na ni Slunce</p></div>
+  <p class="zlute" data-krok="1">Ve vesmíru není vzduch, takže o&nbsp;nic nebrzdí. Ohon jí dělá <b>Slunce</b>, a&nbsp;proto míří vždycky pryč od něj. I&nbsp;když kometa letí ohonem napřed.</p>
+</section>
+
+<section class="cast dva" id="glob" data-nazev="jádro zblízka" data-nadpis="Jak vypadá kometa bez ohonu?">
+<div class="misto" id="misto-glob"></div>
+  <div class="bok">
+    <div class="mista" id="glo-mista"><button type="button" data-h="hlava">menší kus</button><button type="button" data-h="telo">větší kus</button><button type="button" data-h="krk">krk</button><button type="button" data-h="philae">první přistání</button></div>
+    <div class="popis"><h2 id="glo-nadpis"></h2><p id="glo-text"></p></div>
+    <i class="nic" data-krok="1"></i><i class="nic" data-krok="2"></i><i class="nic" data-krok="3"></i><i class="nic" data-krok="4"></i>
+    <button type="button" id="glo-toci" class="dole"></button>
+  </div>
+</section>
+
+<section class="cast dva" id="tma" data-nazev="černá jako uhlí" data-nadpis="Je jádro komety bílé jako sníh?">
+<div class="kresba" id="obr-tma"></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--planeta)"><label for="tma-k">Zesvětlení fotky</label><output id="tma-kv" for="tma-k"></output><input type="range" id="tma-k" min="1" max="20" step="1"></div>
+    <button type="button" id="tma-start"></button>
+    <ul class="dily">
+      <li data-krok="1"><h2>Je černé jako uhlí</h2>Kdyby leželo vedle sněhu na jedné fotce, skoro bys ho neviděl.</li>
+      <li data-krok="2"><h2>I&nbsp;Měsíc je tmavý</h2>Na obloze září jen proto, že kolem něj je úplná tma.</li>
+      <li data-krok="3"><h2>Fotky komet jsou zesvětlené</h2>Jinak by na nich nebylo nic vidět. Sníh už je přitom dávno přepálený.</li>
+    </ul>
+    <p class="pozn dole">Šedá barva je spočítaná z&nbsp;toho, kolik světla povrch odrazí. Měsíc a&nbsp;jádro jsou skutečné fotky (NASA, ESA/Rosetta/NAVCAM).</p>
+  </div>
+</section>
+
+<section class="cast dva" id="vrstvy" data-nazev="co je uvnitř" data-nadpis="Co je uvnitř jádra?">
+<div class="misto" id="misto-vrstvy"></div>
+  <div class="bok">
+    <div class="posuv" data-jen-3d style="--b:var(--planeta)"><label for="vrs-r">Rozložit</label><output id="vrs-rv" for="vrs-r"></output><input type="range" id="vrs-r" min="0" max="100" step="1"></div>
+    <div class="vyber-vrstvy" id="vrs-vyber"></div>
+    <div class="popis"><h2 id="vrs-nadpis"></h2><p id="vrs-text"></p><p class="jak" id="vrs-jak"></p></div>
+    <i class="nic" data-krok="1"></i><i class="nic" data-krok="2"></i><i class="nic" data-krok="3"></i><i class="nic" data-krok="4"></i>
+  </div>
+</section>
+
+<section class="cast dva" id="probuzeni" data-nazev="kdy se probudí" data-nadpis="Kdy se kometa probudí?">
+<div class="kresba" id="obr-probuzeni"></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--planeta)"><label for="pro-r">Od Slunce</label><output id="pro-rv" for="pro-r"></output><input type="range" id="pro-r" min="-6" max="-0.6" step="0.1"></div>
+    <button type="button" id="pro-start"></button>
+    <ul class="dily">
+      <li data-krok="1"><h2>Daleko od Slunce spí</h2>Je to jen tmavý zmrzlý balvan. Žádný ohon nemá.</li>
+      <li data-krok="2"><h2>Blíž než Jupiter začne unikat pára</h2>Voda z&nbsp;ledu se začne pořádně vypařovat asi 3krát dál, než je Země.</li>
+      <li data-krok="3"><h2>Led netaje, rovnou se vypaří</h2>Ve vakuu kapalná voda nevydrží. Unikající plyn s&nbsp;sebou strhne prach.</li>
+    </ul>
+    <p class="pozn dole">Vrstvy ani výtrysky nejsou ve správném poměru, vzdálenosti nahoře ano. Jiné zmrzlé plyny unikají i&nbsp;mnohem dál od Slunce.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="casti" data-nazev="z čeho se skládá" data-nadpis="Z čeho se kometa skládá?">
+<div class="kresba" id="obr-casti"></div>
+  <div class="bok">
+    <ul class="dily">
+      <li data-krok="1"><h2>Jádro</h2>Jediná pevná část. Je tak malé, že ho běžným dalekohledem neuvidíš.</li>
+      <li data-krok="2"><h2>Koma</h2>Mlha z&nbsp;plynu a&nbsp;prachu kolem jádra. Bývá větší než celá Země.</li>
+      <li data-krok="3"><h2>Plynný ohon</h2>Je modrý a&nbsp;rovný.</li>
+      <li data-krok="4"><h2>Prachový ohon</h2>Je nažloutlý a&nbsp;zahnutý. Svítí, protože odráží sluneční světlo.</li>
+    </ul>
+    <p class="pozn dole">Na kresbě nahoře velikosti nesedí, jádro je obrovsky zvětšené. Každá kometa je jiná, tohle jsou obvyklé hodnoty.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="dva" data-nazev="dva ohony" data-nadpis="Proč má kometa dva ohony?">
+<div class="kresba" id="obr-dva"></div>
+  <div class="bok">
+    <div class="mista" id="dva-vyber"><button type="button" data-h="plyn">plyn</button><button type="button" data-h="prach">prach</button><button type="button" data-h="oba">oba</button></div>
+    <button type="button" id="dva-start"></button>
+    <ul class="dily">
+      <li data-krok="1"><h2>Plyn odnáší sluneční vítr</h2>Slunce chrlí nabité částice stovky kilometrů za sekundu. Nabitý plyn strhnou rovnou s&nbsp;sebou.</li>
+      <li data-krok="2"><h2>Prach postrkuje světlo</h2>Tlačí jen slabě. Zrnka se pomalu opožďují, a&nbsp;proto se ohon zahne.</li>
+      <li data-krok="3"><h2>Zkus to s&nbsp;hadicí</h2>Když s&nbsp;ní při zalévání mácháš do strany, proud vody se taky ohne. Každá kapka přitom letí rovně.</li>
+    </ul>
+    <p class="pozn dole">Kresba je zjednodušená, velikosti ani rychlosti nejsou ve správném poměru.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="ohon" data-nazev="ohon kolem Slunce" data-nadpis="Kam míří ohon?">
+<div class="misto" id="misto-ohon"></div>
+  <div class="bok">
+    <div class="posuv" data-jen-3d style="--b:var(--planeta)"><label for="oho-d">Průlet u&nbsp;Slunce</label><output id="oho-dv" for="oho-d"></output><input type="range" id="oho-d" min="-120" max="120" step="1"></div>
+    <div class="mista" id="oho-vyber" data-jen-3d><button type="button" data-h="plyn">plyn</button><button type="button" data-h="prach">prach</button><button type="button" data-h="oba">oba</button></div>
+    <button type="button" id="oho-start" data-jen-3d></button>
+    <div class="hodnoty jedna"><p>od Slunce <b id="oho-r"></b></p></div>
+    <ul class="dily">
+      <li data-krok="1"><h2>Sem letí hlavou napřed</h2>Ohon se táhne za ní. Čím je blíž, tím je delší.</li>
+      <li data-krok="2"><h2>U&nbsp;Slunce se otočí</h2>Kometa ho oblétne a&nbsp;ohon se přehodí na druhou stranu.</li>
+      <li data-krok="3"><h2>Pryč letí ohonem napřed</h2>Žádná brzda to není. Ohon ukazuje, odkud svítí Slunce.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="cast dva" id="draha" data-nazev="Halleyova kometa" data-nadpis="Kde je Halleyova kometa teď?">
+<div class="misto" id="misto-draha"></div>
+  <div class="bok">
+    <div class="posuv" data-jen-3d style="--b:var(--planeta)"><label for="dra-r">Rok</label><output id="dra-rv" for="dra-r"></output><input type="range" id="dra-r" min="1986.11" max="2061.57" step="0.01"></div>
+    <button type="button" id="dra-start" data-jen-3d></button>
+    <div class="hodnoty"><p>od Slunce <b id="dra-d"></b></p><p>rychlost <b id="dra-v"></b></p></div>
+    <ul class="dily">
+      <li data-krok="1"><h2>V&nbsp;prosinci 2023 otočila</h2>Byla nejdál od Slunce, až za Neptunem. Tam se jen loudá.</li>
+      <li data-krok="2"><h2>Teď už letí k&nbsp;nám</h2>V&nbsp;roce 2027 je pořád za Neptunem a&nbsp;ohon nemá.</li>
+      <li data-krok="3"><h2>U&nbsp;Slunce bude v&nbsp;létě 2061</h2>Kolem něj prosviští rychlostí asi 55&nbsp;km/s. Z&nbsp;Prahy do Brna by to stihla za necelé 4 sekundy.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="cast dva" id="halley" data-nazev="předpověď" data-nadpis="Jak Halley poznal, že se vrátí?">
+<div class="kresba" id="obr-halley"></div>
+  <div class="bok">
+    <p class="uvod">Edmond Halley porovnával staré záznamy o&nbsp;kometách. U&nbsp;tří z&nbsp;nich si všiml něčeho divného.</p>
+    <ul class="dily">
+      <li data-krok="1"><h2>Pokaždé stejná dráha</h2>A&nbsp;mezi návraty skoro stejná doba. Použil k&nbsp;tomu Newtonův gravitační zákon, tehdy úplnou novinku.</li>
+      <li data-krok="2"><h2>Měl pravdu, ale nedožil se</h2>Kometa přišla o&nbsp;Vánocích 1758 a&nbsp;kolem Slunce prolétla v&nbsp;březnu 1759. Halley zemřel v&nbsp;lednu 1742.</li>
+      <li data-krok="3"><h2>Proč to není přesně?</h2>Jupiter a&nbsp;Saturn kometu trochu popotáhnou, takže někdy přiletí dřív a&nbsp;někdy později.</li>
+    </ul>
+    <p class="pozn dole">Roky na ose jsou průlety kolem Slunce.</p>
+  </div>
+</section>
+
+<section class="cast karty tri-karty" id="strach" data-nazev="strach z komet" data-nadpis="Proč se lidé komet báli?">
+<div class="trojice">
+    <div data-krok="1"><div class="kresba" id="l-1066"></div><h2>1066: zlé znamení</h2><p>Halleyova kometa se objevila před bitvou u&nbsp;Hastingsu. Je vyšitá i&nbsp;na slavné tapiserii z&nbsp;Bayeux.</p></div>
+    <div data-krok="2"><div class="kresba" id="l-1910"></div><h2>1910: prášky proti kometě</h2><p>Noviny psaly o&nbsp;jedovatém ohonu. Podvodníci prodávali prášky a&nbsp;lidé kupovali plynové masky.</p></div>
+    <div data-krok="3"><div class="kresba" id="l-1986"></div><h2>1986: pojďme se podívat</h2><p>Sonda Giotto prolétla asi 600&nbsp;km od jádra. Tohle je její fotka.</p></div>
+  </div>
+  <p class="zlute" data-krok="4">Nikomu se v&nbsp;roce 1910 nic nestalo. Ohon je tak řídký, že je to <b>skoro prázdno</b>.</p>
+</section>
+
+<section class="cast dva" id="odkud" data-nazev="odkud přilétají" data-nadpis="Odkud komety přilétají?">
+<div class="kresba" id="obr-odkud"></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--planeta)"><label for="odk-z">Kraj obrázku</label><output id="odk-zv" for="odk-z"></output><input type="range" id="odk-z" min="0" max="1" step="0.01"></div>
+    <button type="button" id="odk-start"></button>
+    <ul class="dily">
+      <li data-krok="1"><h2>Z&nbsp;Kuiperova pásu</h2>Leží za Neptunem. Komety odsud se vracejí za pár let nebo desítek let.</li>
+      <li data-krok="2"><h2>Z&nbsp;Oortova oblaku</h2>Obaluje celou Sluneční soustavu. Komety odsud se vracejí za tisíce až miliony let.</li>
+    </ul>
+    <p class="pozn dole">Tečky jsou jen naznačené, Oortův oblak ještě nikdo přímo neviděl. Halleyova kometa má krátkou dráhu, původně ale nejspíš přiletěla také z&nbsp;Oortova oblaku.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="philae" data-nazev="přistání na kometě" data-nadpis="Jak se přistává na kometě?">
+<div class="kresba" id="obr-philae"></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--planeta)"><label for="sko-v">Rychlost odrazu</label><output id="sko-vv" for="sko-v"></output><input type="range" id="sko-v" min="0.1" max="3" step="0.1"></div>
+    <ul class="dily">
+      <li data-krok="1"><h2>Takhle se odrazil modul Philae</h2>Háky, které ho měly chytit, nevystřelily. Vyletěl asi kilometr vysoko.</li>
+      <li data-krok="2"><h2>Zastavil se až za dvě hodiny</h2>Skončil ve stínu pod skálou. Než mu došla baterie, stihl ale skoro všechno změřit.</li>
+      <li data-krok="3"><h2>Ty bys odletěl úplně</h2>Při běžném výskoku se odrazíš asi 3&nbsp;m/s. Kometu bys tím opustil navždycky.</li>
+    </ul>
+    <p class="pozn dole">Vlastní výpočet: kometu bereme jako kouli, skáče se 2&nbsp;km od středu. Skutečná je hrbatá, proto Philae vyletěl výš, než vychází tady.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="naraz" data-nazev="náraz do komety" data-nadpis="Co se stane, když do ní narazíš?">
+<div class="kresba" id="obr-naraz"></div>
+  <div class="bok">
+    <p class="uvod">V&nbsp;roce 2005 sonda Deep Impact poslala na kometu Tempel 1 závaží rychlostí asi 10&nbsp;km/s. Schválně.</p>
+    <ul class="dily">
+      <li data-krok="1"><h2>Záblesk a&nbsp;oblak</h2>Vzniklo tolik prachu, že sonda kráter vůbec neviděla. Vyfotila ho až jiná sonda v&nbsp;roce 2011.</li>
+      <li data-krok="2"><h2>Spíš hrouda prachu než ledu</h2>Vědci čekali špinavou sněhovou kouli. Tahle byla spíš zmrzlá prachová.</li>
+    </ul>
+    <p class="pozn dole">Foto: NASA/JPL-Caltech/UMD, 4. července 2005. Snímky jsou z&nbsp;různých kamer, měřítko není stejné.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="jadra" data-nazev="jádra vedle sebe" data-nadpis="Jak velká jsou jádra komet?">
+<div class="kresba" id="obr-jadra"></div>
+  <div class="bok">
+    <ul class="dily">
+      <li data-krok="1"><h2>Menší než Praha</h2>Většina jader má jen pár kilometrů. Každé má jiný tvar, kulaté není žádné.</li>
+      <li data-krok="2"><h2>Všech šest vyfotily sondy</h2>Musely k&nbsp;nim doletět. Ze Země vidíš jen zářící mlhu.</li>
+      <li data-krok="3"><h2>Halleyova kometa je velká</h2>A&nbsp;přitom by se její jádro schovalo mezi Prahu a&nbsp;Kladno.</li>
+    </ul>
+    <p class="pozn dole">Číslo je nejdelší rozměr. Velikosti jsou ve správném poměru, Halleyovu kometu ukazujeme jen jako obrys, na fotkách je v&nbsp;záři. Foto: NASA/JPL-Caltech/UMD, 67P: ESA/Rosetta/NAVCAM, <a href="https://creativecommons.org/licenses/by-sa/3.0/igo/" target="_blank" rel="noopener">CC BY-SA IGO 3.0</a>, upraveno.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="srazka" data-nazev="srážka s Jupiterem" data-nadpis="Co když kometa trefí planetu?">
+<div class="kresba" id="obr-srazka"></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--planeta)"><label for="sra-t">Kometa</label><output id="sra-tv" for="sra-t"></output><input type="range" id="sra-t" min="0" max="1" step="0.005"></div>
+    <button type="button" id="sra-start"></button>
+    <ul class="dily">
+      <li data-krok="1"><h2>Jupiter ji roztrhal</h2>Kometa Shoemaker-Levy 9 kolem něj prolétla moc blízko. Bližší stranu přitahoval víc než vzdálenější.</li>
+      <li data-krok="2"><h2>Zbyl vláček z&nbsp;21 kusů</h2>Astronomové ho objevili v&nbsp;březnu 1993 a&nbsp;spočítali, že se srazí s&nbsp;Jupiterem.</li>
+      <li data-krok="3"><h2>Dopady sledoval celý svět</h2>Největší skvrny byly velké jako Země. Vidět byly ještě několik měsíců.</li>
+    </ul>
+    <p class="pozn dole">Dráha je zjednodušená, kusy jsou zvětšené. Na fotce jde čas zdola nahoru. Foto: NASA/STScI.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="voda" data-nazev="voda z komet" data-nadpis="Přinesly nám komety vodu?">
+<div class="kresba" id="obr-voda"></div>
+  <div class="bok">
+    <p class="uvod">Voda má svůj otisk prstu. Malá část vodíku v&nbsp;ní je těžká a&nbsp;její podíl prozradí, odkud voda je.</p>
+    <ul class="dily">
+      <li data-krok="1"><h2>2014: z&nbsp;komet to není</h2>Sonda Rosetta naměřila u&nbsp;komety 67P asi 3krát víc těžkého vodíku, než je v&nbsp;moři.</li>
+      <li data-krok="2"><h2>2024: tak možná přece</h2>Vědci prošli přes 4&nbsp;000 měření znovu. Měření kazil prach. Bez něj vyšla voda podobná té naší.</li>
+      <li data-krok="3"><h2>Takhle funguje věda</h2>Když se najde chyba, opraví se. Část naší vody mohla být z&nbsp;komet, část nejspíš z&nbsp;planetek.</li>
+    </ul>
+    <p class="pozn dole">Pruhovaný sloupec je střed rozmezí 1,2 až 1,6krát moře.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="prach" data-nazev="co po ní zůstane" data-nadpis="Co po kometě zůstane?">
+<div class="kresba" id="obr-prach"></div>
+  <div class="bok">
+    <ul class="dily">
+      <li data-krok="1"><h2>Pruh prachu</h2>Kometa Swift-Tuttle ho nechala podél své dráhy. Země tudy každý rok v&nbsp;srpnu proletí.</li>
+      <li data-krok="2"><h2>Padající hvězdy</h2>Zrnka shoří ve vzduchu a&nbsp;ty vidíš Perseidy. Nejvíc jich bývá kolem 12. srpna.</li>
+      <li data-krok="3"><h2>A&nbsp;co kometa sama?</h2>Jeden oběh jí trvá asi 133&nbsp;let. Naposledy tu byla v&nbsp;roce 1992.</li>
+    </ul>
+    <p class="pozn dole">Ve skutečnosti obě dráhy neleží v&nbsp;jedné rovině, prach přilétá šikmo shora. Velikosti nesedí.</p>
+  </div>
+</section>
+
+<section class="cast karty tri-karty" id="nevime" data-nazev="co ještě nevíme" data-nadpis="Co o kometách ještě nevíme?">
+<div class="trojice">
+    <div data-krok="1"><div class="kresba" id="n-oblak"></div><h2>Jak vypadá Oortův oblak?</h2><p>Nikdo ho přímo neviděl. Víme o&nbsp;něm jen z&nbsp;drah komet, které z&nbsp;něj přilétají.</p></div>
+    <div data-krok="2"><div class="kresba" id="n-vznik"></div><h2>Jak se jádra slepila?</h2><p>Drží pohromadě jen slabě a&nbsp;mají v&nbsp;sobě spoustu dutin. Jak přesně vznikla, se pořád zkoumá.</p></div>
+    <div data-krok="3"><div class="kresba" id="n-cizi"></div><h2>Komety od jiných hvězd?</h2><p>Do roku 2025 jsme našli dvě: Borisov v&nbsp;roce 2019 a&nbsp;ATLAS v&nbsp;roce 2025. Proletí a&nbsp;už se nevrátí.</p></div>
+  </div>
+  <p class="zlute" data-krok="4">Komety jsou zbytky z&nbsp;doby, kdy vznikaly planety. <b>Čteme v&nbsp;nich, jak jsme začínali.</b></p>
+</section>
+
+<section class="cast" id="video" data-nazev="video" data-nadpis="Podívej se na video">
+  <a class="platno-videa" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=YdC13_jdTg8">
+    <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47"/><path d="M38 27v46l38-23z"/></svg>
+    <b>Přistání na kometě</b><span>Hvězdárna a&nbsp;planetárium Brno</span><span>3&nbsp;min, česky</span>
+  </a>
+  <div class="k-videu"><h2>Na co se dívat</h2><ol><li>Jak se jmenovala sonda a&nbsp;jak přistávací modul?</li><li>Proč je na kometě tak těžké přistát?</li><li>Co se modulu při přistání nepovedlo?</li></ol><p class="video-tip">NEZkreslená věda díl o&nbsp;kometách nemá.</p><p class="pozn">Video se otevře na YouTube v&nbsp;novém okně. Potřebuje internet.</p></div>
+</section>
+
+<section class="cast" id="zapis" data-nazev="zápis" data-nadpis="Co si zapíšeme do sešitu">
+<div id="obr-zapis"></div>
+  <div class="zapis">
+    <p data-krok="1"><b>Jádro</b> je kus ledu s&nbsp;prachem a&nbsp;kameny. Měří jen několik kilometrů a&nbsp;je černé jako uhlí.</p>
+    <p data-krok="2"><b>Koma</b> je mlha kolem jádra. Vznikne u&nbsp;Slunce, když se led mění rovnou na plyn.</p>
+    <p data-krok="3"><b>Ohony</b> jsou dva: rovný plynný a&nbsp;zahnutý prachový. Oba míří pryč od Slunce.</p>
+    <p data-krok="4"><b>Halleyova kometa</b> se vrací zhruba po 76 letech. Naposledy to bylo v&nbsp;roce 1986, příště v&nbsp;létě 2061.</p>
+    <p data-krok="5"><b>Komety přilétají</b> z&nbsp;Kuiperova pásu za Neptunem a&nbsp;z&nbsp;Oortova oblaku.</p>
+  </div>
+</section>
+
+<section class="cast listova" id="list" data-nazev="pracovní list 13" data-nadpis="Otázky z pracovního listu">
+<div class="otazky"></div>
+  <div class="odpoved"><h2></h2><div class="text"></div><button type="button"></button></div>
+</section>
+
+</main>
+
+<div hidden>
+  <div id="obr-model">
+    <div class="scena vesmir" id="scena">
+      <canvas id="platno" tabindex="0" role="img" aria-label="Otáčivý model komety"></canvas>
+      <svg id="vodice" aria-hidden="true"></svg>
+      <div id="nahrada"></div>
+      <div class="stitek" data-v="glob" data-kotva="hlava" data-dx="7" data-dy="-6">menší&nbsp;kus</div>
+      <div class="stitek" data-v="glob" data-kotva="telo" data-dx="-7" data-dy="6">větší&nbsp;kus</div>
+      <div class="stitek" data-v="glob" data-kotva="krk" data-dx="0" data-dy="-9">krk</div>
+      <div class="stitek" data-v="glob" data-kotva="philae" data-dx="7" data-dy="8">první&nbsp;přistání</div>
+      <div class="stitek" data-v="vrstvy" data-kotva="v-prach" data-dx="-2" data-dy="-6" data-typ="prach">tmavý&nbsp;prach</div>
+      <div class="stitek" data-v="vrstvy" data-kotva="v-led" data-dx="1" data-dy="-7" data-typ="led">tvrdý&nbsp;led</div>
+      <div class="stitek" data-v="vrstvy" data-kotva="v-nitro" data-dx="1" data-dy="6" data-typ="nitro">nadýchaný&nbsp;vnitřek</div>
+      <div class="stitek" data-v="ohon" data-kotva="o-slunce" data-dx="-5" data-dy="4">Slunce</div>
+      <div class="stitek" data-v="ohon" data-kotva="o-zeme" data-dx="5" data-dy="-6">Země</div><div class="stitek" data-v="ohon" data-kotva="o-zeme2" data-dx="5" data-dy="5">Země</div>
+      <div class="stitek" data-v="ohon" data-kotva="o-kometa" data-dx="7" data-dy="-4">kometa</div>
+      <div class="stitek" data-v="draha" data-kotva="h-slunce" data-dx="3" data-dy="-6">Slunce</div>
+      <div class="stitek" data-v="draha" data-kotva="h-kometa" data-dx="0" data-dy="-8">kometa</div>
+      <div class="stitek" data-v="draha" data-kotva="h-jupiter" data-dx="4" data-dy="5">Jupiter</div>
+      <div class="stitek" data-v="draha" data-kotva="h-neptun" data-dx="4" data-dy="-5">Neptun</div>
+    </div>
+    <div class="lista">
+      <button type="button" id="popisky" aria-pressed="true">Popisky</button>
+      <button type="button" id="narovnat">Narovnat</button>
+      <p class="pozn" id="legenda"></p>
+    </div>
+  </div>
+</div>
+<script src="hodina.js?v=20261230d"></script>
+</body>
+</html>
