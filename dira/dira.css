@@ -1,0 +1,14 @@
+:root { --planeta: #8a4b00; }
+.obrys-tma { paint-order: stroke; stroke: #0b1222; stroke-width: 9; stroke-linejoin: round; }
+#uni-co, #spa-co { grid-template-columns: repeat(2, 1fr); }
+#uni-co [aria-pressed=true], #spa-co [aria-pressed=true] { background: var(--inkoust); color: #fff; }
+.foto { width: 100%; height: auto; aspect-ratio: 3 / 2; max-height: 100%; object-fit: cover; border-radius: .9rem; display: block; background: #05070c; }
+.video-tip a { color: inherit; display: inline-block; padding: .5rem 0; font-weight: 700; }
+.kresba.par-obrazu { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 7fr); gap: .6rem; align-items: center; justify-items: center; }
+.par-obrazu > div { display: grid; align-content: center; align-self: center; height: auto; width: 100%; max-height: 100%; min-width: 0; min-height: 0; }
+.par-obrazu .schema { display: block; width: 100%; height: auto; max-height: 100%; }
+.par-obrazu .ram { position: relative; aspect-ratio: 1; height: auto; overflow: hidden; border-radius: .9rem; background: #0a0201; }
+.par-obrazu .ram img { position: absolute; inset: 0; width: 100%; height: 100%; max-height: none; max-width: none; }
+.trojice .kresba:has(.foto) { display: grid; align-items: center; }
+#vln-zvuk { grid-template-columns: repeat(2, 1fr); }
+.vesmir #vodice path, .vesmir #vodice circle { filter: drop-shadow(0 0 1.5px #0b1222) drop-shadow(0 0 1.5px #0b1222); }
