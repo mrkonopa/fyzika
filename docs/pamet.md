@@ -108,3 +108,5 @@
 - **31. 12. 2026, test se spokojil s hodnotou, kterou animace jen projela:** schválně posunutý cíl světla prošel, protože test čekal na správný nápis a ten se cestou na chvíli objevil. Pravidlo: po dojetí chvíli počkat a hodnotu přečíst znovu.
 - **31. 12. 2026, popisky dvou těles na různých drahách se potkávaly:** stačí, když popisek vnějšího tělesa míří ven a popisek vnitřního dovnitř (`stranou` v `galaxie/kod/hodina.js`).
 - **31. 12. 2026, další zastaralý údaj v listu:** list 19 píše, že se za 4,5 miliardy let srazíme s Andromedou, výpočet z června 2025 dává jen asi půl na půl do 10 miliard let. Pravidlo: předpovědi z listů ověřovat proti nejnovější práci.
+- **31. 12. 2026, volná tolerance v testu výpočtu:** schválně o pětinu zeslabená přitažlivost Měsíce prošla, protože test dovoloval odchylku 0,02 u veličiny, která se u správného výpočtu nemění vůbec. Pravidlo: toleranci odvodit z toho, jak moc kolísá správný výsledek, ne od oka.
+- **31. 12. 2026, tečka popisku zakryla malé těleso:** u družic a u Měsíce v letu patří kotva popisku vedle tělesa, ne na něj.
