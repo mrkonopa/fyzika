@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Vojtěch Konopa">
+<title>Polární záře – Fyzika 9</title>
+<link rel="icon" href="../spolecne/ikona-32.png?v=20261230c" sizes="32x32">
+<link rel="icon" href="../spolecne/ikona.svg?v=20261230c" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="../spolecne/ikona-180.png?v=20261230c">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../spolecne/hodina.css?v=20261230c">
+<link rel="stylesheet" href="../spolecne/jadro.css?v=20261230c">
+<link rel="stylesheet" href="../spolecne/planeta.css?v=20261230c">
+<link rel="stylesheet" href="zare.css?v=20261230d">
+</head>
+<body>
+<header>
+  <a class="kap" href="../vesmir/" aria-label="Zpátky na vesmír"><b id="kap">24</b><span>Vesmír</span></a>
+  <div class="nadpisy"><p>Polární záře: <span id="nazev-casti"></span></p><h1 id="nadpis"></h1></div>
+  <nav class="listovani" aria-label="Listování hodinou">
+    <button type="button" id="zpet">Zpět</button>
+    <button type="button" id="kolikata" aria-expanded="false" aria-controls="obsah" aria-label="Obsah hodiny"></button>
+    <button type="button" id="dal" class="hlavni"><span id="dal-text"></span><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 0v10L10 5z"/></svg></button>
+    <div id="obsah" hidden><div></div></div>
+  </nav>
+</header>
+<main>
+
+<section class="cast karty" id="otazka" data-nazev="otázka na začátek" data-nadpis="Co to svítí nad Evropou?">
+<p class="veta">Vesmírná stanice, <b>19. ledna 2026</b> kolem desáté večer. Pod ní svítí města od Itálie až po Německo. Co je ten zelený a&nbsp;červený pás nad obzorem?</p>
+  <div class="kresba" id="obr-otazka"></div>
+  <div class="tipy"><p>východ Slunce</p><p class="spravne">svítící vzduch</p><p>světla měst</p></div>
+  <p class="zlute" data-krok="1">Svítí samotný <b>vzduch</b>, a&nbsp;to víc než 100&nbsp;km vysoko. Říká se tomu <b>polární záře</b> a&nbsp;tu noc ji viděli i&nbsp;lidé v&nbsp;Česku.</p>
+</section>
+
+<section class="cast dva" id="zaves" data-nazev="závěs světla" data-nadpis="Jak vysoko záře svítí?">
+<div class="misto" id="misto-zaves"></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--planeta)"><label for="zav-h">Výška</label><output id="zav-hv" for="zav-h"></output><input type="range" id="zav-h" min="0" max="420" step="5"></div>
+    <div class="hodnoty"><p id="zav-p"></p></div>
+    <ul class="dily">
+      <li data-krok="1"><h2>Zelená: 100 až 200&nbsp;km</h2>Nejčastější barva. Svítí kyslík.</li>
+      <li data-krok="2"><h2>Červená: nad 200&nbsp;km</h2>Taky kyslík. Vesmírná stanice někdy proletí přímo skrz.</li>
+      <li data-krok="3"><h2>Modrá a&nbsp;fialová: pod 100&nbsp;km</h2>Svítí dusík. Tenhle lem je vidět jen při silné záři.</li>
+      <li data-krok="4"><h2>Vždycky nad mraky</h2>Letadla létají asi v&nbsp;11&nbsp;km. Když je zataženo, záře svítí dál, jen ji neuvidíš.</li>
+    </ul>
+    <div class="mista"><button type="button" id="zav-toci"></button></div>
+  </div>
+</section>
+
+<section class="cast dva" id="vitr" data-nazev="magnetický štít" data-nadpis="Odkud se bere?">
+<div class="misto" id="misto-vitr"></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--planeta)"><label for="vit-o">Magnetický ocas</label><output id="vit-ov" for="vit-o"></output><input type="range" id="vit-o" min="0" max="100" step="1"></div>
+    <ul class="dily">
+      <li data-krok="1"><h2>Ze Slunce pořád fouká</h2>Letí z&nbsp;něj elektrony a&nbsp;protony. Země je magnet, a&nbsp;tak je odkloní kolem sebe.</li>
+      <li data-krok="2"><h2>Vítr pole natáhne</h2>Na straně ke Slunci ho stlačí, na noční straně z&nbsp;něj vytáhne dlouhý ocas.</li>
+      <li data-krok="3"><h2>Ocas praskne</h2>Napnuté pole se přetrhne, spojí se jinak a&nbsp;skočí zpátky. Elektrony to vystřelí k&nbsp;Zemi.</li>
+      <li data-krok="4"><h2>Svítí oba póly naráz</h2>Elektrony se drží magnetických čar a&nbsp;ty končí daleko na severu i&nbsp;na jihu.</li>
+    </ul>
+    <div class="mista"><button type="button" id="vit-toci"></button></div>
+  </div>
+</section>
+
+<section class="cast dva" id="trefa" data-nazev="elektron a atom" data-nadpis="Proč vzduch svítí?">
+<div class="kresba" id="obr-trefa"></div>
+  <div class="bok">
+    <div class="mista" id="tre-vyber"><button type="button" data-h="kyslik">kyslík</button><button type="button" data-h="dusik">dusík</button></div>
+    <ul class="dily">
+      <li data-krok="1"><h2>Elektron narazí</h2>Přiletí z&nbsp;ocasu a&nbsp;vrazí do atomu ve vzduchu.</li>
+      <li data-krok="2"><h2>Atom dostane energii</h2>Jeden jeho elektron přeskočí dál od jádra. Dlouho tam nevydrží.</li>
+      <li data-krok="3"><h2>Atom zasvítí</h2>Elektron spadne zpátky a&nbsp;energie navíc odletí jako světlo. Stejně svítí plyn v&nbsp;neonové reklamě.</li>
+    </ul>
+    <p class="pozn dole">Atom je hodně zjednodušený. Dusík je ve vzduchu po dvojicích, kreslíme jen jeden atom.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="cekani" data-nazev="proč mění barvu" data-nadpis="Proč je nahoře červená?">
+<div class="kresba" id="obr-cekani"></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--planeta)"><label for="cek-h">Výška</label><output id="cek-hv" for="cek-h"></output><input type="range" id="cek-h" min="60" max="420" step="5"></div>
+    <ul class="dily">
+      <li data-krok="1"><h2>Nahoře je klid</h2>Kyslík čeká na červené světlo skoro dvě minuty. V&nbsp;řídkém vzduchu ho po tu dobu nic nevyruší.</li>
+      <li data-krok="2"><h2>Níž je plno</h2>Do kyslíku dřív něco vrazí a&nbsp;energii mu vezme. Zelenou ale stihne, ta trvá jen 0,7&nbsp;s.</li>
+      <li data-krok="3"><h2>Pod 100&nbsp;km ještě plněji</h2>Nestihne ani zelenou. Zbude dusík, ten svítí hned.</li>
+    </ul>
+    <p class="pozn dole">Počet kuliček je jen pro představu. Skutečné hranice barev nejsou ostré.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="oval" data-nazev="kruh kolem pólu" data-nadpis="Kde na Zemi svítí?">
+<div class="misto" id="misto-oval"></div>
+  <div class="bok">
+    <div class="mista" id="ova-vyber" data-jen-3d><button type="button" data-h="sever">sever</button><button type="button" data-h="jih">jih</button></div>
+    <div class="posuv" style="--b:var(--planeta)"><label for="ova-k">Síla bouře (Kp)</label><output id="ova-kv" for="ova-k"></output><input type="range" id="ova-k" min="0" max="9" step="1"></div>
+    <div class="hodnoty"><p>od Prahy k&nbsp;okraji <b id="ova-d"></b></p></div>
+    <ul class="dily">
+      <li data-krok="1"><h2>Klidná noc</h2>Svítí kruh kolem magnetického pólu: sever Norska, Island, Aljaška, Kanada.</li>
+      <li data-krok="2"><h2>Bouře kruh roztáhne</h2>Záře je nad Oslem.</li>
+      <li data-krok="3"><h2>Devítka, víc stupnice nemá</h2>Okraj je jen kousek za našimi hranicemi.</li>
+      <li data-krok="4"><h2>Na jihu svítí taky</h2>Severní je aurora borealis, jižní aurora australis.</li>
+    </ul>
+    <div class="mista"><button type="button" id="ova-toci"></button></div>
+  </div>
+</section>
+
+<section class="cast dva" id="praha" data-nazev="pohled z Prahy" data-nadpis="Uvidíme ji i u nás?">
+<div class="kresba" id="obr-praha"></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--planeta)"><label for="pra-k">Síla bouře (Kp)</label><output id="pra-kv" for="pra-k"></output><input type="range" id="pra-k" min="0" max="9" step="1"></div>
+    <div class="hodnoty"><p>od Prahy k&nbsp;okraji <b id="pra-d"></b></p></div>
+    <ul class="dily">
+      <li data-krok="1"><h2>Z&nbsp;daleké je vidět jen vršek</h2>Země je kulatá, a&nbsp;tak se spodek schová za obzor. Vršek je červený.</li>
+      <li data-krok="2"><h2>Silná bouře ukáže i&nbsp;zelenou</h2>Okraj záře je blíž, a&nbsp;tak je na obloze výš.</li>
+      <li data-krok="3"><h2>10. května 2024</h2>Devítka. Po víc než 20 letech první bouře nejvyššího stupně. Záře byla vidět na mnoha místech Česka.</li>
+    </ul>
+    <p class="pozn dole">Vlastní výpočet z&nbsp;průměrů NOAA. Slabou záři zachytí jen foťák, skutečná se může lišit.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="cesta" data-nazev="cesta ze Slunce" data-nadpis="Kolik máme času?">
+<div class="kresba" id="obr-cesta"></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--planeta)"><label for="ces-v">Rychlost oblaku</label><output id="ces-vv" for="ces-v"></output><input type="range" id="ces-v" min="800" max="2500" step="10"></div>
+    <div class="hodnoty"><p>k&nbsp;Zemi doletí za <b id="ces-d"></b></p><p>sonda varuje <b id="ces-m"></b> předem</p></div>
+    <ul class="dily">
+      <li data-krok="1"><h2>Nejdřív přijde světlo</h2>Výbuch na Slunci uvidíme za 8&nbsp;minut.</li>
+      <li data-krok="2"><h2>Pak oblak částic</h2>Slunce ho vyvrhlo při výbuchu. Letí dny a&nbsp;je rychlejší než běžný vítr.</li>
+      <li data-krok="3"><h2>Poslední varování</h2>1,5&nbsp;milionu km před Zemí hlídá sonda. Když ji oblak zasáhne, dá nám vědět.</li>
+      <li data-krok="4"><h2>1859: za 17,6 hodiny</h2>Přiletěl tehdy jeden z&nbsp;nejrychlejších. Záře byla vidět i&nbsp;na Kubě.</li>
+    </ul>
+    <p class="pozn dole">Počítáme se stálou rychlostí. Vzdálenosti nejsou ve správném poměru.</p>
+  </div>
+</section>
+
+<section class="cast karty tri-karty" id="fotky" data-nazev="fotky ze stanice" data-nadpis="Jak vypadá shora?">
+<div class="trojice">
+    <div data-krok="1"><div class="kresba"><img class="foto" src="data/foto-kanada.webp" alt="Zelený pás nad obzorem Země a nad ním červená záře"></div><h2>Severní, nad Kanadou</h2><p>30. října 2024. Dole zelená, nahoře červená, přesně jak to má být.</p></div>
+    <div data-krok="2"><div class="kresba"><img class="foto" src="data/foto-koberec.webp" alt="Pod kosmickou lodí se rozlévá zelená záře"></div><h2>Jižní, u&nbsp;Nového Zélandu</h2><p>17. září 2011. Zelená vrstva svítí pod stanicí jako koberec.</p></div>
+    <div data-krok="3"><div class="kresba"><img class="foto" src="data/foto-okno.webp" alt="Záře za oknem stanice, dole je vidět špička lodi Dragon"></div><h2>Za oknem</h2><p>7. října 2024 nad Indickým oceánem. V&nbsp;okně je i&nbsp;kosmická loď Dragon.</p></div>
+  </div>
+  <p class="pozn">Fotky: NASA, pořídili je astronauti na Mezinárodní vesmírné stanici. Foťák zachytí víc barev než oko.</p>
+</section>
+
+<section class="cast karty" id="planety" data-nazev="záře na jiných planetách" data-nadpis="Kdo ji má ještě?">
+<div class="ctverice">
+    <div data-krok="1"><div class="kresba"><img class="foto" src="data/foto-jupiter.webp" alt="Jupiter v ultrafialovém světle, u obou pólů svítí prstence"></div><h2>Jupiter</h2><p>Kruh záře je větší než celá Země. Nikdy nezhasne.</p></div>
+    <div data-krok="2"><div class="kresba"><img class="foto cela" src="data/foto-saturn.webp" alt="Saturn v nepravých barvách, u jižního pólu zelená záře"></div><h2>Saturn</h2><p>Svítí tu hlavně vodík. Zelená je dobarvená, oko by ji nevidělo.</p></div>
+    <div data-krok="3"><div class="kresba" id="p-uran"></div><h2>Uran a&nbsp;Neptun</h2><p>Magnet mají nakřivo, a&nbsp;tak záře svítí daleko od pólů.</p></div>
+    <div data-krok="4"><div class="kresba" id="p-mars"></div><h2>Mars</h2><p>Společné pole nemá. V&nbsp;březnu 2024 tam slabě zezelenala celá obloha.</p></div>
+  </div>
+  <p class="pozn">Jupiter: J. Clarke (Univ. of Michigan), NASA, JPL/STScI, ultrafialově. Saturn: NASA/JPL/ASI/Univ. of Arizona/Univ. of Leicester. Uran a&nbsp;Mars jsou kresby, u&nbsp;Uranu je bílá osa otáčení a&nbsp;žlutá magnetická.</p>
+</section>
+
+<section class="cast karty" id="skody" data-nazev="co bouře pokazí" data-nadpis="Co taková bouře pokazí?">
+<div class="ctverice">
+    <div data-krok="1"><div class="kresba" id="s-telegraf"></div><h2>1859: telegraf</h2><p>Z&nbsp;přístrojů létaly jiskry. Některé linky jely i&nbsp;bez baterií.</p></div>
+    <div data-krok="2"><div class="kresba" id="s-quebec"></div><h2>1989: Québec</h2><p>Proud ve vedení vypnul síť. Šest milionů lidí bylo asi devět hodin bez elektřiny.</p></div>
+    <div data-krok="3"><div class="kresba" id="s-starlink"></div><h2>2022: družice</h2><p>Vzduch se ohřál a&nbsp;nafoukl. Přibrzdil 38 čerstvě vypuštěných družic a&nbsp;ty shořely.</p></div>
+    <div data-krok="4"><div class="kresba" id="s-traktor"></div><h2>2024: traktory</h2><p>Družicová navigace se spletla a&nbsp;stroje v&nbsp;USA nemohly přesně sít.</p></div>
+  </div>
+  <p class="zlute" data-krok="5">Měnící se magnetické pole vyrábí ve vedení <b>proud</b>. Je to elektromagnetická indukce, jen cívkou je celá elektrická síť.</p>
+</section>
+
+<section class="cast karty" id="tipy" data-nazev="jak ji uvidět" data-nadpis="Jak ji uvidíš od nás?">
+<div class="ctverice">
+    <div data-krok="1"><div class="kresba" id="t-kdy"></div><h2>Kdy</h2><p>Při silné bouři, Kp aspoň 8. Nejčastěji pár let kolem maxima Slunce.</p></div>
+    <div data-krok="2"><div class="kresba" id="t-kam"></div><h2>Kam</h2><p>Do tmy, dál od města. Pomůže kopec s&nbsp;volným výhledem.</p></div>
+    <div data-krok="3"><div class="kresba" id="t-sever"></div><h2>Koukej na sever</h2><p>Nízko nad obzor. Čekej, záře zesílí a&nbsp;zase zeslábne.</p></div>
+    <div data-krok="4"><div class="kresba" id="t-mobil"></div><h2>Vezmi mobil</h2><p>Zapni noční režim. Zachytí barvy, které oko ve tmě nevidí.</p></div>
+  </div>
+  <p class="zlute" data-krok="5">Maximum přichází asi <b>po 11 letech</b>. To poslední bylo v&nbsp;letech 2024 až 2025.</p>
+</section>
+
+<section class="cast karty tri-karty" id="nevime" data-nazev="co ještě nevíme" data-nadpis="Co ještě nevíme?">
+<div class="trojice">
+    <div data-krok="1"><div class="kresba" id="n-steve"></div><h2>Kdo je STEVE?</h2><p>Úzký fialový pás, který není polární záře. Jméno mu dali lovci záře v&nbsp;Kanadě. Čím přesně svítí, se pořád zkoumá.</p></div>
+    <div data-krok="2"><div class="kresba" id="n-zvuk"></div><h2>Praská?</h2><p>Někteří lidé u&nbsp;ní slyší praskání. Finský vědec ho nahrál, ale ne všichni věří, že za to může záře.</p></div>
+    <div data-krok="3"><div class="kresba" id="n-predpoved"></div><h2>Bude dnes silná?</h2><p>Záleží, kam v&nbsp;oblaku míří magnetické pole. To zjistíme, až když přeletí přes sondu.</p></div>
+  </div>
+  <p class="zlute" data-krok="4">Hodně snímků STEVEa a&nbsp;silných září pořídili <b>obyčejní lidé</b>. Vědci je sbírají a&nbsp;používají.</p>
+</section>
+
+<section class="cast" id="video" data-nazev="video" data-nadpis="Podívej se na video">
+  <a class="platno-videa" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=4I_DIApk94A">
+    <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47"/><path d="M38 27v46l38-23z"/></svg>
+    <b>Jak vzniká polární záře?</b><span>What the Fact?, Česká televize</span><span>6&nbsp;min, česky</span>
+  </a>
+  <div class="k-videu"><h2>Na co se dívat</h2><ol><li>Odkud letí částice, které záři rozsvítí?</li><li>Které barvy ve videu uvidíš?</li><li>Kde a&nbsp;kdy se na ni dá jet podívat?</li></ol><p class="video-tip">NEZkreslená věda díl o&nbsp;polární záři nemá. Anglicky: <a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=5O-wAYKBBSc">Northern Lights From 100,000 ft!</a>, Veritasium, 5&nbsp;min.</p><p class="pozn">Video se otevře na YouTube v&nbsp;novém okně. Potřebuje internet.</p></div>
+</section>
+
+<section class="cast" id="zapis" data-nazev="zápis" data-nadpis="Co si zapíšeme do sešitu">
+<div id="obr-zapis"></div>
+  <div class="zapis">
+    <p data-krok="1"><b>Sluneční vítr:</b> elektrony a&nbsp;protony, které pořád letí ze Slunce.</p>
+    <p data-krok="2"><b>Magnetické pole Země</b> vítr odkloní, ale elektrony z&nbsp;ocasu pustí k&nbsp;pólům.</p>
+    <p data-krok="3"><b>Polární záře:</b> elektrony narážejí do vzduchu a&nbsp;ten svítí.</p>
+    <p data-krok="4"><b>Barvy:</b> kyslík zelená a&nbsp;výš červená, dusík modrá a&nbsp;fialová.</p>
+    <p data-krok="5"><b>U&nbsp;nás</b> je vidět jen při silné bouři, nízko nad severem.</p>
+  </div>
+</section>
+
+<section class="cast listova" id="list" data-nazev="pracovní list 24" data-nadpis="Otázky z pracovního listu">
+<div class="otazky"></div>
+  <div class="odpoved"><h2></h2><div class="text"></div><button type="button"></button></div>
+</section>
+
+</main>
+
+<div hidden>
+  <div id="obr-model">
+    <div class="scena vesmir" id="scena">
+      <canvas id="platno" tabindex="0" role="img" aria-label="Otáčivý model polární záře"></canvas>
+      <svg id="vodice" aria-hidden="true"></svg>
+      <div id="nahrada"></div>
+      <div class="stitek" data-v="zaves" data-kotva="z-100" data-dx="-3" data-dy="0">100&nbsp;km</div>
+      <div class="stitek" data-v="zaves" data-kotva="z-200" data-dx="-3" data-dy="0">200&nbsp;km</div>
+      <div class="stitek" data-v="zaves" data-kotva="z-300" data-dx="-3" data-dy="0">300&nbsp;km</div>
+      <div class="stitek" data-v="zaves" data-kotva="z-stanice" data-dx="5" data-dy="0">vesmírná&nbsp;stanice</div>
+      <div class="stitek" data-v="zaves" data-kotva="z-letadlo" data-dx="4" data-dy="1">letadlo</div>
+      <div class="stitek" data-v="vitr" data-od="0" data-kotva="v-vitr" data-dx="0" data-dy="-4">sluneční&nbsp;vítr</div>
+      <div class="stitek" data-v="vitr" data-od="0" data-az="3" data-kotva="v-zeme" data-dx="0" data-dy="6">Země</div>
+      <div class="stitek" data-v="vitr" data-od="2" data-kotva="v-pole" data-dx="-3" data-dy="5">magnetické&nbsp;pole</div>
+      <div class="stitek" data-v="vitr" data-od="2" data-kotva="v-ocas" data-dx="0" data-dy="4">ocas</div>
+      <div class="stitek" data-v="vitr" data-od="3" data-kotva="v-elektrony" data-dx="4" data-dy="-5">elektrony</div>
+      <div class="stitek" data-v="vitr" data-od="4" data-kotva="v-zare" data-dx="-2" data-dy="-7">polární&nbsp;záře</div>
+      <div class="stitek" data-v="oval" data-kotva="o-praha" data-dx="3" data-dy="4">Praha</div>
+      <div class="stitek" data-v="oval" data-kotva="o-oslo" data-dx="-5" data-dy="2">Oslo</div>
+      <div class="stitek" data-v="oval" data-kotva="o-tromso" data-dx="5" data-dy="-1">Tromsø</div>
+      <div class="stitek" data-v="oval" data-kotva="o-island" data-dx="-4" data-dy="-3">Island</div>
+      <div class="stitek" data-v="oval" data-kotva="o-sever" data-dx="0" data-dy="-5">magnetický&nbsp;pól</div>
+      <div class="stitek" data-v="oval" data-kotva="o-jih" data-dx="0" data-dy="5">magnetický&nbsp;pól</div>
+    </div>
+    <div class="lista">
+      <button type="button" id="popisky" aria-pressed="true">Popisky</button>
+      <button type="button" id="narovnat">Narovnat</button>
+      <p class="pozn" id="legenda"></p>
+    </div>
+  </div>
+</div>
+<script src="hodina.js?v=20261230d"></script>
+</body>
+</html>
