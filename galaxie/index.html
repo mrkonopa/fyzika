@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Vojtěch Konopa">
+<title>Galaxie – Fyzika 9</title>
+<link rel="icon" href="../spolecne/ikona-32.png?v=20261230c" sizes="32x32">
+<link rel="icon" href="../spolecne/ikona.svg?v=20261230c" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="../spolecne/ikona-180.png?v=20261230c">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../spolecne/hodina.css?v=20261230c">
+<link rel="stylesheet" href="../spolecne/jadro.css?v=20261230c">
+<link rel="stylesheet" href="../spolecne/planeta.css?v=20261230c">
+<link rel="stylesheet" href="galaxie.css?v=20261230d">
+</head>
+<body>
+<header>
+  <a class="kap" href="../vesmir/" aria-label="Zpátky na vesmír"><b id="kap">19</b><span>Vesmír</span></a>
+  <div class="nadpisy"><p>Galaxie: <span id="nazev-casti"></span></p><h1 id="nadpis"></h1></div>
+  <nav class="listovani" aria-label="Listování hodinou">
+    <button type="button" id="zpet">Zpět</button>
+    <button type="button" id="kolikata" aria-expanded="false" aria-controls="obsah" aria-label="Obsah hodiny"></button>
+    <button type="button" id="dal" class="hlavni"><span id="dal-text"></span><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 0v10L10 5z"/></svg></button>
+    <div id="obsah" hidden><div></div></div>
+  </nav>
+</header>
+<main>
+
+<section class="cast karty" id="otazka" data-nazev="otázka na začátek" data-nadpis="Co je ten světlý pruh na obloze?">
+<p class="veta">Takhle vypadá obloha daleko od měst, za úplné tmy. Co se to přes ni táhne?</p>
+  <div class="kresba" id="obr-otazka"></div>
+  <div class="tipy"><p>vysoký mrak</p><p>odraz světel měst</p><p class="spravne">miliardy hvězd</p></div>
+  <p class="zlute" data-krok="1">Je to <b>Mléčná dráha</b>, náš hvězdný ostrov. Hvězdy jsou tak daleko a&nbsp;je jich tolik, že splývají do jednoho pruhu.</p>
+  <p class="pozn">Fotka: ESO/S.&nbsp;Brunier, licence CC&nbsp;BY&nbsp;4.0, výřez, zesvětleno. Popisky jsou naše.</p>
+</section>
+
+<section class="cast dva" id="shora" data-nazev="Mléčná dráha shora" data-nadpis="Jak vypadá naše Galaxie shora?">
+<div class="misto" id="misto-shora"></div>
+  <div class="bok">
+    <ul class="dily">
+      <li data-krok="1"><h2>Ostrov hvězd</h2>Asi 100 až 400&nbsp;miliard. Počítat je po jedné za sekundu by trvalo přes 3&nbsp;000&nbsp;let.</li>
+      <li data-krok="2"><h2>Příčka a&nbsp;ramena</h2>Středem vede příčka z&nbsp;hvězd, z&nbsp;ní se rozvíjejí spirální ramena. V&nbsp;nich se rodí nové hvězdy.</li>
+      <li data-krok="3"><h2>Tady jsme my</h2>Slunce je v&nbsp;malém rameni jménem Orion, asi 26&nbsp;000 světelných let od středu.</li>
+      <li data-krok="4"><h2>Fotka to není</h2>Žádná sonda z&nbsp;Galaxie nevyletěla. Tvar jsme si složili z&nbsp;měření zevnitř.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="cast dva" id="zboku" data-nazev="Mléčná dráha zboku" data-nadpis="A jak vypadá zboku?">
+<div class="misto" id="misto-zboku"></div>
+  <div class="bok">
+    <ul class="dily">
+      <li data-krok="1"><h2>Tenká jako palačinka</h2>Je asi 100&nbsp;000 světelných let široká, ale jen 1&nbsp;000 tlustá. Palačinka přes celou pánev má 3&nbsp;mm.</li>
+      <li data-krok="2"><h2>Výduť uprostřed</h2>Jsou v&nbsp;ní hlavně staré hvězdy. Úplně uvnitř je černá díra jako 4&nbsp;miliony Sluncí.</li>
+      <li data-krok="3"><h2>Hvězdokupy kolem</h2>Asi 150 koulí, v&nbsp;každé jsou statisíce hvězd. Patří k&nbsp;nejstarším v&nbsp;Galaxii.</li>
+      <li data-krok="4"><h2>Slunce je v&nbsp;tenké části</h2>Kolem nás je tedy hvězd nejvíc do stran a&nbsp;málo nahoře a&nbsp;dole.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="cast dva" id="pruh" data-nazev="pohled ze Země" data-nadpis="Co uvidíme, když poletíme domů?">
+<div class="misto" id="misto-pruh"></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--planeta)"><label for="pru-l">Díváme se</label><output id="pru-lv" for="pru-l"></output><input type="range" id="pru-l" min="0" max="100" step="1"></div>
+    <ul class="dily">
+      <li data-krok="1"><h2>Shora je to spirála</h2>Žlutá tečka je Slunce. Zamíříme k&nbsp;ní.</li>
+      <li data-krok="2"><h2>Přistaneme</h2>Ramena se slila dohromady a&nbsp;zbyl světlý pás.</li>
+      <li data-krok="3"><h2>Rozhlédni se</h2>Zatáhni za obrázek. Pás vede kolem dokola, ve směru ke středu je nejjasnější.</li>
+      <li data-krok="4"><h2>Porovnej s&nbsp;fotkou</h2>Tmavá místa jsou prach. Zakrývá hvězdy za sebou.</li>
+    </ul>
+    <figure class="pas" id="pru-foto"><img src="data/foto-pas.webp" alt="Skutečná fotka Mléčné dráhy" width="960" height="150"><figcaption>ESO/S.&nbsp;Brunier, CC&nbsp;BY&nbsp;4.0, výřez, zesvětleno</figcaption></figure>
+  </div>
+</section>
+
+<section class="cast dva" id="svetlo" data-nazev="světelný rok" data-nadpis="Jak se měří takové dálky?">
+<div class="kresba" id="obr-svetlo"></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--planeta)"><label for="sve-s">Světlo letí</label><output id="sve-sv" for="sve-s"></output><input type="range" id="sve-s" min="0" max="500" step="1"></div>
+    <ul class="dily">
+      <li data-krok="1"><h2>Nejrychlejší na světě</h2>Za jedinou sekundu by světlo oběhlo Zemi víc než sedmkrát.</li>
+      <li data-krok="2"><h2>Slunce je 8&nbsp;minut daleko</h2>Kdyby zhaslo, dozvíme se to až za 8&nbsp;minut.</li>
+      <li data-krok="3"><h2>Voyager 1: jeden den</h2>Letí od roku 1977. Tak daleko je od listopadu 2026, dál než cokoli, co lidé vyrobili.</li>
+      <li data-krok="4"><h2>Světelný rok</h2>Tak daleko světlo doletí za rok. Říká tedy, jak je něco daleko, ne jak dlouho to trvá.</li>
+    </ul>
+    <p class="pozn dole">Vzdálenosti na obrázku nejsou ve správném poměru.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="obeh" data-nazev="Galaxie se točí" data-nadpis="Točí se celá Galaxie?">
+<div class="misto" id="misto-obeh"></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--planeta)"><label for="obe-t">Čas</label><output id="obe-tv" for="obe-t"></output><input type="range" id="obe-t" min="0" max="460" step="1"></div>
+    <ul class="dily">
+      <li data-krok="1"><h2>Letíme i&nbsp;teď</h2>Slunce nás táhne s&nbsp;sebou, asi 230&nbsp;km každou sekundu.</li>
+      <li data-krok="2"><h2>Jedno kolo: 230&nbsp;milionů let</h2>Slunce jich zatím zvládlo asi dvacet.</li>
+      <li data-krok="3"><h2>Minule tu byli dinosauři</h2>Když bylo Slunce naposledy na tomhle místě dráhy, právě se objevili první.</li>
+      <li data-krok="4"><h2>Rameno je jako kolona</h2>Hvězdy jím projíždějí jako auta zácpou. Auta se mění, zácpa zůstává.</li>
+    </ul>
+    <div class="mista"><button type="button" id="obe-toci"></button></div>
+  </div>
+</section>
+
+<section class="cast karty" id="druhy" data-nazev="druhy galaxií" data-nadpis="Vypadají všechny galaxie stejně?">
+<div class="ctverice">
+    <div data-krok="1"><div class="kresba"><img class="foto" src="data/foto-spiralni.webp" alt="Spirální galaxie s modrými rameny" width="840" height="560"></div><h2>Spirální</h2>V&nbsp;ramenech svítí mladé modré hvězdy.</div>
+    <div data-krok="2"><div class="kresba"><img class="foto" src="data/foto-pricka.webp" alt="Galaxie s jasnou příčkou a dvěma rameny" width="840" height="560"></div><h2>Spirální s&nbsp;příčkou</h2>Ramena začínají na koncích příčky. Sem patříme i&nbsp;my.</div>
+    <div data-krok="3"><div class="kresba"><img class="foto" src="data/foto-elipticka.webp" alt="Hladká žlutavá galaxie bez ramen" width="840" height="560"></div><h2>Eliptická</h2>Koule nebo šiška bez ramen. Hvězdy jsou hlavně staré.</div>
+    <div data-krok="4"><div class="kresba"><img class="foto" src="data/foto-nepravidelna.webp" alt="Rozházený obláček modrých hvězd" width="840" height="560"></div><h2>Nepravidelná</h2>Žádný jasný tvar. Často ji potrhala gravitace sousedky.</div>
+  </div>
+  <p class="pozn">Snímky: NGC&nbsp;1232 a&nbsp;M87 ESO, NGC&nbsp;1365 ESO/P.&nbsp;Grosbøl (infračervené světlo), IC&nbsp;3583 ESA/Hubble &amp; NASA. Licence CC&nbsp;BY&nbsp;4.0, výřezy.</p>
+</section>
+
+<section class="cast dva" id="hubble" data-nazev="jak se na to přišlo" data-nadpis="Kdo zjistil, že nejsme sami?">
+<div class="kresba" id="obr-hubble"></div>
+  <div class="bok">
+    <ul class="dily">
+      <li data-krok="1"><h2>1923: bliká tam hvězda</h2>Edwin Hubble ji našel v&nbsp;mlhavé skvrně v&nbsp;Andromedě. Zjasní se jednou za 31&nbsp;dní.</li>
+      <li data-krok="2"><h2>Pomalá znamená silná</h2>Čím pomaleji taková hvězda bliká, tím víc svítí. Zjistila to Henrietta Leavittová.</li>
+      <li data-krok="3"><h2>Jak je daleko?</h2>Víme, jak svítí doopravdy. Posouvej ji, dokud nevypadá stejně slabá.</li>
+      <li data-krok="4"><h2>Je mimo naši Galaxii</h2>Do té doby si mnozí mysleli, že Mléčná dráha je celý vesmír.</li>
+    </ul>
+    <div class="posuv" id="hub-posuv" style="--b:var(--planeta)"><label for="hub-d">Vzdálenost</label><output id="hub-dv" for="hub-d"></output><input type="range" id="hub-d" min="2" max="60" step="1"></div>
+    <div class="mista" id="hub-beh"><button type="button" id="hub-toci"></button></div>
+    <p class="pozn dole">Hubblovi vyšlo 900&nbsp;000 světelných let, dnes víme 2,5&nbsp;milionu. Snímek: NASA/JPL-Caltech.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="sousede" data-nazev="sousední galaxie" data-nadpis="Kdo jsou naši sousedé?">
+<div class="kresba" id="obr-sousede"></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--planeta)"><label for="sou-w">Šířka obrázku</label><output id="sou-wv" for="sou-w"></output><input type="range" id="sou-w" min="0" max="100" step="1"></div>
+    <ul class="dily">
+      <li data-krok="1"><h2>Magellanova mračna</h2>Dvě menší galaxie. Jsou vidět pouhým okem, ale jen z&nbsp;jihu.</li>
+      <li data-krok="2"><h2>Desítky trpaslíků</h2>Do 1,4&nbsp;milionu světelných let jich známe asi 60.</li>
+      <li data-krok="3"><h2>Galaxie v&nbsp;Andromedě</h2>Její světlo k&nbsp;nám letí 2,5&nbsp;milionu let. Vidíme ji, jaká byla dávno před námi.</li>
+      <li data-krok="4"><h2>Talíř vedle talíře</h2>Galaxie jsou k&nbsp;sobě blízko. Proto se občas srazí.</li>
+    </ul>
+    <p class="pozn dole">Velikosti a&nbsp;vzdálenosti jsou ve správném poměru, směry ne. Polohy trpaslíků jsou jen naznačené.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="srazka" data-nazev="srážka galaxií" data-nadpis="Co když se dvě galaxie srazí?">
+<div class="misto" id="misto-srazka"></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--planeta)"><label for="sra-s">Průběh</label><output id="sra-sv" for="sra-s"></output><input type="range" id="sra-s" min="0" max="100" step="1"></div>
+    <ul class="dily">
+      <li data-krok="1"><h2>Andromeda se blíží</h2>Asi 110&nbsp;km za sekundu. I&nbsp;tak by to trvalo miliardy let.</li>
+      <li data-krok="2"><h2>Proletí skrz</h2>Gravitace z&nbsp;nich vytáhne dlouhé ohony hvězd. Pak se vrátí.</li>
+      <li data-krok="3"><h2>Hvězdy se míjejí</h2>Je mezi nimi obrovské místo. Slunce jako pingpongový míček by mělo souseda přes 1&nbsp;100&nbsp;km daleko.</li>
+      <li data-krok="4"><h2>Jisté to není</h2>Podle výpočtu z&nbsp;roku 2025 je šance asi půl na půl, a&nbsp;to do 10&nbsp;miliard let.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="cast dva" id="temna" data-nazev="temná hmota" data-nadpis="Proč se galaxie nerozletí?">
+<div class="kresba" id="obr-temna"></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--planeta)"><label for="tem-k">Temná hmota</label><output id="tem-kv" for="tem-k"></output><input type="range" id="tem-k" min="0" max="75" step="1"></div>
+    <ul class="dily">
+      <li data-krok="1"><h2>Co bychom čekali</h2>Daleko od středu by hvězdy měly letět pomaleji. Tak to dělají i&nbsp;planety.</li>
+      <li data-krok="2"><h2>Co se naměřilo</h2>Na okraji letí skoro stejně rychle. Vera Rubinová to v&nbsp;70. letech změřila u&nbsp;mnoha galaxií.</li>
+      <li data-krok="3"><h2>Něco tam musí být</h2>Přidej hmotu, která není vidět, a&nbsp;čára sedne na body.</li>
+      <li data-krok="4"><h2>Jen přitahuje</h2>Nesvítí ani nestíní. Je jí asi pětkrát víc než té obyčejné.</li>
+    </ul>
+    <div class="mista" id="tem-beh"><button type="button" id="tem-toci"></button></div>
+    <p class="pozn dole">Rychlosti jsou v&nbsp;km/s, body měřila družice Gaia. Křivky jsou náš hrubý výpočet.</p>
+  </div>
+</section>
+
+<section class="cast dva" id="pole" data-nazev="kolik je galaxií" data-nadpis="Kolik je ve vesmíru galaxií?">
+<div class="kresba" id="obr-pole"></div>
+  <div class="bok">
+    <div class="posuv" style="--b:var(--planeta)"><label for="pol-z">Přiblížení</label><output id="pol-zv" for="pol-z"></output><input type="range" id="pol-z" min="0" max="100" step="1"></div>
+    <ul class="dily">
+      <li data-krok="1"><h2>Prázdné místo</h2>V&nbsp;kroužku není okem vidět nic. Tam zamířil Hubbleův dalekohled.</li>
+      <li data-krok="2"><h2>Maličké políčko</h2>Zakryješ ho zrnkem písku na natažené ruce.</li>
+      <li data-krok="3"><h2>Asi 10&nbsp;000 galaxií</h2>Skoro každá skvrnka je celá galaxie. Hvězdy mají paprsky do kříže.</li>
+      <li data-krok="4"><h2>A&nbsp;teď celé nebe</h2>Takových políček by bylo asi 26&nbsp;milionů. Galaxií jsou nejméně stovky miliard.</li>
+    </ul>
+    <p class="pozn dole">Snímek: NASA, ESA, výřez. Hvězdy kolem jsou kreslené.</p>
+  </div>
+</section>
+
+<section class="cast karty" id="zajimave" data-nazev="zajímavosti" data-nadpis="Co je na galaxiích zajímavé?">
+<div class="ctverice">
+    <div data-krok="1"><div class="kresba" id="z-mleko"></div><h2>Rozlité mléko</h2>Slovo galaxie je z&nbsp;řečtiny. Pruh na nebi připomínal lidem mléko.</div>
+    <div data-krok="2"><div class="kresba" id="z-okem"></div><h2>Šestkrát širší než Měsíc</h2>Tak velká je na nebi Andromeda. Okem uvidíš jen její střed.</div>
+    <div data-krok="3"><div class="kresba" id="z-spolkne"></div><h2>Galaxie jedí galaxie</h2>Mléčná dráha právě trhá malou galaxii ve Střelci.</div>
+    <div data-krok="4"><div class="kresba"><img class="foto" src="data/foto-tykadla.webp" alt="Dvě galaxie zaklesnuté do sebe" width="840" height="560"></div><h2>Opravdová srážka</h2>Galaxie Tykadla. Růžově svítí místa, kde vznikají hvězdy.</div>
+  </div>
+  <p class="pozn">Snímky: Andromeda NASA/JPL-Caltech, v&nbsp;ultrafialovém světle, barvy jsou přiřazené. Tykadla NASA/ESA Hubble.</p>
+</section>
+
+<section class="cast karty tri-karty" id="nevime" data-nazev="co ještě nevíme" data-nadpis="Co o galaxiích ještě nevíme?">
+<div class="trojice">
+    <div data-krok="1"><div class="kresba" id="n-temna"></div><h2>Z&nbsp;čeho je temná hmota?</h2>Víme, že přitahuje. Částici, ze které by mohla být, zatím nikdo nenašel.</div>
+    <div data-krok="2"><div class="kresba" id="n-srazka"></div><h2>Potkáme se s&nbsp;Andromedou?</h2>Dlouho to vypadalo jistě. Nová měření říkají, že se možná jen mineme.</div>
+    <div data-krok="3"><div class="kresba" id="n-ramena"></div><h2>Kolik máme ramen?</h2>Některá měření ukazují dvě hlavní, jiná čtyři. Část Galaxie je pro nás schovaná za středem.</div>
+  </div>
+</section>
+
+<section class="cast" id="video" data-nazev="video" data-nadpis="Podívej se na video">
+  <a class="platno-videa" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=C96qBNw27BE">
+    <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47"/><path d="M38 27v46l38-23z"/></svg>
+    <b>Co je to temná hmota?</b><span>What the Fact?, iVysílání, Česká televize</span><span>8&nbsp;min, česky</span>
+  </a>
+  <div class="k-videu"><h2>Na co se dívat</h2><ol><li>Jak se na temnou hmotu přišlo?</li><li>Proč ji nevidíme?</li><li>Jak ji vědci hledají?</li></ol><p class="video-tip">Ještě jedno: <a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=4disyKG7XtU">počítačová srážka Mléčné dráhy s&nbsp;Andromedou</a>, 1&nbsp;min.</p><p class="pozn">Video se otevře na YouTube v&nbsp;novém okně. Potřebuje internet.</p></div>
+</section>
+
+<section class="cast" id="zapis" data-nazev="zápis" data-nadpis="Co si zapíšeme do sešitu">
+<div id="obr-zapis"></div>
+  <div class="zapis">
+    <p data-krok="1"><b>Galaxie</b> je obrovská soustava hvězd, plynu, prachu a&nbsp;temné hmoty. Drží ji gravitace.</p>
+    <p data-krok="2"><b>Mléčná dráha</b> je spirální s&nbsp;příčkou, široká asi 100&nbsp;000 světelných let. Slunce je asi 26&nbsp;000 světelných let od středu.</p>
+    <p data-krok="3"><b>Světelný rok</b> je dálka, kterou světlo uletí za rok.</p>
+    <p data-krok="4"><b>Druhy:</b> spirální, eliptické a&nbsp;nepravidelné.</p>
+    <p data-krok="5">Galaxie v&nbsp;Andromedě je 2,5&nbsp;milionu světelných let daleko. Galaxií jsou stovky miliard.</p>
+  </div>
+</section>
+
+<section class="cast listova" id="list" data-nazev="pracovní list 19" data-nadpis="Otázky z pracovního listu">
+<div class="otazky"></div>
+  <div class="odpoved"><h2></h2><div class="text"></div><button type="button"></button></div>
+</section>
+
+</main>
+
+<div hidden>
+  <div id="obr-model">
+    <div class="scena vesmir" id="scena">
+      <canvas id="platno" tabindex="0" role="img" aria-label="Otáčivý model Mléčné dráhy"></canvas>
+      <svg id="vodice" aria-hidden="true"></svg>
+      <div id="nahrada"></div>
+      <div class="stitek" data-v="shora" data-kotva="s-stred" data-dx="7" data-dy="-8">střed</div>
+      <div class="stitek" data-v="shora" data-kotva="s-pricka" data-dx="10" data-dy="1">příčka</div>
+      <div class="stitek" data-v="shora" data-kotva="s-rameno" data-dx="-8" data-dy="-4">spirální&nbsp;rameno</div>
+      <div class="stitek" data-v="shora" data-kotva="s-slunce" data-dx="6" data-dy="5">Slunce</div>
+      <div class="stitek" data-v="zboku" data-kotva="b-disk" data-dx="4" data-dy="7">disk</div>
+      <div class="stitek" data-v="zboku" data-kotva="b-vydut" data-dx="8" data-dy="-7">výduť</div>
+      <div class="stitek" data-v="zboku" data-kotva="b-kupa" data-dx="-9" data-dy="-4">kulová&nbsp;hvězdokupa</div>
+      <div class="stitek" data-v="zboku" data-kotva="s-slunce" data-dx="-4" data-dy="7">Slunce</div>
+      <div class="stitek" data-v="pruh" data-kotva="s-slunce" data-dx="6" data-dy="5">Slunce</div>
+      <div class="stitek" data-v="obeh" data-kotva="o-slunce" data-dx="5" data-dy="-4">Slunce</div>
+      <div class="stitek" data-v="obeh" data-kotva="o-hvezda" data-dx="5" data-dy="4">jiná&nbsp;hvězda</div>
+      <div class="stitek" data-v="srazka" data-kotva="k-nase" data-dx="0" data-dy="8">Mléčná&nbsp;dráha</div>
+      <div class="stitek" data-v="srazka" data-kotva="k-andromeda" data-dx="0" data-dy="9">Andromeda</div>
+    </div>
+    <div class="lista">
+      <button type="button" id="popisky" aria-pressed="true">Popisky</button>
+      <button type="button" id="narovnat">Narovnat</button>
+      <p class="pozn" id="legenda"></p>
+    </div>
+  </div>
+</div>
+<script src="hodina.js?v=20261230d"></script>
+</body>
+</html>
