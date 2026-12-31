@@ -114,3 +114,7 @@
 - **31. 12. 2026, popisek otáčející se kolem Země:** přepínání strany (vlevo, vpravo) skáče a popisky se srážejí. Lepší je posouvat popisek plynule ve směru od středu ven, u druhého tělesa opačně (`stranou` v `druzice/kod/hodina.js`).
 - **31. 12. 2026, dlouhý nadpis roztáhl celou stránku:** na iPadu 1024 px se pak „mimo obraz“ hlásily texty v postranním panelu, ne nadpis. Pravidlo: když přetéká všechno, nejdřív zkusit kratší nadpis.
 - **31. 12. 2026, smyčka bez 3D grafiky:** obrazovka, která se točí pořád, se točila naprázdno i tam, kde se model nespustil. Pravidlo: stálý pohyb podmínit tím, že model existuje.
+- **31. 12. 2026, kresba tvrdila víc, než bylo nakreslené:** za ohniskem se paprsky srovnaly do rovnoběžek dřív, než se v kresbě objevila malá čočka, která to dělá. A krajní paprsek těsně míjel šikmé zrcátko, i když se podle kresby odrazil. Pravidlo: u každého kroku zkontrolovat, že co mění směr, je opravdu vidět, a že paprsek na tu věc dopadne (test měří místo dopadu proti velikosti zrcátka).
+- **31. 12. 2026, zaokrouhlený posuvník se rozešel s textem:** vedle nadpisu „2 635 m“ ukazovala kresba 2 640 m. Pravidlo: zaokrouhlovat tak, aby hodnoty z textu vyšly přesně.
+- **31. 12. 2026, další zastaralé údaje v listu:** list 26 má u pražského planetária kopuli 23,5 m, od 14. 6. 2025 je tam nová svítící (22 m); Jizerská oblast byla první mezinárodní oblast tmavé oblohy, ne první v Evropě.
+- **31. 12. 2026, hodina s víc než 18 obrazovkami:** obsah má na sloupec 9 řádků, delší hodina si počet řádků zvětší ve svém stylu (`#obsah div`).
