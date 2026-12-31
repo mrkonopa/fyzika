@@ -5,3 +5,4 @@
 #obsah div { grid-template-rows: repeat(12, auto); }
 .text .stavba { display: block; height: min(24rem, 44vh); margin: 0 auto .6rem; }
 .cele { white-space: nowrap; }
+#obr-zapis .pozn { margin-top: .6rem; text-align: center; }

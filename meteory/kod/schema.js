@@ -17,7 +17,7 @@ const otaznik = (x, y, k = 90) => text(x, y, '?', ZLUTA, 'middle', obrysTma(k));
 
 // ---------- 1 padá tohle hvězda ----------
 export const otazka = (znam) => svg(1320, 510, 'Noční obloha se svítící čárou a obrysy stromů', orez('me-ot', 1320, 510, `${obraz('foto-perseida', 0, 0, 1320, 510)}
-  ${znam ? `${kruh(300, 330, 128, '#101a30', '#fff', 6)}${kamen(300, 330, 74, 3, '#8a7a66', '#c9b89f', 5)}${cara('M414 272L530 226', '#fff', 5)}${text(300, 494, 'zrnko prachu, hodně zvětšené', '#fff', 'middle', obrysTma(32))}` : `${sipka(700, 330, 700, 196, ZLUTA, 9, 1.7)}${text(700, 376, 'co je tohle?', '#fff', 'middle', obrysTma(40))}`}`));
+  ${znam ? `${kruh(300, 330, 128, '#101a30', '#fff', 6)}${kamen(300, 330, 74, 3, '#8a7a66', '#c9b89f', 5)}${cara('M414 272L530 226', '#fff', 5)}${text(300, 494, 'zrnko prachu, hodně zvětšené', '#fff', 'middle', obrysTma(32))}` : `${sipka(700, 330, 700, 196, ZLUTA, 9, 1.7)}${text(700, 376, 'co je tohle?', '#fff', 'middle', obrysTma(40))}`}${text(1300, 492, 'foto: NASA/Bill Ingalls', '#fff', 'end', obrysTma(24))}`));
 
 // ---------- 2 tři jména ----------
 const faze = (n, pismena) => `${obloha('me-fg', 1120, 905, [[0, '#060a14'], [0.34, '#0d1730'], [0.62, '#28508a'], [0.86, '#7fb3dc'], [1, '#a9cfe8']])}${hvezdy(1120, 300, 46, [[80, 60, 720, 250]])}
@@ -157,7 +157,7 @@ export function stari(n) {
 
 // ---------- 18 odkud ještě ----------
 export const ODKUD = {
-  mars: svg(420, 280, 'Tmavý kámen z Marsu na pravítku', orez('me-o1', 420, 280, obraz('foto-mars', 0, 0, 420, 280))),
+  mars: svg(420, 280, 'Tmavý kámen z Marsu na pravítku', orez('me-o1', 420, 280, `${obraz('foto-mars', 0, 0, 420, 280)}${text(12, 266, 'foto: NASA/JSC/Stanford', '#fff', 'start', obrysTma(19))}`)),
   mesic: svg(420, 280, 'Náraz na Měsíci vyhodí kameny směrem k Zemi', orez('me-o2', 420, 280, `${platno(420, 280)}${hvezdy(420, 280, 18, [[0, 120, 260, 280]])}${kruh(70, 300, 160, '#a9adb3', '#d6d9dd', 4)}${[[30, 220, 20], [120, 250, 15], [60, 268, 12]].map(([x, y, r]) => kruh(x, y, r, '#8d9197')).join('')}${kruh(352, 58, 34, '#3f83c4', '#8fc4ef', 4)}${tvar('M332 52q14 -16 26 -4t14 18q-16 6 -24 -2z', '#6fae5e')}<circle cx="150" cy="166" r="26" fill="rgb(255 210 120 / .8)"/>${[[196, 128, 11], [232, 118, 8], [252, 98, 9], [196, 92, 7], [288, 88, 7]].map(([x, y, r], i) => kamen(x, y, r, i, '#c3c7cc', '#eef0f2', 2)).join('')}`)),
   okap: svg(420, 280, 'Okap domu a lupa s kulatým zrnkem', orez('me-o3', 420, 280, `${svetla('#cfe3f2')}${tvar('M-10 20L190 96V130H-10Z', '#b5482a', INK, 5)}<rect x="-10" y="128" width="150" height="160" fill="#f3e4bd" stroke="${INK}" stroke-width="5"/>${tvar('M176 98H214V124H176Z', '#8d9aa8', INK, 4)}<rect x="184" y="122" width="22" height="170" fill="#8d9aa8" stroke="${INK}" stroke-width="4"/>${cara('M206 262L250 226', INK, 4)}${kruh(318, 158, 78, '#fff', INK, 7)}${kruh(318, 158, 44, '#3d4147', INK, 4)}${cara('M286 142Q316 158 344 134M284 170Q318 184 354 166M304 122Q312 156 304 196', '#7f8791', 4)}`)),
 };

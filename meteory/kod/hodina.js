@@ -39,7 +39,7 @@ const poKrocich = (id, f) => ({ prekresli() { napis(`obr-${id}`, f(H.odkryto()))
 
 const H = hodinaPlanety({
   nazev: 'celou Zemi', vytvorModel, stav, VRSTVY, MISTA: ['celjabinsk', 'tunguska', 'barringer', 'chicxulub', 'hoba', 'pribram'], GLOB, VRS, LEGENDA, OTAZKY,
-  OBRAZKY: { ...Object.fromEntries([['r', ROJE], ['p', POZNEJ], ['o', ODKUD], ['n', NEVIME]].flatMap(([z, o]) => Object.entries(o).map(([k, v]) => [`${z}-${k}`, v]))), 'obr-zapis': '<img src="data/foto-shora.webp" alt="Meteor nad Zemí vyfocený z Mezinárodní vesmírné stanice">' },
+  OBRAZKY: { ...Object.fromEntries([['r', ROJE], ['p', POZNEJ], ['o', ODKUD], ['n', NEVIME]].flatMap(([z, o]) => Object.entries(o).map(([k, v]) => [`${z}-${k}`, v]))), 'obr-zapis': '<img src="data/foto-shora.webp" alt="Meteor nad Zemí vyfocený z Mezinárodní vesmírné stanice"><p class="pozn">Perseida vyfocená shora, z\u00a0vesmírné stanice. Foto: NASA</p>' },
   obrazovky: {
     srovnani: {},
     otazka: { prekresli() { const n = H.odkryto(); $('otazka').classList.toggle('znam', n > 0); napis('obr-otazka', otazka(n > 0)); } },
