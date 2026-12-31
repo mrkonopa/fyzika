@@ -34,7 +34,7 @@ export function vytvorModel(platno) {
   // Pluto a Charon obíhají kolem společného středu; strana s délkou 0 u obou míří k tomu druhému
   const obal = (r, m) => { const g = V.skupina(pohledy.dvojice); V.koule(g, r, m, 64); return g; }, pluto = obal(RP, M.povrch), charon = obal(RCH, V.obrazek('data/charon.webp', V.latka(0x9a9690)));
   pluto.children[0].rotation.y = 0; charon.children[0].rotation.y = 0;
-  const srdce = () => pluto.localToWorld(naKouli(MISTA.srdce.sirka, MISTA.srdce.delka, RP));
+  const srdce = () => pluto.children[0].localToWorld(naKouli(MISTA.srdce.sirka, MISTA.srdce.delka, RP));
   for (const [r, b] of [[KP, 0xf0b8a0], [KCH, 0x9fb6d6]]) { const k = new Mesh(new TorusGeometry(r, 0.012, 8, 160), new MeshBasicMaterial({ color: b })); k.rotation.x = Math.PI / 2; pohledy.dvojice.add(k); }
   pohledy.dvojice.add(new Mesh(new SphereGeometry(0.07, 20, 16), new MeshBasicMaterial({ color: 0xffd23f })));
   kotvy['d-stred'] = () => new Vector3(0, 0, 0); kotvy['d-pluto'] = () => new Vector3(0, 0, 0).add(pluto.position); kotvy['d-charon'] = () => new Vector3(0, 0, 0).add(charon.position);
