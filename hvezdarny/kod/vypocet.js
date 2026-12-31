@@ -13,7 +13,7 @@ export const vyskaAzimut = ([x, y, z]) => ({ vyska: Math.asin(meze(y, -1, 1)) / 
 export const naSmer = (azimut, vyska) => { const a = azimut * rad, h = vyska * rad; return [Math.sin(a) * Math.cos(h), Math.sin(h), -Math.cos(a) * Math.cos(h)]; };
 
 // ---------- hvězdárna: hvězda, dalekohled a štěrbina ----------
-export const HVEZDA = { de: 20 }, STERBINA = 0.17, TUBUS = 0.075, KOPULE = { od: -5, po: 5 }; // hvězda, která vrcholí o půlnoci 60° nad jihem; polovina šířky štěrbiny a poloměr tubusu v poloměrech kopule
+export const HVEZDA = { de: 20 }, STERBINA = 0.17, TUBUS = 0.075; // hvězda, která vrcholí o půlnoci 60° nad jihem; polovina šířky štěrbiny a poloměr tubusu v poloměrech kopule
 export const kdeHvezda = (hodin) => vyskaAzimut(otoc(kObzoru(TADY, hodin * HODINA), smerHvezdy(0, HVEZDA.de)));
 export const vidiVen = (hodin, kopule) => { const h = kdeHvezda(hodin), d = naSmer(h.azimut - kopule, h.vyska); return Math.abs(d[0]) < STERBINA && -d[2] > -STERBINA; }; // střed paprsku projde štěrbinou
 export const cas = (hodin) => { const m = Math.round((((hodin % 24) + 24) % 24) * 60) % 1440; return `${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}`; };
@@ -22,7 +22,6 @@ export const strana = (azimut) => ['sever', 'severovýchod', 'východ', 'jihový
 // ---------- chod paprsků (délky jen pro kresbu, zákon odrazu a lomu tenkou čočkou platí přesně) ----------
 export const cocka = (f, y) => ({ smernice: -y / f }); // rovnoběžný paprsek ve výšce y za čočkou míří do ohniska
 export const parabola = (f, y) => (y * y) / (4 * f); // o kolik je okraj zrcadla blíž k ohnisku než střed
-export const odraz = ([dx, dy], [nx, ny]) => { const k = 2 * (dx * nx + dy * ny); return [dx - k * nx, dy - k * ny]; };
 
 // ---------- kolik světla ----------
 export const DETSKY = 0.05, PRUMERY = [0.05, 0.1, 0.2, 0.5, 1, 2, 5, 10]; // metry

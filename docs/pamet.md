@@ -118,3 +118,4 @@
 - **31. 12. 2026, zaokrouhlený posuvník se rozešel s textem:** vedle nadpisu „2 635 m“ ukazovala kresba 2 640 m. Pravidlo: zaokrouhlovat tak, aby hodnoty z textu vyšly přesně.
 - **31. 12. 2026, další zastaralé údaje v listu:** list 26 má u pražského planetária kopuli 23,5 m, od 14. 6. 2025 je tam nová svítící (22 m); Jizerská oblast byla první mezinárodní oblast tmavé oblohy, ne první v Evropě.
 - **31. 12. 2026, hodina s víc než 18 obrazovkami:** obsah má na sloupec 9 řádků, delší hodina si počet řádků zvětší ve svém stylu (`#obsah div`).
+- **31. 12. 2026, klidový režim se zkoušel jen na konci:** test prošel všechny kroky a teprve pak se podíval, jestli obrazovka stojí. Obloha, která se točila jen ve druhém kroku, prošla. Pravidlo: stav zkoušet po každém kroku, ne po posledním (opraveno v `planeta.cjs` a v devíti hodinách).
